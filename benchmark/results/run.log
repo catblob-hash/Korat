@@ -1,11 +1,7 @@
-15:13:10 e2e
-15:54:16 llm
-17:28:56 graph
-17:28:58 done
-17:29:14 graph (rerun: cases.json path)
-17:29:16 graph
-18:56:31 done
-18:56:36 llm vllm (rerun: default memory utilization)
-19:29:06 done
-19:29:18 graph patch: gemv M16 i8i8 (torch._int_mm needs M > 16, which aborted those cases) and attn_dec/qwen3.8-27b (a vLLM decode kernel faulted)
-20:00:28 done
+06:04:48 e2e
+06:45:16 llm
+08:20:42 graph
+09:13:43 graph attn_dec/qwen3.8-27b: flash-attn's kv-cache kernel hit a GPU page fault at 08:53:56 and its process hung; that process was ended (its own, one per decode kernel), the others ran on
+09:25:18 done
+09:26:37 llm vllm latency, long1, long4 (second pass with vLLM alone: in the main pass, straight after Korat's runs, its first server decoded 35% slower per token; those rows are kept in llm/vllm.first-pass.jsonl)
+09:30:23 done

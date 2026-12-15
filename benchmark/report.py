@@ -105,18 +105,22 @@ REF_ONLY = ("gemm only",)
 
 
 GRAPH_NOTES = [
-    "Re-run after the main pass, on every implementation back to back (`run.log`, case list in "
-    "`graph/patch-cases.json`): the int8 GEMV cases at M = 16, where torch._int_mm (it needs M > 16) aborted the "
-    "case before the other baselines ran, and the qwen3.8-27b decode-attention chunk, where a GPU fault in one kernel "
-    "ended the process. The harness now isolates both (errors per implementation, one process per decode kernel).",
-    "flash-attn 2.8.3's Triton AMD kv-cache kernel faults intermittently on the 27B decode shape (24 heads of 256) on "
-    "gfx1201, so it has no rows there; vLLM's ROCM_ATTN and TRITON_ATTN kernels do.",
+    "flash-attn 2.8.3's Triton AMD kv-cache kernel faults on the 27B decode shape (24 heads of 256) on gfx1201: a GPU "
+    "page fault, after which its process hangs. It ran in its own process (one per decode kernel), was ended (`run.log`), "
+    "and has no rows there; vLLM's ROCM_ATTN and TRITON_ATTN kernels do.",
     "Rows with an `error` field in the raw files are implementations that cannot run a shape (no kernel for the head "
-    "dim, shared memory over the limit, a config file aiter does not ship for gfx1201); the baseline is the fastest "
-    "of the rest.",
-    "Weakest Korat cases: 256-wide DiT attention (Ideogram, 0.42x), GatedDeltaNet decode at batch 1 (0.42-0.54x "
-    "vLLM's fused layer, same fp32 state), MoE at one token (0.71-0.78x vLLM's fused_moe) and some batched GEMVs at "
-    "M = 64 (0.80-0.84x).",
+    "dim, shared memory over the limit, a config file aiter does not ship for gfx1201, torch._int_mm below M = 17); "
+    "the baseline is the fastest of the rest.",
+    "GatedDeltaNet: vLLM's kernels treat state slot 0 as a null block and skip it, so its sequences use slots 1 .. B "
+    "(with slots 0 .. B - 1 its batch-1 decode would do no conv or state work).",
+    "MoE: calls rotate the routing over permutations of the experts until the routed weights pass 256 MiB, like "
+    "every other input, so no side keeps one set of experts in the cache (`KORAT_MOE_WSETS=1` gives the warm case).",
+    "Weakest Korat cases: batched GEMVs at M = 32-64 (down to 0.83x: 16-bit weights against hipBLASLt with TunableOp, "
+    "8-bit ones against Triton scaled_mm and comfy_kitchen), MoE at 2048 tokens with bf16 experts or 8-bit "
+    "activations (0.90-0.92x vLLM's tuned fused_moe) and a few GEMMs (0.90-0.95x). 27 of the 729 cases are below "
+    "0.95x.",
+    "Not in the table: vLLM's fp8 MoE path always quantises activations, so there is no fp8 W8A16 MoE case; Korat's "
+    "int4 experts with 8-bit or 4-bit activations have no vLLM counterpart.",
 ]
 
 
@@ -160,13 +164,14 @@ def graph_report(rdir, odir):
          "GatedDeltaNet, fused_moe default and tuned on this GPU); the decode attention of " + V["sglang"] + ". Same "
          "shapes and data types on every side; a kernel that needs its own layout runs in it (AWQ int4 with group 64, "
          "per-tensor fp8 scales for comfy_kitchen, fp16 activations for vLLM's AWQ). Weight-only formats with no fused "
-         "kernel are compared against bf16 weights. Exception: Korat runs MoE experts with 16-bit activations (8-bit "
-         "expert activations are not implemented), so its moe fp8 cases are W8A16 against vLLM fused_moe's W8A8. "
+         "kernel are compared against bf16 weights. MoE experts run at the same precision on both sides: bf16, int8 "
+         "weights with 16-bit activations (vLLM's int8_w8a16), and int8 or fp8 weights with 8-bit activations "
+         "quantised per token (int8_w8a8, fp8_w8a8). "
          "Korat: " + V["korat"] + ". speedup = baseline / Korat.", "",
          "Case names (shapes in graph/cases.json): gemm `layer.M<tokens>.<x type><w type>`; gemv "
          "`layer.M<batch>.w<weight type>` with bf16 activations or `layer.M<batch>.<x type><w type>` with 8-bit ones; attn `S<tokens>` (DiT, full) or `prefill.S<tokens>` "
          "(LLM, causal, GQA, head dim 256); attn_dec `b<batch>.ctx<context>`; gdn GatedDeltaNet `prefill.T<tokens>` / "
-         "`decode.b<batch>`; moe `T<tokens>.w<expert weight type>`; conv `<H>x<W>.c<channels>.up<1 = 2x upsample first>`.",
+         "`decode.b<batch>`; moe `T<tokens>.w<expert weight type>[.a<8-bit activation type>]`; conv `<H>x<W>.c<channels>.up<1 = 2x upsample first>`.",
          "",
          "| kind | cases | geomean speedup | min | max |", "|---|---|---|---|---|"]
     for k in sorted(by_kind):
@@ -205,10 +210,6 @@ E2E_NOTES = [
     "W4A8 for the MOSS GPTQ file, bf16 for Krea's; VAE fp16; attention bf16 on both.",
     "The H3 int8 image checkpoint asks ComfyUI for comfy_kitchen int8 attention in every block; comfy_kitchen has "
     "no int8 attention kernel for gfx1201, so ComfyUI runs PyTorch SDPA in bf16 there, like Korat.",
-    "ideogram/int8 is the one case where ComfyUI is faster warm. Ideogram's DiT has 256-wide attention heads, and "
-    "Korat runs those with a plain kernel at 0.42x the speed of PyTorch's AOTriton SDPA (graph.md, attn/ideogram-4.6), "
-    "about 2.3 s of a 12-step job; its int8 GEMMs are 1.16-1.33x faster than the best baseline. Korat still starts "
-    "and answers the first request sooner.",
     "Outputs: `e2e/outputs.jpg` puts the first picture of every case side by side (videos: the middle frame). Same "
     "prompt and seed; the pictures differ where the two implementations draw their initial noise differently.",
     "ksr (Kandinsky ImageSR 2.0 super-resolution, input = the krea/int8 output): no ComfyUI implementation, Korat only.",
@@ -323,6 +324,10 @@ LLM_NOTES = [
     "scenarios (57,380 KV tokens), 32 for sweep / mixed (54,236) and 16 for agent; with the radix cache on (agent) "
     "it reserves 5 state slots per request, which caps agent serving at 6 running requests. Longer inputs than its KV "
     "pool are rejected.",
+    "vLLM's latency, long1 and long4 rows are from a second pass with vLLM alone (`run.log`). In the main pass, "
+    "straight after Korat's runs, its first server decoded 35% slower per token (22.6 ms instead of 16.7 ms at 128 "
+    "input tokens) for a reason not found; those rows are in `llm/vllm.first-pass.jsonl`. Its other scenarios ran on "
+    "its second server, which was not affected (16.7 ms per token with one client).",
 ]
 
 

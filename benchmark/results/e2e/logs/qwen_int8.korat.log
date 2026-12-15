@@ -1,21 +1,21 @@
-[2m2026-12-14T15:14:15.368838Z[0m [32m INFO[0m [2mkorat_serve::serve[0m[2m:[0m serving bench (image) on http://127.0.0.1:8392
-[2m2026-12-14T15:14:15.369387Z[0m [32m INFO[0m [2mkorat_serve[0m[2m:[0m engine ~/bench/korat/korat-engine on GPU module rdna4 (~/bench/korat/modules/rdna4/lib)
-[2m2026-12-14T15:14:15.369842Z[0m [32m INFO[0m [2mkorat_serve[0m[2m:[0m instance serve-8392: mode Single, no models until the queue switches to some
-[2m2026-12-14T15:14:15.370183Z[0m [32m INFO[0m [2mkorat_serve[0m[2m:[0m inference API on http://127.0.0.1:8392
-[2m2026-12-14T15:14:15.370472Z[0m [32m INFO[0m [2mkorat_serve::admin[0m[2m:[0m admin socket /run/user/1000/korat/serve-8392.sock
-[2m2026-12-14T15:14:16.138498Z[0m [32m INFO[0m [2mkorat_serve::engine[0m[2m:[0m starting engine ~/bench/korat/korat-engine (device 0)
-[2m2026-12-14T15:14:16.470771Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] device 0: AMD Radeon RX 9070 XT (gfx1201), 15.9 GiB, 32 WGPs, GPU module gfx12-generic, launch choices measured on this configuration
-[2m2026-12-14T15:14:16.471436Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] engine options: lora merge, max_batch_rows 24576, batch_wait 30 ms, group_rows 4096
-[2m2026-12-14T15:14:17.144203Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] host memory 32.1 GB, keeps 3.2-4.3 GB available (28.4 GB now)
-[2m2026-12-14T15:14:17.144416Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] Qwen3-VL loaded from ~/ComfyUI-Shared/models/text_encoders/qwen3vl_8b_int8_convrot.safetensors: 36 layers (0 streamed from RAM), hidden 4096, heads 32/8 x 128, vision 27 blocks (6.47 GiB on GPU) in 669 ms
-[2m2026-12-14T15:14:17.535261Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] text encoder: 17 units streamed now (+17), 3.28 GB of VRAM freed in 8 ms
-[2m2026-12-14T15:14:18.229598Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] DiT loaded from ~/MewfyUI-data/models/diffusion_models/qwen_image_2.1_int8_convrot.safetensors: blocks int8+rot256, 6.76 GiB on GPU, 0/32 blocks streamed from host, 694 ms
-[2m2026-12-14T15:14:27.809244Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] VAE loaded from ~/ComfyUI-Shared/models/vae/Qwen_Image_2.1_bf16-vae.safetensors in 383 ms
-[2m2026-12-14T15:14:28.443499Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] text encoder: 8 units back in VRAM, 9 streamed from RAM now
-[2m2026-12-14T15:14:28.824662Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] text encoder: 14 units streamed now (+5), 0.96 GB of VRAM freed in 64 ms
-[2m2026-12-14T15:14:38.572467Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] text encoder: 5 units back in VRAM, 9 streamed from RAM now
-[2m2026-12-14T15:14:38.769847Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] text encoder: 14 units streamed now (+5), 0.96 GB of VRAM freed in 42 ms
-[2m2026-12-14T15:14:48.465473Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] text encoder: 5 units back in VRAM, 9 streamed from RAM now
-[2m2026-12-14T15:14:48.639723Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] text encoder: 14 units streamed now (+5), 0.96 GB of VRAM freed in 18 ms
-[2m2026-12-14T15:14:58.223320Z[0m [32m INFO[0m [2mkorat_serve[0m[2m:[0m shutting down
-[2m2026-12-14T15:14:58.270257Z[0m [33m WARN[0m [2mkorat_serve::engine[0m[2m:[0m engine exited
+[2m2026-12-15T06:05:52.430668Z[0m [32m INFO[0m [2mkorat_serve::serve[0m[2m:[0m serving bench (image) on http://127.0.0.1:8392
+[2m2026-12-15T06:05:52.431102Z[0m [32m INFO[0m [2mkorat_serve[0m[2m:[0m engine ~/bench/korat/korat-engine on GPU module rdna4 (~/bench/korat/modules/rdna4/lib)
+[2m2026-12-15T06:05:52.431373Z[0m [32m INFO[0m [2mkorat_serve[0m[2m:[0m instance serve-8392: mode Single, no models until the queue switches to some
+[2m2026-12-15T06:05:52.431698Z[0m [32m INFO[0m [2mkorat_serve[0m[2m:[0m inference API on http://127.0.0.1:8392
+[2m2026-12-15T06:05:52.432003Z[0m [32m INFO[0m [2mkorat_serve::admin[0m[2m:[0m admin socket /run/user/1000/korat/serve-8392.sock
+[2m2026-12-15T06:05:53.179687Z[0m [32m INFO[0m [2mkorat_serve::engine[0m[2m:[0m starting engine ~/bench/korat/korat-engine (device 0)
+[2m2026-12-15T06:05:53.504494Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] device 0: AMD Radeon RX 9070 XT (gfx1201), 15.9 GiB, 32 WGPs, GPU module gfx12-generic, launch choices measured on this configuration
+[2m2026-12-15T06:05:53.505145Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] engine options: lora merge, max_batch_rows 24576, batch_wait 30 ms, group_rows 4096
+[2m2026-12-15T06:05:54.210669Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] host memory 32.1 GB, keeps 3.2-4.3 GB available (26.1 GB now)
+[2m2026-12-15T06:05:54.210804Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] Qwen3-VL loaded from ~/ComfyUI-Shared/models/text_encoders/qwen3vl_8b_int8_convrot.safetensors: 36 layers (0 streamed from RAM), hidden 4096, heads 32/8 x 128, vision 27 blocks (6.47 GiB on GPU) in 702 ms
+[2m2026-12-15T06:05:54.607433Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] text encoder: 17 units streamed now (+17), 3.28 GB of VRAM freed in 7 ms
+[2m2026-12-15T06:05:55.314148Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] DiT loaded from ~/MewfyUI-data/models/diffusion_models/qwen_image_2.1_int8_convrot.safetensors: blocks int8+rot256, 6.76 GiB on GPU, 0/32 blocks streamed from host, 707 ms
+[2m2026-12-15T06:06:04.883554Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] VAE loaded from ~/ComfyUI-Shared/models/vae/Qwen_Image_2.1_bf16-vae.safetensors in 375 ms
+[2m2026-12-15T06:06:05.535897Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] text encoder: 8 units back in VRAM, 9 streamed from RAM now
+[2m2026-12-15T06:06:05.919791Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] text encoder: 14 units streamed now (+5), 0.96 GB of VRAM freed in 66 ms
+[2m2026-12-15T06:06:15.705560Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] text encoder: 5 units back in VRAM, 9 streamed from RAM now
+[2m2026-12-15T06:06:15.906692Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] text encoder: 14 units streamed now (+5), 0.96 GB of VRAM freed in 41 ms
+[2m2026-12-15T06:06:25.610483Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] text encoder: 5 units back in VRAM, 9 streamed from RAM now
+[2m2026-12-15T06:06:25.778767Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] text encoder: 14 units streamed now (+5), 0.96 GB of VRAM freed in 18 ms
+[2m2026-12-15T06:06:35.357246Z[0m [32m INFO[0m [2mkorat_serve[0m[2m:[0m shutting down
+[2m2026-12-15T06:06:35.400190Z[0m [33m WARN[0m [2mkorat_serve::engine[0m[2m:[0m engine exited

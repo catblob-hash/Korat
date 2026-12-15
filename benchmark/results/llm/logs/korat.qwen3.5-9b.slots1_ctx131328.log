@@ -1,15 +1,15 @@
-[2m2026-12-14T16:11:24.775976Z[0m [32m INFO[0m [2mkorat_serve::serve[0m[2m:[0m loading ~/bench/models/qwen3.5-9b on ~/bench/korat/korat-llm ...
+[2m2026-12-15T07:02:22.785056Z[0m [32m INFO[0m [2mkorat_serve::serve[0m[2m:[0m loading ~/bench/models/qwen3.5-9b on ~/bench/korat/korat-llm ...
 [I] device 0: AMD Radeon RX 9070 XT (gfx1201), 15.9 GiB, 32 WGPs, GPU module gfx12-generic, launch choices measured on this configuration
 [I] llm source ~/bench/models/qwen3.5-9b: 1 files, 442 tensors, 0 x16 tensors
 [I] qwen3_5: 32 layers (24 GDN + 8 attn), hidden 4096, vocab 248320, attn 16x256/4 kv rot 64, GDN qk 16x128 v 32x128, ffn 12288
-[I] host memory 32.1 GB, keeps 3.2-4.3 GB available (28.4 GB now)
+[I] host memory 32.1 GB, keeps 3.2-4.3 GB available (26.2 GB now)
+[I] embedding table 2034 MB read into the page cache in 163 ms
 [I] prefix cache: up to 1024 saved prefixes (state 52.7 MB each, 1054 MB pinned now, grows with free RAM)
 [I] loaded in 2.2 s: qwen3_5 dense W fp8 / A fp8, head W bf16 / A bf16; K / V pool 4303 MB (131328 tokens in pages of 64), DeltaNet state 53 MB for 1 sequences of up to 131328 tokens
-[2m2026-12-14T16:11:27.385367Z[0m [32m INFO[0m [2mkorat_serve::llm[0m[2m:[0m korat-llm: {"model":"qwen3_5 dense W fp8 / A fp8, head W bf16 / A bf16","ready":true}
-[2m2026-12-14T16:11:27.385634Z[0m [32m INFO[0m [2mkorat_serve::serve[0m[2m:[0m serving m (chat) on http://127.0.0.1:8402
-[2m2026-12-14T16:11:27.386744Z[0m [32m INFO[0m [2mkorat_serve[0m[2m:[0m engine ~/bench/korat/korat-engine on GPU module rdna4 (~/bench/korat/modules/rdna4/lib)
-[2m2026-12-14T16:11:27.386988Z[0m [32m INFO[0m [2mkorat_serve[0m[2m:[0m instance serve-8402: mode Single, no models until the queue switches to some
-[2m2026-12-14T16:11:27.387098Z[0m [32m INFO[0m [2mkorat_serve[0m[2m:[0m inference API on http://127.0.0.1:8402
-[2m2026-12-14T16:11:27.387168Z[0m [32m INFO[0m [2mkorat_serve::admin[0m[2m:[0m admin socket /run/user/1000/korat/serve-8402.sock
-[I] embedding table 2034 MB read into the page cache in 154 ms
-[2m2026-12-14T16:12:09.331278Z[0m [32m INFO[0m [2mkorat_serve[0m[2m:[0m shutting down
+[2m2026-12-15T07:02:25.413114Z[0m [32m INFO[0m [2mkorat_serve::llm[0m[2m:[0m korat-llm: {"model":"qwen3_5 dense W fp8 / A fp8, head W bf16 / A bf16","ready":true}
+[2m2026-12-15T07:02:25.413153Z[0m [32m INFO[0m [2mkorat_serve::serve[0m[2m:[0m serving m (chat) on http://127.0.0.1:8402
+[2m2026-12-15T07:02:25.413424Z[0m [32m INFO[0m [2mkorat_serve[0m[2m:[0m engine ~/bench/korat/korat-engine on GPU module rdna4 (~/bench/korat/modules/rdna4/lib)
+[2m2026-12-15T07:02:25.413590Z[0m [32m INFO[0m [2mkorat_serve[0m[2m:[0m instance serve-8402: mode Single, no models until the queue switches to some
+[2m2026-12-15T07:02:25.413631Z[0m [32m INFO[0m [2mkorat_serve[0m[2m:[0m inference API on http://127.0.0.1:8402
+[2m2026-12-15T07:02:25.413665Z[0m [32m INFO[0m [2mkorat_serve::admin[0m[2m:[0m admin socket /run/user/1000/korat/serve-8402.sock
+[2m2026-12-15T07:03:07.317083Z[0m [32m INFO[0m [2mkorat_serve[0m[2m:[0m shutting down

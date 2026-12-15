@@ -1,21 +1,21 @@
-[2m2026-12-14T15:29:02.093896Z[0m [32m INFO[0m [2mkorat_serve::serve[0m[2m:[0m serving bench (image) on http://127.0.0.1:8392
-[2m2026-12-14T15:29:02.094083Z[0m [32m INFO[0m [2mkorat_serve[0m[2m:[0m engine ~/bench/korat/korat-engine on GPU module rdna4 (~/bench/korat/modules/rdna4/lib)
-[2m2026-12-14T15:29:02.094227Z[0m [32m INFO[0m [2mkorat_serve[0m[2m:[0m instance serve-8392: mode Single, no models until the queue switches to some
-[2m2026-12-14T15:29:02.094269Z[0m [32m INFO[0m [2mkorat_serve[0m[2m:[0m inference API on http://127.0.0.1:8392
-[2m2026-12-14T15:29:02.094309Z[0m [32m INFO[0m [2mkorat_serve::admin[0m[2m:[0m admin socket /run/user/1000/korat/serve-8392.sock
-[2m2026-12-14T15:29:02.840205Z[0m [32m INFO[0m [2mkorat_serve::engine[0m[2m:[0m starting engine ~/bench/korat/korat-engine (device 0)
-[2m2026-12-14T15:29:02.960600Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] device 0: AMD Radeon RX 9070 XT (gfx1201), 15.9 GiB, 32 WGPs, GPU module gfx12-generic, launch choices measured on this configuration
-[2m2026-12-14T15:29:02.960785Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] engine options: lora merge, max_batch_rows 24576, batch_wait 30 ms, group_rows 4096
-[2m2026-12-14T15:29:05.279524Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] host memory 32.1 GB, keeps 3.2-4.3 GB available (28.4 GB now)
-[2m2026-12-14T15:29:05.279667Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] Qwen3.5 loaded from ~/ComfyUI-Shared/models/text_encoders/qwen3.5_9b_w4a8_gptq.safetensors: 32 layers (3/4 Gated DeltaNet) (0 streamed from RAM), hidden 4096, heads 16/4 x 256, vision 27 blocks (6.46 GiB on GPU) in 2316 ms
-[2m2026-12-14T15:29:05.669735Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] text encoder: 24 units streamed now (+24), 5.18 GB of VRAM freed in 8 ms
-[2m2026-12-14T15:29:06.675807Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] MOSS DiT loaded from ~/MewfyUI-data/models/diffusion_models/moss_image_sft_bf16.safetensors: 42 blocks bf16, 2 text blocks, 9.48 GiB on GPU, 0/42 blocks streamed, 1006 ms
-[2m2026-12-14T15:29:27.407981Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] FLUX.2 VAE loaded from ~/MewfyUI-data/models/vae/flux2-vae_small.safetensors (32 latent channels, encoder 4 levels, decoder 4 levels, decoder width 384) in 88 ms
-[2m2026-12-14T15:29:28.593296Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] text encoder: 9 units back in VRAM, 15 streamed from RAM now
-[2m2026-12-14T15:29:28.619804Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] text encoder: units cached in the spill file as they are used (loader 75 ms per unit, 44 ms from NVMe)
-[2m2026-12-14T15:29:30.496425Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] text encoder: 22 units streamed now (+7), 1.08 GB of VRAM freed in 3 ms
-[2m2026-12-14T15:29:51.855512Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] text encoder: 4 units back in VRAM, 18 streamed from RAM now
-[2m2026-12-14T15:30:12.991177Z[0m [32m INFO[0m [2mengine[0m[2m:[0m HSA exception: MemoryRegion::BlockAllocator::alloc failed.
-[2m2026-12-14T15:30:34.115100Z[0m [32m INFO[0m [2mengine[0m[2m:[0m HSA exception: MemoryRegion::BlockAllocator::alloc failed.
-[2m2026-12-14T15:30:34.487952Z[0m [32m INFO[0m [2mkorat_serve[0m[2m:[0m shutting down
-[2m2026-12-14T15:30:34.696450Z[0m [33m WARN[0m [2mkorat_serve::engine[0m[2m:[0m engine exited
+[2m2026-12-15T06:20:38.935998Z[0m [32m INFO[0m [2mkorat_serve::serve[0m[2m:[0m serving bench (image) on http://127.0.0.1:8392
+[2m2026-12-15T06:20:38.936207Z[0m [32m INFO[0m [2mkorat_serve[0m[2m:[0m engine ~/bench/korat/korat-engine on GPU module rdna4 (~/bench/korat/modules/rdna4/lib)
+[2m2026-12-15T06:20:38.936345Z[0m [32m INFO[0m [2mkorat_serve[0m[2m:[0m instance serve-8392: mode Single, no models until the queue switches to some
+[2m2026-12-15T06:20:38.936379Z[0m [32m INFO[0m [2mkorat_serve[0m[2m:[0m inference API on http://127.0.0.1:8392
+[2m2026-12-15T06:20:38.936420Z[0m [32m INFO[0m [2mkorat_serve::admin[0m[2m:[0m admin socket /run/user/1000/korat/serve-8392.sock
+[2m2026-12-15T06:20:39.677683Z[0m [32m INFO[0m [2mkorat_serve::engine[0m[2m:[0m starting engine ~/bench/korat/korat-engine (device 0)
+[2m2026-12-15T06:20:39.797932Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] device 0: AMD Radeon RX 9070 XT (gfx1201), 15.9 GiB, 32 WGPs, GPU module gfx12-generic, launch choices measured on this configuration
+[2m2026-12-15T06:20:39.798185Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] engine options: lora merge, max_batch_rows 24576, batch_wait 30 ms, group_rows 4096
+[2m2026-12-15T06:20:42.168327Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] host memory 32.1 GB, keeps 3.2-4.3 GB available (26.1 GB now)
+[2m2026-12-15T06:20:42.168388Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] Qwen3.5 loaded from ~/ComfyUI-Shared/models/text_encoders/qwen3.5_9b_w4a8_gptq.safetensors: 32 layers (3/4 Gated DeltaNet) (0 streamed from RAM), hidden 4096, heads 16/4 x 256, vision 27 blocks (6.46 GiB on GPU) in 2367 ms
+[2m2026-12-15T06:20:42.564368Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] text encoder: 24 units streamed now (+24), 5.18 GB of VRAM freed in 8 ms
+[2m2026-12-15T06:20:43.564968Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] MOSS DiT loaded from ~/MewfyUI-data/models/diffusion_models/moss_image_sft_bf16.safetensors: 42 blocks bf16, 2 text blocks, 9.48 GiB on GPU, 0/42 blocks streamed, 1001 ms
+[2m2026-12-15T06:21:04.308391Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] FLUX.2 VAE loaded from ~/MewfyUI-data/models/vae/flux2-vae_small.safetensors (32 latent channels, encoder 4 levels, decoder 4 levels, decoder width 384) in 85 ms
+[2m2026-12-15T06:21:05.499751Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] text encoder: 9 units back in VRAM, 15 streamed from RAM now
+[2m2026-12-15T06:21:05.526642Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] text encoder: units cached in the spill file as they are used (loader 74 ms per unit, 44 ms from NVMe)
+[2m2026-12-15T06:21:07.447430Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] text encoder: 22 units streamed now (+7), 1.08 GB of VRAM freed in 3 ms
+[2m2026-12-15T06:21:28.829823Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] text encoder: 4 units back in VRAM, 18 streamed from RAM now
+[2m2026-12-15T06:21:49.958712Z[0m [32m INFO[0m [2mengine[0m[2m:[0m HSA exception: MemoryRegion::BlockAllocator::alloc failed.
+[2m2026-12-15T06:22:11.108321Z[0m [32m INFO[0m [2mengine[0m[2m:[0m HSA exception: MemoryRegion::BlockAllocator::alloc failed.
+[2m2026-12-15T06:22:11.488270Z[0m [32m INFO[0m [2mkorat_serve[0m[2m:[0m shutting down
+[2m2026-12-15T06:22:11.709450Z[0m [33m WARN[0m [2mkorat_serve::engine[0m[2m:[0m engine exited

@@ -7078,6 +7078,7 @@
 "H": 2048,
 "I": 512,
 "wt": "bf16",
+"xt": "bf16",
 "id": "moe/qwen4-35b-a3b/T1.wbf16"
 },
 {
@@ -7089,6 +7090,7 @@
 "H": 2048,
 "I": 512,
 "wt": "i8",
+"xt": "bf16",
 "id": "moe/qwen4-35b-a3b/T1.wi8"
 },
 {
@@ -7099,8 +7101,21 @@
 "k": 8,
 "H": 2048,
 "I": 512,
+"wt": "i8",
+"xt": "i8",
+"id": "moe/qwen4-35b-a3b/T1.wi8.ai8"
+},
+{
+"kind": "moe",
+"model": "qwen4-35b-a3b",
+"T": 1,
+"E": 256,
+"k": 8,
+"H": 2048,
+"I": 512,
 "wt": "fp8",
-"id": "moe/qwen4-35b-a3b/T1.wfp8"
+"xt": "fp8",
+"id": "moe/qwen4-35b-a3b/T1.wfp8.afp8"
 },
 {
 "kind": "moe",
@@ -7111,6 +7126,7 @@
 "H": 2048,
 "I": 512,
 "wt": "bf16",
+"xt": "bf16",
 "id": "moe/qwen4-35b-a3b/T8.wbf16"
 },
 {
@@ -7122,6 +7138,7 @@
 "H": 2048,
 "I": 512,
 "wt": "i8",
+"xt": "bf16",
 "id": "moe/qwen4-35b-a3b/T8.wi8"
 },
 {
@@ -7132,8 +7149,21 @@
 "k": 8,
 "H": 2048,
 "I": 512,
+"wt": "i8",
+"xt": "i8",
+"id": "moe/qwen4-35b-a3b/T8.wi8.ai8"
+},
+{
+"kind": "moe",
+"model": "qwen4-35b-a3b",
+"T": 8,
+"E": 256,
+"k": 8,
+"H": 2048,
+"I": 512,
 "wt": "fp8",
-"id": "moe/qwen4-35b-a3b/T8.wfp8"
+"xt": "fp8",
+"id": "moe/qwen4-35b-a3b/T8.wfp8.afp8"
 },
 {
 "kind": "moe",
@@ -7144,6 +7174,7 @@
 "H": 2048,
 "I": 512,
 "wt": "bf16",
+"xt": "bf16",
 "id": "moe/qwen4-35b-a3b/T64.wbf16"
 },
 {
@@ -7155,6 +7186,7 @@
 "H": 2048,
 "I": 512,
 "wt": "i8",
+"xt": "bf16",
 "id": "moe/qwen4-35b-a3b/T64.wi8"
 },
 {
@@ -7165,8 +7197,21 @@
 "k": 8,
 "H": 2048,
 "I": 512,
+"wt": "i8",
+"xt": "i8",
+"id": "moe/qwen4-35b-a3b/T64.wi8.ai8"
+},
+{
+"kind": "moe",
+"model": "qwen4-35b-a3b",
+"T": 64,
+"E": 256,
+"k": 8,
+"H": 2048,
+"I": 512,
 "wt": "fp8",
-"id": "moe/qwen4-35b-a3b/T64.wfp8"
+"xt": "fp8",
+"id": "moe/qwen4-35b-a3b/T64.wfp8.afp8"
 },
 {
 "kind": "moe",
@@ -7177,6 +7222,7 @@
 "H": 2048,
 "I": 512,
 "wt": "bf16",
+"xt": "bf16",
 "id": "moe/qwen4-35b-a3b/T512.wbf16"
 },
 {
@@ -7188,6 +7234,7 @@
 "H": 2048,
 "I": 512,
 "wt": "i8",
+"xt": "bf16",
 "id": "moe/qwen4-35b-a3b/T512.wi8"
 },
 {
@@ -7198,8 +7245,21 @@
 "k": 8,
 "H": 2048,
 "I": 512,
+"wt": "i8",
+"xt": "i8",
+"id": "moe/qwen4-35b-a3b/T512.wi8.ai8"
+},
+{
+"kind": "moe",
+"model": "qwen4-35b-a3b",
+"T": 512,
+"E": 256,
+"k": 8,
+"H": 2048,
+"I": 512,
 "wt": "fp8",
-"id": "moe/qwen4-35b-a3b/T512.wfp8"
+"xt": "fp8",
+"id": "moe/qwen4-35b-a3b/T512.wfp8.afp8"
 },
 {
 "kind": "moe",
@@ -7210,6 +7270,7 @@
 "H": 2048,
 "I": 512,
 "wt": "bf16",
+"xt": "bf16",
 "id": "moe/qwen4-35b-a3b/T2048.wbf16"
 },
 {
@@ -7221,6 +7282,7 @@
 "H": 2048,
 "I": 512,
 "wt": "i8",
+"xt": "bf16",
 "id": "moe/qwen4-35b-a3b/T2048.wi8"
 },
 {
@@ -7231,8 +7293,21 @@
 "k": 8,
 "H": 2048,
 "I": 512,
+"wt": "i8",
+"xt": "i8",
+"id": "moe/qwen4-35b-a3b/T2048.wi8.ai8"
+},
+{
+"kind": "moe",
+"model": "qwen4-35b-a3b",
+"T": 2048,
+"E": 256,
+"k": 8,
+"H": 2048,
+"I": 512,
 "wt": "fp8",
-"id": "moe/qwen4-35b-a3b/T2048.wfp8"
+"xt": "fp8",
+"id": "moe/qwen4-35b-a3b/T2048.wfp8.afp8"
 },
 {
 "kind": "conv",

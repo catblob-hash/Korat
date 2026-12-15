@@ -18,7 +18,7 @@ Recorded by `env/versions.sh` before the run (`env.start.json`) and after it (`e
 
 | | version |
 |---|---|
-| korat | Korat 1.0.0 (commit 9dc7c32, release packages: trunk + GPU module "RDNA 4 Korat1.0+HIP7.1.0") |
+| korat | Korat 1.0.0 (commit c4663fa, release packages: trunk + GPU module "RDNA 4 Korat1.0+HIP7.1.0") |
 | rocm | PyTorch 2.15.0+rocm10.2.0 on ROCm 10.2.0 (AMD's wheels: hipBLASLt, MIOpen, AOTriton) |
 | comfyui | ComfyUI master 893424f10 (2026-12-14), comfy_kitchen 0.2.44, same PyTorch |
 | vllm | vLLM main 2a675107f (2026-12-14, built from source for gfx1201), PyTorch 2.14.0+rocm10.2.0, Triton 3.8.0+git669b31ac, aiter 0.1.24.post1, flash-attn 2.8.3+rocm10.1.0 |

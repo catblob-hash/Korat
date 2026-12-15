@@ -1,7 +1,7 @@
 # Shared settings for the benchmark environments on the GPU machine. Source this file.
 #
-# Every rival is pinned to the head of its main branch on the day of the run (2026-12-14), so a rerun builds the same
-# code; set the *_REF variables to measure another commit.
+# Every rival is pinned to the head of its main branch on 2026-12-14, so a rerun builds the same code; set the *_REF
+# variables to measure another commit.
 set -euo pipefail
 BENCH_ROOT=${BENCH_ROOT:-$HOME/bench}
 UV=${UV:-$BENCH_ROOT/bin/uv}

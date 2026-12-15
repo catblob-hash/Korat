@@ -1,147 +1,147 @@
-15:13:10 qwen/int8
-{"id": "qwen/int8", "impl": "comfyui", "i": 0, "wall_s": 18.917, "exec_s": 18.672, "vram_peak_mb": 16113}
-{"id": "qwen/int8", "impl": "comfyui", "i": 1, "wall_s": 13.502, "exec_s": 13.254, "vram_peak_mb": 16090}
-{"id": "qwen/int8", "impl": "comfyui", "i": 2, "wall_s": 13.205, "exec_s": 12.957, "vram_peak_mb": 15892}
-{"id": "qwen/int8", "impl": "comfyui", "i": 3, "wall_s": 13.08, "exec_s": 12.832, "vram_peak_mb": 15942}
-{"id": "qwen/int8", "impl": "korat", "i": 0, "wall_s": 12.727, "exec_s": null, "vram_peak_mb": 15352}
-{"id": "qwen/int8", "impl": "korat", "i": 1, "wall_s": 10.192, "exec_s": null, "vram_peak_mb": 15906}
-{"id": "qwen/int8", "impl": "korat", "i": 2, "wall_s": 9.889, "exec_s": null, "vram_peak_mb": 15908}
-{"id": "qwen/int8", "impl": "korat", "i": 3, "wall_s": 9.851, "exec_s": null, "vram_peak_mb": 15910}
-15:14:58 qwen/int4
-{"id": "qwen/int4", "impl": "comfyui", "i": 0, "wall_s": 18.492, "exec_s": 18.244, "vram_peak_mb": 15445}
-{"id": "qwen/int4", "impl": "comfyui", "i": 1, "wall_s": 12.863, "exec_s": 12.609, "vram_peak_mb": 15872}
-{"id": "qwen/int4", "impl": "comfyui", "i": 2, "wall_s": 12.86, "exec_s": 12.601, "vram_peak_mb": 15843}
-{"id": "qwen/int4", "impl": "comfyui", "i": 3, "wall_s": 12.905, "exec_s": 12.65, "vram_peak_mb": 15525}
-{"id": "qwen/int4", "impl": "korat", "i": 0, "wall_s": 9.291, "exec_s": null, "vram_peak_mb": 14995}
+06:04:48 qwen/int8
+{"id": "qwen/int8", "impl": "comfyui", "i": 0, "wall_s": 18.762, "exec_s": 18.521, "vram_peak_mb": 16113}
+{"id": "qwen/int8", "impl": "comfyui", "i": 1, "wall_s": 13.127, "exec_s": 12.873, "vram_peak_mb": 15930}
+{"id": "qwen/int8", "impl": "comfyui", "i": 2, "wall_s": 13.162, "exec_s": 12.906, "vram_peak_mb": 15946}
+{"id": "qwen/int8", "impl": "comfyui", "i": 3, "wall_s": 13.077, "exec_s": 12.829, "vram_peak_mb": 15866}
+{"id": "qwen/int8", "impl": "korat", "i": 0, "wall_s": 12.75, "exec_s": null, "vram_peak_mb": 15353}
+{"id": "qwen/int8", "impl": "korat", "i": 1, "wall_s": 10.237, "exec_s": null, "vram_peak_mb": 15907}
+{"id": "qwen/int8", "impl": "korat", "i": 2, "wall_s": 9.895, "exec_s": null, "vram_peak_mb": 15909}
+{"id": "qwen/int8", "impl": "korat", "i": 3, "wall_s": 9.846, "exec_s": null, "vram_peak_mb": 15911}
+06:06:36 qwen/int4
+{"id": "qwen/int4", "impl": "comfyui", "i": 0, "wall_s": 17.645, "exec_s": 17.4, "vram_peak_mb": 15965}
+{"id": "qwen/int4", "impl": "comfyui", "i": 1, "wall_s": 12.828, "exec_s": 12.585, "vram_peak_mb": 15584}
+{"id": "qwen/int4", "impl": "comfyui", "i": 2, "wall_s": 12.858, "exec_s": 12.613, "vram_peak_mb": 15843}
+{"id": "qwen/int4", "impl": "comfyui", "i": 3, "wall_s": 12.89, "exec_s": 12.641, "vram_peak_mb": 15357}
+{"id": "qwen/int4", "impl": "korat", "i": 0, "wall_s": 9.282, "exec_s": null, "vram_peak_mb": 14995}
 {"id": "qwen/int4", "impl": "korat", "i": 1, "wall_s": 6.811, "exec_s": null, "vram_peak_mb": 14997}
-{"id": "qwen/int4", "impl": "korat", "i": 2, "wall_s": 6.8, "exec_s": null, "vram_peak_mb": 14999}
-{"id": "qwen/int4", "impl": "korat", "i": 3, "wall_s": 6.773, "exec_s": null, "vram_peak_mb": 15001}
-15:16:32 qwen/bf16
-{"id": "qwen/bf16", "impl": "comfyui", "i": 0, "wall_s": 24.095, "exec_s": 23.844, "vram_peak_mb": 16178}
-{"id": "qwen/bf16", "impl": "comfyui", "i": 1, "wall_s": 19.441, "exec_s": 19.188, "vram_peak_mb": 16005}
-{"id": "qwen/bf16", "impl": "comfyui", "i": 2, "wall_s": 18.203, "exec_s": 17.945, "vram_peak_mb": 15995}
-{"id": "qwen/bf16", "impl": "comfyui", "i": 3, "wall_s": 18.261, "exec_s": 17.997, "vram_peak_mb": 15963}
-{"id": "qwen/bf16", "impl": "korat", "i": 0, "wall_s": 18.359, "exec_s": null, "vram_peak_mb": 15883}
-{"id": "qwen/bf16", "impl": "korat", "i": 1, "wall_s": 15.678, "exec_s": null, "vram_peak_mb": 15854}
-{"id": "qwen/bf16", "impl": "korat", "i": 2, "wall_s": 14.852, "exec_s": null, "vram_peak_mb": 16232}
-{"id": "qwen/bf16", "impl": "korat", "i": 3, "wall_s": 15.12, "exec_s": null, "vram_peak_mb": 15758}
-15:19:02 qwen/gguf-q4km
-{"id": "qwen/gguf-q4km", "impl": "comfyui", "i": 0, "wall_s": 33.058, "exec_s": 32.807, "vram_peak_mb": 15943}
-{"id": "qwen/gguf-q4km", "impl": "comfyui", "i": 1, "wall_s": 25.48, "exec_s": 25.233, "vram_peak_mb": 15886}
-{"id": "qwen/gguf-q4km", "impl": "comfyui", "i": 2, "wall_s": 25.503, "exec_s": 25.254, "vram_peak_mb": 15856}
-{"id": "qwen/gguf-q4km", "impl": "comfyui", "i": 3, "wall_s": 25.529, "exec_s": 25.282, "vram_peak_mb": 15827}
-{"id": "qwen/gguf-q4km", "impl": "korat", "i": 0, "wall_s": 17.719, "exec_s": null, "vram_peak_mb": 15750}
+{"id": "qwen/int4", "impl": "korat", "i": 2, "wall_s": 6.804, "exec_s": null, "vram_peak_mb": 14999}
+{"id": "qwen/int4", "impl": "korat", "i": 3, "wall_s": 6.77, "exec_s": null, "vram_peak_mb": 15002}
+06:08:08 qwen/bf16
+{"id": "qwen/bf16", "impl": "comfyui", "i": 0, "wall_s": 24.083, "exec_s": 23.842, "vram_peak_mb": 16083}
+{"id": "qwen/bf16", "impl": "comfyui", "i": 1, "wall_s": 18.864, "exec_s": 18.613, "vram_peak_mb": 15963}
+{"id": "qwen/bf16", "impl": "comfyui", "i": 2, "wall_s": 18.949, "exec_s": 18.695, "vram_peak_mb": 15963}
+{"id": "qwen/bf16", "impl": "comfyui", "i": 3, "wall_s": 18.304, "exec_s": 18.048, "vram_peak_mb": 15963}
+{"id": "qwen/bf16", "impl": "korat", "i": 0, "wall_s": 19.048, "exec_s": null, "vram_peak_mb": 15884}
+{"id": "qwen/bf16", "impl": "korat", "i": 1, "wall_s": 15.688, "exec_s": null, "vram_peak_mb": 16072}
+{"id": "qwen/bf16", "impl": "korat", "i": 2, "wall_s": 14.849, "exec_s": null, "vram_peak_mb": 15730}
+{"id": "qwen/bf16", "impl": "korat", "i": 3, "wall_s": 14.836, "exec_s": null, "vram_peak_mb": 15730}
+06:10:39 qwen/gguf-q4km
+{"id": "qwen/gguf-q4km", "impl": "comfyui", "i": 0, "wall_s": 32.659, "exec_s": 32.419, "vram_peak_mb": 15876}
+{"id": "qwen/gguf-q4km", "impl": "comfyui", "i": 1, "wall_s": 25.46, "exec_s": 25.217, "vram_peak_mb": 15886}
+{"id": "qwen/gguf-q4km", "impl": "comfyui", "i": 2, "wall_s": 25.492, "exec_s": 25.247, "vram_peak_mb": 15822}
+{"id": "qwen/gguf-q4km", "impl": "comfyui", "i": 3, "wall_s": 25.528, "exec_s": 25.283, "vram_peak_mb": 15792}
+{"id": "qwen/gguf-q4km", "impl": "korat", "i": 0, "wall_s": 17.896, "exec_s": null, "vram_peak_mb": 15751}
 {"id": "qwen/gguf-q4km", "impl": "korat", "i": 1, "wall_s": 14.943, "exec_s": null, "vram_peak_mb": 15937}
-{"id": "qwen/gguf-q4km", "impl": "korat", "i": 2, "wall_s": 14.892, "exec_s": null, "vram_peak_mb": 15939}
-{"id": "qwen/gguf-q4km", "impl": "korat", "i": 3, "wall_s": 14.866, "exec_s": null, "vram_peak_mb": 15941}
-15:22:01 moss/int8
-{"id": "moss/int8", "impl": "comfyui", "i": 0, "wall_s": 22.808, "exec_s": 22.559, "vram_peak_mb": 11949}
-{"id": "moss/int8", "impl": "comfyui", "i": 1, "wall_s": 17.015, "exec_s": 16.761, "vram_peak_mb": 11937}
-{"id": "moss/int8", "impl": "comfyui", "i": 2, "wall_s": 17.052, "exec_s": 16.793, "vram_peak_mb": 11937}
-{"id": "moss/int8", "impl": "comfyui", "i": 3, "wall_s": 17.063, "exec_s": 16.804, "vram_peak_mb": 11937}
-{"id": "moss/int8", "impl": "korat", "i": 0, "wall_s": 18.781, "exec_s": null, "vram_peak_mb": 14930}
-{"id": "moss/int8", "impl": "korat", "i": 1, "wall_s": 14.894, "exec_s": null, "vram_peak_mb": 15392}
-{"id": "moss/int8", "impl": "korat", "i": 2, "wall_s": 14.741, "exec_s": null, "vram_peak_mb": 15446}
-{"id": "moss/int8", "impl": "korat", "i": 3, "wall_s": 14.754, "exec_s": null, "vram_peak_mb": 15492}
-15:24:23 moss/int4
-{"id": "moss/int4", "impl": "comfyui", "i": 0, "wall_s": 28.714, "exec_s": 28.465, "vram_peak_mb": 9673}
-{"id": "moss/int4", "impl": "comfyui", "i": 1, "wall_s": 23.393, "exec_s": 23.139, "vram_peak_mb": 9661}
-{"id": "moss/int4", "impl": "comfyui", "i": 2, "wall_s": 23.402, "exec_s": 23.14, "vram_peak_mb": 9661}
-{"id": "moss/int4", "impl": "comfyui", "i": 3, "wall_s": 23.362, "exec_s": 23.104, "vram_peak_mb": 9661}
-{"id": "moss/int4", "impl": "korat", "i": 0, "wall_s": 14.758, "exec_s": null, "vram_peak_mb": 12943}
-{"id": "moss/int4", "impl": "korat", "i": 1, "wall_s": 10.872, "exec_s": null, "vram_peak_mb": 12997}
-{"id": "moss/int4", "impl": "korat", "i": 2, "wall_s": 10.899, "exec_s": null, "vram_peak_mb": 13051}
-{"id": "moss/int4", "impl": "korat", "i": 3, "wall_s": 10.923, "exec_s": null, "vram_peak_mb": 13105}
-15:26:55 moss/bf16
-{"id": "moss/bf16", "impl": "comfyui", "i": 0, "wall_s": 34.926, "exec_s": 34.672, "vram_peak_mb": 15975}
-{"id": "moss/bf16", "impl": "comfyui", "i": 1, "wall_s": 28.655, "exec_s": 28.392, "vram_peak_mb": 15960}
-{"id": "moss/bf16", "impl": "comfyui", "i": 2, "wall_s": 28.686, "exec_s": 28.426, "vram_peak_mb": 15968}
-{"id": "moss/bf16", "impl": "comfyui", "i": 3, "wall_s": 28.716, "exec_s": 28.454, "vram_peak_mb": 16064}
-{"id": "moss/bf16", "impl": "korat", "i": 0, "wall_s": 25.496, "exec_s": null, "vram_peak_mb": 14788}
-{"id": "moss/bf16", "impl": "korat", "i": 1, "wall_s": 23.743, "exec_s": null, "vram_peak_mb": 15740}
-{"id": "moss/bf16", "impl": "korat", "i": 2, "wall_s": 21.82, "exec_s": null, "vram_peak_mb": 16219}
-{"id": "moss/bf16", "impl": "korat", "i": 3, "wall_s": 21.134, "exec_s": null, "vram_peak_mb": 16127}
-15:30:35 krea/int8
-{"id": "krea/int8", "impl": "comfyui", "i": 0, "wall_s": 14.036, "exec_s": 13.782, "vram_peak_mb": 16085}
-{"id": "krea/int8", "impl": "comfyui", "i": 1, "wall_s": 9.46, "exec_s": 9.457, "vram_peak_mb": 16026}
-{"id": "krea/int8", "impl": "comfyui", "i": 2, "wall_s": 9.136, "exec_s": 8.869, "vram_peak_mb": 16063}
-{"id": "krea/int8", "impl": "comfyui", "i": 3, "wall_s": 8.724, "exec_s": 8.702, "vram_peak_mb": 15967}
-{"id": "krea/int8", "impl": "korat", "i": 0, "wall_s": 7.958, "exec_s": null, "vram_peak_mb": 15573}
-{"id": "krea/int8", "impl": "korat", "i": 1, "wall_s": 6.051, "exec_s": null, "vram_peak_mb": 15603}
-{"id": "krea/int8", "impl": "korat", "i": 2, "wall_s": 5.481, "exec_s": null, "vram_peak_mb": 15585}
-{"id": "krea/int8", "impl": "korat", "i": 3, "wall_s": 5.446, "exec_s": null, "vram_peak_mb": 15585}
-15:31:47 krea/bf16
-{"id": "krea/bf16", "impl": "comfyui", "i": 0, "wall_s": 20.936, "exec_s": 20.688, "vram_peak_mb": 16198}
-{"id": "krea/bf16", "impl": "comfyui", "i": 1, "wall_s": 14.165, "exec_s": 13.911, "vram_peak_mb": 16036}
-{"id": "krea/bf16", "impl": "comfyui", "i": 2, "wall_s": 14.264, "exec_s": 14.008, "vram_peak_mb": 16032}
-{"id": "krea/bf16", "impl": "comfyui", "i": 3, "wall_s": 14.814, "exec_s": 14.569, "vram_peak_mb": 16160}
-{"id": "krea/bf16", "impl": "korat", "i": 0, "wall_s": 15.52, "exec_s": null, "vram_peak_mb": 15540}
-{"id": "krea/bf16", "impl": "korat", "i": 1, "wall_s": 8.843, "exec_s": null, "vram_peak_mb": 15568}
-{"id": "krea/bf16", "impl": "korat", "i": 2, "wall_s": 8.173, "exec_s": null, "vram_peak_mb": 15550}
-{"id": "krea/bf16", "impl": "korat", "i": 3, "wall_s": 8.165, "exec_s": null, "vram_peak_mb": 15550}
-15:33:40 krea/gguf-iq4xs
-{"id": "krea/gguf-iq4xs", "impl": "comfyui", "i": 0, "wall_s": 26.775, "exec_s": 26.532, "vram_peak_mb": 16207}
-{"id": "krea/gguf-iq4xs", "impl": "comfyui", "i": 1, "wall_s": 18.359, "exec_s": 18.119, "vram_peak_mb": 16148}
-{"id": "krea/gguf-iq4xs", "impl": "comfyui", "i": 2, "wall_s": 18.383, "exec_s": 18.144, "vram_peak_mb": 16119}
-{"id": "krea/gguf-iq4xs", "impl": "comfyui", "i": 3, "wall_s": 18.574, "exec_s": 18.331, "vram_peak_mb": 16091}
-{"id": "krea/gguf-iq4xs", "impl": "korat", "i": 0, "wall_s": 10.809, "exec_s": null, "vram_peak_mb": 11766}
-{"id": "krea/gguf-iq4xs", "impl": "korat", "i": 1, "wall_s": 8.075, "exec_s": null, "vram_peak_mb": 11792}
-{"id": "krea/gguf-iq4xs", "impl": "korat", "i": 2, "wall_s": 8.082, "exec_s": null, "vram_peak_mb": 11774}
-{"id": "krea/gguf-iq4xs", "impl": "korat", "i": 3, "wall_s": 8.064, "exec_s": null, "vram_peak_mb": 11776}
-15:35:42 h3/int8-1024
-{"id": "h3/int8-1024", "impl": "comfyui", "i": 0, "wall_s": 24.452, "exec_s": 24.206, "vram_peak_mb": 16208}
-{"id": "h3/int8-1024", "impl": "comfyui", "i": 1, "wall_s": 13.898, "exec_s": 13.638, "vram_peak_mb": 16187}
-{"id": "h3/int8-1024", "impl": "comfyui", "i": 2, "wall_s": 13.52, "exec_s": 13.26, "vram_peak_mb": 16158}
-{"id": "h3/int8-1024", "impl": "comfyui", "i": 3, "wall_s": 19.364, "exec_s": 19.101, "vram_peak_mb": 16129}
-{"id": "h3/int8-1024", "impl": "korat", "i": 0, "wall_s": 9.123, "exec_s": null, "vram_peak_mb": 13658}
-{"id": "h3/int8-1024", "impl": "korat", "i": 1, "wall_s": 5.239, "exec_s": null, "vram_peak_mb": 14762}
-{"id": "h3/int8-1024", "impl": "korat", "i": 2, "wall_s": 3.988, "exec_s": null, "vram_peak_mb": 14768}
-{"id": "h3/int8-1024", "impl": "korat", "i": 3, "wall_s": 3.966, "exec_s": null, "vram_peak_mb": 14840}
-15:37:22 h3/int8-2048
-{"id": "h3/int8-2048", "impl": "comfyui", "i": 0, "wall_s": 23.695, "exec_s": 23.446, "vram_peak_mb": 16184}
-{"id": "h3/int8-2048", "impl": "comfyui", "i": 1, "wall_s": 18.96, "exec_s": 18.703, "vram_peak_mb": 16220}
-{"id": "h3/int8-2048", "impl": "comfyui", "i": 2, "wall_s": 18.533, "exec_s": 18.276, "vram_peak_mb": 16160}
-{"id": "h3/int8-2048", "impl": "comfyui", "i": 3, "wall_s": 18.949, "exec_s": 18.69, "vram_peak_mb": 16132}
-{"id": "h3/int8-2048", "impl": "korat", "i": 0, "wall_s": 19.872, "exec_s": null, "vram_peak_mb": 14027}
-{"id": "h3/int8-2048", "impl": "korat", "i": 1, "wall_s": 10.875, "exec_s": null, "vram_peak_mb": 14969}
-{"id": "h3/int8-2048", "impl": "korat", "i": 2, "wall_s": 9.629, "exec_s": null, "vram_peak_mb": 14971}
-{"id": "h3/int8-2048", "impl": "korat", "i": 3, "wall_s": 9.329, "exec_s": null, "vram_peak_mb": 14973}
-15:39:40 h3/gguf-q3km-1024
-{"id": "h3/gguf-q3km-1024", "impl": "korat", "i": 0, "wall_s": 19.905, "exec_s": null, "vram_peak_mb": 11914}
-{"id": "h3/gguf-q3km-1024", "impl": "korat", "i": 1, "wall_s": 7.358, "exec_s": null, "vram_peak_mb": 11792}
-{"id": "h3/gguf-q3km-1024", "impl": "korat", "i": 2, "wall_s": 5.416, "exec_s": null, "vram_peak_mb": 11796}
-{"id": "h3/gguf-q3km-1024", "impl": "korat", "i": 3, "wall_s": 5.391, "exec_s": null, "vram_peak_mb": 11798}
-15:40:33 ideogram/int8
-{"id": "ideogram/int8", "impl": "comfyui", "i": 0, "wall_s": 13.027, "exec_s": 12.777, "vram_peak_mb": 16090}
-{"id": "ideogram/int8", "impl": "comfyui", "i": 1, "wall_s": 7.572, "exec_s": 7.569, "vram_peak_mb": 16093}
-{"id": "ideogram/int8", "impl": "comfyui", "i": 2, "wall_s": 7.845, "exec_s": 7.577, "vram_peak_mb": 16079}
-{"id": "ideogram/int8", "impl": "comfyui", "i": 3, "wall_s": 7.805, "exec_s": 7.786, "vram_peak_mb": 16047}
-{"id": "ideogram/int8", "impl": "korat", "i": 0, "wall_s": 11.466, "exec_s": null, "vram_peak_mb": 15666}
-{"id": "ideogram/int8", "impl": "korat", "i": 1, "wall_s": 9.467, "exec_s": null, "vram_peak_mb": 16144}
-{"id": "ideogram/int8", "impl": "korat", "i": 2, "wall_s": 9.187, "exec_s": null, "vram_peak_mb": 16149}
-{"id": "ideogram/int8", "impl": "korat", "i": 3, "wall_s": 9.009, "exec_s": null, "vram_peak_mb": 16151}
-15:41:54 h3v/int8-480p-5s
-{"id": "h3v/int8-480p-5s", "impl": "comfyui", "i": 0, "wall_s": 84.095, "exec_s": 83.834, "vram_peak_mb": 16218}
-{"id": "h3v/int8-480p-5s", "impl": "comfyui", "i": 1, "wall_s": 79.018, "exec_s": 78.748, "vram_peak_mb": 16129}
-{"id": "h3v/int8-480p-5s", "impl": "comfyui", "i": 2, "wall_s": 79.008, "exec_s": 78.733, "vram_peak_mb": 16133}
-{"id": "h3v/int8-480p-5s", "impl": "comfyui", "i": 3, "wall_s": 79.053, "exec_s": 78.766, "vram_peak_mb": 16103}
-{"id": "h3v/int8-480p-5s", "impl": "korat", "i": 0, "wall_s": 64.783, "exec_s": null, "vram_peak_mb": 15174}
-{"id": "h3v/int8-480p-5s", "impl": "korat", "i": 1, "wall_s": 60.37, "exec_s": null, "vram_peak_mb": 16054}
-{"id": "h3v/int8-480p-5s", "impl": "korat", "i": 2, "wall_s": 58.748, "exec_s": null, "vram_peak_mb": 16066}
-{"id": "h3v/int8-480p-5s", "impl": "korat", "i": 3, "wall_s": 59.73, "exec_s": null, "vram_peak_mb": 16064}
-15:51:27 ksr/int8-x4
-{"id": "ksr/int8-x4", "impl": "korat", "i": 0, "wall_s": 17.102, "exec_s": null, "vram_peak_mb": 8147}
-{"id": "ksr/int8-x4", "impl": "korat", "i": 1, "wall_s": 15.415, "exec_s": null, "vram_peak_mb": 8147}
-{"id": "ksr/int8-x4", "impl": "korat", "i": 2, "wall_s": 15.386, "exec_s": null, "vram_peak_mb": 8147}
-{"id": "ksr/int8-x4", "impl": "korat", "i": 3, "wall_s": 15.372, "exec_s": null, "vram_peak_mb": 8147}
-15:52:33 ksr/int8-x2
-{"id": "ksr/int8-x2", "impl": "korat", "i": 0, "wall_s": 6.596, "exec_s": null, "vram_peak_mb": 7955}
-{"id": "ksr/int8-x2", "impl": "korat", "i": 1, "wall_s": 5.037, "exec_s": null, "vram_peak_mb": 7955}
-{"id": "ksr/int8-x2", "impl": "korat", "i": 2, "wall_s": 5.031, "exec_s": null, "vram_peak_mb": 7955}
-{"id": "ksr/int8-x2", "impl": "korat", "i": 3, "wall_s": 5.029, "exec_s": null, "vram_peak_mb": 7955}
-15:53:00 ksr/bf16-x4
-{"id": "ksr/bf16-x4", "impl": "korat", "i": 0, "wall_s": 19.578, "exec_s": null, "vram_peak_mb": 11711}
-{"id": "ksr/bf16-x4", "impl": "korat", "i": 1, "wall_s": 17.614, "exec_s": null, "vram_peak_mb": 11711}
-{"id": "ksr/bf16-x4", "impl": "korat", "i": 2, "wall_s": 17.593, "exec_s": null, "vram_peak_mb": 11711}
-{"id": "ksr/bf16-x4", "impl": "korat", "i": 3, "wall_s": 17.606, "exec_s": null, "vram_peak_mb": 11711}
-15:54:16 done
+{"id": "qwen/gguf-q4km", "impl": "korat", "i": 2, "wall_s": 14.899, "exec_s": null, "vram_peak_mb": 15939}
+{"id": "qwen/gguf-q4km", "impl": "korat", "i": 3, "wall_s": 14.867, "exec_s": null, "vram_peak_mb": 15941}
+06:13:37 moss/int8
+{"id": "moss/int8", "impl": "comfyui", "i": 0, "wall_s": 22.798, "exec_s": 22.548, "vram_peak_mb": 11949}
+{"id": "moss/int8", "impl": "comfyui", "i": 1, "wall_s": 17.046, "exec_s": 16.789, "vram_peak_mb": 11937}
+{"id": "moss/int8", "impl": "comfyui", "i": 2, "wall_s": 17.068, "exec_s": 16.81, "vram_peak_mb": 11937}
+{"id": "moss/int8", "impl": "comfyui", "i": 3, "wall_s": 17.081, "exec_s": 16.818, "vram_peak_mb": 11937}
+{"id": "moss/int8", "impl": "korat", "i": 0, "wall_s": 18.786, "exec_s": null, "vram_peak_mb": 14930}
+{"id": "moss/int8", "impl": "korat", "i": 1, "wall_s": 14.912, "exec_s": null, "vram_peak_mb": 15392}
+{"id": "moss/int8", "impl": "korat", "i": 2, "wall_s": 14.76, "exec_s": null, "vram_peak_mb": 15446}
+{"id": "moss/int8", "impl": "korat", "i": 3, "wall_s": 14.773, "exec_s": null, "vram_peak_mb": 15492}
+06:16:00 moss/int4
+{"id": "moss/int4", "impl": "comfyui", "i": 0, "wall_s": 28.736, "exec_s": 28.484, "vram_peak_mb": 9673}
+{"id": "moss/int4", "impl": "comfyui", "i": 1, "wall_s": 23.41, "exec_s": 23.154, "vram_peak_mb": 9661}
+{"id": "moss/int4", "impl": "comfyui", "i": 2, "wall_s": 23.423, "exec_s": 23.163, "vram_peak_mb": 9661}
+{"id": "moss/int4", "impl": "comfyui", "i": 3, "wall_s": 23.445, "exec_s": 23.183, "vram_peak_mb": 9661}
+{"id": "moss/int4", "impl": "korat", "i": 0, "wall_s": 14.751, "exec_s": null, "vram_peak_mb": 12943}
+{"id": "moss/int4", "impl": "korat", "i": 1, "wall_s": 10.874, "exec_s": null, "vram_peak_mb": 12997}
+{"id": "moss/int4", "impl": "korat", "i": 2, "wall_s": 10.911, "exec_s": null, "vram_peak_mb": 13051}
+{"id": "moss/int4", "impl": "korat", "i": 3, "wall_s": 10.925, "exec_s": null, "vram_peak_mb": 13105}
+06:18:32 moss/bf16
+{"id": "moss/bf16", "impl": "comfyui", "i": 0, "wall_s": 34.937, "exec_s": 34.685, "vram_peak_mb": 15975}
+{"id": "moss/bf16", "impl": "comfyui", "i": 1, "wall_s": 28.69, "exec_s": 28.429, "vram_peak_mb": 15960}
+{"id": "moss/bf16", "impl": "comfyui", "i": 2, "wall_s": 28.671, "exec_s": 28.408, "vram_peak_mb": 15960}
+{"id": "moss/bf16", "impl": "comfyui", "i": 3, "wall_s": 28.721, "exec_s": 28.457, "vram_peak_mb": 15960}
+{"id": "moss/bf16", "impl": "korat", "i": 0, "wall_s": 25.565, "exec_s": null, "vram_peak_mb": 14788}
+{"id": "moss/bf16", "impl": "korat", "i": 1, "wall_s": 23.805, "exec_s": null, "vram_peak_mb": 15741}
+{"id": "moss/bf16", "impl": "korat", "i": 2, "wall_s": 21.829, "exec_s": null, "vram_peak_mb": 16128}
+{"id": "moss/bf16", "impl": "korat", "i": 3, "wall_s": 21.155, "exec_s": null, "vram_peak_mb": 16128}
+06:22:12 krea/int8
+{"id": "krea/int8", "impl": "comfyui", "i": 0, "wall_s": 14.058, "exec_s": 13.806, "vram_peak_mb": 16085}
+{"id": "krea/int8", "impl": "comfyui", "i": 1, "wall_s": 10.201, "exec_s": 9.942, "vram_peak_mb": 16122}
+{"id": "krea/int8", "impl": "comfyui", "i": 2, "wall_s": 8.739, "exec_s": 8.726, "vram_peak_mb": 16147}
+{"id": "krea/int8", "impl": "comfyui", "i": 3, "wall_s": 8.952, "exec_s": 8.684, "vram_peak_mb": 15967}
+{"id": "krea/int8", "impl": "korat", "i": 0, "wall_s": 7.983, "exec_s": null, "vram_peak_mb": 15573}
+{"id": "krea/int8", "impl": "korat", "i": 1, "wall_s": 6.066, "exec_s": null, "vram_peak_mb": 15603}
+{"id": "krea/int8", "impl": "korat", "i": 2, "wall_s": 5.485, "exec_s": null, "vram_peak_mb": 15585}
+{"id": "krea/int8", "impl": "korat", "i": 3, "wall_s": 5.46, "exec_s": null, "vram_peak_mb": 15585}
+06:23:25 krea/bf16
+{"id": "krea/bf16", "impl": "comfyui", "i": 0, "wall_s": 20.574, "exec_s": 20.322, "vram_peak_mb": 16137}
+{"id": "krea/bf16", "impl": "comfyui", "i": 1, "wall_s": 14.481, "exec_s": 14.234, "vram_peak_mb": 16095}
+{"id": "krea/bf16", "impl": "comfyui", "i": 2, "wall_s": 14.833, "exec_s": 14.584, "vram_peak_mb": 16064}
+{"id": "krea/bf16", "impl": "comfyui", "i": 3, "wall_s": 14.738, "exec_s": 14.48, "vram_peak_mb": 16064}
+{"id": "krea/bf16", "impl": "korat", "i": 0, "wall_s": 14.795, "exec_s": null, "vram_peak_mb": 15541}
+{"id": "krea/bf16", "impl": "korat", "i": 1, "wall_s": 8.73, "exec_s": null, "vram_peak_mb": 15569}
+{"id": "krea/bf16", "impl": "korat", "i": 2, "wall_s": 8.216, "exec_s": null, "vram_peak_mb": 15551}
+{"id": "krea/bf16", "impl": "korat", "i": 3, "wall_s": 8.212, "exec_s": null, "vram_peak_mb": 15551}
+06:25:17 krea/gguf-iq4xs
+{"id": "krea/gguf-iq4xs", "impl": "comfyui", "i": 0, "wall_s": 27.007, "exec_s": 26.766, "vram_peak_mb": 16178}
+{"id": "krea/gguf-iq4xs", "impl": "comfyui", "i": 1, "wall_s": 18.321, "exec_s": 18.078, "vram_peak_mb": 16091}
+{"id": "krea/gguf-iq4xs", "impl": "comfyui", "i": 2, "wall_s": 18.386, "exec_s": 18.138, "vram_peak_mb": 16091}
+{"id": "krea/gguf-iq4xs", "impl": "comfyui", "i": 3, "wall_s": 18.354, "exec_s": 18.111, "vram_peak_mb": 16091}
+{"id": "krea/gguf-iq4xs", "impl": "korat", "i": 0, "wall_s": 10.821, "exec_s": null, "vram_peak_mb": 11766}
+{"id": "krea/gguf-iq4xs", "impl": "korat", "i": 1, "wall_s": 8.088, "exec_s": null, "vram_peak_mb": 11792}
+{"id": "krea/gguf-iq4xs", "impl": "korat", "i": 2, "wall_s": 8.091, "exec_s": null, "vram_peak_mb": 11774}
+{"id": "krea/gguf-iq4xs", "impl": "korat", "i": 3, "wall_s": 8.075, "exec_s": null, "vram_peak_mb": 11776}
+06:27:19 h3/int8-1024
+{"id": "h3/int8-1024", "impl": "comfyui", "i": 0, "wall_s": 18.643, "exec_s": 18.397, "vram_peak_mb": 16209}
+{"id": "h3/int8-1024", "impl": "comfyui", "i": 1, "wall_s": 13.871, "exec_s": 13.62, "vram_peak_mb": 16191}
+{"id": "h3/int8-1024", "impl": "comfyui", "i": 2, "wall_s": 13.946, "exec_s": 13.693, "vram_peak_mb": 16100}
+{"id": "h3/int8-1024", "impl": "comfyui", "i": 3, "wall_s": 14.935, "exec_s": 14.682, "vram_peak_mb": 16100}
+{"id": "h3/int8-1024", "impl": "korat", "i": 0, "wall_s": 9.187, "exec_s": null, "vram_peak_mb": 13659}
+{"id": "h3/int8-1024", "impl": "korat", "i": 1, "wall_s": 5.091, "exec_s": null, "vram_peak_mb": 14763}
+{"id": "h3/int8-1024", "impl": "korat", "i": 2, "wall_s": 4.006, "exec_s": null, "vram_peak_mb": 14769}
+{"id": "h3/int8-1024", "impl": "korat", "i": 3, "wall_s": 3.984, "exec_s": null, "vram_peak_mb": 14767}
+06:28:50 h3/int8-2048
+{"id": "h3/int8-2048", "impl": "comfyui", "i": 0, "wall_s": 23.602, "exec_s": 23.35, "vram_peak_mb": 16123}
+{"id": "h3/int8-2048", "impl": "comfyui", "i": 1, "wall_s": 18.695, "exec_s": 18.438, "vram_peak_mb": 16191}
+{"id": "h3/int8-2048", "impl": "comfyui", "i": 2, "wall_s": 18.605, "exec_s": 18.348, "vram_peak_mb": 16160}
+{"id": "h3/int8-2048", "impl": "comfyui", "i": 3, "wall_s": 18.584, "exec_s": 18.324, "vram_peak_mb": 16098}
+{"id": "h3/int8-2048", "impl": "korat", "i": 0, "wall_s": 14.86, "exec_s": null, "vram_peak_mb": 14029}
+{"id": "h3/int8-2048", "impl": "korat", "i": 1, "wall_s": 10.706, "exec_s": null, "vram_peak_mb": 14971}
+{"id": "h3/int8-2048", "impl": "korat", "i": 2, "wall_s": 9.683, "exec_s": null, "vram_peak_mb": 14973}
+{"id": "h3/int8-2048", "impl": "korat", "i": 3, "wall_s": 9.389, "exec_s": null, "vram_peak_mb": 14975}
+06:31:01 h3/gguf-q3km-1024
+{"id": "h3/gguf-q3km-1024", "impl": "korat", "i": 0, "wall_s": 19.985, "exec_s": null, "vram_peak_mb": 11914}
+{"id": "h3/gguf-q3km-1024", "impl": "korat", "i": 1, "wall_s": 7.155, "exec_s": null, "vram_peak_mb": 11792}
+{"id": "h3/gguf-q3km-1024", "impl": "korat", "i": 2, "wall_s": 5.44, "exec_s": null, "vram_peak_mb": 11796}
+{"id": "h3/gguf-q3km-1024", "impl": "korat", "i": 3, "wall_s": 5.423, "exec_s": null, "vram_peak_mb": 11798}
+06:31:54 ideogram/int8
+{"id": "ideogram/int8", "impl": "comfyui", "i": 0, "wall_s": 12.985, "exec_s": 12.74, "vram_peak_mb": 16122}
+{"id": "ideogram/int8", "impl": "comfyui", "i": 1, "wall_s": 7.566, "exec_s": 7.554, "vram_peak_mb": 16046}
+{"id": "ideogram/int8", "impl": "comfyui", "i": 2, "wall_s": 7.832, "exec_s": 7.567, "vram_peak_mb": 16047}
+{"id": "ideogram/int8", "impl": "comfyui", "i": 3, "wall_s": 7.569, "exec_s": 7.562, "vram_peak_mb": 16079}
+{"id": "ideogram/int8", "impl": "korat", "i": 0, "wall_s": 8.923, "exec_s": null, "vram_peak_mb": 15728}
+{"id": "ideogram/int8", "impl": "korat", "i": 1, "wall_s": 6.906, "exec_s": null, "vram_peak_mb": 16173}
+{"id": "ideogram/int8", "impl": "korat", "i": 2, "wall_s": 6.524, "exec_s": null, "vram_peak_mb": 16143}
+{"id": "ideogram/int8", "impl": "korat", "i": 3, "wall_s": 6.456, "exec_s": null, "vram_peak_mb": 16114}
+06:33:05 h3v/int8-480p-5s
+{"id": "h3v/int8-480p-5s", "impl": "comfyui", "i": 0, "wall_s": 83.448, "exec_s": 83.18, "vram_peak_mb": 16134}
+{"id": "h3v/int8-480p-5s", "impl": "comfyui", "i": 1, "wall_s": 79.029, "exec_s": 78.752, "vram_peak_mb": 16223}
+{"id": "h3v/int8-480p-5s", "impl": "comfyui", "i": 2, "wall_s": 78.78, "exec_s": 78.506, "vram_peak_mb": 16165}
+{"id": "h3v/int8-480p-5s", "impl": "comfyui", "i": 3, "wall_s": 79.624, "exec_s": 79.332, "vram_peak_mb": 16104}
+{"id": "h3v/int8-480p-5s", "impl": "korat", "i": 0, "wall_s": 64.874, "exec_s": null, "vram_peak_mb": 15176}
+{"id": "h3v/int8-480p-5s", "impl": "korat", "i": 1, "wall_s": 60.113, "exec_s": null, "vram_peak_mb": 16055}
+{"id": "h3v/int8-480p-5s", "impl": "korat", "i": 2, "wall_s": 58.859, "exec_s": null, "vram_peak_mb": 16067}
+{"id": "h3v/int8-480p-5s", "impl": "korat", "i": 3, "wall_s": 59.313, "exec_s": null, "vram_peak_mb": 16065}
+06:42:37 ksr/int8-x4
+{"id": "ksr/int8-x4", "impl": "korat", "i": 0, "wall_s": 17.091, "exec_s": null, "vram_peak_mb": 8147}
+{"id": "ksr/int8-x4", "impl": "korat", "i": 1, "wall_s": 15.557, "exec_s": null, "vram_peak_mb": 8147}
+{"id": "ksr/int8-x4", "impl": "korat", "i": 2, "wall_s": 15.526, "exec_s": null, "vram_peak_mb": 8147}
+{"id": "ksr/int8-x4", "impl": "korat", "i": 3, "wall_s": 15.524, "exec_s": null, "vram_peak_mb": 8147}
+06:43:41 ksr/int8-x2
+{"id": "ksr/int8-x2", "impl": "korat", "i": 0, "wall_s": 6.59, "exec_s": null, "vram_peak_mb": 7955}
+{"id": "ksr/int8-x2", "impl": "korat", "i": 1, "wall_s": 5.091, "exec_s": null, "vram_peak_mb": 7955}
+{"id": "ksr/int8-x2", "impl": "korat", "i": 2, "wall_s": 5.082, "exec_s": null, "vram_peak_mb": 7955}
+{"id": "ksr/int8-x2", "impl": "korat", "i": 3, "wall_s": 5.071, "exec_s": null, "vram_peak_mb": 7955}
+06:44:03 ksr/bf16-x4
+{"id": "ksr/bf16-x4", "impl": "korat", "i": 0, "wall_s": 19.629, "exec_s": null, "vram_peak_mb": 11711}
+{"id": "ksr/bf16-x4", "impl": "korat", "i": 1, "wall_s": 17.754, "exec_s": null, "vram_peak_mb": 11712}
+{"id": "ksr/bf16-x4", "impl": "korat", "i": 2, "wall_s": 17.782, "exec_s": null, "vram_peak_mb": 11712}
+{"id": "ksr/bf16-x4", "impl": "korat", "i": 3, "wall_s": 17.77, "exec_s": null, "vram_peak_mb": 11712}
+06:45:16 done

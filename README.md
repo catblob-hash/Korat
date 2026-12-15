@@ -41,9 +41,9 @@ Korat does not try to load everything. It supports a small, chosen set: models t
 
 These numbers are from one RX 9070 XT, comparing Korat 1.0.0 with the newest AMD Linux stack. Model files, settings and precision are the same on both sides. Full conditions, data and method are in [benchmark/](benchmark/README.md).
 
-- **Image and video vs ComfyUI master:** 1.62x faster per job (geometric mean over 14 cases, warm), with a range of 0.85x to 3.48x. From launch to the first image, Korat is 1.82x sooner. Examples: Qwen-Image 2.1 int8 9.9 s vs 13.2 s; MiniMax H3 image 4.0 s vs 13.9 s; H3 video with audio 59.7 s vs 79.0 s. Ideogram 4.6 is slower: 9.2 s vs 7.8 s.
-- **LLM serving vs vLLM and SGLang main (Qwen3.5-9B fp8):** single-request decode is on par with vLLM (16.4 vs 16.7 ms per token). With 64 concurrent clients Korat produces 1115 output tokens/s, against 361 for vLLM and 642 for SGLang. Over 16 concurrent agent sessions, the median time to first token is 0.27 s, against 21.7 s and 17.9 s.
-- **Single compute graphs vs the fastest of ROCm 10.2, ComfyUI's, vLLM's and SGLang's kernels:** GEMM 1.13x, decode GEMV 1.51x, attention 1.10x, VAE convolution 2.56x (geometric means). The weakest cases are listed in the benchmark.
+- **Image and video vs ComfyUI master:** 1.66x faster per job (geometric mean over 14 cases, warm), with a range of 1.16x to 3.48x. From launch to the first image, Korat is 1.85x sooner. Examples: Qwen-Image 2.1 int8 9.9 s vs 13.1 s; MiniMax H3 image 4.0 s vs 13.9 s; H3 video with audio 59.3 s vs 79.0 s; Ideogram 4.6 6.5 s vs 7.6 s.
+- **LLM serving vs vLLM and SGLang main (Qwen3.5-9B fp8):** single-request decode is on par with vLLM (16.4 vs 16.7 ms per token). With 64 concurrent clients Korat produces 1110 output tokens/s, against 364 for vLLM and 642 for SGLang. Over 16 concurrent agent sessions, the median time to first token is 0.30 s, against 21.6 s and 17.7 s.
+- **Single compute graphs vs the fastest of ROCm 10.2, ComfyUI's, vLLM's and SGLang's kernels:** GEMM 1.12x, decode GEMV 1.52x, attention 1.22x, GatedDeltaNet 1.39x, MoE 1.07x, VAE convolution 2.57x (geometric means). The weakest cases are listed in the benchmark.
 
 ## Getting started
 

@@ -9,9 +9,10 @@ levels: whole image / video jobs, LLM serving, and single compute graphs.
 | LLM serving | `korat-serve serve <model folder>` | vLLM main and SGLang main, both built from source for gfx1201 |
 | per compute graph | the engine's kernels | ROCm 10.2 (PyTorch 2.15: hipBLASLt, MIOpen, AOTriton), plus the kernels ComfyUI, vLLM and SGLang ship for this GPU |
 
-Measured on 2026-12-14 with Korat 1.0.0's release packages (commit 9dc7c32), ComfyUI master `893424f`, vLLM main
-`2a67510` and SGLang main `c160755` (both built from source for gfx1201), PyTorch 2.15 on ROCm 10.2. Every number
-below comes from [`results/`](results/); the index at the end lists what is where.
+Measured on 2026-12-15 with Korat 1.0.0's release packages (commit c4663fa), ComfyUI master `893424f`, vLLM main
+`2a67510` and SGLang main `c160755` (the heads of their main branches on 2026-12-14; vLLM and SGLang built from
+source for gfx1201), PyTorch 2.15 on ROCm 10.2. Every number below comes from [`results/`](results/); the index at
+the end lists what is where.
 
 ## Results
 
@@ -22,32 +23,30 @@ files not in the page cache. *Warm* is the median of three more requests, each w
 
 | case | ComfyUI start | Korat start | ComfyUI warm | Korat warm | warm speedup |
 |---|---|---|---|---|---|
-| Qwen-Image 2.1, int8, 1024², 25 steps | 23.1 | 12.9 | 13.2 | 9.89 | 1.34x |
+| Qwen-Image 2.1, int8, 1024², 25 steps | 23.4 | 13.0 | 13.1 | 9.89 | 1.33x |
 | MOSS-Image, int4, 1024², 25 steps, CFG 2.5 | 32.3 | 15.0 | 23.4 | 10.9 | 2.15x |
-| Krea 2 Turbo, int8, 1024², 8 steps | 17.6 | 8.16 | 9.14 | 5.48 | 1.67x |
-| MiniMax H3 image, int8, 1024², 6 steps | 28.1 | 9.33 | 13.9 | 3.99 | 3.48x |
-| MiniMax H3 video + audio, int8, 832x480, 124 frames | 87.7 | 65.0 | 79.0 | 59.7 | 1.32x |
-| Ideogram 4.6, int8, 1024², 12 steps | 16.6 | 11.7 | 7.80 | 9.19 | **0.85x** |
+| Krea 2 Turbo, int8, 1024², 8 steps | 17.7 | 8.19 | 8.95 | 5.49 | 1.63x |
+| MiniMax H3 image, int8, 1024², 6 steps | 22.3 | 9.39 | 13.9 | 4.01 | 3.48x |
+| MiniMax H3 video + audio, int8, 832x480, 124 frames | 87.1 | 65.1 | 79.0 | 59.3 | 1.33x |
+| Ideogram 4.6, int8, 1024², 12 steps | 16.6 | 9.12 | 7.57 | 6.52 | 1.16x |
 
 Over the 14 cases both sides run (every image and video family in int8, int4, bf16 and GGUF), Korat's warm
-speedup has a geometric mean of 1.62x (range 0.85x to 3.48x) and its start-to-first-image speedup 1.82x
-(1.35x to 3.01x). ComfyUI cannot load the H3 GGUF file. Kandinsky ImageSR has no ComfyUI implementation, so those
+speedup has a geometric mean of 1.66x (range 1.16x to 3.48x) and its start-to-first-image speedup 1.85x
+(1.34x to 2.78x). ComfyUI cannot load the H3 GGUF file. Kandinsky ImageSR has no ComfyUI implementation, so those
 cases are Korat only.
 
-Ideogram 4.6 is the one loss. Its DiT uses 256-wide attention heads, and Korat runs those with a plain kernel at
-0.42x the speed of PyTorch's AOTriton SDPA. That costs about 2.3 s per job, while its int8 GEMMs are 1.16x to 1.33x
-faster than the best baseline. The kernel for 128-wide heads (every other DiT here) is 1.07x to 1.31x faster than
-the best baseline (aiter / FlyDSL).
+The smallest gains are MOSS-Image int8 and Ideogram 4.6 (both 1.16x). Every case is in
+[`results/e2e.md`](results/e2e.md).
 
 ### LLM serving: Qwen3.5-9B, fp8 weights and activations on all three
 
 | scenario | Korat | vLLM | SGLang |
 |---|---|---|---|
-| one request, 1k input: time to first token / per output token | 104 ms / 16.4 ms | 114 ms / 16.7 ms | 136 ms / 23.2 ms |
+| one request, 1k input: time to first token / per output token | 104 ms / 16.4 ms | 113 ms / 16.7 ms | 136 ms / 23.3 ms |
 | one request, 32k input: time to first token | 3.31 s | 4.68 s | 6.80 s |
-| 64 concurrent clients (1k in, 256 out): output tokens/s | 1115 | 361 | 642 |
-| Poisson load, 2 requests/s: TTFT p50 / p99 | 0.33 s / 2.77 s | 59.4 s / 121 s | 21.8 s / 47.7 s |
-| 16 concurrent agent sessions, 8 turns: TTFT p50 / output tokens/s | 0.27 s / 300 | 21.7 s / 109 | 17.9 s / 113 |
+| 64 concurrent clients (1k in, 256 out): output tokens/s | 1110 | 364 | 642 |
+| Poisson load, 2 requests/s: TTFT p50 / p99 | 0.34 s / 2.77 s | 59.2 s / 121 s | 21.8 s / 47.8 s |
+| 16 concurrent agent sessions, 8 turns: TTFT p50 / output tokens/s | 0.30 s / 300 | 21.6 s / 109 | 17.7 s / 114 |
 | one request, 127k input | 21.3 s TTFT | rejected | rejected |
 
 Decode on a single sequence is on par with vLLM. The gaps under load come from memory and scheduling. On this
@@ -64,34 +63,20 @@ at the same shapes and data types.
 
 | kind | cases | geomean | min | max |
 |---|---|---|---|---|
-| GEMM (DiT linears, LLM prefill) | 200 | 1.13x | 0.90x | 1.43x |
-| GEMV / small-batch GEMM (LLM decode) | 444 | 1.51x | 0.80x | 2.76x |
-| DiT and LLM-prefill attention | 21 | 1.10x | 0.42x | 1.45x |
+| GEMM (DiT linears, LLM prefill) | 200 | 1.12x | 0.90x | 1.43x |
+| GEMV / small-batch GEMM (LLM decode) | 444 | 1.52x | 0.83x | 2.75x |
+| DiT and LLM-prefill attention | 21 | 1.22x | 1.09x | 1.45x |
 | decode attention | 18 | 1.01x | 0.99x | 1.07x |
-| GatedDeltaNet | 18 | 1.12x | 0.42x | 1.93x |
-| MoE experts | 15 | 1.01x | 0.71x | 1.19x |
-| VAE 3x3 convolution | 8 | 2.56x | 1.58x | 4.76x |
+| GatedDeltaNet | 18 | 1.39x | 1.06x | 2.15x |
+| MoE experts | 20 | 1.07x | 0.90x | 1.31x |
+| VAE 3x3 convolution | 8 | 2.57x | 1.57x | 4.74x |
 
-Korat's weakest cases are:
+27 of the 729 cases are below 0.95x. Korat's weakest cases are:
 
-- 256-wide DiT attention (above).
-- GatedDeltaNet decode at batch 1: 0.42x to 0.54x of vLLM's fused layer.
-- MoE at one token: 0.71x to 0.78x of vLLM's fused_moe.
-- Some batched GEMVs at M = 64: 0.80x to 0.84x.
-
-Harness changes since this run (2026-12-15; the tables above are not re-run yet):
-
-- GatedDeltaNet: vLLM's kernels treat state slot 0 as a null block and skip it. `strong_gdn.py` and `rocm_graph.py`
-  passed slots 0 .. B - 1, so vLLM's batch-1 decode did no conv or state work, and its larger batches skipped one
-  sequence. They now pass slots 1 .. B. The batch-1 loss above came from this.
-- MoE: both sides routed every call to the same experts, so those weights stayed in the 64 MB cache, which favours
-  a kernel that does not stream past the cache. Calls now rotate the routing over permutations of the experts until
-  the routed weights pass 256 MiB (`KORAT_MOE_WSETS=N` sets the count; 1 = the old warm case). The one-token loss
-  above came from this.
-- MoE cases now also have quantised activations (`xt` in `graph/cases.py`): int8 W8A8 against vLLM's `int8_w8a8`
-  (per-token activation and per-channel weight scales, as Korat's), fp8 against `fp8_w8a8`. vLLM's fp8 path always
-  quantises activations, so its fp8 W8A16 rows are W8A8. Korat's int4 experts with 8 / 4-bit activations have no
-  vLLM counterpart here.
+- Batched GEMVs at M = 32 to 64: down to 0.83x. With 16-bit weights the faster side is hipBLASLt with TunableOp,
+  with 8-bit ones Triton scaled_mm and comfy_kitchen.
+- MoE at 2048 tokens with bf16 experts or 8-bit activations: 0.90x to 0.92x of vLLM's tuned fused_moe.
+- A few GEMMs: 0.90x to 0.95x.
 
 ### Index
 
@@ -102,8 +87,8 @@ Harness changes since this run (2026-12-15; the tables above are not re-run yet)
 | [`results/e2e/outputs.jpg`](results/e2e/outputs.jpg) | the first output of every case, ComfyUI and Korat side by side |
 | `results/e2e/` | `e2e.jsonl` (every run), `logs/` (server logs) |
 | [`results/llm.md`](results/llm.md) | every scenario and level (latency, sweep, mixed, long1, long4, agent), with server configurations |
-| `results/llm/` | `llm.jsonl` (aggregates), `raw/*.jsonl.gz` (every request), `logs/` (server logs) |
-| [`results/graph.md`](results/graph.md) | all 724 cases with the baseline implementation that won; `graph.csv` |
+| `results/llm/` | `llm.jsonl` (aggregates), `raw/*.jsonl.gz` (every request), `logs/` (server logs); `*first-pass*` = vLLM's slower first pass (see `run.log`) |
+| [`results/graph.md`](results/graph.md) | all 729 cases with the baseline implementation that won; `graph.csv` |
 | `results/graph/` | `cases.json` (shapes), one `.jsonl` per implementation (every result and error), `.err` logs |
 | [`results/run.log`](results/run.log) | the run's timeline, including the parts re-run and why |
 
@@ -131,12 +116,12 @@ Harness changes since this run (2026-12-15; the tables above are not re-run yet)
   per graph; same requests and output lengths for LLMs.
 - **Same precision.** Korat's precision is set per stage to what the other side runs (for example the int8 convrot
   DiTs as W8A8, a 4-bit file as W4A4, GGUF dequantised to 16-bit activations, LLM weights and activations fp8). Where
-  one side cannot match, the table says so (in this run the 1.0.0 release's MoE experts had no 8-bit activation path;
-  later builds have one).
+  one side cannot match, the table says so.
 - **Same timing.** End to end: a fresh server per case with the model files dropped from the page cache, wall clock
   at the client, the first request and the median of three more. Per graph: the same method on every side
-  (inputs rotated over more than 256 MiB, HIP graphs, 7 batches of at least 25 ms, median), each implementation
-  right after the other on the same chunk of cases. LLM: one client (`llm/client.py`) for all three servers.
+  (inputs rotated over more than 256 MiB, MoE routing included, so no side works out of the cache; HIP graphs,
+  7 batches of at least 25 ms, median), each implementation right after the other on the same chunk of cases.
+  LLM: one client (`llm/client.py`) for all three servers.
 - **Best baseline.** Per graph, the baseline is the fastest of every implementation tried (default and tuned
   configurations), not one chosen library.
 

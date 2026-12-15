@@ -1,333 +1,48 @@
-~/bench/code/graph/rocm_graph.py:255: UserWarning: Memory efficient kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1388.)
+~/bench/code/graph/rocm_graph.py:259: UserWarning: Memory efficient kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1388.)
   return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
-~/bench/code/graph/rocm_graph.py:255: UserWarning: For dense input, both fused kernels require query, key and value to have the same num_heads. Got Query num_heads: 48, Key num_heads: 12, Value num_heads: 12 instead. To broadcast dense inputs, try using unsqueeze and expand_to before passing them into the kernel. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:478.)
+~/bench/code/graph/rocm_graph.py:259: UserWarning: For dense input, both fused kernels require query, key and value to have the same num_heads. Got Query num_heads: 48, Key num_heads: 12, Value num_heads: 12 instead. To broadcast dense inputs, try using unsqueeze and expand_to before passing them into the kernel. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:478.)
   return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
-~/bench/code/graph/rocm_graph.py:255: UserWarning: Flash attention kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1390.)
+~/bench/code/graph/rocm_graph.py:259: UserWarning: Flash attention kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1390.)
   return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
-~/bench/code/graph/rocm_graph.py:255: UserWarning: Flash attention has been runtime disabled. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:606.)
+~/bench/code/graph/rocm_graph.py:259: UserWarning: Flash attention has been runtime disabled. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:606.)
   return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
-~/bench/code/graph/rocm_graph.py:255: UserWarning: cuDNN attention kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1392.)
+~/bench/code/graph/rocm_graph.py:259: UserWarning: cuDNN attention kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1392.)
   return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
-~/bench/code/graph/rocm_graph.py:255: UserWarning: Torch was not compiled with cuDNN attention. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1115.)
+~/bench/code/graph/rocm_graph.py:259: UserWarning: Torch was not compiled with cuDNN attention. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1115.)
   return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
-Traceback (most recent call last):
-  File "~/bench/code/graph/rocm_graph.py", line 532, in main
-    rs = RUN[c["kind"]](c)
-  File "~/bench/code/graph/rocm_graph.py", line 162, in gemm_impls
-    run("hipblaslt-int8+scale", mk, f)
-    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 137, in run
-    ms, mn, n, gr = time_fn(lambda r: f(*sets[r]), nrot)
-                    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 70, in time_fn
-    f(r)
-    ~^^^
-  File "~/bench/code/graph/rocm_graph.py", line 137, in <lambda>
-    ms, mn, n, gr = time_fn(lambda r: f(*sets[r]), nrot)
-                                      ~^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 160, in f
-    return (torch._int_mm(x, w.t()).float() * sx * sw).to(torch.bfloat16)
-            ~~~~~~~~~~~~~^^^^^^^^^^
-RuntimeError: self.size(0) needs to be greater than 16, but got 16
-Traceback (most recent call last):
-  File "~/bench/code/graph/rocm_graph.py", line 532, in main
-    rs = RUN[c["kind"]](c)
-  File "~/bench/code/graph/rocm_graph.py", line 162, in gemm_impls
-    run("hipblaslt-int8+scale", mk, f)
-    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 137, in run
-    ms, mn, n, gr = time_fn(lambda r: f(*sets[r]), nrot)
-                    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 70, in time_fn
-    f(r)
-    ~^^^
-  File "~/bench/code/graph/rocm_graph.py", line 137, in <lambda>
-    ms, mn, n, gr = time_fn(lambda r: f(*sets[r]), nrot)
-                                      ~^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 160, in f
-    return (torch._int_mm(x, w.t()).float() * sx * sw).to(torch.bfloat16)
-            ~~~~~~~~~~~~~^^^^^^^^^^
-RuntimeError: self.size(0) needs to be greater than 16, but got 16
-Traceback (most recent call last):
-  File "~/bench/code/graph/rocm_graph.py", line 532, in main
-    rs = RUN[c["kind"]](c)
-  File "~/bench/code/graph/rocm_graph.py", line 162, in gemm_impls
-    run("hipblaslt-int8+scale", mk, f)
-    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 137, in run
-    ms, mn, n, gr = time_fn(lambda r: f(*sets[r]), nrot)
-                    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 70, in time_fn
-    f(r)
-    ~^^^
-  File "~/bench/code/graph/rocm_graph.py", line 137, in <lambda>
-    ms, mn, n, gr = time_fn(lambda r: f(*sets[r]), nrot)
-                                      ~^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 160, in f
-    return (torch._int_mm(x, w.t()).float() * sx * sw).to(torch.bfloat16)
-            ~~~~~~~~~~~~~^^^^^^^^^^
-RuntimeError: self.size(0) needs to be greater than 16, but got 16
-Traceback (most recent call last):
-  File "~/bench/code/graph/rocm_graph.py", line 532, in main
-    rs = RUN[c["kind"]](c)
-  File "~/bench/code/graph/rocm_graph.py", line 162, in gemm_impls
-    run("hipblaslt-int8+scale", mk, f)
-    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 137, in run
-    ms, mn, n, gr = time_fn(lambda r: f(*sets[r]), nrot)
-                    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 70, in time_fn
-    f(r)
-    ~^^^
-  File "~/bench/code/graph/rocm_graph.py", line 137, in <lambda>
-    ms, mn, n, gr = time_fn(lambda r: f(*sets[r]), nrot)
-                                      ~^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 160, in f
-    return (torch._int_mm(x, w.t()).float() * sx * sw).to(torch.bfloat16)
-            ~~~~~~~~~~~~~^^^^^^^^^^
-RuntimeError: self.size(0) needs to be greater than 16, but got 16
-Traceback (most recent call last):
-  File "~/bench/code/graph/rocm_graph.py", line 532, in main
-    rs = RUN[c["kind"]](c)
-  File "~/bench/code/graph/rocm_graph.py", line 162, in gemm_impls
-    run("hipblaslt-int8+scale", mk, f)
-    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 137, in run
-    ms, mn, n, gr = time_fn(lambda r: f(*sets[r]), nrot)
-                    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 70, in time_fn
-    f(r)
-    ~^^^
-  File "~/bench/code/graph/rocm_graph.py", line 137, in <lambda>
-    ms, mn, n, gr = time_fn(lambda r: f(*sets[r]), nrot)
-                                      ~^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 160, in f
-    return (torch._int_mm(x, w.t()).float() * sx * sw).to(torch.bfloat16)
-            ~~~~~~~~~~~~~^^^^^^^^^^
-RuntimeError: self.size(0) needs to be greater than 16, but got 16
-Traceback (most recent call last):
-  File "~/bench/code/graph/rocm_graph.py", line 532, in main
-    rs = RUN[c["kind"]](c)
-  File "~/bench/code/graph/rocm_graph.py", line 162, in gemm_impls
-    run("hipblaslt-int8+scale", mk, f)
-    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 137, in run
-    ms, mn, n, gr = time_fn(lambda r: f(*sets[r]), nrot)
-                    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 70, in time_fn
-    f(r)
-    ~^^^
-  File "~/bench/code/graph/rocm_graph.py", line 137, in <lambda>
-    ms, mn, n, gr = time_fn(lambda r: f(*sets[r]), nrot)
-                                      ~^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 160, in f
-    return (torch._int_mm(x, w.t()).float() * sx * sw).to(torch.bfloat16)
-            ~~~~~~~~~~~~~^^^^^^^^^^
-RuntimeError: self.size(0) needs to be greater than 16, but got 16
-~/bench/code/graph/rocm_graph.py:255: UserWarning: Memory efficient kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1388.)
+~/bench/code/graph/rocm_graph.py:259: UserWarning: Memory efficient kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1388.)
   return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
-~/bench/code/graph/rocm_graph.py:255: UserWarning: For dense input, both fused kernels require query, key and value to have the same num_heads. Got Query num_heads: 16, Key num_heads: 4, Value num_heads: 4 instead. To broadcast dense inputs, try using unsqueeze and expand_to before passing them into the kernel. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:478.)
+~/bench/code/graph/rocm_graph.py:259: UserWarning: For dense input, both fused kernels require query, key and value to have the same num_heads. Got Query num_heads: 16, Key num_heads: 4, Value num_heads: 4 instead. To broadcast dense inputs, try using unsqueeze and expand_to before passing them into the kernel. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:478.)
   return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
-~/bench/code/graph/rocm_graph.py:255: UserWarning: Flash attention kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1390.)
+~/bench/code/graph/rocm_graph.py:259: UserWarning: Flash attention kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1390.)
   return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
-~/bench/code/graph/rocm_graph.py:255: UserWarning: Flash attention has been runtime disabled. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:606.)
+~/bench/code/graph/rocm_graph.py:259: UserWarning: Flash attention has been runtime disabled. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:606.)
   return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
-~/bench/code/graph/rocm_graph.py:255: UserWarning: cuDNN attention kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1392.)
+~/bench/code/graph/rocm_graph.py:259: UserWarning: cuDNN attention kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1392.)
   return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
-~/bench/code/graph/rocm_graph.py:255: UserWarning: Torch was not compiled with cuDNN attention. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1115.)
+~/bench/code/graph/rocm_graph.py:259: UserWarning: Torch was not compiled with cuDNN attention. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1115.)
   return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
-Traceback (most recent call last):
-  File "~/bench/code/graph/rocm_graph.py", line 532, in main
-    rs = RUN[c["kind"]](c)
-  File "~/bench/code/graph/rocm_graph.py", line 162, in gemm_impls
-    run("hipblaslt-int8+scale", mk, f)
-    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 137, in run
-    ms, mn, n, gr = time_fn(lambda r: f(*sets[r]), nrot)
-                    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 70, in time_fn
-    f(r)
-    ~^^^
-  File "~/bench/code/graph/rocm_graph.py", line 137, in <lambda>
-    ms, mn, n, gr = time_fn(lambda r: f(*sets[r]), nrot)
-                                      ~^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 160, in f
-    return (torch._int_mm(x, w.t()).float() * sx * sw).to(torch.bfloat16)
-            ~~~~~~~~~~~~~^^^^^^^^^^
-RuntimeError: self.size(0) needs to be greater than 16, but got 16
-Traceback (most recent call last):
-  File "~/bench/code/graph/rocm_graph.py", line 532, in main
-    rs = RUN[c["kind"]](c)
-  File "~/bench/code/graph/rocm_graph.py", line 162, in gemm_impls
-    run("hipblaslt-int8+scale", mk, f)
-    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 137, in run
-    ms, mn, n, gr = time_fn(lambda r: f(*sets[r]), nrot)
-                    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 70, in time_fn
-    f(r)
-    ~^^^
-  File "~/bench/code/graph/rocm_graph.py", line 137, in <lambda>
-    ms, mn, n, gr = time_fn(lambda r: f(*sets[r]), nrot)
-                                      ~^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 160, in f
-    return (torch._int_mm(x, w.t()).float() * sx * sw).to(torch.bfloat16)
-            ~~~~~~~~~~~~~^^^^^^^^^^
-RuntimeError: self.size(0) needs to be greater than 16, but got 16
-Traceback (most recent call last):
-  File "~/bench/code/graph/rocm_graph.py", line 532, in main
-    rs = RUN[c["kind"]](c)
-  File "~/bench/code/graph/rocm_graph.py", line 162, in gemm_impls
-    run("hipblaslt-int8+scale", mk, f)
-    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 137, in run
-    ms, mn, n, gr = time_fn(lambda r: f(*sets[r]), nrot)
-                    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 70, in time_fn
-    f(r)
-    ~^^^
-  File "~/bench/code/graph/rocm_graph.py", line 137, in <lambda>
-    ms, mn, n, gr = time_fn(lambda r: f(*sets[r]), nrot)
-                                      ~^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 160, in f
-    return (torch._int_mm(x, w.t()).float() * sx * sw).to(torch.bfloat16)
-            ~~~~~~~~~~~~~^^^^^^^^^^
-RuntimeError: self.size(0) needs to be greater than 16, but got 16
-Traceback (most recent call last):
-  File "~/bench/code/graph/rocm_graph.py", line 532, in main
-    rs = RUN[c["kind"]](c)
-  File "~/bench/code/graph/rocm_graph.py", line 162, in gemm_impls
-    run("hipblaslt-int8+scale", mk, f)
-    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 137, in run
-    ms, mn, n, gr = time_fn(lambda r: f(*sets[r]), nrot)
-                    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 70, in time_fn
-    f(r)
-    ~^^^
-  File "~/bench/code/graph/rocm_graph.py", line 137, in <lambda>
-    ms, mn, n, gr = time_fn(lambda r: f(*sets[r]), nrot)
-                                      ~^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 160, in f
-    return (torch._int_mm(x, w.t()).float() * sx * sw).to(torch.bfloat16)
-            ~~~~~~~~~~~~~^^^^^^^^^^
-RuntimeError: self.size(0) needs to be greater than 16, but got 16
-Traceback (most recent call last):
-  File "~/bench/code/graph/rocm_graph.py", line 532, in main
-    rs = RUN[c["kind"]](c)
-  File "~/bench/code/graph/rocm_graph.py", line 162, in gemm_impls
-    run("hipblaslt-int8+scale", mk, f)
-    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 137, in run
-    ms, mn, n, gr = time_fn(lambda r: f(*sets[r]), nrot)
-                    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 70, in time_fn
-    f(r)
-    ~^^^
-  File "~/bench/code/graph/rocm_graph.py", line 137, in <lambda>
-    ms, mn, n, gr = time_fn(lambda r: f(*sets[r]), nrot)
-                                      ~^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 160, in f
-    return (torch._int_mm(x, w.t()).float() * sx * sw).to(torch.bfloat16)
-            ~~~~~~~~~~~~~^^^^^^^^^^
-RuntimeError: self.size(0) needs to be greater than 16, but got 16
-~/bench/code/graph/rocm_graph.py:255: UserWarning: Memory efficient kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1388.)
+~/bench/code/graph/rocm_graph.py:259: UserWarning: Memory efficient kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1388.)
   return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
-~/bench/code/graph/rocm_graph.py:255: UserWarning: For dense input, both fused kernels require query, key and value to have the same num_heads. Got Query num_heads: 24, Key num_heads: 4, Value num_heads: 4 instead. To broadcast dense inputs, try using unsqueeze and expand_to before passing them into the kernel. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:478.)
+~/bench/code/graph/rocm_graph.py:259: UserWarning: For dense input, both fused kernels require query, key and value to have the same num_heads. Got Query num_heads: 24, Key num_heads: 4, Value num_heads: 4 instead. To broadcast dense inputs, try using unsqueeze and expand_to before passing them into the kernel. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:478.)
   return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
-~/bench/code/graph/rocm_graph.py:255: UserWarning: Flash attention kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1390.)
+~/bench/code/graph/rocm_graph.py:259: UserWarning: Flash attention kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1390.)
   return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
-~/bench/code/graph/rocm_graph.py:255: UserWarning: Flash attention has been runtime disabled. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:606.)
+~/bench/code/graph/rocm_graph.py:259: UserWarning: Flash attention has been runtime disabled. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:606.)
   return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
-~/bench/code/graph/rocm_graph.py:255: UserWarning: cuDNN attention kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1392.)
+~/bench/code/graph/rocm_graph.py:259: UserWarning: cuDNN attention kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1392.)
   return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
-~/bench/code/graph/rocm_graph.py:255: UserWarning: Torch was not compiled with cuDNN attention. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1115.)
+~/bench/code/graph/rocm_graph.py:259: UserWarning: Torch was not compiled with cuDNN attention. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1115.)
   return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
-Traceback (most recent call last):
-  File "~/bench/code/graph/rocm_graph.py", line 532, in main
-    rs = RUN[c["kind"]](c)
-  File "~/bench/code/graph/rocm_graph.py", line 162, in gemm_impls
-    run("hipblaslt-int8+scale", mk, f)
-    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 137, in run
-    ms, mn, n, gr = time_fn(lambda r: f(*sets[r]), nrot)
-                    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 70, in time_fn
-    f(r)
-    ~^^^
-  File "~/bench/code/graph/rocm_graph.py", line 137, in <lambda>
-    ms, mn, n, gr = time_fn(lambda r: f(*sets[r]), nrot)
-                                      ~^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 160, in f
-    return (torch._int_mm(x, w.t()).float() * sx * sw).to(torch.bfloat16)
-            ~~~~~~~~~~~~~^^^^^^^^^^
-RuntimeError: self.size(0) needs to be greater than 16, but got 16
-Traceback (most recent call last):
-  File "~/bench/code/graph/rocm_graph.py", line 532, in main
-    rs = RUN[c["kind"]](c)
-  File "~/bench/code/graph/rocm_graph.py", line 162, in gemm_impls
-    run("hipblaslt-int8+scale", mk, f)
-    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 137, in run
-    ms, mn, n, gr = time_fn(lambda r: f(*sets[r]), nrot)
-                    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 70, in time_fn
-    f(r)
-    ~^^^
-  File "~/bench/code/graph/rocm_graph.py", line 137, in <lambda>
-    ms, mn, n, gr = time_fn(lambda r: f(*sets[r]), nrot)
-                                      ~^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 160, in f
-    return (torch._int_mm(x, w.t()).float() * sx * sw).to(torch.bfloat16)
-            ~~~~~~~~~~~~~^^^^^^^^^^
-RuntimeError: self.size(0) needs to be greater than 16, but got 16
-Traceback (most recent call last):
-  File "~/bench/code/graph/rocm_graph.py", line 532, in main
-    rs = RUN[c["kind"]](c)
-  File "~/bench/code/graph/rocm_graph.py", line 162, in gemm_impls
-    run("hipblaslt-int8+scale", mk, f)
-    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 137, in run
-    ms, mn, n, gr = time_fn(lambda r: f(*sets[r]), nrot)
-                    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 70, in time_fn
-    f(r)
-    ~^^^
-  File "~/bench/code/graph/rocm_graph.py", line 137, in <lambda>
-    ms, mn, n, gr = time_fn(lambda r: f(*sets[r]), nrot)
-                                      ~^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 160, in f
-    return (torch._int_mm(x, w.t()).float() * sx * sw).to(torch.bfloat16)
-            ~~~~~~~~~~~~~^^^^^^^^^^
-RuntimeError: self.size(0) needs to be greater than 16, but got 16
-Traceback (most recent call last):
-  File "~/bench/code/graph/rocm_graph.py", line 532, in main
-    rs = RUN[c["kind"]](c)
-  File "~/bench/code/graph/rocm_graph.py", line 162, in gemm_impls
-    run("hipblaslt-int8+scale", mk, f)
-    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 137, in run
-    ms, mn, n, gr = time_fn(lambda r: f(*sets[r]), nrot)
-                    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 70, in time_fn
-    f(r)
-    ~^^^
-  File "~/bench/code/graph/rocm_graph.py", line 137, in <lambda>
-    ms, mn, n, gr = time_fn(lambda r: f(*sets[r]), nrot)
-                                      ~^^^^^^^^^^
-  File "~/bench/code/graph/rocm_graph.py", line 160, in f
-    return (torch._int_mm(x, w.t()).float() * sx * sw).to(torch.bfloat16)
-            ~~~~~~~~~~~~~^^^^^^^^^^
-RuntimeError: self.size(0) needs to be greater than 16, but got 16
-~/bench/code/graph/rocm_graph.py:255: UserWarning: Memory efficient kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1388.)
+~/bench/code/graph/rocm_graph.py:259: UserWarning: Memory efficient kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1388.)
   return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
-~/bench/code/graph/rocm_graph.py:255: UserWarning: For dense input, both fused kernels require query, key and value to have the same num_heads. Got Query num_heads: 16, Key num_heads: 2, Value num_heads: 2 instead. To broadcast dense inputs, try using unsqueeze and expand_to before passing them into the kernel. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:478.)
+~/bench/code/graph/rocm_graph.py:259: UserWarning: For dense input, both fused kernels require query, key and value to have the same num_heads. Got Query num_heads: 16, Key num_heads: 2, Value num_heads: 2 instead. To broadcast dense inputs, try using unsqueeze and expand_to before passing them into the kernel. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:478.)
   return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
-~/bench/code/graph/rocm_graph.py:255: UserWarning: Flash attention kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1390.)
+~/bench/code/graph/rocm_graph.py:259: UserWarning: Flash attention kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1390.)
   return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
-~/bench/code/graph/rocm_graph.py:255: UserWarning: Flash attention has been runtime disabled. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:606.)
+~/bench/code/graph/rocm_graph.py:259: UserWarning: Flash attention has been runtime disabled. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:606.)
   return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
-~/bench/code/graph/rocm_graph.py:255: UserWarning: cuDNN attention kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1392.)
+~/bench/code/graph/rocm_graph.py:259: UserWarning: cuDNN attention kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1392.)
   return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
-~/bench/code/graph/rocm_graph.py:255: UserWarning: Torch was not compiled with cuDNN attention. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1115.)
+~/bench/code/graph/rocm_graph.py:259: UserWarning: Torch was not compiled with cuDNN attention. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1115.)
   return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
