@@ -1,0 +1,21 @@
+[2m2026-12-14T15:36:59.322094Z[0m [32m INFO[0m [2mkorat_serve::serve[0m[2m:[0m serving bench (image) on http://127.0.0.1:8392
+[2m2026-12-14T15:36:59.322290Z[0m [32m INFO[0m [2mkorat_serve[0m[2m:[0m engine ~/bench/korat/korat-engine on GPU module rdna4 (~/bench/korat/modules/rdna4/lib)
+[2m2026-12-14T15:36:59.322427Z[0m [32m INFO[0m [2mkorat_serve[0m[2m:[0m instance serve-8392: mode Single, no models until the queue switches to some
+[2m2026-12-14T15:36:59.322461Z[0m [32m INFO[0m [2mkorat_serve[0m[2m:[0m inference API on http://127.0.0.1:8392
+[2m2026-12-14T15:36:59.322511Z[0m [32m INFO[0m [2mkorat_serve::admin[0m[2m:[0m admin socket /run/user/1000/korat/serve-8392.sock
+[2m2026-12-14T15:37:00.077633Z[0m [32m INFO[0m [2mkorat_serve::engine[0m[2m:[0m starting engine ~/bench/korat/korat-engine (device 0)
+[2m2026-12-14T15:37:00.197070Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] device 0: AMD Radeon RX 9070 XT (gfx1201), 15.9 GiB, 32 WGPs, GPU module gfx12-generic, launch choices measured on this configuration
+[2m2026-12-14T15:37:00.197422Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] engine options: lora merge, max_batch_rows 24576, batch_wait 30 ms, group_rows 4096
+[2m2026-12-14T15:37:00.203041Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [W] text encoder: 0.91 GiB short of VRAM even with every unit streamed
+[2m2026-12-14T15:37:00.236254Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] host memory 32.1 GB, keeps 3.2-4.3 GB available (28.4 GB now)
+[2m2026-12-14T15:37:00.238364Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] Qwen3-VL loaded from ~/ComfyUI-Shared/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors: 50 layers (50 streamed from RAM), hidden 5120, heads 64/8 x 128, vision 27 blocks (0.00 GiB on GPU) in 38 ms
+[2m2026-12-14T15:37:02.990089Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] H3 DiT: 15.47 GiB free before loading, reserving 2.66 GiB
+[2m2026-12-14T15:37:06.368076Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] H3 DiT loaded from ~/ComfyUI-Shared/models/diffusion_models/minimax_h3_image_pruned_int8_convrot.safetensors: 50 blocks int8+rot256, stacked qkv, AdaLN curve 1025x8, 6 head(s), 11.15 GiB on GPU, 21/50 blocks streamed, 3378 ms
+[2m2026-12-14T15:37:06.368110Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] H3 DiT: 4.21 GiB free after loading
+[2m2026-12-14T15:37:08.254836Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] H3 image VAE loaded from ~/ComfyUI-Shared/models/vae/minimax_h3_image_vae_fp16.safetensors (W fp16 / A fp16, 0.75 GiB) in 80 ms
+[2m2026-12-14T15:37:08.335726Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] H3 image VAE: 1024x1024 decoded in 25 tiles of 16x16 latents, 81 ms
+[2m2026-12-14T15:37:13.592150Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] H3 image VAE: 1024x1024 decoded in 25 tiles of 16x16 latents, 76 ms
+[2m2026-12-14T15:37:17.578433Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] H3 image VAE: 1024x1024 decoded in 25 tiles of 16x16 latents, 76 ms
+[2m2026-12-14T15:37:21.563288Z[0m [32m INFO[0m [2mengine[0m[2m:[0m [I] H3 image VAE: 1024x1024 decoded in 25 tiles of 16x16 latents, 76 ms
+[2m2026-12-14T15:37:21.833883Z[0m [32m INFO[0m [2mkorat_serve[0m[2m:[0m shutting down
+[2m2026-12-14T15:37:22.237262Z[0m [33m WARN[0m [2mkorat_serve::engine[0m[2m:[0m engine exited

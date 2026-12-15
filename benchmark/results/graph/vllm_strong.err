@@ -1,0 +1,16 @@
+[aiter] import [module_aiter_core] under ~/bench/venv/vllm-main/lib/python3.14/site-packages/aiter/jit/module_aiter_core.so
+[aiter] import [module_aiter_core] under ~/bench/venv/vllm-main/lib/python3.14/site-packages/aiter/jit/module_aiter_core.so
+[aiter] import [module_aiter_core] under ~/bench/venv/vllm-main/lib/python3.14/site-packages/aiter/jit/module_aiter_core.so
+[aiter] import [module_aiter_core] under ~/bench/venv/vllm-main/lib/python3.14/site-packages/aiter/jit/module_aiter_core.so
+[aiter] import [module_aiter_core] under ~/bench/venv/vllm-main/lib/python3.14/site-packages/aiter/jit/module_aiter_core.so
+[aiter] import [module_aiter_core] under ~/bench/venv/vllm-main/lib/python3.14/site-packages/aiter/jit/module_aiter_core.so
+[aiter] import [module_aiter_core] under ~/bench/venv/vllm-main/lib/python3.14/site-packages/aiter/jit/module_aiter_core.so
+Optional module torchcodec.decoders is installed but failed to import: No module named 'torchcodec'
+[aiter] import [module_aiter_core] under ~/bench/venv/vllm-main/lib/python3.14/site-packages/aiter/jit/module_aiter_core.so
+Optional module torchcodec.decoders is installed but failed to import: No module named 'torchcodec'
+[aiter] import [module_aiter_core] under ~/bench/venv/vllm-main/lib/python3.14/site-packages/aiter/jit/module_aiter_core.so
+Optional module torchcodec.decoders is installed but failed to import: No module named 'torchcodec'
+Optional module torchcodec.decoders is installed but failed to import: No module named 'torchcodec'
+Using default MoE config. Performance might be sub-optimal! Config file not found at ~/bench/src/vllm/vllm/model_executor/layers/fused_moe/configs/E=256,N=512,device_name=AMD_Radeon_RX9070XT.json
+Using default MoE config. Performance might be sub-optimal! Config file not found at ~/bench/src/vllm/vllm/model_executor/layers/fused_moe/configs/E=256,N=512,device_name=AMD_Radeon_RX9070XT,dtype=int8_w8a16.json
+Using default MoE config. Performance might be sub-optimal! Config file not found at ~/bench/src/vllm/vllm/model_executor/layers/fused_moe/configs/E=256,N=512,device_name=AMD_Radeon_RX9070XT,dtype=fp8_w8a8.json

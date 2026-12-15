@@ -1,0 +1,17 @@
+# An instance file for korat-serve: how one backend process runs, nothing about which models are loaded (a front end
+# switches those at run time through the queue). `korat-serve new <name>` writes one into ~/.korat/instances/ for the
+# desktop app; this one is for a server run by scripts/install.sh (copied to ~/.config/korat/serve/<name>.toml), every
+# key with its default unless said otherwise. See docs/backend-home.md.
+name = "korat"                # the `model` field of inference requests; also names the admin socket (default: the file's stem)
+listen = "0.0.0.0:8300"       # the inference API (/v1); "" = none
+studio = "127.0.0.1:8310"     # the studio interface the desktop app uses (loopback only); "" = none
+device = 0                    # GPU index; -1 = the first GPU the module supports
+engine = ""                   # korat-engine; "" = the one beside korat-serve (a source build: engine/build/)
+data_dir = ""                 # the tokenizers; "" = data/ beside korat-serve, else ~/.korat/data, else ~/Korat-data
+model_paths = ["~/ComfyUI/models"]   # read whole, files told apart by their headers; none = ~/.korat/models
+api_key = ""                  # set to require "Authorization: Bearer <key>" on the inference API
+mode = "single"               # single: one request at a time, LoRAs merged where possible
+                              # concurrent: max_active requests at once, denoising steps stacked, per-request LoRAs
+max_active = 4
+max_batch_rows = 24576        # rows of one stacked DiT pass (bounds its working memory)
+max_queue = 64                # requests waiting beyond this are refused (429)

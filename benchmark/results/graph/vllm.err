@@ -1,0 +1,192 @@
+~/bench/code/graph/rocm_graph.py:255: UserWarning: Memory efficient kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1248.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [1, 48, 4352, 128], Key sizes(): [1, 12, 4352, 128], Value sizes(): [1, 12, 4352, 128] instead. To broadcast dense inputs, try using unsqueeze and expand_to before passing them into the kernel. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:466.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: Flash attention kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1250.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: Flash attention has been runtime disabled. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:588.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: cuDNN attention kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1252.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: Torch was not compiled with cuDNN attention. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:979.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: Memory efficient kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1248.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [1, 48, 16640, 128], Key sizes(): [1, 12, 16640, 128], Value sizes(): [1, 12, 16640, 128] instead. To broadcast dense inputs, try using unsqueeze and expand_to before passing them into the kernel. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:466.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: Flash attention kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1250.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: Flash attention has been runtime disabled. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:588.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: cuDNN attention kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1252.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: Torch was not compiled with cuDNN attention. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:979.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: Memory efficient kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1248.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [1, 16, 2048, 256], Key sizes(): [1, 4, 2048, 256], Value sizes(): [1, 4, 2048, 256] instead. To broadcast dense inputs, try using unsqueeze and expand_to before passing them into the kernel. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:466.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: Flash attention kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1250.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: Flash attention has been runtime disabled. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:588.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: cuDNN attention kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1252.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: Torch was not compiled with cuDNN attention. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:979.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: Memory efficient kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1248.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [1, 16, 8192, 256], Key sizes(): [1, 4, 8192, 256], Value sizes(): [1, 4, 8192, 256] instead. To broadcast dense inputs, try using unsqueeze and expand_to before passing them into the kernel. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:466.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: Flash attention kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1250.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: Flash attention has been runtime disabled. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:588.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: cuDNN attention kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1252.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: Torch was not compiled with cuDNN attention. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:979.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [1, 16, 32768, 256], Key sizes(): [1, 4, 32768, 256], Value sizes(): [1, 4, 32768, 256] instead. To broadcast dense inputs, try using unsqueeze and expand_to before passing them into the kernel. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:466.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+Cannot use ROCm custom paged attention kernel, falling back to Triton implementation.
+~/bench/code/graph/rocm_graph.py:255: UserWarning: Memory efficient kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1248.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [1, 24, 2048, 256], Key sizes(): [1, 4, 2048, 256], Value sizes(): [1, 4, 2048, 256] instead. To broadcast dense inputs, try using unsqueeze and expand_to before passing them into the kernel. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:466.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: Flash attention kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1250.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: Flash attention has been runtime disabled. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:588.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: cuDNN attention kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1252.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: Torch was not compiled with cuDNN attention. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:979.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: Memory efficient kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1248.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [1, 24, 8192, 256], Key sizes(): [1, 4, 8192, 256], Value sizes(): [1, 4, 8192, 256] instead. To broadcast dense inputs, try using unsqueeze and expand_to before passing them into the kernel. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:466.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: Flash attention kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1250.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: Flash attention has been runtime disabled. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:588.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: cuDNN attention kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1252.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: Torch was not compiled with cuDNN attention. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:979.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [1, 24, 32768, 256], Key sizes(): [1, 4, 32768, 256], Value sizes(): [1, 4, 32768, 256] instead. To broadcast dense inputs, try using unsqueeze and expand_to before passing them into the kernel. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:466.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+Cannot use ROCm custom paged attention kernel, falling back to Triton implementation.
+Warning: Queue error - HSA_STATUS_ERROR_MEMORY_FAULT
+
+****************************************************************************
+*** GPU HANG ANALYSIS - VGPU(0x33827580) Queue(0x7dc738811000)
+****************************************************************************
+SWq=0x7dc738811000, HWq=0x7dc5b4500000, id=1, priority=1, Dispatch Header = 0xd02 (type=2, barrier=1, acquire=2, release=1), setup=3, grid=[32, 24, 42], workgroup=[32, 1, 1], private_seg_size=3176, group_seg_size=32768, kernel_obj=0x7dc705a90980, kernarg_address=0x7dc365800d00, completion_signal=0x0, rptr=33112, wptr=33121
+****************************************************************************
+
+:0:rocdevice.cpp            :4010: 202976961360 us:  [host: gpu-box, GPU index: 0, faulting addr: 0x7dc35b807000, kernel: _fwd_kernel_splitK]
+Traceback (most recent call last):
+  File "~/bench/code/graph/rocm_graph.py", line 532, in main
+    rs = RUN[c["kind"]](c)
+  File "~/bench/code/graph/rocm_graph.py", line 308, in attn_dec_impls
+    out += serving_decode_impls(B, ctx, H, Hkv, D, kvb)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/bench/code/graph/rocm_graph.py", line 345, in serving_decode_impls
+    q, kv1, o = randn((B, H, D)), randn((B, Hkv, D)), torch.empty((B, H, D), device=dev, dtype=torch.bfloat16)
+                ~~~~~^^^^^^^^^^^
+  File "~/bench/code/graph/rocm_graph.py", line 57, in randn
+    t = torch.randn(shape, device=dev, dtype=torch.float32) * sigma + mean
+        ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: an illegal memory access was encountered
+Search for `hipErrorIllegalAddress' in https://rocm.docs.amd.com/projects/HIP/en/latest/index.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing AMD_SERIALIZE_KERNEL=3
+Device-side assertion tracking was not enabled by user.
+Traceback (most recent call last):
+  File "~/bench/code/graph/rocm_graph.py", line 543, in <module>
+    main()
+    ~~~~^^
+  File "~/bench/code/graph/rocm_graph.py", line 539, in main
+    torch.cuda.empty_cache()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "~/bench/venv/vllm-main/lib/python3.14/site-packages/torch/cuda/memory.py", line 229, in empty_cache
+    torch._C._cuda_emptyCache()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+torch.AcceleratorError: CUDA error: an illegal memory access was encountered
+Search for `hipErrorIllegalAddress' in https://rocm.docs.amd.com/projects/HIP/en/latest/index.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing AMD_SERIALIZE_KERNEL=3
+Device-side assertion tracking was not enabled by user.
+~/bench/code/graph/rocm_graph.py:255: UserWarning: Memory efficient kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1248.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [1, 16, 2048, 256], Key sizes(): [1, 2, 2048, 256], Value sizes(): [1, 2, 2048, 256] instead. To broadcast dense inputs, try using unsqueeze and expand_to before passing them into the kernel. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:466.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: Flash attention kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1250.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: Flash attention has been runtime disabled. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:588.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: cuDNN attention kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1252.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: Torch was not compiled with cuDNN attention. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:979.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: Memory efficient kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1248.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [1, 16, 8192, 256], Key sizes(): [1, 2, 8192, 256], Value sizes(): [1, 2, 8192, 256] instead. To broadcast dense inputs, try using unsqueeze and expand_to before passing them into the kernel. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:466.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: Flash attention kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1250.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: Flash attention has been runtime disabled. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:588.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: cuDNN attention kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1252.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: Torch was not compiled with cuDNN attention. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:979.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+~/bench/code/graph/rocm_graph.py:255: UserWarning: For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [1, 16, 32768, 256], Key sizes(): [1, 2, 32768, 256], Value sizes(): [1, 2, 32768, 256] instead. To broadcast dense inputs, try using unsqueeze and expand_to before passing them into the kernel. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:466.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal, enable_gqa=Hkv != H)
+Cannot use ROCm custom paged attention kernel, falling back to Triton implementation.
+Optional module torchcodec.decoders is installed but failed to import: No module named 'torchcodec'
+Using default MoE config. Performance might be sub-optimal! Config file not found at ~/bench/src/vllm/vllm/model_executor/layers/fused_moe/configs/E=256,N=512,device_name=AMD_Radeon_RX9070XT.json
+Using default MoE config. Performance might be sub-optimal! Config file not found at ~/bench/src/vllm/vllm/model_executor/layers/fused_moe/configs/E=256,N=512,device_name=AMD_Radeon_RX9070XT,dtype=int8_w8a16.json
+Using default MoE config. Performance might be sub-optimal! Config file not found at ~/bench/src/vllm/vllm/model_executor/layers/fused_moe/configs/E=256,N=512,device_name=AMD_Radeon_RX9070XT,dtype=fp8_w8a8.json
+Warning: Queue error - HSA_STATUS_ERROR_MEMORY_FAULT
+
+****************************************************************************
+*** GPU HANG ANALYSIS - VGPU(0x22e6c810) Queue(0x742c3c966000)
+****************************************************************************
+SWq=0x742c3c966000, HWq=0x742874900000, id=1, priority=1, Dispatch Header = 0xd02 (type=2, barrier=1, acquire=2, release=1), setup=3, grid=[32, 24, 42], workgroup=[32, 1, 1], private_seg_size=3176, group_seg_size=32768, kernel_obj=0x742c35a80980, kernarg_address=0x742874414400, completion_signal=0x0, rptr=239, wptr=246
+****************************************************************************
+
+:0:rocdevice.cpp            :4010: 206165098836 us:  [host: gpu-box, GPU index: 0, faulting addr: 0x74286ba00000, kernel: _fwd_kernel_splitK]
+Traceback (most recent call last):
+  File "~/bench/code/graph/rocm_graph.py", line 536, in main
+    rs = RUN[c["kind"]](c)
+  File "~/bench/code/graph/rocm_graph.py", line 312, in attn_dec_impls
+    out += serving_decode_impls(B, ctx, H, Hkv, D, kvb)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/bench/code/graph/rocm_graph.py", line 349, in serving_decode_impls
+    q, kv1, o = randn((B, H, D)), randn((B, Hkv, D)), torch.empty((B, H, D), device=dev, dtype=torch.bfloat16)
+                ~~~~~^^^^^^^^^^^
+  File "~/bench/code/graph/rocm_graph.py", line 57, in randn
+    t = torch.randn(shape, device=dev, dtype=torch.float32) * sigma + mean
+        ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: an illegal memory access was encountered
+Search for `hipErrorIllegalAddress' in https://rocm.docs.amd.com/projects/HIP/en/latest/index.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing AMD_SERIALIZE_KERNEL=3
+Device-side assertion tracking was not enabled by user.
+Traceback (most recent call last):
+  File "~/bench/code/graph/rocm_graph.py", line 547, in <module>
+    main()
+    ~~~~^^
+  File "~/bench/code/graph/rocm_graph.py", line 543, in main
+    torch.cuda.empty_cache()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "~/bench/venv/vllm-main/lib/python3.14/site-packages/torch/cuda/memory.py", line 229, in empty_cache
+    torch._C._cuda_emptyCache()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+torch.AcceleratorError: CUDA error: an illegal memory access was encountered
+Search for `hipErrorIllegalAddress' in https://rocm.docs.amd.com/projects/HIP/en/latest/index.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing AMD_SERIALIZE_KERNEL=3
+Device-side assertion tracking was not enabled by user.
+Cannot use ROCm custom paged attention kernel, falling back to Triton implementation.

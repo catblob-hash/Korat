@@ -1,0 +1,4 @@
+{
+  "_": "The GPU modules: the device each is built for, and the version of Korat's code for it (kernels, launch plans, device branches). Raise korat when that code changes; the HIP version comes from the runtime a module is built against. A module's label: \"<device> Korat<korat>+HIP<hip>\".",
+  "rdna4": {"device": "RDNA 4", "korat": "1.0"}
+}

@@ -1,0 +1,945 @@
+{"impl": "hipblaslt-bf16+tunableop", "ms": 3.4282774925231934, "min_ms": 3.422572135925293, "tflops": 127.78623234187808, "rot": 2, "id": "gemm/qwen-image-2.1/qkv.M4352.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 4.741000652313232, "min_ms": 4.717740058898926, "tflops": 92.40383967849665, "rot": 4, "id": "gemm/qwen-image-2.1/qkv.M4352.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 1.973722219467163, "min_ms": 1.9720447063446045, "tflops": 221.95963538894964, "rot": 4, "id": "gemm/qwen-image-2.1/qkv.M4352.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 2.6294129689534507, "min_ms": 2.622429688771566, "tflops": 166.6100644382102, "rot": 4, "id": "gemm/qwen-image-2.1/qkv.M4352.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 1.131455659866333, "min_ms": 1.12876558303833, "tflops": 129.06284642320975, "rot": 4, "id": "gemm/qwen-image-2.1/out.M4352.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 1.5916136105855305, "min_ms": 1.5890186627705891, "tflops": 91.74895658895389, "rot": 8, "id": "gemm/qwen-image-2.1/out.M4352.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.6528110027313232, "min_ms": 0.6489339828491211, "tflops": 223.69244307008253, "rot": 8, "id": "gemm/qwen-image-2.1/out.M4352.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.9065525531768799, "min_ms": 0.902797520160675, "tflops": 161.08154739872862, "rot": 8, "id": "gemm/qwen-image-2.1/out.M4352.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 3.4358925819396973, "min_ms": 3.4347124099731445, "tflops": 127.5030152265944, "rot": 2, "id": "gemm/qwen-image-2.1/ffn.up.M4352.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 4.612019062042236, "min_ms": 4.5660929679870605, "tflops": 94.98804282868944, "rot": 4, "id": "gemm/qwen-image-2.1/ffn.up.M4352.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 1.9778848886489868, "min_ms": 1.9756622314453125, "tflops": 221.49249772125987, "rot": 4, "id": "gemm/qwen-image-2.1/ffn.up.M4352.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 2.6343329747517905, "min_ms": 2.626653035481771, "tflops": 166.29889554234387, "rot": 4, "id": "gemm/qwen-image-2.1/ffn.up.M4352.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 3.4332425594329834, "min_ms": 3.427642583847046, "tflops": 127.60143118590261, "rot": 2, "id": "gemm/qwen-image-2.1/ffn.down.M4352.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 2.854032516479492, "min_ms": 2.8474461237589517, "tflops": 153.49743272455387, "rot": 3, "id": "gemm/qwen-image-2.1/ffn.down.M4352.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 1.946128209431966, "min_ms": 1.9405042012532552, "tflops": 225.106784881284, "rot": 3, "id": "gemm/qwen-image-2.1/ffn.down.M4352.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 3.0193653106689453, "min_ms": 3.0005712509155273, "tflops": 145.09230222789478, "rot": 3, "id": "gemm/qwen-image-2.1/ffn.down.M4352.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 1.009316126505534, "min_ms": 1.0082006101255063, "tflops": 127.65972473470981, "rot": 3, "id": "gemm/qwen-image-2.1/qkv.M1280.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 1.357674789428711, "min_ms": 1.3552727699279785, "tflops": 94.90418462746717, "rot": 5, "id": "gemm/qwen-image-2.1/qkv.M1280.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.5918748219807942, "min_ms": 0.589096196492513, "tflops": 217.696401493796, "rot": 5, "id": "gemm/qwen-image-2.1/qkv.M1280.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.8114855085100446, "min_ms": 0.8102672031947544, "tflops": 158.7816634169815, "rot": 5, "id": "gemm/qwen-image-2.1/qkv.M1280.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.3500926277854226, "min_ms": 0.34952431220512886, "tflops": 122.68088371836423, "rot": 7, "id": "gemm/qwen-image-2.1/out.M1280.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.35090842613807094, "min_ms": 0.3501745859781901, "tflops": 122.39567294716575, "rot": 13, "id": "gemm/qwen-image-2.1/out.M1280.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.19565378335806038, "min_ms": 0.1948553232046274, "tflops": 219.51874491176608, "rot": 13, "id": "gemm/qwen-image-2.1/out.M1280.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.29615400125692176, "min_ms": 0.2924312968830486, "tflops": 145.02479378200255, "rot": 13, "id": "gemm/qwen-image-2.1/out.M1280.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 1.011646694607205, "min_ms": 1.0103265974256728, "tflops": 127.3656302806669, "rot": 3, "id": "gemm/qwen-image-2.1/ffn.up.M1280.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 1.3576308250427247, "min_ms": 1.354994773864746, "tflops": 94.90725792554476, "rot": 5, "id": "gemm/qwen-image-2.1/ffn.up.M1280.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.5942651536729601, "min_ms": 0.5912740071614583, "tflops": 216.82075431080895, "rot": 5, "id": "gemm/qwen-image-2.1/ffn.up.M1280.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.8141359056745257, "min_ms": 0.811918694632394, "tflops": 158.2647540563223, "rot": 5, "id": "gemm/qwen-image-2.1/ffn.up.M1280.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 1.0892451604207356, "min_ms": 1.0871084531148274, "tflops": 118.29202787573583, "rot": 3, "id": "gemm/qwen-image-2.1/ffn.down.M1280.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.6990531376429967, "min_ms": 0.6953011104038783, "tflops": 184.31934847534097, "rot": 5, "id": "gemm/qwen-image-2.1/ffn.down.M1280.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.5799264907836914, "min_ms": 0.5779975891113281, "tflops": 222.18164013490426, "rot": 5, "id": "gemm/qwen-image-2.1/ffn.down.M1280.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.909481938680013, "min_ms": 0.9048898696899415, "tflops": 141.67298260700647, "rot": 5, "id": "gemm/qwen-image-2.1/ffn.down.M1280.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 3.887010097503662, "min_ms": 3.881920099258423, "tflops": 126.79346975005785, "rot": 2, "id": "gemm/krea-2/qkv.M4352.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 4.069697380065918, "min_ms": 4.054152488708496, "tflops": 121.10175553348323, "rot": 4, "id": "gemm/krea-2/qkv.M4352.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 2.173630714416504, "min_ms": 2.168100674947103, "tflops": 226.73929566195955, "rot": 4, "id": "gemm/krea-2/qkv.M4352.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 2.9767786661783853, "min_ms": 2.9735819498697915, "tflops": 165.5640383397137, "rot": 4, "id": "gemm/krea-2/qkv.M4352.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 2.4983386993408203, "min_ms": 2.4959619839986167, "tflops": 131.51339257190827, "rot": 3, "id": "gemm/krea-2/out.M4352.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 2.7438987731933593, "min_ms": 2.731718826293945, "tflops": 119.7438481892737, "rot": 5, "id": "gemm/krea-2/out.M4352.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 1.4451085090637208, "min_ms": 1.44163236618042, "tflops": 227.36354819256843, "rot": 5, "id": "gemm/krea-2/out.M4352.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 1.9858974456787108, "min_ms": 1.9787293752034505, "tflops": 165.44912672049279, "rot": 5, "id": "gemm/krea-2/out.M4352.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 13.489070892333984, "min_ms": 13.454230308532715, "tflops": 129.90862534230445, "rot": 1, "id": "gemm/krea-2/ffn.up.M4352.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 14.992371559143066, "min_ms": 14.971932411193848, "tflops": 116.88255256049433, "rot": 2, "id": "gemm/krea-2/ffn.up.M4352.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 7.796420097351074, "min_ms": 7.77895975112915, "tflops": 224.76298543268345, "rot": 2, "id": "gemm/krea-2/ffn.up.M4352.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 10.776192665100098, "min_ms": 10.768661499023438, "tflops": 162.61278089831953, "rot": 2, "id": "gemm/krea-2/ffn.up.M4352.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 7.384345054626465, "min_ms": 7.343523979187012, "tflops": 118.65281509767165, "rot": 1, "id": "gemm/krea-2/ffn.down.M4352.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 9.855279922485352, "min_ms": 9.783679008483887, "tflops": 88.9039515138442, "rot": 2, "id": "gemm/krea-2/ffn.down.M4352.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 8.56100082397461, "min_ms": 8.470720291137695, "tflops": 102.34473122935873, "rot": 2, "id": "gemm/krea-2/ffn.down.M4352.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 12.766401290893555, "min_ms": 12.006710052490234, "tflops": 68.63119123546478, "rot": 2, "id": "gemm/krea-2/ffn.down.M4352.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 1.1255593299865723, "min_ms": 1.122794230779012, "tflops": 128.78498927438085, "rot": 3, "id": "gemm/krea-2/qkv.M1280.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 1.2212813377380372, "min_ms": 1.2197293281555175, "tflops": 118.69103519462168, "rot": 5, "id": "gemm/krea-2/qkv.M1280.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.6518272399902344, "min_ms": 0.6498621940612793, "tflops": 222.38276854181748, "rot": 5, "id": "gemm/krea-2/qkv.M1280.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.9042514801025391, "min_ms": 0.9022594451904297, "tflops": 160.3040187709315, "rot": 5, "id": "gemm/krea-2/qkv.M1280.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.75653960969713, "min_ms": 0.753996213277181, "tflops": 127.73523411244412, "rot": 3, "id": "gemm/krea-2/out.M1280.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.688201177687872, "min_ms": 0.6856697173345656, "tflops": 140.41935308025413, "rot": 6, "id": "gemm/krea-2/out.M1280.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.4277247428894043, "min_ms": 0.4269140561421712, "tflops": 225.93213454800562, "rot": 6, "id": "gemm/krea-2/out.M1280.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.6104578177134196, "min_ms": 0.608441154162089, "tflops": 158.302115815259, "rot": 6, "id": "gemm/krea-2/out.M1280.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 3.9257071358816966, "min_ms": 3.9197472163609097, "tflops": 131.28744903285923, "rot": 1, "id": "gemm/krea-2/ffn.up.M1280.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 4.481549898783366, "min_ms": 4.476543426513672, "tflops": 115.00398013194447, "rot": 2, "id": "gemm/krea-2/ffn.up.M1280.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 2.3445165952046714, "min_ms": 2.3429500261942544, "tflops": 219.83042328391238, "rot": 2, "id": "gemm/krea-2/ffn.up.M1280.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 3.188285255432129, "min_ms": 3.182237243652344, "tflops": 161.65306245477242, "rot": 2, "id": "gemm/krea-2/ffn.up.M1280.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 2.3201729456583657, "min_ms": 2.3063127199808755, "tflops": 111.06846075514268, "rot": 2, "id": "gemm/krea-2/ffn.down.M1280.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 2.7351388931274414, "min_ms": 2.686748186747233, "tflops": 94.21753257485955, "rot": 3, "id": "gemm/krea-2/ffn.down.M1280.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 2.5072690645853677, "min_ms": 2.4858153661092124, "tflops": 102.78036825003305, "rot": 3, "id": "gemm/krea-2/ffn.down.M1280.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 4.102715810139974, "min_ms": 3.9589449564615884, "tflops": 62.81157401229018, "rot": 3, "id": "gemm/krea-2/ffn.down.M1280.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 1.3512592315673828, "min_ms": 1.3482312202453612, "tflops": 126.64305945314568, "rot": 5, "id": "gemm/kandinsky-imagesr-2/qkv.M4352.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 2.5035023159450955, "min_ms": 2.4944555494520397, "tflops": 68.35528056437916, "rot": 9, "id": "gemm/kandinsky-imagesr-2/qkv.M4352.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.7844566769070096, "min_ms": 0.7804722256130643, "tflops": 218.14793377083544, "rot": 9, "id": "gemm/kandinsky-imagesr-2/qkv.M4352.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 1.0193137416133173, "min_ms": 1.0178633795844183, "tflops": 167.88511349719275, "rot": 9, "id": "gemm/kandinsky-imagesr-2/qkv.M4352.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.46137871061052593, "min_ms": 0.46065585953848703, "tflops": 123.63495126274391, "rot": 8, "id": "gemm/kandinsky-imagesr-2/out.M4352.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.8052864074707031, "min_ms": 0.8048664927482605, "tflops": 70.83508906994093, "rot": 16, "id": "gemm/kandinsky-imagesr-2/out.M4352.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.2615903814633687, "min_ms": 0.26008037726084393, "tflops": 218.0605192014212, "rot": 16, "id": "gemm/kandinsky-imagesr-2/out.M4352.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.3607746124267578, "min_ms": 0.3604311227798462, "tflops": 158.1112762239622, "rot": 16, "id": "gemm/kandinsky-imagesr-2/out.M4352.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 1.8030931949615479, "min_ms": 1.800825595855713, "tflops": 126.54372954076058, "rot": 4, "id": "gemm/kandinsky-imagesr-2/ffn.up.M4352.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 3.3571877479553223, "min_ms": 3.353822708129883, "tflops": 67.96466409689653, "rot": 8, "id": "gemm/kandinsky-imagesr-2/ffn.up.M4352.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 1.0536324977874756, "min_ms": 1.0485048294067383, "tflops": 216.55571376085572, "rot": 8, "id": "gemm/kandinsky-imagesr-2/ffn.up.M4352.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 1.3658461570739746, "min_ms": 1.3642160097757976, "tflops": 167.05405394177365, "rot": 8, "id": "gemm/kandinsky-imagesr-2/ffn.up.M4352.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 1.8605740070343018, "min_ms": 1.8578014373779297, "tflops": 122.63427132559819, "rot": 2, "id": "gemm/kandinsky-imagesr-2/ffn.down.M4352.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 1.5563901901245116, "min_ms": 1.5541081428527832, "tflops": 146.60214324644792, "rot": 4, "id": "gemm/kandinsky-imagesr-2/ffn.down.M4352.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.9904370307922363, "min_ms": 0.9834097453526088, "tflops": 230.37318931572054, "rot": 4, "id": "gemm/kandinsky-imagesr-2/ffn.down.M4352.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 1.4032520294189452, "min_ms": 1.3996179580688477, "tflops": 162.6009674787216, "rot": 4, "id": "gemm/kandinsky-imagesr-2/ffn.down.M4352.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.4076694430726947, "min_ms": 0.40697487917813385, "tflops": 123.46190977827341, "rot": 6, "id": "gemm/kandinsky-imagesr-2/qkv.M1280.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.6519075632095337, "min_ms": 0.6461458206176758, "tflops": 77.20672506421373, "rot": 12, "id": "gemm/kandinsky-imagesr-2/qkv.M1280.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.23748447276927806, "min_ms": 0.23676596747504342, "tflops": 211.9365843715535, "rot": 12, "id": "gemm/kandinsky-imagesr-2/qkv.M1280.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.3146803180376689, "min_ms": 0.3131782015164693, "tflops": 159.9453321830412, "rot": 12, "id": "gemm/kandinsky-imagesr-2/qkv.M1280.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.15095666476658412, "min_ms": 0.15076048033578054, "tflops": 111.13928640343025, "rot": 14, "id": "gemm/kandinsky-imagesr-2/out.M1280.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.18018227985927038, "min_ms": 0.17956598826817105, "tflops": 93.11246374007301, "rot": 28, "id": "gemm/kandinsky-imagesr-2/out.M1280.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.09316432816641672, "min_ms": 0.0930917535509382, "tflops": 180.08197268413022, "rot": 28, "id": "gemm/kandinsky-imagesr-2/out.M1280.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.11919741119657244, "min_ms": 0.11886865752083915, "tflops": 140.75151323825423, "rot": 28, "id": "gemm/kandinsky-imagesr-2/out.M1280.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.5476821899414063, "min_ms": 0.5466477966308594, "tflops": 122.53249280788123, "rot": 5, "id": "gemm/kandinsky-imagesr-2/ffn.up.M1280.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.9821473439534505, "min_ms": 0.9813166936238606, "tflops": 68.32871301149765, "rot": 10, "id": "gemm/kandinsky-imagesr-2/ffn.up.M1280.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.31444997787475587, "min_ms": 0.31430797576904296, "tflops": 213.41665995196598, "rot": 10, "id": "gemm/kandinsky-imagesr-2/ffn.up.M1280.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.4156853812081473, "min_ms": 0.4147379193987165, "tflops": 161.44148202892032, "rot": 10, "id": "gemm/kandinsky-imagesr-2/ffn.up.M1280.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.5545820792516073, "min_ms": 0.5537654161453247, "tflops": 121.00799234364281, "rot": 4, "id": "gemm/kandinsky-imagesr-2/ffn.down.M1280.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.43705065288240946, "min_ms": 0.43443922012571307, "tflops": 153.54939652282354, "rot": 7, "id": "gemm/kandinsky-imagesr-2/ffn.down.M1280.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.3084994724818638, "min_ms": 0.3075700735116934, "tflops": 217.533156410649, "rot": 7, "id": "gemm/kandinsky-imagesr-2/ffn.down.M1280.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.43562398638044086, "min_ms": 0.4347801511249845, "tflops": 154.05227007264062, "rot": 7, "id": "gemm/kandinsky-imagesr-2/ffn.down.M1280.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 4.410497983296712, "min_ms": 4.407084782918294, "tflops": 125.71220675483976, "rot": 2, "id": "gemm/ideogram-4.6/qkv.M4352.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 5.3669233322143555, "min_ms": 5.355968475341797, "tflops": 103.30936367955088, "rot": 4, "id": "gemm/ideogram-4.6/qkv.M4352.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 2.5097667376200357, "min_ms": 2.50682004292806, "tflops": 220.91831326674514, "rot": 4, "id": "gemm/ideogram-4.6/qkv.M4352.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 3.254284222920736, "min_ms": 3.2464774449666343, "tflops": 170.37646265278434, "rot": 4, "id": "gemm/ideogram-4.6/qkv.M4352.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 1.435396957397461, "min_ms": 1.4337289810180665, "tflops": 128.75728243920472, "rot": 4, "id": "gemm/ideogram-4.6/out.M4352.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 1.8098693575177873, "min_ms": 1.8052264622279577, "tflops": 102.11665869047877, "rot": 7, "id": "gemm/ideogram-4.6/out.M4352.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.8276429857526507, "min_ms": 0.8246646881103515, "tflops": 223.3062016322514, "rot": 7, "id": "gemm/ideogram-4.6/out.M4352.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 1.0805944034031458, "min_ms": 1.0781686646597726, "tflops": 171.03347090633466, "rot": 7, "id": "gemm/ideogram-4.6/out.M4352.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 7.639491558074951, "min_ms": 7.626561641693115, "tflops": 129.02625612435153, "rot": 2, "id": "gemm/ideogram-4.6/ffn.up.M4352.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 9.452885309855143, "min_ms": 9.432032267252604, "tflops": 104.2745111277675, "rot": 3, "id": "gemm/ideogram-4.6/ffn.up.M4352.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 4.480001661512587, "min_ms": 4.476214938693577, "tflops": 220.02112251431598, "rot": 3, "id": "gemm/ideogram-4.6/ffn.up.M4352.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 5.76161003112793, "min_ms": 5.753469467163086, "tflops": 171.07978309997387, "rot": 3, "id": "gemm/ideogram-4.6/ffn.up.M4352.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 3.8563690185546875, "min_ms": 3.843648910522461, "tflops": 127.80091709187941, "rot": 2, "id": "gemm/ideogram-4.6/ffn.down.M4352.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 2.974899927775065, "min_ms": 2.928010728624132, "tflops": 165.66859698860588, "rot": 3, "id": "gemm/ideogram-4.6/ffn.down.M4352.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 2.224732208251953, "min_ms": 2.221470896402995, "tflops": 221.53115569951984, "rot": 3, "id": "gemm/ideogram-4.6/ffn.down.M4352.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 3.391389846801758, "min_ms": 3.3805631001790366, "tflops": 145.32316232555175, "rot": 3, "id": "gemm/ideogram-4.6/ffn.down.M4352.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 1.2622077941894532, "min_ms": 1.2606098175048828, "tflops": 129.19785495756736, "rot": 2, "id": "gemm/ideogram-4.6/qkv.M1280.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 1.6002250909805298, "min_ms": 1.5944050550460815, "tflops": 101.90725069813578, "rot": 4, "id": "gemm/ideogram-4.6/qkv.M1280.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.7561305893792046, "min_ms": 0.7553416887919108, "tflops": 215.6698086422966, "rot": 4, "id": "gemm/ideogram-4.6/qkv.M1280.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.9780510067939758, "min_ms": 0.9777334928512573, "tflops": 166.73418705896927, "rot": 4, "id": "gemm/ideogram-4.6/qkv.M1280.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.4296326955159505, "min_ms": 0.4284753163655599, "tflops": 126.52244674889252, "rot": 5, "id": "gemm/ideogram-4.6/out.M1280.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.4209349768502372, "min_ms": 0.4186743600027902, "tflops": 129.1367618028565, "rot": 10, "id": "gemm/ideogram-4.6/out.M1280.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.2533859634399414, "min_ms": 0.2529767608642578, "tflops": 214.5271944113992, "rot": 10, "id": "gemm/ideogram-4.6/out.M1280.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.335465669631958, "min_ms": 0.333898138999939, "tflops": 162.03798111334845, "rot": 10, "id": "gemm/ideogram-4.6/out.M1280.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 2.226693948109945, "min_ms": 2.2244407335917153, "tflops": 130.19763794933772, "rot": 2, "id": "gemm/ideogram-4.6/ffn.up.M1280.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 2.8153502146402993, "min_ms": 2.8116124471028647, "tflops": 102.97485938780093, "rot": 3, "id": "gemm/ideogram-4.6/ffn.up.M1280.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 1.3381916227794828, "min_ms": 1.3352754683721633, "tflops": 216.64333234865393, "rot": 3, "id": "gemm/ideogram-4.6/ffn.up.M1280.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 1.72222105662028, "min_ms": 1.7200966940985785, "tflops": 168.33512246617494, "rot": 3, "id": "gemm/ideogram-4.6/ffn.up.M1280.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 1.1394654909769695, "min_ms": 1.138540506362915, "tflops": 127.21328323485821, "rot": 2, "id": "gemm/ideogram-4.6/ffn.down.M1280.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.8056848645210266, "min_ms": 0.803026020526886, "tflops": 179.9154391787845, "rot": 4, "id": "gemm/ideogram-4.6/ffn.down.M1280.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.6642621040344239, "min_ms": 0.6636651039123536, "tflops": 218.2198041399755, "rot": 4, "id": "gemm/ideogram-4.6/ffn.down.M1280.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 1.0474255425589425, "min_ms": 1.043266977582659, "tflops": 138.39183822638435, "rot": 4, "id": "gemm/ideogram-4.6/ffn.down.M1280.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 2.0235042572021484, "min_ms": 2.018449306488037, "tflops": 121.78069195106329, "rot": 4, "id": "gemm/moss-image/qkv.M4352.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 3.1767256600516185, "min_ms": 3.1633622305733815, "tflops": 77.57161775310364, "rot": 7, "id": "gemm/moss-image/qkv.M4352.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 1.1318949971880232, "min_ms": 1.1295593125479562, "tflops": 217.70901825716408, "rot": 7, "id": "gemm/moss-image/qkv.M4352.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 1.5574033828008742, "min_ms": 1.5545558021182107, "tflops": 158.22731048960816, "rot": 7, "id": "gemm/moss-image/qkv.M4352.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.6533823013305664, "min_ms": 0.6523889359973726, "tflops": 125.716979735639, "rot": 6, "id": "gemm/moss-image/out.M4352.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 1.0455763339996338, "min_ms": 1.0430029233296711, "tflops": 78.56073905363353, "rot": 12, "id": "gemm/moss-image/out.M4352.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.3763768408033583, "min_ms": 0.3758157094319661, "tflops": 218.24203997428066, "rot": 12, "id": "gemm/moss-image/out.M4352.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.5611660639444987, "min_ms": 0.5579786936442057, "tflops": 146.3760102644483, "rot": 12, "id": "gemm/moss-image/out.M4352.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 3.470962312486437, "min_ms": 3.467291090223524, "tflops": 126.21475681715916, "rot": 3, "id": "gemm/moss-image/ffn.up.M4352.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 5.615797424316407, "min_ms": 5.590261077880859, "tflops": 78.00969855057171, "rot": 5, "id": "gemm/moss-image/ffn.up.M4352.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 2.059446589152018, "min_ms": 2.0537530263264974, "tflops": 212.7205757602984, "rot": 5, "id": "gemm/moss-image/ffn.up.M4352.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 2.756834030151367, "min_ms": 2.754290008544922, "tflops": 158.9093356367, "rot": 5, "id": "gemm/moss-image/ffn.up.M4352.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 1.9245223999023438, "min_ms": 1.9177436828613281, "tflops": 113.81698238852141, "rot": 3, "id": "gemm/moss-image/ffn.down.M4352.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 1.7189282735188802, "min_ms": 1.7083333333333333, "tflops": 127.43017580808562, "rot": 5, "id": "gemm/moss-image/ffn.down.M4352.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 1.0161711120605468, "min_ms": 1.0129679107666016, "tflops": 215.55752716866124, "rot": 5, "id": "gemm/moss-image/ffn.down.M4352.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 1.9831256866455078, "min_ms": 1.9526692708333333, "tflops": 110.45358020979279, "rot": 5, "id": "gemm/moss-image/ffn.down.M4352.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.5909851498074001, "min_ms": 0.5902038150363498, "tflops": 122.63856908015399, "rot": 5, "id": "gemm/moss-image/qkv.M1280.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.9009343253241645, "min_ms": 0.8981398476494683, "tflops": 80.44712148571085, "rot": 9, "id": "gemm/moss-image/qkv.M1280.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.33738790912392697, "min_ms": 0.3370461640534578, "tflops": 214.8197109617762, "rot": 9, "id": "gemm/moss-image/qkv.M1280.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.4789144727918837, "min_ms": 0.4782884385850694, "tflops": 151.337195339878, "rot": 9, "id": "gemm/moss-image/qkv.M1280.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.20547034523703836, "min_ms": 0.20508588050022597, "tflops": 117.57994085291989, "rot": 11, "id": "gemm/moss-image/out.M1280.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.22784346625918434, "min_ms": 0.22716693272666325, "tflops": 106.03416212303233, "rot": 21, "id": "gemm/moss-image/out.M1280.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.11560965038481213, "min_ms": 0.11503001621791295, "tflops": 208.9720967028704, "rot": 21, "id": "gemm/moss-image/out.M1280.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.17274212837219238, "min_ms": 0.17226378122965494, "tflops": 139.8569721680533, "rot": 21, "id": "gemm/moss-image/out.M1280.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 1.0190052456325955, "min_ms": 1.0179533781828705, "tflops": 126.44588379916621, "rot": 3, "id": "gemm/moss-image/ffn.up.M1280.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 1.6689543406168619, "min_ms": 1.6585861206054688, "tflops": 77.20344154674486, "rot": 5, "id": "gemm/moss-image/ffn.up.M1280.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.6167858123779297, "min_ms": 0.6141907691955566, "tflops": 208.90399275437446, "rot": 5, "id": "gemm/moss-image/ffn.up.M1280.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.8334525517054967, "min_ms": 0.8315040043422154, "tflops": 154.59670573488054, "rot": 5, "id": "gemm/moss-image/ffn.up.M1280.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.5942347266457297, "min_ms": 0.5923383019187234, "tflops": 108.41592816975933, "rot": 4, "id": "gemm/moss-image/ffn.down.M1280.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.43998417258262634, "min_ms": 0.4366703927516937, "tflops": 146.42460673491945, "rot": 8, "id": "gemm/moss-image/ffn.down.M1280.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.3302591323852539, "min_ms": 0.3284425973892212, "tflops": 195.0726054861899, "rot": 8, "id": "gemm/moss-image/ffn.down.M1280.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.5773113171259562, "min_ms": 0.575435479482015, "tflops": 111.59405251351419, "rot": 8, "id": "gemm/moss-image/ffn.down.M1280.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 7.964552402496338, "min_ms": 7.929381847381592, "tflops": 126.33858828031771, "rot": 1, "id": "gemm/minimax-h3/qkv.M4352.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 8.878742218017578, "min_ms": 8.858542442321777, "tflops": 113.33027608055372, "rot": 2, "id": "gemm/minimax-h3/qkv.M4352.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 4.535253524780273, "min_ms": 4.532260258992513, "tflops": 221.86859043668358, "rot": 2, "id": "gemm/minimax-h3/qkv.M4352.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 5.862967173258464, "min_ms": 5.842367172241211, "tflops": 171.62475536371917, "rot": 2, "id": "gemm/minimax-h3/qkv.M4352.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 2.59393040339152, "min_ms": 2.5895536740620932, "tflops": 129.30574460805, "rot": 2, "id": "gemm/minimax-h3/out.M4352.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 2.612027327219645, "min_ms": 2.6074037551879883, "tflops": 128.4098748802238, "rot": 4, "id": "gemm/minimax-h3/out.M4352.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 1.4910056114196777, "min_ms": 1.4865575790405274, "tflops": 224.95562706342568, "rot": 4, "id": "gemm/minimax-h3/out.M4352.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 2.093461751937866, "min_ms": 2.0869367122650146, "tflops": 160.21792705862387, "rot": 4, "id": "gemm/minimax-h3/out.M4352.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 10.241747538248697, "min_ms": 10.22934659322103, "tflops": 130.99721547299688, "rot": 1, "id": "gemm/minimax-h3/ffn.up.M4352.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 11.838314056396484, "min_ms": 11.812893867492676, "tflops": 113.33036129102219, "rot": 2, "id": "gemm/minimax-h3/ffn.up.M4352.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 6.057210286458333, "min_ms": 6.044349670410156, "tflops": 221.49477162571168, "rot": 2, "id": "gemm/minimax-h3/ffn.up.M4352.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 7.822402000427246, "min_ms": 7.810751914978027, "tflops": 171.5125876955342, "rot": 2, "id": "gemm/minimax-h3/ffn.up.M4352.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 5.076600074768066, "min_ms": 5.069453239440918, "tflops": 132.1396593515686, "rot": 1, "id": "gemm/minimax-h3/ffn.down.M4352.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 3.7794995307922363, "min_ms": 3.768554449081421, "tflops": 177.4891620117192, "rot": 2, "id": "gemm/minimax-h3/ffn.down.M4352.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 2.958283042907715, "min_ms": 2.956418991088867, "tflops": 226.75998030419922, "rot": 2, "id": "gemm/minimax-h3/ffn.down.M4352.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 4.140043258666992, "min_ms": 4.132029851277669, "tflops": 162.0321727652648, "rot": 2, "id": "gemm/minimax-h3/ffn.down.M4352.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 2.3122475941975913, "min_ms": 2.3080342610677085, "tflops": 127.99238757244862, "rot": 2, "id": "gemm/minimax-h3/qkv.M1280.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 2.6560212771097818, "min_ms": 2.64811102549235, "tflops": 111.42609917720455, "rot": 3, "id": "gemm/minimax-h3/qkv.M1280.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 1.3577324095226468, "min_ms": 1.355663844517299, "tflops": 217.97379819787204, "rot": 3, "id": "gemm/minimax-h3/qkv.M1280.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 1.739251560635037, "min_ms": 1.7378649181789823, "tflops": 170.15945073060186, "rot": 3, "id": "gemm/minimax-h3/qkv.M1280.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.811011897193061, "min_ms": 0.8096984757317437, "tflops": 121.63820336228238, "rot": 3, "id": "gemm/minimax-h3/out.M1280.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.6069863637288412, "min_ms": 0.6062149320329938, "tflops": 162.5242937484999, "rot": 6, "id": "gemm/minimax-h3/out.M1280.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.4454493204752604, "min_ms": 0.443480650583903, "tflops": 221.46184884679573, "rot": 6, "id": "gemm/minimax-h3/out.M1280.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.6482093334197998, "min_ms": 0.6439309120178223, "tflops": 152.18853693381067, "rot": 6, "id": "gemm/minimax-h3/out.M1280.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 3.0174051920572915, "min_ms": 3.014622582329644, "tflops": 130.77465411629336, "rot": 1, "id": "gemm/minimax-h3/ffn.up.M1280.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 3.5481972694396973, "min_ms": 3.5445423126220703, "tflops": 111.21143790923216, "rot": 2, "id": "gemm/minimax-h3/ffn.up.M1280.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 1.8127565383911133, "min_ms": 1.8088090419769287, "tflops": 217.67960118363266, "rot": 2, "id": "gemm/minimax-h3/ffn.up.M1280.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 2.31979767481486, "min_ms": 2.3176910082499185, "tflops": 170.10109312722395, "rot": 2, "id": "gemm/minimax-h3/ffn.up.M1280.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 1.5438073476155598, "min_ms": 1.5389983918931749, "tflops": 127.80095940386198, "rot": 2, "id": "gemm/minimax-h3/ffn.down.M1280.bf16bf16"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 1.047822810985424, "min_ms": 1.0465576030589916, "tflops": 188.29525191806937, "rot": 3, "id": "gemm/minimax-h3/ffn.down.M1280.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.8987876429702296, "min_ms": 0.8930190693248402, "tflops": 219.5179937142673, "rot": 3, "id": "gemm/minimax-h3/ffn.down.M1280.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 1.2601815859476726, "min_ms": 1.252968152364095, "tflops": 156.56478586903634, "rot": 3, "id": "gemm/minimax-h3/ffn.down.M1280.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.16196158438017874, "min_ms": 0.1619191603227095, "tflops": 0.621525754920433, "rot": 3, "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M1.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.161851844009088, "min_ms": 0.16182409014020646, "tflops": 0.62194716789478, "rot": 3, "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M1.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.868359629313151, "min_ms": 0.8676223119099935, "tflops": 0.11592350980160368, "rot": 6, "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M1.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.16176776496731504, "min_ms": 0.16173430202769584, "tflops": 0.6222704258808229, "rot": 3, "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M1.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.9639576594034831, "min_ms": 0.9631922403971355, "tflops": 0.10442709284792916, "rot": 6, "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M1.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.16181841161515978, "min_ms": 0.16180341773562962, "tflops": 0.622075664908884, "rot": 3, "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M1.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.16208887424598745, "min_ms": 0.16206518160242614, "tflops": 2.4841506603897447, "rot": 3, "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M4.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.16202329778346886, "min_ms": 0.16198028512552481, "tflops": 2.485156082541374, "rot": 3, "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M4.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.8704370498657227, "min_ms": 0.8693943023681641, "tflops": 0.4625873681067631, "rot": 6, "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M4.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.1621228821423589, "min_ms": 0.1620907686194595, "tflops": 2.483629569615184, "rot": 3, "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M4.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.9654390335083007, "min_ms": 0.9651630401611329, "tflops": 0.4170674377405293, "rot": 6, "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M4.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.16209649066535795, "min_ms": 0.16206764688297193, "tflops": 2.484033937731954, "rot": 3, "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M4.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.16311428281995985, "min_ms": 0.16306567192077637, "tflops": 4.937068379774385, "rot": 3, "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M8.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.1631253825293647, "min_ms": 0.16304594940609402, "tflops": 4.93673244171571, "rot": 3, "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M8.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.9003269831339519, "min_ms": 0.899178949991862, "tflops": 0.8944598830047342, "rot": 6, "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M8.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.16309949654300196, "min_ms": 0.1630747399362577, "tflops": 4.937515964604325, "rot": 3, "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M8.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.9939956029256185, "min_ms": 0.9926355997721354, "tflops": 0.8101709561186679, "rot": 6, "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M8.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.16310511695014107, "min_ms": 0.1630528900358412, "tflops": 4.937345823713003, "rot": 3, "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M8.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.16261065006256104, "min_ms": 0.16258732477823892, "tflops": 9.904718635466685, "rot": 3, "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M16.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.16259953710767958, "min_ms": 0.16255870130327013, "tflops": 9.905395578914785, "rot": 3, "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M16.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.8643969217936198, "min_ms": 0.8635742823282878, "tflops": 1.8632791202657057, "rot": 6, "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M16.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.162551482518514, "min_ms": 0.16254036956363255, "tflops": 9.908323880199353, "rot": 3, "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M16.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.9517374038696289, "min_ms": 0.9503334045410157, "tflops": 1.6922868949475747, "rot": 6, "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M16.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.16257621182335746, "min_ms": 0.16254676712883842, "tflops": 9.90681673497206, "rot": 3, "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M16.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.16448736190795898, "min_ms": 0.16443680392371285, "tflops": 19.583422304520138, "rot": 3, "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M32.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.16448235511779785, "min_ms": 0.16444014178382027, "tflops": 19.584018417617166, "rot": 3, "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M32.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.8645702362060547, "min_ms": 0.8639569600423177, "tflops": 3.7258112031886776, "rot": 6, "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M32.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.16434013843536377, "min_ms": 0.16430041525099012, "tflops": 19.600966037076404, "rot": 3, "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M32.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.9561147689819336, "min_ms": 0.9555668512980143, "tflops": 3.3690782492879445, "rot": 6, "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M32.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.16441986295912, "min_ms": 0.16437874899970162, "tflops": 19.591461846680282, "rot": 3, "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M32.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.16836183967319787, "min_ms": 0.16832666870550061, "tflops": 38.26550574943377, "rot": 3, "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M64.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.1683118184407552, "min_ms": 0.16824754079182944, "tflops": 38.27687802130013, "rot": 3, "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M64.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.8656236012776692, "min_ms": 0.8644489288330078, "tflops": 7.442554632857603, "rot": 6, "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M64.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.16809602832117826, "min_ms": 0.16807247730011635, "tflops": 38.32601524463456, "rot": 3, "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M64.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.9565601984659831, "min_ms": 0.9553361256917318, "tflops": 6.735018825089767, "rot": 6, "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M64.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.1681819807553122, "min_ms": 0.1681365966796875, "tflops": 38.306428043400885, "rot": 3, "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M64.wi4"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.13205878999498155, "min_ms": 0.13177655537923177, "tflops": 12.19617971708817, "rot": 6, "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M16.fp8fp8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.11439064437267828, "min_ms": 0.11425339006910137, "tflops": 28.159868227557393, "rot": 6, "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M32.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.0878768143830476, "min_ms": 0.08781563087745949, "tflops": 36.65614752440787, "rot": 6, "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M32.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.1457749237248927, "min_ms": 0.1455428276532962, "tflops": 22.097253695560944, "rot": 6, "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M32.fp8fp8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.19267232077462332, "min_ms": 0.19246311793251644, "tflops": 33.43734542719293, "rot": 6, "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M64.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.13347593943277994, "min_ms": 0.1332367927797379, "tflops": 48.26675857370155, "rot": 6, "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M64.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.16321491241455077, "min_ms": 0.16257704416910806, "tflops": 39.47219557755097, "rot": 6, "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M64.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.05696169853210449, "min_ms": 0.05695899963378906, "tflops": 0.5890700745359306, "rot": 8, "id": "gemv/qwen3.5-9b/gdn.out_proj.M1.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.056971497535705566, "min_ms": 0.05695389747619629, "tflops": 0.5889687554547874, "rot": 8, "id": "gemv/qwen3.5-9b/gdn.out_proj.M1.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.23857717854636057, "min_ms": 0.23841754027775355, "tflops": 0.1406439300038904, "rot": 16, "id": "gemv/qwen3.5-9b/gdn.out_proj.M1.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.05698019981384277, "min_ms": 0.056976399421691894, "tflops": 0.5888788054381003, "rot": 8, "id": "gemv/qwen3.5-9b/gdn.out_proj.M1.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.2692598303159078, "min_ms": 0.2691098252932231, "tflops": 0.12461729609140891, "rot": 16, "id": "gemv/qwen3.5-9b/gdn.out_proj.M1.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.0569920867097144, "min_ms": 0.056978066762288414, "tflops": 0.5887559824034411, "rot": 8, "id": "gemv/qwen3.5-9b/gdn.out_proj.M1.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.057029438953773645, "min_ms": 0.05702042112163469, "tflops": 2.353481473117645, "rot": 8, "id": "gemv/qwen3.5-9b/gdn.out_proj.M4.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.05702973347084195, "min_ms": 0.057014932819441255, "tflops": 2.353469319098652, "rot": 8, "id": "gemv/qwen3.5-9b/gdn.out_proj.M4.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.23855182102748326, "min_ms": 0.23828075613294328, "tflops": 0.5626355205418321, "rot": 16, "id": "gemv/qwen3.5-9b/gdn.out_proj.M4.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.05704051840539072, "min_ms": 0.05703159874560786, "tflops": 2.3530243369477426, "rot": 8, "id": "gemv/qwen3.5-9b/gdn.out_proj.M4.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.26957984765370685, "min_ms": 0.26930944124857586, "tflops": 0.497877453259828, "rot": 16, "id": "gemv/qwen3.5-9b/gdn.out_proj.M4.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.057049737257115984, "min_ms": 0.05704189281837613, "tflops": 2.3526441041279047, "rot": 8, "id": "gemv/qwen3.5-9b/gdn.out_proj.M4.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.0571268532011244, "min_ms": 0.057123056164494264, "tflops": 4.698936506355938, "rot": 8, "id": "gemv/qwen3.5-9b/gdn.out_proj.M8.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.0571288548263849, "min_ms": 0.057122478298112456, "tflops": 4.698771869588105, "rot": 8, "id": "gemv/qwen3.5-9b/gdn.out_proj.M8.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.2388343129839216, "min_ms": 0.2385664667401995, "tflops": 1.1239400764749878, "rot": 16, "id": "gemv/qwen3.5-9b/gdn.out_proj.M8.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.05714430809020996, "min_ms": 0.05713750839233398, "tflops": 4.69750120302863, "rot": 8, "id": "gemv/qwen3.5-9b/gdn.out_proj.M8.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.26974151531855267, "min_ms": 0.2695798675219218, "tflops": 0.995158107875941, "rot": 16, "id": "gemv/qwen3.5-9b/gdn.out_proj.M8.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.05716081226573271, "min_ms": 0.05713826534794826, "tflops": 4.696144882477889, "rot": 8, "id": "gemv/qwen3.5-9b/gdn.out_proj.M8.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.05733390496327327, "min_ms": 0.057330732162182145, "tflops": 9.363934173747744, "rot": 8, "id": "gemv/qwen3.5-9b/gdn.out_proj.M16.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.05732121187097886, "min_ms": 0.057312876570458506, "tflops": 9.366007704240673, "rot": 8, "id": "gemv/qwen3.5-9b/gdn.out_proj.M16.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.23948219844273158, "min_ms": 0.23932077203478133, "tflops": 2.2417988288527604, "rot": 16, "id": "gemv/qwen3.5-9b/gdn.out_proj.M16.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.05734631061553955, "min_ms": 0.0573366117477417, "tflops": 9.361908486132327, "rot": 8, "id": "gemv/qwen3.5-9b/gdn.out_proj.M16.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.27033944924672443, "min_ms": 0.2701532046000163, "tflops": 1.9859140554437782, "rot": 16, "id": "gemv/qwen3.5-9b/gdn.out_proj.M16.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.057357602649264865, "min_ms": 0.0573516775060583, "tflops": 9.360065400273157, "rot": 8, "id": "gemv/qwen3.5-9b/gdn.out_proj.M16.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.057274636100320256, "min_ms": 0.05726885795593262, "tflops": 18.747248295375833, "rot": 8, "id": "gemv/qwen3.5-9b/gdn.out_proj.M32.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.05734501061616121, "min_ms": 0.057320842036494506, "tflops": 18.724241437273246, "rot": 8, "id": "gemv/qwen3.5-9b/gdn.out_proj.M32.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.23774717535291398, "min_ms": 0.2374218021120344, "tflops": 4.5163179011743395, "rot": 16, "id": "gemv/qwen3.5-9b/gdn.out_proj.M32.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.05728954427382525, "min_ms": 0.05728042359445609, "tflops": 18.742369792083977, "rot": 8, "id": "gemv/qwen3.5-9b/gdn.out_proj.M32.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.26885900894800824, "min_ms": 0.26844149827957153, "tflops": 3.9936985120987316, "rot": 16, "id": "gemv/qwen3.5-9b/gdn.out_proj.M32.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.057330720564898324, "min_ms": 0.05731817320281384, "tflops": 18.728908575020004, "rot": 8, "id": "gemv/qwen3.5-9b/gdn.out_proj.M32.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.05849153518676758, "min_ms": 0.05848003387451172, "tflops": 36.71443468089757, "rot": 8, "id": "gemv/qwen3.5-9b/gdn.out_proj.M64.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.05848843574523926, "min_ms": 0.05848213672637939, "tflops": 36.71638026624429, "rot": 8, "id": "gemv/qwen3.5-9b/gdn.out_proj.M64.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.24463018349238805, "min_ms": 0.24446839945656912, "tflops": 8.778490116559233, "rot": 16, "id": "gemv/qwen3.5-9b/gdn.out_proj.M64.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.058512639999389646, "min_ms": 0.058509836196899416, "tflops": 36.701192221414054, "rot": 8, "id": "gemv/qwen3.5-9b/gdn.out_proj.M64.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.275995413462321, "min_ms": 0.27577457825342816, "tflops": 7.780867156668077, "rot": 16, "id": "gemv/qwen3.5-9b/gdn.out_proj.M64.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.05848143577575684, "min_ms": 0.05847803592681885, "tflops": 36.72077505474357, "rot": 8, "id": "gemv/qwen3.5-9b/gdn.out_proj.M64.wi4"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.040659056769476995, "min_ms": 0.04063849647839864, "tflops": 13.204214624158038, "rot": 16, "id": "gemv/qwen3.5-9b/gdn.out_proj.M16.fp8fp8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.04828585386276245, "min_ms": 0.048248684406280516, "tflops": 22.237192430142745, "rot": 16, "id": "gemv/qwen3.5-9b/gdn.out_proj.M32.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.031457654454491356, "min_ms": 0.0314510627226396, "tflops": 34.13292702904291, "rot": 16, "id": "gemv/qwen3.5-9b/gdn.out_proj.M32.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.04167852061135428, "min_ms": 0.041646879059927804, "tflops": 25.76247448925732, "rot": 16, "id": "gemv/qwen3.5-9b/gdn.out_proj.M32.fp8fp8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.09328822046518326, "min_ms": 0.09290102124214172, "tflops": 23.0198800801595, "rot": 16, "id": "gemv/qwen3.5-9b/gdn.out_proj.M64.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.04370651174994076, "min_ms": 0.043695996789371264, "tflops": 49.13418074374033, "rot": 16, "id": "gemv/qwen3.5-9b/gdn.out_proj.M64.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.04406214482856519, "min_ms": 0.0440458565047293, "tflops": 48.73761039902445, "rot": 16, "id": "gemv/qwen3.5-9b/gdn.out_proj.M64.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.17454425266810825, "min_ms": 0.1740894045148577, "tflops": 0.48060064263191404, "rot": 4, "id": "gemv/qwen3.5-9b/attn.qkv.M1.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.1743053981236049, "min_ms": 0.17398910522460936, "tflops": 0.4812592203284146, "rot": 4, "id": "gemv/qwen3.5-9b/attn.qkv.M1.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.7626686641148158, "min_ms": 0.761628668648856, "tflops": 0.1099902014426692, "rot": 7, "id": "gemv/qwen3.5-9b/attn.qkv.M1.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.17467026029314314, "min_ms": 0.17393881934029715, "tflops": 0.4802539359546202, "rot": 4, "id": "gemv/qwen3.5-9b/attn.qkv.M1.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.8383696964808873, "min_ms": 0.837496566772461, "tflops": 0.10005857839580487, "rot": 7, "id": "gemv/qwen3.5-9b/attn.qkv.M1.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.1742839672986199, "min_ms": 0.17363720781662884, "tflops": 0.4813183983600095, "rot": 4, "id": "gemv/qwen3.5-9b/attn.qkv.M1.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.18111684105613016, "min_ms": 0.18082897590868402, "tflops": 1.8526400860536818, "rot": 4, "id": "gemv/qwen3.5-9b/attn.qkv.M4.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.18142535469748758, "min_ms": 0.18089350787076083, "tflops": 1.8494896733672843, "rot": 4, "id": "gemv/qwen3.5-9b/attn.qkv.M4.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.7645990099225726, "min_ms": 0.763851547241211, "tflops": 0.4388500581945287, "rot": 7, "id": "gemv/qwen3.5-9b/attn.qkv.M4.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.18121764239142923, "min_ms": 0.18094500373391545, "tflops": 1.851609565007064, "rot": 4, "id": "gemv/qwen3.5-9b/attn.qkv.M4.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.8402051653180803, "min_ms": 0.8396222795758929, "tflops": 0.39935998235975073, "rot": 7, "id": "gemv/qwen3.5-9b/attn.qkv.M4.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.18148049441250888, "min_ms": 0.18134413343487363, "tflops": 1.8489277378609124, "rot": 4, "id": "gemv/qwen3.5-9b/attn.qkv.M4.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.17713602610996793, "min_ms": 0.17671116420200894, "tflops": 3.7885497080271016, "rot": 4, "id": "gemv/qwen3.5-9b/attn.qkv.M8.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.17695550357594209, "min_ms": 0.17667314585517435, "tflops": 3.7924146264939202, "rot": 4, "id": "gemv/qwen3.5-9b/attn.qkv.M8.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.764933831351144, "min_ms": 0.7643681117466518, "tflops": 0.8773159356994576, "rot": 7, "id": "gemv/qwen3.5-9b/attn.qkv.M8.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.17717545373099192, "min_ms": 0.17690802982875278, "tflops": 3.787706625653256, "rot": 4, "id": "gemv/qwen3.5-9b/attn.qkv.M8.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.8407183510916574, "min_ms": 0.8398645673479352, "tflops": 0.7982324153250654, "rot": 7, "id": "gemv/qwen3.5-9b/attn.qkv.M8.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.1771031652178083, "min_ms": 0.17694717134748186, "tflops": 3.7892526605872305, "rot": 4, "id": "gemv/qwen3.5-9b/attn.qkv.M8.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.17866935449488022, "min_ms": 0.1783746410818661, "tflops": 7.512073258419144, "rot": 4, "id": "gemv/qwen3.5-9b/attn.qkv.M16.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.17890348153955796, "min_ms": 0.17865141700295842, "tflops": 7.502242373652336, "rot": 4, "id": "gemv/qwen3.5-9b/attn.qkv.M16.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.7594148908342634, "min_ms": 0.7591611589704241, "tflops": 1.7673834108329594, "rot": 7, "id": "gemv/qwen3.5-9b/attn.qkv.M16.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.17847846536075368, "min_ms": 0.17829670625574448, "tflops": 7.520107690791119, "rot": 4, "id": "gemv/qwen3.5-9b/attn.qkv.M16.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.8388496943882533, "min_ms": 0.8380805424281529, "tflops": 1.6000211825538158, "rot": 7, "id": "gemv/qwen3.5-9b/attn.qkv.M16.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.1789393705480239, "min_ms": 0.1787758434520048, "tflops": 7.500737685001442, "rot": 4, "id": "gemv/qwen3.5-9b/attn.qkv.M16.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.14450597763061523, "min_ms": 0.14449036993631503, "tflops": 18.57607971665865, "rot": 4, "id": "gemv/qwen3.5-9b/attn.qkv.M32.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.1444925694238572, "min_ms": 0.14446114358447848, "tflops": 18.577803486390117, "rot": 4, "id": "gemv/qwen3.5-9b/attn.qkv.M32.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.7466866084507533, "min_ms": 0.7463803427559988, "tflops": 3.5950216993573454, "rot": 7, "id": "gemv/qwen3.5-9b/attn.qkv.M32.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.14452767953640078, "min_ms": 0.14444060441924306, "tflops": 18.573290380158063, "rot": 4, "id": "gemv/qwen3.5-9b/attn.qkv.M32.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.8240242004394531, "min_ms": 0.8238905225481306, "tflops": 3.2576161702149404, "rot": 7, "id": "gemv/qwen3.5-9b/attn.qkv.M32.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.14456768733699146, "min_ms": 0.1444684121666885, "tflops": 18.56815038994635, "rot": 4, "id": "gemv/qwen3.5-9b/attn.qkv.M32.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.19551347917126072, "min_ms": 0.19514992929274036, "tflops": 27.459534466660788, "rot": 4, "id": "gemv/qwen3.5-9b/attn.qkv.M64.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.19549897409254505, "min_ms": 0.19521154895905526, "tflops": 27.461571831361976, "rot": 4, "id": "gemv/qwen3.5-9b/attn.qkv.M64.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.7738746098109655, "min_ms": 0.7729077475411551, "tflops": 6.937440577500554, "rot": 7, "id": "gemv/qwen3.5-9b/attn.qkv.M64.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.1956044473955708, "min_ms": 0.1952086417905746, "tflops": 27.44676407660027, "rot": 4, "id": "gemv/qwen3.5-9b/attn.qkv.M64.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.8511962890625, "min_ms": 0.849105943952288, "tflops": 6.30725155758497, "rot": 7, "id": "gemv/qwen3.5-9b/attn.qkv.M64.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.1957041217434791, "min_ms": 0.19474444850798575, "tflops": 27.43278512568623, "rot": 4, "id": "gemv/qwen3.5-9b/attn.qkv.M64.wi4"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.10651528835296631, "min_ms": 0.10633599758148193, "tflops": 12.60079469110898, "rot": 7, "id": "gemv/qwen3.5-9b/attn.qkv.M16.fp8fp8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.09463003703526088, "min_ms": 0.09460824728012085, "tflops": 28.366834084612698, "rot": 7, "id": "gemv/qwen3.5-9b/attn.qkv.M32.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.07324738198138298, "min_ms": 0.0732335203686746, "tflops": 36.6477884586001, "rot": 7, "id": "gemv/qwen3.5-9b/attn.qkv.M32.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.11882004009679033, "min_ms": 0.11843107251698161, "tflops": 22.591766151680606, "rot": 7, "id": "gemv/qwen3.5-9b/attn.qkv.M32.fp8fp8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.1584310985746838, "min_ms": 0.15833477098114637, "tflops": 33.88671269908043, "rot": 7, "id": "gemv/qwen3.5-9b/attn.qkv.M64.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.12334545492538677, "min_ms": 0.12317126607660002, "tflops": 43.52579609234568, "rot": 7, "id": "gemv/qwen3.5-9b/attn.qkv.M64.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.12580877420853595, "min_ms": 0.12563367765776964, "tflops": 42.673566718812694, "rot": 7, "id": "gemv/qwen3.5-9b/attn.qkv.M64.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.31988570564671565, "min_ms": 0.319795708907278, "tflops": 0.6293703921310779, "rot": 2, "id": "gemv/qwen3.5-9b/mlp.gate_up.M1.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.3199046536495811, "min_ms": 0.319781504179302, "tflops": 0.6293331144239315, "rot": 2, "id": "gemv/qwen3.5-9b/mlp.gate_up.M1.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.7703041076660155, "min_ms": 1.7694000244140624, "tflops": 0.11372429806166509, "rot": 3, "id": "gemv/qwen3.5-9b/mlp.gate_up.M1.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.3198741360714561, "min_ms": 0.3198446474577251, "tflops": 0.6293931559225096, "rot": 2, "id": "gemv/qwen3.5-9b/mlp.gate_up.M1.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.9542706807454426, "min_ms": 1.9535186767578125, "tflops": 0.10301878546486991, "rot": 3, "id": "gemv/qwen3.5-9b/mlp.gate_up.M1.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.3199630787498073, "min_ms": 0.31988096237182617, "tflops": 0.6292181985079154, "rot": 2, "id": "gemv/qwen3.5-9b/mlp.gate_up.M1.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.32077812504124, "min_ms": 0.3206846134082691, "tflops": 2.510477819821623, "rot": 2, "id": "gemv/qwen3.5-9b/mlp.gate_up.M4.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.3207862441604202, "min_ms": 0.320740287368362, "tflops": 2.510414279476644, "rot": 2, "id": "gemv/qwen3.5-9b/mlp.gate_up.M4.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.771023941040039, "min_ms": 1.7696239471435546, "tflops": 0.45471229910482264, "rot": 3, "id": "gemv/qwen3.5-9b/mlp.gate_up.M4.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.32077003169704127, "min_ms": 0.32073974609375, "tflops": 2.5105411616525024, "rot": 2, "id": "gemv/qwen3.5-9b/mlp.gate_up.M4.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.956118647257487, "min_ms": 1.9534547170003256, "tflops": 0.41168585000150876, "rot": 3, "id": "gemv/qwen3.5-9b/mlp.gate_up.M4.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.320759747479413, "min_ms": 0.32067757683831294, "tflops": 2.5106216547688427, "rot": 2, "id": "gemv/qwen3.5-9b/mlp.gate_up.M4.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.3216396233974359, "min_ms": 0.32157345307178986, "tflops": 5.007507218754068, "rot": 2, "id": "gemv/qwen3.5-9b/mlp.gate_up.M8.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.3216754552480337, "min_ms": 0.32161114666913004, "tflops": 5.006949425961356, "rot": 2, "id": "gemv/qwen3.5-9b/mlp.gate_up.M8.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.7718268076578776, "min_ms": 1.770330810546875, "tflops": 0.9090125112899824, "rot": 3, "id": "gemv/qwen3.5-9b/mlp.gate_up.M8.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.3216416774651943, "min_ms": 0.32150936126708984, "tflops": 5.007475239816484, "rot": 2, "id": "gemv/qwen3.5-9b/mlp.gate_up.M8.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.9546812693277995, "min_ms": 1.9538679758707682, "tflops": 0.823977167670859, "rot": 3, "id": "gemv/qwen3.5-9b/mlp.gate_up.M8.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.3216970804575327, "min_ms": 0.32156031840556376, "tflops": 5.006612847431848, "rot": 2, "id": "gemv/qwen3.5-9b/mlp.gate_up.M8.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.32284950565647436, "min_ms": 0.32269872201455607, "tflops": 9.977483054991948, "rot": 2, "id": "gemv/qwen3.5-9b/mlp.gate_up.M16.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.32272954889245936, "min_ms": 0.3224705876530828, "tflops": 9.981191629507046, "rot": 2, "id": "gemv/qwen3.5-9b/mlp.gate_up.M16.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.7712748209635416, "min_ms": 1.7699414571126302, "tflops": 1.8185915781537003, "rot": 3, "id": "gemv/qwen3.5-9b/mlp.gate_up.M16.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.3227992702174831, "min_ms": 0.3227570765727275, "tflops": 9.979035794689771, "rot": 2, "id": "gemv/qwen3.5-9b/mlp.gate_up.M16.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.9568013509114583, "min_ms": 1.9547719319661458, "tflops": 1.6461688717148453, "rot": 3, "id": "gemv/qwen3.5-9b/mlp.gate_up.M16.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.3227932904217694, "min_ms": 0.3227284405682538, "tflops": 9.979220657873867, "rot": 2, "id": "gemv/qwen3.5-9b/mlp.gate_up.M16.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.32470633532549886, "min_ms": 0.3245495718878669, "tflops": 19.84085385196388, "rot": 2, "id": "gemv/qwen3.5-9b/mlp.gate_up.M32.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.32472308906348973, "min_ms": 0.3246247059590108, "tflops": 19.839830184481816, "rot": 2, "id": "gemv/qwen3.5-9b/mlp.gate_up.M32.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.761298624674479, "min_ms": 1.7587360382080077, "tflops": 3.6577845765312427, "rot": 3, "id": "gemv/qwen3.5-9b/mlp.gate_up.M32.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.3248111879503405, "min_ms": 0.32459550290494354, "tflops": 19.834449006063696, "rot": 2, "id": "gemv/qwen3.5-9b/mlp.gate_up.M32.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.9465691884358725, "min_ms": 1.9442970275878906, "tflops": 3.3096439532039987, "rot": 3, "id": "gemv/qwen3.5-9b/mlp.gate_up.M32.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.3248314979748848, "min_ms": 0.3246407142052284, "tflops": 19.833208861100395, "rot": 2, "id": "gemv/qwen3.5-9b/mlp.gate_up.M32.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.33249648412068683, "min_ms": 0.332356505923801, "tflops": 38.751994391986244, "rot": 2, "id": "gemv/qwen3.5-9b/mlp.gate_up.M64.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.33264202541775173, "min_ms": 0.33242201805114746, "tflops": 38.73503918158979, "rot": 2, "id": "gemv/qwen3.5-9b/mlp.gate_up.M64.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.7712107340494792, "min_ms": 1.7698427836100261, "tflops": 7.274629517709357, "rot": 3, "id": "gemv/qwen3.5-9b/mlp.gate_up.M64.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.3325944628034319, "min_ms": 0.33254645211356026, "tflops": 38.740578479248946, "rot": 2, "id": "gemv/qwen3.5-9b/mlp.gate_up.M64.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.9615029652913412, "min_ms": 1.9611242930094401, "tflops": 6.5688923830335435, "rot": 3, "id": "gemv/qwen3.5-9b/mlp.gate_up.M64.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.3325842751397027, "min_ms": 0.33225372102525497, "tflops": 38.74176517391772, "rot": 2, "id": "gemv/qwen3.5-9b/mlp.gate_up.M64.wi4"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.22951800028483074, "min_ms": 0.2290886470249721, "tflops": 14.034740055256993, "rot": 3, "id": "gemv/qwen3.5-9b/mlp.gate_up.M16.fp8fp8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.22286470731099448, "min_ms": 0.22274595499038696, "tflops": 28.90745251561945, "rot": 3, "id": "gemv/qwen3.5-9b/mlp.gate_up.M32.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.17340192933013474, "min_ms": 0.17336946293927621, "tflops": 37.153282947241095, "rot": 3, "id": "gemv/qwen3.5-9b/mlp.gate_up.M32.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.2548012336095174, "min_ms": 0.25346704324086505, "tflops": 25.28422195111131, "rot": 3, "id": "gemv/qwen3.5-9b/mlp.gate_up.M32.fp8fp8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.29648905330234104, "min_ms": 0.29557069142659503, "tflops": 43.458271880482485, "rot": 3, "id": "gemv/qwen3.5-9b/mlp.gate_up.M64.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.23029486338297525, "min_ms": 0.22971299842551904, "tflops": 55.94958436642459, "rot": 3, "id": "gemv/qwen3.5-9b/mlp.gate_up.M64.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.2815134807299542, "min_ms": 0.28127776935536375, "tflops": 45.77010612276869, "rot": 3, "id": "gemv/qwen3.5-9b/mlp.gate_up.M64.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.16173127118278952, "min_ms": 0.16167139539531633, "tflops": 0.6224108378288192, "rot": 3, "id": "gemv/qwen3.5-9b/mlp.down.M1.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.1616954024957151, "min_ms": 0.16166437888632015, "tflops": 0.6225489064394861, "rot": 3, "id": "gemv/qwen3.5-9b/mlp.down.M1.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.8631902694702148, "min_ms": 0.8626302719116211, "tflops": 0.11661773720153536, "rot": 6, "id": "gemv/qwen3.5-9b/mlp.down.M1.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.16165921477233472, "min_ms": 0.1616232865521697, "tflops": 0.6226882651988908, "rot": 3, "id": "gemv/qwen3.5-9b/mlp.down.M1.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.9550481160481771, "min_ms": 0.9548028945922852, "tflops": 0.10540128220610204, "rot": 6, "id": "gemv/qwen3.5-9b/mlp.down.M1.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.16166955597546637, "min_ms": 0.16164396895843297, "tflops": 0.6226484349055541, "rot": 3, "id": "gemv/qwen3.5-9b/mlp.down.M1.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.1621258794044962, "min_ms": 0.16207444586721406, "tflops": 2.4835836541271727, "rot": 3, "id": "gemv/qwen3.5-9b/mlp.down.M4.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.16211734992870386, "min_ms": 0.16207530533058057, "tflops": 2.4837143228474883, "rot": 3, "id": "gemv/qwen3.5-9b/mlp.down.M4.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.864008903503418, "min_ms": 0.8632516225179037, "tflops": 0.4660289753581308, "rot": 6, "id": "gemv/qwen3.5-9b/mlp.down.M4.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.16209370560116237, "min_ms": 0.1620628833770752, "tflops": 2.484076617945568, "rot": 3, "id": "gemv/qwen3.5-9b/mlp.down.M4.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.9558482487996419, "min_ms": 0.9555602391560872, "tflops": 0.42125220661925517, "rot": 6, "id": "gemv/qwen3.5-9b/mlp.down.M4.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.1621212472721022, "min_ms": 0.16208723937573077, "tflops": 2.483654615142407, "rot": 3, "id": "gemv/qwen3.5-9b/mlp.down.M4.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.16266094313727486, "min_ms": 0.16261372301313612, "tflops": 4.950828099652513, "rot": 3, "id": "gemv/qwen3.5-9b/mlp.down.M8.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.16266899638705784, "min_ms": 0.16263816091749403, "tflops": 4.950582999134254, "rot": 3, "id": "gemv/qwen3.5-9b/mlp.down.M8.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.8640649159749348, "min_ms": 0.8636222839355469, "tflops": 0.9319975306384973, "rot": 6, "id": "gemv/qwen3.5-9b/mlp.down.M8.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.16263760460747612, "min_ms": 0.16261650456322563, "tflops": 4.951538544505726, "rot": 3, "id": "gemv/qwen3.5-9b/mlp.down.M8.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.9555269241333008, "min_ms": 0.9551041920979818, "tflops": 0.8427877306863367, "rot": 6, "id": "gemv/qwen3.5-9b/mlp.down.M8.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.16268927521175808, "min_ms": 0.16268038749694824, "tflops": 4.94996592093612, "rot": 3, "id": "gemv/qwen3.5-9b/mlp.down.M8.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.16283206144968668, "min_ms": 0.1627851062350803, "tflops": 9.891250664401014, "rot": 3, "id": "gemv/qwen3.5-9b/mlp.down.M16.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.16288400507297646, "min_ms": 0.16286332266671316, "tflops": 9.888096349782177, "rot": 3, "id": "gemv/qwen3.5-9b/mlp.down.M16.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.8640249252319336, "min_ms": 0.8637462615966797, "tflops": 1.8640813348847045, "rot": 6, "id": "gemv/qwen3.5-9b/mlp.down.M16.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.16278872225019667, "min_ms": 0.16276150279574925, "tflops": 9.893884009511318, "rot": 3, "id": "gemv/qwen3.5-9b/mlp.down.M16.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.9538801829020183, "min_ms": 0.9533601760864258, "tflops": 1.688485372554847, "rot": 6, "id": "gemv/qwen3.5-9b/mlp.down.M16.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.16285051084032245, "min_ms": 0.16282305997960708, "tflops": 9.890130081195947, "rot": 3, "id": "gemv/qwen3.5-9b/mlp.down.M16.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.1642423603269789, "min_ms": 0.1642082002427843, "tflops": 19.61263504486347, "rot": 3, "id": "gemv/qwen3.5-9b/mlp.down.M32.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.16421625123801806, "min_ms": 0.1642006407392786, "tflops": 19.615753299173154, "rot": 3, "id": "gemv/qwen3.5-9b/mlp.down.M32.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.865031623840332, "min_ms": 0.8647089004516602, "tflops": 3.7238239426430213, "rot": 6, "id": "gemv/qwen3.5-9b/mlp.down.M32.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.16424597634209526, "min_ms": 0.16420625315772164, "tflops": 19.612203255991844, "rot": 3, "id": "gemv/qwen3.5-9b/mlp.down.M32.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.9548215866088867, "min_ms": 0.9545668919881185, "tflops": 3.373641230128028, "rot": 6, "id": "gemv/qwen3.5-9b/mlp.down.M32.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.16428236166636148, "min_ms": 0.16423458523220485, "tflops": 19.607859537239534, "rot": 3, "id": "gemv/qwen3.5-9b/mlp.down.M32.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.16820016144015265, "min_ms": 0.16815703642283772, "tflops": 38.30228751767453, "rot": 3, "id": "gemv/qwen3.5-9b/mlp.down.M64.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.16819676608904033, "min_ms": 0.16814455072930518, "tflops": 38.303060717525824, "rot": 3, "id": "gemv/qwen3.5-9b/mlp.down.M64.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.8813159942626954, "min_ms": 0.8803333282470703, "tflops": 7.310035204103748, "rot": 6, "id": "gemv/qwen3.5-9b/mlp.down.M64.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.1682029886448637, "min_ms": 0.16810426644399656, "tflops": 38.301643721695726, "rot": 3, "id": "gemv/qwen3.5-9b/mlp.down.M64.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.9746259689331055, "min_ms": 0.9739620208740234, "tflops": 6.610177800877153, "rot": 6, "id": "gemv/qwen3.5-9b/mlp.down.M64.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.1681496578714122, "min_ms": 0.16805545143459155, "tflops": 38.313791568500754, "rot": 3, "id": "gemv/qwen3.5-9b/mlp.down.M64.wi4"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.10441256406014426, "min_ms": 0.10435186352646142, "tflops": 15.425468673216821, "rot": 6, "id": "gemv/qwen3.5-9b/mlp.down.M16.fp8fp8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.10145253761141908, "min_ms": 0.10141900941437366, "tflops": 31.751058651069485, "rot": 6, "id": "gemv/qwen3.5-9b/mlp.down.M32.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.08449242639203444, "min_ms": 0.08447256832258075, "tflops": 38.124428538173476, "rot": 6, "id": "gemv/qwen3.5-9b/mlp.down.M32.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.10851452085706922, "min_ms": 0.10845747700443974, "tflops": 29.684741236086396, "rot": 6, "id": "gemv/qwen3.5-9b/mlp.down.M32.fp8fp8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.1596086687511868, "min_ms": 0.15958307849036324, "tflops": 40.364041592522184, "rot": 6, "id": "gemv/qwen3.5-9b/mlp.down.M64.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.10786736638922441, "min_ms": 0.1077421087967722, "tflops": 59.725671995673935, "rot": 6, "id": "gemv/qwen3.5-9b/mlp.down.M64.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.10988454465512876, "min_ms": 0.10980214012993707, "tflops": 58.62927279008663, "rot": 6, "id": "gemv/qwen3.5-9b/mlp.down.M64.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 3.1942474842071533, "min_ms": 3.193582534790039, "tflops": 0.6368440297934271, "rot": 1, "id": "gemv/qwen3.5-9b/lm_head.M1.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 3.194312572479248, "min_ms": 3.193617582321167, "tflops": 0.6368310532682586, "rot": 1, "id": "gemv/qwen3.5-9b/lm_head.M1.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 17.15118408203125, "min_ms": 17.134082794189453, "tflops": 0.11860623909524742, "rot": 1, "id": "gemv/qwen3.5-9b/lm_head.M1.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 3.1943328380584717, "min_ms": 3.193737506866455, "tflops": 0.6368270130661831, "rot": 1, "id": "gemv/qwen3.5-9b/lm_head.M1.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 19.033084869384766, "min_ms": 19.0233211517334, "tflops": 0.1068790190323864, "rot": 1, "id": "gemv/qwen3.5-9b/lm_head.M1.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 3.207628011703491, "min_ms": 3.207273006439209, "tflops": 2.536749813354657, "rot": 1, "id": "gemv/qwen3.5-9b/lm_head.M4.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 3.207318067550659, "min_ms": 3.207118034362793, "tflops": 2.536994956104857, "rot": 1, "id": "gemv/qwen3.5-9b/lm_head.M4.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 17.114301681518555, "min_ms": 17.0941219329834, "tflops": 0.47544737211141685, "rot": 1, "id": "gemv/qwen3.5-9b/lm_head.M4.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 3.207422971725464, "min_ms": 3.207242965698242, "tflops": 2.536911979408394, "rot": 1, "id": "gemv/qwen3.5-9b/lm_head.M4.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 18.988582611083984, "min_ms": 18.970722198486328, "tflops": 0.4285180166765219, "rot": 1, "id": "gemv/qwen3.5-9b/lm_head.M4.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 3.2234132289886475, "min_ms": 3.2225983142852783, "tflops": 5.048654442950824, "rot": 1, "id": "gemv/qwen3.5-9b/lm_head.M8.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 3.223118305206299, "min_ms": 3.2226734161376953, "tflops": 5.0491164080799615, "rot": 1, "id": "gemv/qwen3.5-9b/lm_head.M8.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 17.157224655151367, "min_ms": 17.134143829345703, "tflops": 0.948515849567421, "rot": 1, "id": "gemv/qwen3.5-9b/lm_head.M8.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 3.223243474960327, "min_ms": 3.222478151321411, "tflops": 5.048920333329862, "rot": 1, "id": "gemv/qwen3.5-9b/lm_head.M8.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 19.026884078979492, "min_ms": 19.016704559326172, "tflops": 0.855310804041691, "rot": 1, "id": "gemv/qwen3.5-9b/lm_head.M8.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 3.2468836307525635, "min_ms": 3.2438788414001465, "tflops": 10.024319544971208, "rot": 1, "id": "gemv/qwen3.5-9b/lm_head.M16.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 3.246088743209839, "min_ms": 3.243508815765381, "tflops": 10.026774255042598, "rot": 1, "id": "gemv/qwen3.5-9b/lm_head.M16.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 17.340028762817383, "min_ms": 17.326107025146484, "tflops": 1.877032586577537, "rot": 1, "id": "gemv/qwen3.5-9b/lm_head.M16.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 3.246288776397705, "min_ms": 3.2429087162017822, "tflops": 10.026156414869899, "rot": 1, "id": "gemv/qwen3.5-9b/lm_head.M16.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 19.25594711303711, "min_ms": 19.247087478637695, "tflops": 1.6902725609359266, "rot": 1, "id": "gemv/qwen3.5-9b/lm_head.M16.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 3.2579689025878906, "min_ms": 3.2571890354156494, "tflops": 19.980423394555068, "rot": 1, "id": "gemv/qwen3.5-9b/lm_head.M32.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 3.257678985595703, "min_ms": 3.257133960723877, "tflops": 19.98220155142037, "rot": 1, "id": "gemv/qwen3.5-9b/lm_head.M32.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 17.26606559753418, "min_ms": 17.253925323486328, "tflops": 3.770146575216099, "rot": 1, "id": "gemv/qwen3.5-9b/lm_head.M32.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 3.2578389644622803, "min_ms": 3.257248878479004, "tflops": 19.98122030894928, "rot": 1, "id": "gemv/qwen3.5-9b/lm_head.M32.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 19.149606704711914, "min_ms": 19.14136505126953, "tflops": 3.3993177553867313, "rot": 1, "id": "gemv/qwen3.5-9b/lm_head.M32.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 3.2949600219726562, "min_ms": 3.29407000541687, "tflops": 39.51222330219836, "rot": 1, "id": "gemv/qwen3.5-9b/lm_head.M64.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 3.294600009918213, "min_ms": 3.294110059738159, "tflops": 39.516540936097414, "rot": 1, "id": "gemv/qwen3.5-9b/lm_head.M64.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 17.442230224609375, "min_ms": 17.43178939819336, "tflops": 7.464137010203675, "rot": 1, "id": "gemv/qwen3.5-9b/lm_head.M64.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 3.295300006866455, "min_ms": 3.2945749759674072, "tflops": 39.508146720698896, "rot": 1, "id": "gemv/qwen3.5-9b/lm_head.M64.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 19.370630264282227, "min_ms": 19.356109619140625, "tflops": 6.721061441147909, "rot": 1, "id": "gemv/qwen3.5-9b/lm_head.M64.wfp8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 1.9878729306734526, "min_ms": 1.984054418710562, "tflops": 16.37317885755074, "rot": 1, "id": "gemv/qwen3.5-9b/lm_head.M16.fp8fp8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 2.000337080522017, "min_ms": 1.9991042397238992, "tflops": 32.542314349845654, "rot": 1, "id": "gemv/qwen3.5-9b/lm_head.M32.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 1.751631464276995, "min_ms": 1.7500457763671875, "tflops": 37.16283899185889, "rot": 1, "id": "gemv/qwen3.5-9b/lm_head.M32.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 2.0010609259972205, "min_ms": 1.9966360238882213, "tflops": 32.53054279072481, "rot": 1, "id": "gemv/qwen3.5-9b/lm_head.M32.fp8fp8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 2.7021062639024525, "min_ms": 2.6971507602267795, "tflops": 48.18137535863393, "rot": 1, "id": "gemv/qwen3.5-9b/lm_head.M64.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 1.8802769524710519, "min_ms": 1.878371102469308, "tflops": 69.24043609049363, "rot": 1, "id": "gemv/qwen3.5-9b/lm_head.M64.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 2.184349695841471, "min_ms": 2.175706227620443, "tflops": 59.60181028150201, "rot": 1, "id": "gemv/qwen3.5-9b/lm_head.M64.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 1.5759575102064345, "min_ms": 1.5751641591389973, "tflops": 130.81471351406887, "rot": 3, "id": "gemm/qwen3.5-9b/gdn.in_proj_qkvz.M2048.bf16bf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 1.578161981370714, "min_ms": 1.5762108696831598, "tflops": 130.6319836883543, "rot": 3, "id": "gemm/qwen3.5-9b/gdn.in_proj_qkvz.M2048.bf16i8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 2.2787842750549316, "min_ms": 2.27506430943807, "tflops": 90.46860313402435, "rot": 4, "id": "gemm/qwen3.5-9b/gdn.in_proj_qkvz.M2048.bf16i8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 2.156743876139323, "min_ms": 2.1472211201985676, "tflops": 95.58781294746674, "rot": 5, "id": "gemm/qwen3.5-9b/gdn.in_proj_qkvz.M2048.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.929802131652832, "min_ms": 0.9283688227335612, "tflops": 221.72290554069744, "rot": 5, "id": "gemm/qwen3.5-9b/gdn.in_proj_qkvz.M2048.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 1.344534206390381, "min_ms": 1.3435160636901855, "tflops": 153.33074400648056, "rot": 5, "id": "gemm/qwen3.5-9b/gdn.in_proj_qkvz.M2048.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.5454414288202921, "min_ms": 0.5439830621083578, "tflops": 125.98873702100316, "rot": 6, "id": "gemm/qwen3.5-9b/gdn.out_proj.M2048.bf16bf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.5469098091125488, "min_ms": 0.5443764130274454, "tflops": 125.65047397396046, "rot": 6, "id": "gemm/qwen3.5-9b/gdn.out_proj.M2048.bf16i8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.7673586010932922, "min_ms": 0.7656885385513306, "tflops": 89.55327618416226, "rot": 8, "id": "gemm/qwen3.5-9b/gdn.out_proj.M2048.bf16i8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.5503039273348722, "min_ms": 0.5483787536621094, "tflops": 124.87549756151871, "rot": 11, "id": "gemm/qwen3.5-9b/gdn.out_proj.M2048.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.31036961543095576, "min_ms": 0.3089914198045607, "tflops": 221.41174045204565, "rot": 11, "id": "gemm/qwen3.5-9b/gdn.out_proj.M2048.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.442526846220999, "min_ms": 0.44187291463216144, "tflops": 155.28883122648185, "rot": 11, "id": "gemm/qwen3.5-9b/gdn.out_proj.M2048.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 1.341898691086542, "min_ms": 1.3366775512695312, "tflops": 128.02657382495377, "rot": 3, "id": "gemm/qwen3.5-9b/attn.qkv.M2048.bf16bf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 1.3416852496919178, "min_ms": 1.3385023389543806, "tflops": 128.0469408748803, "rot": 3, "id": "gemm/qwen3.5-9b/attn.qkv.M2048.bf16i8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.9562384287516277, "min_ms": 1.9494434356689454, "tflops": 87.82093701616589, "rot": 5, "id": "gemm/qwen3.5-9b/attn.qkv.M2048.bf16i8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 1.7959999508327908, "min_ms": 1.794219758775499, "tflops": 95.65628983471761, "rot": 6, "id": "gemm/qwen3.5-9b/attn.qkv.M2048.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.7784019046359592, "min_ms": 0.7766318321228027, "tflops": 220.70692635361206, "rot": 6, "id": "gemm/qwen3.5-9b/attn.qkv.M2048.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 1.0604995727539062, "min_ms": 1.0585395177205403, "tflops": 161.9978887816739, "rot": 6, "id": "gemm/qwen3.5-9b/attn.qkv.M2048.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 3.148146057128906, "min_ms": 3.1473379135131836, "tflops": 130.9713250064487, "rot": 2, "id": "gemm/qwen3.5-9b/mlp.gate_up.M2048.bf16bf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 3.1519901275634767, "min_ms": 3.148505973815918, "tflops": 130.8115963975831, "rot": 2, "id": "gemm/qwen3.5-9b/mlp.gate_up.M2048.bf16i8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 4.529648462931315, "min_ms": 4.497867902119954, "tflops": 91.02623830308752, "rot": 3, "id": "gemm/qwen3.5-9b/mlp.gate_up.M2048.bf16i8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 4.319437344868978, "min_ms": 4.263216018676758, "tflops": 95.45615030295268, "rot": 3, "id": "gemm/qwen3.5-9b/mlp.gate_up.M2048.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 1.86622314453125, "min_ms": 1.8595909118652343, "tflops": 220.9365271373076, "rot": 3, "id": "gemm/qwen3.5-9b/mlp.gate_up.M2048.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 2.4878156979878745, "min_ms": 2.486008803049723, "tflops": 165.73448778761167, "rot": 3, "id": "gemm/qwen3.5-9b/mlp.gate_up.M2048.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 1.6452167299058702, "min_ms": 1.6394744449191623, "tflops": 125.30776429668035, "rot": 2, "id": "gemm/qwen3.5-9b/mlp.down.M2048.bf16bf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 1.6380794048309326, "min_ms": 1.633731722831726, "tflops": 125.85374652779898, "rot": 2, "id": "gemm/qwen3.5-9b/mlp.down.M2048.bf16i8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 2.359203020731608, "min_ms": 2.357239564259847, "tflops": 87.38477714566024, "rot": 3, "id": "gemm/qwen3.5-9b/mlp.down.M2048.bf16i8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 1.109208345413208, "min_ms": 1.10396146774292, "tflops": 185.8608719096869, "rot": 4, "id": "gemm/qwen3.5-9b/mlp.down.M2048.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.9158117771148682, "min_ms": 0.9127416014671326, "tflops": 225.110044836366, "rot": 4, "id": "gemm/qwen3.5-9b/mlp.down.M2048.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 1.4472423553466798, "min_ms": 1.4402981758117677, "tflops": 142.44914091020763, "rot": 4, "id": "gemm/qwen3.5-9b/mlp.down.M2048.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.2703543504079183, "min_ms": 0.2699243227640788, "tflops": 0.6205639367254887, "rot": 2, "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M1.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.2701130949932596, "min_ms": 0.2700761297474737, "tflops": 0.621118202374404, "rot": 2, "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M1.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.4877706527709962, "min_ms": 1.4846027374267579, "tflops": 0.11276748851546556, "rot": 4, "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M1.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.26996358958157624, "min_ms": 0.26982541517777875, "tflops": 0.6214621766588396, "rot": 2, "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M1.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.6402637958526611, "min_ms": 1.6391187906265259, "tflops": 0.10228364512111096, "rot": 4, "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M1.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.26991799820301143, "min_ms": 0.2697333402411882, "tflops": 0.6215671467517878, "rot": 2, "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M1.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.2716908671639182, "min_ms": 0.2716367678208785, "tflops": 2.470044897000953, "rot": 2, "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M4.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.27173358743841, "min_ms": 0.27142721956426447, "tflops": 2.469656571814503, "rot": 2, "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M4.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.491004753112793, "min_ms": 1.4894187927246094, "tflops": 0.4500915497411783, "rot": 4, "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M4.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.27178131450306287, "min_ms": 0.27166403423656116, "tflops": 2.4692228795310984, "rot": 2, "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M4.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.6422812938690186, "min_ms": 1.641971230506897, "tflops": 0.40863196975165883, "rot": 4, "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M4.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.27180879012398096, "min_ms": 0.2713214003521463, "tflops": 2.4689732796864083, "rot": 2, "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M4.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.27351106599319813, "min_ms": 0.2734059622121412, "tflops": 4.907213809160388, "rot": 2, "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M8.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.27350547701813455, "min_ms": 0.27335572797198626, "tflops": 4.9073140861124624, "rot": 2, "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M8.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.492636775970459, "min_ms": 1.4918848037719727, "tflops": 0.8991988550780309, "rot": 4, "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M8.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.27349498055197974, "min_ms": 0.2732945138757879, "tflops": 4.907502423960974, "rot": 2, "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M8.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.646651268005371, "min_ms": 1.6445962190628052, "tflops": 0.8150950392950003, "rot": 4, "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M8.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.27354134212840686, "min_ms": 0.27341998707164417, "tflops": 4.906670668340692, "rot": 2, "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M8.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.2724799000939658, "min_ms": 0.27228967533555143, "tflops": 9.85156908481796, "rot": 2, "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M16.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.2724375835684843, "min_ms": 0.2723812946053438, "tflops": 9.853099285492736, "rot": 2, "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M16.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.4834406852722168, "min_ms": 1.48270263671875, "tflops": 1.8095462708085366, "rot": 4, "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M16.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.2723585173141125, "min_ms": 0.27201246660809186, "tflops": 9.855959661082014, "rot": 2, "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M16.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.6394362449645996, "min_ms": 1.638353705406189, "tflops": 1.637364410018862, "rot": 4, "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M16.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.27242649169195265, "min_ms": 0.27237792242140996, "tflops": 9.853500455584712, "rot": 2, "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M16.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.27379270033402875, "min_ms": 0.2737076932733709, "tflops": 19.608664195393605, "rot": 2, "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M32.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.27391107692274935, "min_ms": 0.27386410291804825, "tflops": 19.60018988758942, "rot": 2, "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M32.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.482368564605713, "min_ms": 1.4820046424865723, "tflops": 3.621710044443632, "rot": 4, "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M32.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.27382921135943866, "min_ms": 0.27375443085380224, "tflops": 19.60604967361509, "rot": 2, "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M32.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.636856198310852, "min_ms": 1.6359636783599854, "tflops": 3.2798905154528666, "rot": 4, "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M32.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.273797589679097, "min_ms": 0.2737050167349882, "tflops": 19.608314033342538, "rot": 2, "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M32.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.2790497181027435, "min_ms": 0.278944170752237, "tflops": 38.478513123050654, "rot": 2, "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M64.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.27910789223604426, "min_ms": 0.27906227111816406, "tflops": 38.47049309132134, "rot": 2, "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M64.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.4805526733398438, "min_ms": 1.4794626235961914, "tflops": 7.2523041113954, "rot": 4, "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M64.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.2790102182432663, "min_ms": 0.2789432170779206, "tflops": 38.483960578956825, "rot": 2, "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M64.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.637721300125122, "min_ms": 1.6357935667037964, "tflops": 6.556315924559117, "rot": 4, "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M64.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.2790934540504633, "min_ms": 0.2788892790328625, "tflops": 38.47248326382657, "rot": 2, "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M64.wi4"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.20126667022705078, "min_ms": 0.2007383346557617, "tflops": 13.337302977049081, "rot": 4, "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M16.fp8fp8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.21759077598308696, "min_ms": 0.21748250106285358, "tflops": 24.67342237162343, "rot": 4, "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M32.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.1454363218167933, "min_ms": 0.14538973133738448, "tflops": 36.914500125786894, "rot": 4, "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M32.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.22515443519309716, "min_ms": 0.2248111124391909, "tflops": 23.844563023578385, "rot": 4, "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M32.fp8fp8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.24189325000928796, "min_ms": 0.24177934812462848, "tflops": 44.38907757693824, "rot": 4, "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M64.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.17769175938197546, "min_ms": 0.1774951798575265, "tflops": 60.42721551829698, "rot": 4, "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M64.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.2429964065551758, "min_ms": 0.24249000549316407, "tflops": 44.18755977595873, "rot": 4, "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M64.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.10231370511262314, "min_ms": 0.10229909316353177, "tflops": 0.6149182060286643, "rot": 5, "id": "gemv/qwen3.8-27b/gdn.out_proj.M1.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.1022986094156901, "min_ms": 0.10227496676974826, "tflops": 0.6150089464495736, "rot": 5, "id": "gemv/qwen3.8-27b/gdn.out_proj.M1.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.523938532228823, "min_ms": 0.5232703597457321, "tflops": 0.12008004017639788, "rot": 9, "id": "gemv/qwen3.8-27b/gdn.out_proj.M1.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.10227629054676403, "min_ms": 0.1022701090032404, "tflops": 0.615143154524493, "rot": 5, "id": "gemv/qwen3.8-27b/gdn.out_proj.M1.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.5786795298258464, "min_ms": 0.5783604092068142, "tflops": 0.10872090121959928, "rot": 9, "id": "gemv/qwen3.8-27b/gdn.out_proj.M1.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.10225944519042969, "min_ms": 0.10224257759425952, "tflops": 0.6152444880063566, "rot": 5, "id": "gemv/qwen3.8-27b/gdn.out_proj.M1.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.10403410169813368, "min_ms": 0.10400761074490017, "tflops": 2.4189975776425108, "rot": 5, "id": "gemv/qwen3.8-27b/gdn.out_proj.M4.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.10405916002061633, "min_ms": 0.10401490105523004, "tflops": 2.4184150626445686, "rot": 5, "id": "gemv/qwen3.8-27b/gdn.out_proj.M4.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.5403705526281286, "min_ms": 0.5402882893880209, "tflops": 0.4657142007018021, "rot": 9, "id": "gemv/qwen3.8-27b/gdn.out_proj.M4.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.10409205118815104, "min_ms": 0.10400138854980469, "tflops": 2.417650888107839, "rot": 5, "id": "gemv/qwen3.8-27b/gdn.out_proj.M4.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.5973801506890191, "min_ms": 0.5969081878662109, "tflops": 0.4212698391631142, "rot": 9, "id": "gemv/qwen3.8-27b/gdn.out_proj.M4.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.10410763284434443, "min_ms": 0.10399302606997282, "tflops": 2.4172890413930026, "rot": 5, "id": "gemv/qwen3.8-27b/gdn.out_proj.M4.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.10412154819654382, "min_ms": 0.10406502433445143, "tflops": 4.83393196430311, "rot": 5, "id": "gemv/qwen3.8-27b/gdn.out_proj.M8.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.10420761108398438, "min_ms": 0.10415480719672308, "tflops": 4.829939720951481, "rot": 5, "id": "gemv/qwen3.8-27b/gdn.out_proj.M8.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.5406453167950666, "min_ms": 0.5404571957058377, "tflops": 0.9309550353337914, "rot": 9, "id": "gemv/qwen3.8-27b/gdn.out_proj.M8.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.1041990746392144, "min_ms": 0.10413080851236979, "tflops": 4.830335410777067, "rot": 5, "id": "gemv/qwen3.8-27b/gdn.out_proj.M8.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.5982824113633898, "min_ms": 0.5978388468424479, "tflops": 0.8412690569542607, "rot": 9, "id": "gemv/qwen3.8-27b/gdn.out_proj.M8.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.1041503651936849, "min_ms": 0.10412831624348959, "tflops": 4.832594480720249, "rot": 5, "id": "gemv/qwen3.8-27b/gdn.out_proj.M8.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.10497811211480035, "min_ms": 0.10494059244791666, "tflops": 9.58897945220411, "rot": 5, "id": "gemv/qwen3.8-27b/gdn.out_proj.M16.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.1049817605452104, "min_ms": 0.10491685000332919, "tflops": 9.588646206466443, "rot": 5, "id": "gemv/qwen3.8-27b/gdn.out_proj.M16.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.5404882784242984, "min_ms": 0.5401734952573423, "tflops": 1.8624510469212527, "rot": 9, "id": "gemv/qwen3.8-27b/gdn.out_proj.M16.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.104985219782049, "min_ms": 0.10496631102128462, "tflops": 9.588330262962597, "rot": 5, "id": "gemv/qwen3.8-27b/gdn.out_proj.M16.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.5984753078884548, "min_ms": 0.5981357150607639, "tflops": 1.6819958095708412, "rot": 9, "id": "gemv/qwen3.8-27b/gdn.out_proj.M16.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.10500335693359375, "min_ms": 0.10496459113226997, "tflops": 9.586674077826055, "rot": 5, "id": "gemv/qwen3.8-27b/gdn.out_proj.M16.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.10573850978504527, "min_ms": 0.10570177598433061, "tflops": 19.040044389624438, "rot": 5, "id": "gemv/qwen3.8-27b/gdn.out_proj.M32.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.10558736165364584, "min_ms": 0.10552549574110243, "tflops": 19.06730018128532, "rot": 5, "id": "gemv/qwen3.8-27b/gdn.out_proj.M32.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.5303771054303205, "min_ms": 0.530051937809697, "tflops": 3.795914075828255, "rot": 9, "id": "gemv/qwen3.8-27b/gdn.out_proj.M32.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.10565011766221788, "min_ms": 0.1056207784016927, "tflops": 19.055974234091885, "rot": 5, "id": "gemv/qwen3.8-27b/gdn.out_proj.M32.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.5871106889512804, "min_ms": 0.5862422519259982, "tflops": 3.4291079312423567, "rot": 9, "id": "gemv/qwen3.8-27b/gdn.out_proj.M32.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.10568558953025124, "min_ms": 0.10565032092007724, "tflops": 19.049578366819127, "rot": 5, "id": "gemv/qwen3.8-27b/gdn.out_proj.M32.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.10893507870760831, "min_ms": 0.10888835733587092, "tflops": 36.962674354030426, "rot": 5, "id": "gemv/qwen3.8-27b/gdn.out_proj.M64.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.10905503561330396, "min_ms": 0.10904535692791606, "tflops": 36.92201664375772, "rot": 5, "id": "gemv/qwen3.8-27b/gdn.out_proj.M64.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.5358342064751519, "min_ms": 0.5355157145747432, "tflops": 7.514510629113263, "rot": 9, "id": "gemv/qwen3.8-27b/gdn.out_proj.M64.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.10903362794355913, "min_ms": 0.10901853388006037, "tflops": 36.92926591495534, "rot": 5, "id": "gemv/qwen3.8-27b/gdn.out_proj.M64.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.5913276248508029, "min_ms": 0.5905027601453993, "tflops": 6.809307853689279, "rot": 9, "id": "gemv/qwen3.8-27b/gdn.out_proj.M64.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.1091454419222745, "min_ms": 0.10912527604536577, "tflops": 36.89143375192347, "rot": 5, "id": "gemv/qwen3.8-27b/gdn.out_proj.M64.wi4"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.07558149172935957, "min_ms": 0.0755395182856807, "tflops": 13.318511410234235, "rot": 9, "id": "gemv/qwen3.8-27b/gdn.out_proj.M16.fp8fp8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.07232866383562184, "min_ms": 0.07231007842503814, "tflops": 27.83496629462782, "rot": 9, "id": "gemv/qwen3.8-27b/gdn.out_proj.M32.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.05489295500296133, "min_ms": 0.0548849900563558, "tflops": 36.6762168276674, "rot": 9, "id": "gemv/qwen3.8-27b/gdn.out_proj.M32.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.07022853762085675, "min_ms": 0.07008619475782964, "tflops": 28.667347893089154, "rot": 9, "id": "gemv/qwen3.8-27b/gdn.out_proj.M32.fp8fp8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.08141367828252215, "min_ms": 0.08135023884389592, "tflops": 49.45768235685297, "rot": 9, "id": "gemv/qwen3.8-27b/gdn.out_proj.M64.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.058571970021283185, "min_ms": 0.05856308230647334, "tflops": 68.74503006364455, "rot": 9, "id": "gemv/qwen3.8-27b/gdn.out_proj.M64.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.0712196877052834, "min_ms": 0.0711001662520675, "tflops": 56.536780344535174, "rot": 9, "id": "gemv/qwen3.8-27b/gdn.out_proj.M64.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.23566436767578125, "min_ms": 0.23561008609071069, "tflops": 0.6229225124180129, "rot": 2, "id": "gemv/qwen3.8-27b/attn.qkv.M1.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.23539474487304687, "min_ms": 0.2353419303894043, "tflops": 0.6236360122617544, "rot": 2, "id": "gemv/qwen3.8-27b/attn.qkv.M1.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.2922027587890625, "min_ms": 1.2907188415527344, "tflops": 0.11360495789187798, "rot": 4, "id": "gemv/qwen3.8-27b/attn.qkv.M1.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.2355239486694336, "min_ms": 0.23543794631958007, "tflops": 0.6232938978364363, "rot": 2, "id": "gemv/qwen3.8-27b/attn.qkv.M1.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.4337801933288574, "min_ms": 1.4330422401428222, "tflops": 0.10238713066552262, "rot": 4, "id": "gemv/qwen3.8-27b/attn.qkv.M1.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.23606834411621094, "min_ms": 0.2359831428527832, "tflops": 0.6218565244297789, "rot": 2, "id": "gemv/qwen3.8-27b/attn.qkv.M1.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.2366059684753418, "min_ms": 0.23651836395263673, "tflops": 2.481774081118313, "rot": 2, "id": "gemv/qwen3.8-27b/attn.qkv.M4.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.23638395309448243, "min_ms": 0.23624313354492188, "tflops": 2.4841050008385963, "rot": 2, "id": "gemv/qwen3.8-27b/attn.qkv.M4.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.2928768157958985, "min_ms": 1.2920268058776856, "tflops": 0.4541829142775033, "rot": 4, "id": "gemv/qwen3.8-27b/attn.qkv.M4.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.2365703582763672, "min_ms": 0.23640033721923828, "tflops": 2.4821476548385486, "rot": 2, "id": "gemv/qwen3.8-27b/attn.qkv.M4.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.4341482162475585, "min_ms": 1.4329141616821288, "tflops": 0.4094434266608876, "rot": 4, "id": "gemv/qwen3.8-27b/attn.qkv.M4.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.23642875671386718, "min_ms": 0.23628835678100585, "tflops": 2.4836342590535603, "rot": 2, "id": "gemv/qwen3.8-27b/attn.qkv.M4.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.23797829297124123, "min_ms": 0.2377023696899414, "tflops": 4.934925388938403, "rot": 2, "id": "gemv/qwen3.8-27b/attn.qkv.M8.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.23736155762964364, "min_ms": 0.2372725739771006, "tflops": 4.947747780760817, "rot": 2, "id": "gemv/qwen3.8-27b/attn.qkv.M8.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.2926427841186523, "min_ms": 1.2918848037719726, "tflops": 0.9085302872755608, "rot": 4, "id": "gemv/qwen3.8-27b/attn.qkv.M8.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.23745706130047234, "min_ms": 0.23742235923299984, "tflops": 4.945757829092042, "rot": 2, "id": "gemv/qwen3.8-27b/attn.qkv.M8.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.43388032913208, "min_ms": 1.4333561897277831, "tflops": 0.819039843241912, "rot": 4, "id": "gemv/qwen3.8-27b/attn.qkv.M8.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.23746715545654296, "min_ms": 0.23732196807861328, "tflops": 4.945547596854585, "rot": 2, "id": "gemv/qwen3.8-27b/attn.qkv.M8.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.23818698296180138, "min_ms": 0.23813928090609038, "tflops": 9.861203205956407, "rot": 2, "id": "gemv/qwen3.8-27b/attn.qkv.M16.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.23813093925008968, "min_ms": 0.23805297150903817, "tflops": 9.863524023366129, "rot": 2, "id": "gemv/qwen3.8-27b/attn.qkv.M16.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.2926668167114257, "min_ms": 1.2919307708740235, "tflops": 1.817026792700866, "rot": 4, "id": "gemv/qwen3.8-27b/attn.qkv.M16.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.23811338385757136, "min_ms": 0.23801788018674266, "tflops": 9.864251231694526, "rot": 2, "id": "gemv/qwen3.8-27b/attn.qkv.M16.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.4337681770324706, "min_ms": 1.4322961807250976, "tflops": 1.638207820221976, "rot": 4, "id": "gemv/qwen3.8-27b/attn.qkv.M16.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.2384990964617048, "min_ms": 0.23841174767941845, "tflops": 9.848298273855903, "rot": 2, "id": "gemv/qwen3.8-27b/attn.qkv.M16.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.2405166820603974, "min_ms": 0.24046973792874082, "tflops": 19.531370713073265, "rot": 2, "id": "gemv/qwen3.8-27b/attn.qkv.M32.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.24055259081782127, "min_ms": 0.24048279742805326, "tflops": 19.528455145834073, "rot": 2, "id": "gemv/qwen3.8-27b/attn.qkv.M32.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.296868896484375, "min_ms": 1.2966950416564942, "tflops": 3.6222786225612884, "rot": 4, "id": "gemv/qwen3.8-27b/attn.qkv.M32.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.24056932877521126, "min_ms": 0.2405419836238939, "tflops": 19.527096425452772, "rot": 2, "id": "gemv/qwen3.8-27b/attn.qkv.M32.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.4394143104553223, "min_ms": 1.4387783050537108, "tflops": 3.263563830009462, "rot": 4, "id": "gemv/qwen3.8-27b/attn.qkv.M32.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.24062279292515346, "min_ms": 0.240564015446877, "tflops": 19.52275768597371, "rot": 2, "id": "gemv/qwen3.8-27b/attn.qkv.M32.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.24577621618906656, "min_ms": 0.24566411972045898, "tflops": 38.22681098146856, "rot": 2, "id": "gemv/qwen3.8-27b/attn.qkv.M64.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.2459587057431539, "min_ms": 0.24582578738530478, "tflops": 38.198448522538264, "rot": 2, "id": "gemv/qwen3.8-27b/attn.qkv.M64.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.293478775024414, "min_ms": 1.2894248008728026, "tflops": 7.263544745697637, "rot": 4, "id": "gemv/qwen3.8-27b/attn.qkv.M64.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.24577162663141885, "min_ms": 0.2455182671546936, "tflops": 38.22752483178192, "rot": 2, "id": "gemv/qwen3.8-27b/attn.qkv.M64.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.4335041999816895, "min_ms": 1.4324241638183595, "tflops": 6.554037972208248, "rot": 4, "id": "gemv/qwen3.8-27b/attn.qkv.M64.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.24586079518000284, "min_ms": 0.24568494160970053, "tflops": 38.213660511109275, "rot": 2, "id": "gemv/qwen3.8-27b/attn.qkv.M64.wi4"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.16549497180514866, "min_ms": 0.16474386056264242, "tflops": 14.192638086705465, "rot": 4, "id": "gemv/qwen3.8-27b/attn.qkv.M16.fp8fp8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.15888100511887493, "min_ms": 0.15880335078519933, "tflops": 29.56691063532255, "rot": 4, "id": "gemv/qwen3.8-27b/attn.qkv.M32.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.12800975467847742, "min_ms": 0.12799279586128567, "tflops": 36.69736335171512, "rot": 4, "id": "gemv/qwen3.8-27b/attn.qkv.M32.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.17881560325622559, "min_ms": 0.17823264178107767, "tflops": 26.270752632636654, "rot": 4, "id": "gemv/qwen3.8-27b/attn.qkv.M32.fp8fp8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.2076812744140625, "min_ms": 0.20747407913208007, "tflops": 45.23874858966982, "rot": 4, "id": "gemv/qwen3.8-27b/attn.qkv.M64.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.15709104036030017, "min_ms": 0.1569444505791915, "tflops": 59.80761817129294, "rot": 4, "id": "gemv/qwen3.8-27b/attn.qkv.M64.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.18817749619483948, "min_ms": 0.18804843723773956, "tflops": 49.92754792673053, "rot": 4, "id": "gemv/qwen3.8-27b/attn.qkv.M64.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.5708190373011998, "min_ms": 0.5707904724847703, "tflops": 0.6245689381447171, "rot": 1, "id": "gemv/qwen3.8-27b/mlp.gate_up.M1.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.5707019170125326, "min_ms": 0.5705904733567011, "tflops": 0.6246971131028651, "rot": 1, "id": "gemv/qwen3.8-27b/mlp.gate_up.M1.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 3.0699346542358397, "min_ms": 3.0691545486450194, "tflops": 0.11613140999860892, "rot": 2, "id": "gemv/qwen3.8-27b/mlp.gate_up.M1.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.5708501074049208, "min_ms": 0.5706389745076498, "tflops": 0.6245349442443264, "rot": 1, "id": "gemv/qwen3.8-27b/mlp.gate_up.M1.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 3.3988840579986572, "min_ms": 3.3956286907196045, "tflops": 0.10489202747619608, "rot": 2, "id": "gemv/qwen3.8-27b/mlp.gate_up.M1.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.5707349555436955, "min_ms": 0.5706875379695449, "tflops": 0.6246609508267715, "rot": 1, "id": "gemv/qwen3.8-27b/mlp.gate_up.M1.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.5729085831415086, "min_ms": 0.572748547508603, "tflops": 2.489163894491282, "rot": 1, "id": "gemv/qwen3.8-27b/mlp.gate_up.M4.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.5728622994771818, "min_ms": 0.5726670986268578, "tflops": 2.489365003250319, "rot": 1, "id": "gemv/qwen3.8-27b/mlp.gate_up.M4.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 3.071778678894043, "min_ms": 3.0708185195922852, "tflops": 0.46424677982120677, "rot": 2, "id": "gemv/qwen3.8-27b/mlp.gate_up.M4.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.5728378825717502, "min_ms": 0.5727334552341037, "tflops": 2.48947111108941, "rot": 1, "id": "gemv/qwen3.8-27b/mlp.gate_up.M4.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 3.399724006652832, "min_ms": 3.3989639282226562, "tflops": 0.41946444982280134, "rot": 2, "id": "gemv/qwen3.8-27b/mlp.gate_up.M4.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.5729218891688755, "min_ms": 0.5726942788986933, "tflops": 2.4891060840226524, "rot": 1, "id": "gemv/qwen3.8-27b/mlp.gate_up.M4.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.5753580729166666, "min_ms": 0.5752933138892764, "tflops": 4.957133399626592, "rot": 1, "id": "gemv/qwen3.8-27b/mlp.gate_up.M8.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.5753819147745768, "min_ms": 0.575322877793085, "tflops": 4.956927992979074, "rot": 1, "id": "gemv/qwen3.8-27b/mlp.gate_up.M8.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 3.0742347717285154, "min_ms": 3.0738386154174804, "tflops": 0.9277517599595579, "rot": 2, "id": "gemv/qwen3.8-27b/mlp.gate_up.M8.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.5754646725124783, "min_ms": 0.575339052412245, "tflops": 4.956215135757364, "rot": 1, "id": "gemv/qwen3.8-27b/mlp.gate_up.M8.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 3.402683973312378, "min_ms": 3.401494026184082, "tflops": 0.8381991223309426, "rot": 2, "id": "gemv/qwen3.8-27b/mlp.gate_up.M8.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.5754599798293341, "min_ms": 0.5753971281505766, "tflops": 4.956255552029638, "rot": 1, "id": "gemv/qwen3.8-27b/mlp.gate_up.M8.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.5775114695231119, "min_ms": 0.577463876633417, "tflops": 9.877298964660158, "rot": 1, "id": "gemv/qwen3.8-27b/mlp.gate_up.M16.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.5774619692847842, "min_ms": 0.5772895358857655, "tflops": 9.878145650119619, "rot": 1, "id": "gemv/qwen3.8-27b/mlp.gate_up.M16.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 3.0788347244262697, "min_ms": 3.0775428771972657, "tflops": 1.85273129302612, "rot": 2, "id": "gemv/qwen3.8-27b/mlp.gate_up.M16.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.5776668654547797, "min_ms": 0.5775291124979655, "tflops": 9.874641910626488, "rot": 1, "id": "gemv/qwen3.8-27b/mlp.gate_up.M16.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 3.40541410446167, "min_ms": 3.4040539264678955, "tflops": 1.6750542709406357, "rot": 2, "id": "gemv/qwen3.8-27b/mlp.gate_up.M16.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.5776223438542064, "min_ms": 0.5774496590218893, "tflops": 9.875403021874394, "rot": 1, "id": "gemv/qwen3.8-27b/mlp.gate_up.M16.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.5871307093922685, "min_ms": 0.586830232201553, "tflops": 19.43094901612079, "rot": 1, "id": "gemv/qwen3.8-27b/mlp.gate_up.M32.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.5872663172279916, "min_ms": 0.5869834248612567, "tflops": 19.4264621438708, "rot": 1, "id": "gemv/qwen3.8-27b/mlp.gate_up.M32.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 3.092398834228516, "min_ms": 3.089974784851074, "tflops": 3.6892094104175173, "rot": 2, "id": "gemv/qwen3.8-27b/mlp.gate_up.M32.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.5873670048183866, "min_ms": 0.5870792071024576, "tflops": 19.42313202207792, "rot": 1, "id": "gemv/qwen3.8-27b/mlp.gate_up.M32.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 3.422689199447632, "min_ms": 3.4186739921569824, "tflops": 3.3331997780695817, "rot": 2, "id": "gemv/qwen3.8-27b/mlp.gate_up.M32.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.58742732536502, "min_ms": 0.5872165866014434, "tflops": 19.421137538862187, "rot": 1, "id": "gemv/qwen3.8-27b/mlp.gate_up.M32.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.5945288960526629, "min_ms": 0.5942956877917778, "tflops": 38.37830913096423, "rot": 1, "id": "gemv/qwen3.8-27b/mlp.gate_up.M64.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.5945310837183243, "min_ms": 0.5942982404659956, "tflops": 38.37816791226041, "rot": 1, "id": "gemv/qwen3.8-27b/mlp.gate_up.M64.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 3.1094669342041015, "min_ms": 3.1070070266723633, "tflops": 7.3379181199880605, "rot": 2, "id": "gemv/qwen3.8-27b/mlp.gate_up.M64.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.5945190974644252, "min_ms": 0.5942379542759486, "tflops": 38.37894166446911, "rot": 1, "id": "gemv/qwen3.8-27b/mlp.gate_up.M64.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 3.4451141357421875, "min_ms": 3.4431543350219727, "tflops": 6.623006629382538, "rot": 2, "id": "gemv/qwen3.8-27b/mlp.gate_up.M64.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.594658899307251, "min_ms": 0.5944108963012695, "tflops": 38.369918934334834, "rot": 1, "id": "gemv/qwen3.8-27b/mlp.gate_up.M64.wi4"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.39945304009222216, "min_ms": 0.39889172584779803, "tflops": 14.280160287885286, "rot": 2, "id": "gemv/qwen3.8-27b/mlp.gate_up.M16.fp8fp8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.35646886825561525, "min_ms": 0.3563508669535319, "tflops": 32.004216625781844, "rot": 2, "id": "gemv/qwen3.8-27b/mlp.gate_up.M32.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.30615740555983323, "min_ms": 0.3060415219037961, "tflops": 37.26353396266419, "rot": 2, "id": "gemv/qwen3.8-27b/mlp.gate_up.M32.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.40670277995447957, "min_ms": 0.40584985671504853, "tflops": 28.051214405952436, "rot": 2, "id": "gemv/qwen3.8-27b/mlp.gate_up.M32.fp8fp8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.43963220845098083, "min_ms": 0.43891305508820905, "tflops": 51.900232333737456, "rot": 2, "id": "gemv/qwen3.8-27b/mlp.gate_up.M64.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.3452240096198188, "min_ms": 0.3448312282562256, "tflops": 66.09335713679779, "rot": 2, "id": "gemv/qwen3.8-27b/mlp.gate_up.M64.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.430932538262729, "min_ms": 0.42883600037673425, "tflops": 52.94799471858175, "rot": 2, "id": "gemv/qwen3.8-27b/mlp.gate_up.M64.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.28253757385980516, "min_ms": 0.28250328699747723, "tflops": 0.6309175716517315, "rot": 2, "id": "gemv/qwen3.8-27b/mlp.down.M1.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.2825113705226353, "min_ms": 0.282498041788737, "tflops": 0.6309760901666706, "rot": 2, "id": "gemv/qwen3.8-27b/mlp.down.M1.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.5579775810241698, "min_ms": 1.5578636169433593, "tflops": 0.11441622920069128, "rot": 4, "id": "gemv/qwen3.8-27b/mlp.down.M1.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.2825142315455845, "min_ms": 0.2824337595985049, "tflops": 0.630969700268843, "rot": 2, "id": "gemv/qwen3.8-27b/mlp.down.M1.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.7226372957229614, "min_ms": 1.7224222421646118, "tflops": 0.10347965903361463, "rot": 4, "id": "gemv/qwen3.8-27b/mlp.down.M1.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.2824761526925223, "min_ms": 0.2824323290870303, "tflops": 0.6310547573693248, "rot": 2, "id": "gemv/qwen3.8-27b/mlp.down.M1.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.28294947033836726, "min_ms": 0.28288616452898296, "tflops": 2.519996517920022, "rot": 2, "id": "gemv/qwen3.8-27b/mlp.down.M4.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.2828498219334802, "min_ms": 0.2828023821808571, "tflops": 2.520884316369443, "rot": 2, "id": "gemv/qwen3.8-27b/mlp.down.M4.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.5575535774230957, "min_ms": 1.5572535514831543, "tflops": 0.45778950421704256, "rot": 4, "id": "gemv/qwen3.8-27b/mlp.down.M4.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.2828142302376883, "min_ms": 0.2827728135245187, "tflops": 2.5212015654259683, "rot": 2, "id": "gemv/qwen3.8-27b/mlp.down.M4.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.7220947742462158, "min_ms": 1.7209821939468384, "tflops": 0.41404903531636555, "rot": 4, "id": "gemv/qwen3.8-27b/mlp.down.M4.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.2829713821411133, "min_ms": 0.28290471576509024, "tflops": 2.519801382757577, "rot": 2, "id": "gemv/qwen3.8-27b/mlp.down.M4.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.2839847890342154, "min_ms": 0.2839545273199314, "tflops": 5.021618815746442, "rot": 2, "id": "gemv/qwen3.8-27b/mlp.down.M8.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.2839904512677874, "min_ms": 0.2838423592703683, "tflops": 5.0215186941454615, "rot": 2, "id": "gemv/qwen3.8-27b/mlp.down.M8.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.5595715522766114, "min_ms": 1.5589136123657226, "tflops": 0.9143943142065393, "rot": 4, "id": "gemv/qwen3.8-27b/mlp.down.M8.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.28397473834809805, "min_ms": 0.2839442661830357, "tflops": 5.021796545338911, "rot": 2, "id": "gemv/qwen3.8-27b/mlp.down.M8.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.7237472534179688, "min_ms": 1.7229297161102295, "tflops": 0.8273042101574347, "rot": 4, "id": "gemv/qwen3.8-27b/mlp.down.M8.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.28397283099946524, "min_ms": 0.2839328220912388, "tflops": 5.021830275033197, "rot": 2, "id": "gemv/qwen3.8-27b/mlp.down.M8.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.2860557238260905, "min_ms": 0.28591523851667133, "tflops": 9.970528405626203, "rot": 2, "id": "gemv/qwen3.8-27b/mlp.down.M16.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.28612578787454745, "min_ms": 0.28600481079845896, "tflops": 9.968086907463658, "rot": 2, "id": "gemv/qwen3.8-27b/mlp.down.M16.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.576149092780219, "min_ms": 1.5755757225884333, "tflops": 1.809553888692753, "rot": 3, "id": "gemv/qwen3.8-27b/mlp.down.M16.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.2860619000026158, "min_ms": 0.28596762248447966, "tflops": 9.97031313842885, "rot": 2, "id": "gemv/qwen3.8-27b/mlp.down.M16.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.7413186391194662, "min_ms": 1.7398680369059245, "tflops": 1.6379120144502886, "rot": 3, "id": "gemv/qwen3.8-27b/mlp.down.M16.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.2861338115873791, "min_ms": 0.28605665479387554, "tflops": 9.967807384165159, "rot": 2, "id": "gemv/qwen3.8-27b/mlp.down.M16.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.2880360440510075, "min_ms": 0.2878584978057117, "tflops": 19.803957031814562, "rot": 2, "id": "gemv/qwen3.8-27b/mlp.down.M32.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.28804969787597656, "min_ms": 0.28779311296416493, "tflops": 19.803018305737083, "rot": 2, "id": "gemv/qwen3.8-27b/mlp.down.M32.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.5644555621676974, "min_ms": 1.5636823442247179, "tflops": 3.6461588158478793, "rot": 3, "id": "gemv/qwen3.8-27b/mlp.down.M32.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.28803457864900917, "min_ms": 0.28791213617092226, "tflops": 19.80405778623907, "rot": 2, "id": "gemv/qwen3.8-27b/mlp.down.M32.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.7273106892903647, "min_ms": 1.726956049601237, "tflops": 3.3023899379349597, "rot": 3, "id": "gemv/qwen3.8-27b/mlp.down.M32.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.2880862864052377, "min_ms": 0.28800238632574315, "tflops": 19.800503214429614, "rot": 2, "id": "gemv/qwen3.8-27b/mlp.down.M32.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.29695544242858884, "min_ms": 0.2968174457550049, "tflops": 38.418244793555154, "rot": 2, "id": "gemv/qwen3.8-27b/mlp.down.M64.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.2971354484558105, "min_ms": 0.29698646068573, "tflops": 38.39497084339519, "rot": 2, "id": "gemv/qwen3.8-27b/mlp.down.M64.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.5833801693386502, "min_ms": 1.581897947523329, "tflops": 7.2051596331190195, "rot": 3, "id": "gemv/qwen3.8-27b/mlp.down.M64.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.29701597690582277, "min_ms": 0.296895956993103, "tflops": 38.41041481622851, "rot": 2, "id": "gemv/qwen3.8-27b/mlp.down.M64.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.7520707448323567, "min_ms": 1.7498334248860676, "tflops": 6.511441911605915, "rot": 3, "id": "gemv/qwen3.8-27b/mlp.down.M64.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.29714145660400393, "min_ms": 0.297068452835083, "tflops": 38.39419450381153, "rot": 2, "id": "gemv/qwen3.8-27b/mlp.down.M64.wi4"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.1662697262234158, "min_ms": 0.16615306006537545, "tflops": 17.153614099103116, "rot": 4, "id": "gemv/qwen3.8-27b/mlp.down.M16.fp8fp8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.16688979544290683, "min_ms": 0.16676978754803418, "tflops": 34.17976170958536, "rot": 3, "id": "gemv/qwen3.8-27b/mlp.down.M32.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.14708373831503047, "min_ms": 0.146971528635085, "tflops": 38.78235286474959, "rot": 3, "id": "gemv/qwen3.8-27b/mlp.down.M32.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.17052969755949798, "min_ms": 0.17034777888545283, "tflops": 33.45020557495436, "rot": 3, "id": "gemv/qwen3.8-27b/mlp.down.M32.fp8fp8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.1875020526704334, "min_ms": 0.18743653070359004, "tflops": 60.84470392466786, "rot": 3, "id": "gemv/qwen3.8-27b/mlp.down.M64.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.15878253080406968, "min_ms": 0.15865327225250453, "tflops": 71.84988690020046, "rot": 3, "id": "gemv/qwen3.8-27b/mlp.down.M64.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.17057127192400504, "min_ms": 0.17025968302851138, "tflops": 66.88410510934605, "rot": 3, "id": "gemv/qwen3.8-27b/mlp.down.M64.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 2.643813705444336, "min_ms": 2.6381975173950196, "tflops": 129.9627817846768, "rot": 2, "id": "gemm/qwen3.8-27b/gdn.in_proj_qkvz.M2048.bf16bf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 2.646545886993408, "min_ms": 2.6411290168762207, "tflops": 129.82861372955134, "rot": 2, "id": "gemm/qwen3.8-27b/gdn.in_proj_qkvz.M2048.bf16i8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 3.7958412170410156, "min_ms": 3.7786856757269964, "tflops": 90.5194300903465, "rot": 3, "id": "gemm/qwen3.8-27b/gdn.in_proj_qkvz.M2048.bf16i8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 3.187800089518229, "min_ms": 3.181884341769748, "tflops": 107.7851101170926, "rot": 3, "id": "gemm/qwen3.8-27b/gdn.in_proj_qkvz.M2048.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 1.5192593468560114, "min_ms": 1.5143058564927843, "tflops": 226.16111224923378, "rot": 3, "id": "gemm/qwen3.8-27b/gdn.in_proj_qkvz.M2048.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 2.2561853726704917, "min_ms": 2.2516454060872397, "tflops": 152.29129123964992, "rot": 3, "id": "gemm/qwen3.8-27b/gdn.in_proj_qkvz.M2048.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 1.039297308240618, "min_ms": 1.021359988621303, "tflops": 123.97705436004928, "rot": 4, "id": "gemm/qwen3.8-27b/gdn.out_proj.M2048.bf16bf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 1.0419587407793318, "min_ms": 1.0230556896754675, "tflops": 123.66038484751088, "rot": 4, "id": "gemm/qwen3.8-27b/gdn.out_proj.M2048.bf16i8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.4489102363586426, "min_ms": 1.4359979629516602, "tflops": 88.92822733023092, "rot": 5, "id": "gemm/qwen3.8-27b/gdn.out_proj.M2048.bf16i8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 1.0442587307521276, "min_ms": 1.0416887147086007, "tflops": 123.38802165168057, "rot": 7, "id": "gemm/qwen3.8-27b/gdn.out_proj.M2048.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.5671560196649461, "min_ms": 0.5646674292428153, "tflops": 227.1844332290064, "rot": 7, "id": "gemm/qwen3.8-27b/gdn.out_proj.M2048.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.8001769474574498, "min_ms": 0.7983369009835379, "tflops": 161.02565724920697, "rot": 7, "id": "gemm/qwen3.8-27b/gdn.out_proj.M2048.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 2.2747023900349936, "min_ms": 2.270348866780599, "tflops": 132.17013005177125, "rot": 2, "id": "gemm/qwen3.8-27b/attn.qkv.M2048.bf16bf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 2.275125503540039, "min_ms": 2.2726990381876626, "tflops": 132.1455498838194, "rot": 2, "id": "gemm/qwen3.8-27b/attn.qkv.M2048.bf16i8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 3.3401656680636935, "min_ms": 3.32195684644911, "tflops": 90.00982005011943, "rot": 3, "id": "gemm/qwen3.8-27b/attn.qkv.M2048.bf16i8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 2.742603302001953, "min_ms": 2.736506779988607, "tflops": 109.62128956110544, "rot": 4, "id": "gemm/qwen3.8-27b/attn.qkv.M2048.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 1.331478977203369, "min_ms": 1.3289050102233886, "tflops": 225.79981799748637, "rot": 4, "id": "gemm/qwen3.8-27b/attn.qkv.M2048.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 1.8967634439468384, "min_ms": 1.8947885036468506, "tflops": 158.50564374775374, "rot": 4, "id": "gemm/qwen3.8-27b/attn.qkv.M2048.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 5.493445587158203, "min_ms": 5.489421463012695, "tflops": 132.91192726598183, "rot": 1, "id": "gemm/qwen3.8-27b/mlp.gate_up.M2048.bf16bf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 5.489237594604492, "min_ms": 5.484029769897461, "tflops": 133.01381616960379, "rot": 1, "id": "gemm/qwen3.8-27b/mlp.gate_up.M2048.bf16i8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 8.067838668823242, "min_ms": 8.001108169555664, "tflops": 90.50062480073083, "rot": 2, "id": "gemm/qwen3.8-27b/mlp.gate_up.M2048.bf16i8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 6.588503837585449, "min_ms": 6.567473888397217, "tflops": 110.82097822494141, "rot": 2, "id": "gemm/qwen3.8-27b/mlp.gate_up.M2048.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 3.2332115173339844, "min_ms": 3.225899505615234, "tflops": 225.8263761605231, "rot": 2, "id": "gemm/qwen3.8-27b/mlp.gate_up.M2048.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 4.598291397094727, "min_ms": 4.585391362508138, "tflops": 158.78603099866984, "rot": 2, "id": "gemm/qwen3.8-27b/mlp.gate_up.M2048.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 2.8164875507354736, "min_ms": 2.8140475749969482, "tflops": 129.6196818142044, "rot": 2, "id": "gemm/qwen3.8-27b/mlp.down.M2048.bf16bf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 2.8206474781036377, "min_ms": 2.8142573833465576, "tflops": 129.42851703164388, "rot": 2, "id": "gemm/qwen3.8-27b/mlp.down.M2048.bf16i8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 4.757540067036946, "min_ms": 4.677265803019206, "tflops": 76.73550091347342, "rot": 2, "id": "gemm/qwen3.8-27b/mlp.down.M2048.bf16i8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 1.9036800384521484, "min_ms": 1.8992265065511067, "tflops": 191.77183811667973, "rot": 3, "id": "gemm/qwen3.8-27b/mlp.down.M2048.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 1.5826932059393988, "min_ms": 1.580368783738878, "tflops": 230.66518437685048, "rot": 3, "id": "gemm/qwen3.8-27b/mlp.down.M2048.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 2.293118953704834, "min_ms": 2.2882156372070312, "tflops": 159.20335034088748, "rot": 3, "id": "gemm/qwen3.8-27b/mlp.down.M2048.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.08676626682281494, "min_ms": 0.08675259749094645, "tflops": 0.5800831341837268, "rot": 6, "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M1.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.08668469691622084, "min_ms": 0.08666528480640356, "tflops": 0.5806289897817214, "rot": 6, "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M1.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.41651962742660986, "min_ms": 0.41641660170121625, "tflops": 0.12083859843764111, "rot": 11, "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M1.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.08661541731461235, "min_ms": 0.08658818231112715, "tflops": 0.581093407622581, "rot": 6, "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M1.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.46231408552689984, "min_ms": 0.4619228016246449, "tflops": 0.10886894770389045, "rot": 11, "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M1.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.08663026315194589, "min_ms": 0.0866246400056062, "tflops": 0.5809938255840269, "rot": 6, "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M1.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.08685145201506438, "min_ms": 0.0868193025942202, "tflops": 2.3180567201695133, "rot": 6, "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M4.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.08680745829706607, "min_ms": 0.08678427295408388, "tflops": 2.3192315032544206, "rot": 6, "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M4.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.4168487317634351, "min_ms": 0.41668871677283087, "tflops": 0.4829727828325369, "rot": 11, "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M4.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.08680300535979095, "min_ms": 0.08679722679985893, "tflops": 2.319350478310269, "rot": 6, "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M4.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.46263701698996806, "min_ms": 0.4622777071866122, "tflops": 0.4351718185239069, "rot": 11, "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M4.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.08682359766077112, "min_ms": 0.08679871029324002, "tflops": 2.3188003886524498, "rot": 6, "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M4.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.08687977168871008, "min_ms": 0.08686340027961179, "tflops": 4.634602234484512, "rot": 6, "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M8.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.08684952347366898, "min_ms": 0.08682270756474247, "tflops": 4.636216387785667, "rot": 6, "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M8.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.4169669006810044, "min_ms": 0.416819023363518, "tflops": 0.9656718155382916, "rot": 11, "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M8.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.08687515258789062, "min_ms": 0.08685663717764396, "tflops": 4.634848653562251, "rot": 6, "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M8.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.462877030806108, "min_ms": 0.46248279918323865, "tflops": 0.8698923411662334, "rot": 11, "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M8.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.08689085642496745, "min_ms": 0.08686537566008391, "tflops": 4.634010994559613, "rot": 6, "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M8.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.08558929389250194, "min_ms": 0.08543780171279367, "tflops": 9.408961464402838, "rot": 6, "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M16.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.08550729613373245, "min_ms": 0.0853670092596524, "tflops": 9.417984247104597, "rot": 6, "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M16.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.40876564835057116, "min_ms": 0.40857895937832917, "tflops": 1.9700930624907653, "rot": 11, "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M16.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.08530961603358173, "min_ms": 0.08521512625873953, "tflops": 9.439807672830163, "rot": 6, "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M16.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.45269821629379736, "min_ms": 0.45249213594378845, "tflops": 1.7789033378416557, "rot": 11, "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M16.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.08546092544776807, "min_ms": 0.08533801894257034, "tflops": 9.423094399933529, "rot": 6, "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M16.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.08542121666065161, "min_ms": 0.08540888800137285, "tflops": 18.854949612792296, "rot": 6, "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M32.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.08552599644315416, "min_ms": 0.08550035089686298, "tflops": 18.831849998620154, "rot": 6, "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M32.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.4098735000147964, "min_ms": 0.4097953276200728, "tflops": 3.92953615186602, "rot": 11, "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M32.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.08529265721638997, "min_ms": 0.08527207720106926, "tflops": 18.88336919687973, "rot": 6, "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M32.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.45541156422008167, "min_ms": 0.45517037131569604, "tflops": 3.5366092179900313, "rot": 11, "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M32.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.08543454736903094, "min_ms": 0.08540223301320836, "tflops": 18.852007596447205, "rot": 6, "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M32.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.08869853164210464, "min_ms": 0.08866262435913086, "tflops": 36.316559162416894, "rot": 6, "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M64.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.08874390476433806, "min_ms": 0.08868964143501695, "tflops": 36.29799117532696, "rot": 6, "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M64.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.4123323324954871, "min_ms": 0.4120256539547082, "tflops": 7.812206849035433, "rot": 11, "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M64.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.088582886589898, "min_ms": 0.08852140638563367, "tflops": 36.36397046884391, "rot": 6, "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M64.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.45845947265625, "min_ms": 0.45791404030539773, "tflops": 7.026194601971404, "rot": 11, "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M64.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.08869247003035112, "min_ms": 0.08861125599254262, "tflops": 36.31904118689756, "rot": 6, "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M64.wi4"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.06700448066957536, "min_ms": 0.06688835054548604, "tflops": 12.018694271675244, "rot": 11, "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M16.fp8fp8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.07256831345513323, "min_ms": 0.07253169116555337, "tflops": 22.194435275056964, "rot": 11, "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M32.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.046815446242984574, "min_ms": 0.04680714588391451, "tflops": 34.40344726482993, "rot": 11, "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M32.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.0711638263243734, "min_ms": 0.07108570333799659, "tflops": 22.632463980486808, "rot": 11, "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M32.fp8fp8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.11864573546130248, "min_ms": 0.11831421322292751, "tflops": 27.149947357784598, "rot": 11, "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M64.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.07333194848262903, "min_ms": 0.07332249265728574, "tflops": 43.92663141581529, "rot": 11, "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M64.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.07268587748209636, "min_ms": 0.07264406030828302, "tflops": 44.31707483745294, "rot": 11, "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M64.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.031025123088917833, "min_ms": 0.031019484743158868, "tflops": 0.5407622703676821, "rot": 16, "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M1.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.03102007064413517, "min_ms": 0.03100911353496795, "tflops": 0.5408503479076375, "rot": 16, "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M1.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.12830853462219238, "min_ms": 0.12777424710137503, "tflops": 0.13075682026453597, "rot": 32, "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M1.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.031035973670634816, "min_ms": 0.03102613256332722, "tflops": 0.5405732128157471, "rot": 16, "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M1.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.14321842789649963, "min_ms": 0.14294634262720743, "tflops": 0.117144254733228, "rot": 32, "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M1.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.03107507178123961, "min_ms": 0.031068104378720547, "tflops": 0.5398930730750107, "rot": 16, "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M1.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.02998619420187814, "min_ms": 0.02998012182663898, "tflops": 2.237992042211103, "rot": 16, "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M4.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.02999027321736018, "min_ms": 0.029982149600982666, "tflops": 2.23768765004626, "rot": 16, "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M4.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.12372652973447527, "min_ms": 0.12338830743517194, "tflops": 0.5423967207681306, "rot": 32, "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M4.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.030017825464407604, "min_ms": 0.030012359221776325, "tflops": 2.235633759666288, "rot": 16, "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M4.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.1386431654294332, "min_ms": 0.13831462462743124, "tflops": 0.48404018901427326, "rot": 32, "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M4.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.030036213497320812, "min_ms": 0.03002454588810603, "tflops": 2.2342651148749497, "rot": 16, "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M4.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.030168088773886364, "min_ms": 0.03015975405772527, "tflops": 4.4489967198777105, "rot": 16, "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M8.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.03017345319191615, "min_ms": 0.030162463585535686, "tflops": 4.4482057504760055, "rot": 16, "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M8.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.12390009846006121, "min_ms": 0.12364937577928815, "tflops": 1.083273779990293, "rot": 32, "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M8.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.030191734433174133, "min_ms": 0.030180014669895172, "tflops": 4.445512340374987, "rot": 16, "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M8.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.13869192202885947, "min_ms": 0.1386038064956665, "tflops": 0.9677400531811184, "rot": 32, "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M8.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.03019110858440399, "min_ms": 0.030185431241989136, "tflops": 4.4456044939447406, "rot": 16, "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M8.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.03034392495950063, "min_ms": 0.03033481041590373, "tflops": 8.84643157924609, "rot": 16, "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M16.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.0303448090950648, "min_ms": 0.03033840407927831, "tflops": 8.84617382693166, "rot": 16, "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M16.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.12400564125605992, "min_ms": 0.12367509944098336, "tflops": 2.164703583490256, "rot": 32, "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M16.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.030340902507305145, "min_ms": 0.030337000886599224, "tflops": 8.84731282912132, "rot": 16, "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M16.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.1384219229221344, "min_ms": 0.13834004600842795, "tflops": 1.9392553602293279, "rot": 32, "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M16.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.030347570776939392, "min_ms": 0.030340383450190227, "tflops": 8.84536880968343, "rot": 16, "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M16.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.030701843400796253, "min_ms": 0.03069486717383067, "tflops": 17.48660186267761, "rot": 16, "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M32.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.030703260543498586, "min_ms": 0.030699537155476023, "tflops": 17.48579474936848, "rot": 16, "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M32.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.12456813880375453, "min_ms": 0.12426510878971644, "tflops": 4.309857377300868, "rot": 32, "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M32.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.030722834169864655, "min_ms": 0.030718979736169178, "tflops": 17.474654487658064, "rot": 16, "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M32.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.13924464583396912, "min_ms": 0.1390585998694102, "tflops": 3.8555946534572527, "rot": 32, "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M32.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.030718771119912464, "min_ms": 0.030712522566318512, "tflops": 17.476965790861033, "rot": 16, "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M32.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.04325261456625802, "min_ms": 0.04320189952850342, "tflops": 24.824899830162895, "rot": 16, "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M64.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.04316632747650147, "min_ms": 0.043071041788373676, "tflops": 24.87452342533691, "rot": 16, "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M64.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.15302640648298366, "min_ms": 0.15273629465410787, "tflops": 7.016709394658619, "rot": 31, "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M64.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.04300190040043422, "min_ms": 0.04292947224208287, "tflops": 24.9696365509734, "rot": 16, "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M64.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.16799848002772177, "min_ms": 0.16759563569099672, "tflops": 6.391378206652939, "rot": 31, "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M64.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.04294741815990872, "min_ms": 0.04288046889834934, "tflops": 25.00131253529775, "rot": 16, "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M64.wi4"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.024514319567844785, "min_ms": 0.024503068677310287, "tflops": 10.950149167187346, "rot": 32, "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M16.fp8fp8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.03359560739426386, "min_ms": 0.03358156056631179, "tflops": 15.98039010575132, "rot": 32, "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M32.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.017832881212234496, "min_ms": 0.017824786901474, "tflops": 30.105674209934865, "rot": 32, "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M32.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.025026652319677944, "min_ms": 0.02501781644492314, "tflops": 21.45196669303906, "rot": 32, "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M32.fp8fp8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.04711442068219185, "min_ms": 0.046961765736341476, "tflops": 22.79008864913942, "rot": 32, "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M64.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.025788298968611092, "min_ms": 0.02573588387719516, "tflops": 41.636783616745454, "rot": 32, "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M64.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.029250319187457744, "min_ms": 0.029228251713972826, "tflops": 36.70872160808454, "rot": 32, "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M64.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.06865098310071369, "min_ms": 0.0686122594877731, "tflops": 0.5498644636249581, "rot": 8, "id": "gemv/qwen4-35b-a3b/attn.qkv.M1.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.06852819198785826, "min_ms": 0.06851168011510095, "tflops": 0.5508497292134641, "rot": 8, "id": "gemv/qwen4-35b-a3b/attn.qkv.M1.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.2812842232840402, "min_ms": 0.28083470662434895, "tflops": 0.13420139799977837, "rot": 15, "id": "gemv/qwen4-35b-a3b/attn.qkv.M1.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.0686034269111101, "min_ms": 0.06855702954669331, "tflops": 0.5502456320281388, "rot": 8, "id": "gemv/qwen4-35b-a3b/attn.qkv.M1.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.3164425743950738, "min_ms": 0.3158736970689562, "tflops": 0.11929095214878156, "rot": 15, "id": "gemv/qwen4-35b-a3b/attn.qkv.M1.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.06864679691403411, "min_ms": 0.06862284416376158, "tflops": 0.5498979952010358, "rot": 8, "id": "gemv/qwen4-35b-a3b/attn.qkv.M1.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.06867447564768236, "min_ms": 0.06866214441698651, "tflops": 2.1987054517116764, "rot": 8, "id": "gemv/qwen4-35b-a3b/attn.qkv.M4.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.06863974928855895, "min_ms": 0.06859375238418579, "tflops": 2.1998178251674965, "rot": 8, "id": "gemv/qwen4-35b-a3b/attn.qkv.M4.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.28075735909598215, "min_ms": 0.28053181966145835, "tflops": 0.5378129516753987, "rot": 15, "id": "gemv/qwen4-35b-a3b/attn.qkv.M4.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.06864607334136963, "min_ms": 0.06861118648363196, "tflops": 2.199615165883097, "rot": 8, "id": "gemv/qwen4-35b-a3b/attn.qkv.M4.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.31674035390218097, "min_ms": 0.3165332370334201, "tflops": 0.47671520897091574, "rot": 15, "id": "gemv/qwen4-35b-a3b/attn.qkv.M4.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.06866479487646193, "min_ms": 0.06863538991837274, "tflops": 2.199015438284817, "rot": 8, "id": "gemv/qwen4-35b-a3b/attn.qkv.M4.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.06879249838895576, "min_ms": 0.06876435945200365, "tflops": 4.389866556270948, "rot": 8, "id": "gemv/qwen4-35b-a3b/attn.qkv.M8.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.06871924289437227, "min_ms": 0.06870761583017748, "tflops": 4.394546203953177, "rot": 8, "id": "gemv/qwen4-35b-a3b/attn.qkv.M8.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.28144422258649554, "min_ms": 0.281270508539109, "tflops": 1.07300084267031, "rot": 15, "id": "gemv/qwen4-35b-a3b/attn.qkv.M8.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.06876961209557274, "min_ms": 0.06875620646910234, "tflops": 4.391327488954116, "rot": 8, "id": "gemv/qwen4-35b-a3b/attn.qkv.M8.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.3167292488945855, "min_ms": 0.31658479902479386, "tflops": 0.9534638466575878, "rot": 15, "id": "gemv/qwen4-35b-a3b/attn.qkv.M8.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.06882366468740064, "min_ms": 0.06880935957265455, "tflops": 4.387878636972443, "rot": 8, "id": "gemv/qwen4-35b-a3b/attn.qkv.M8.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.06909680366516113, "min_ms": 0.06905145423356877, "tflops": 8.74106679271083, "rot": 8, "id": "gemv/qwen4-35b-a3b/attn.qkv.M16.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.06908226567645405, "min_ms": 0.06904470643331838, "tflops": 8.742906302881435, "rot": 8, "id": "gemv/qwen4-35b-a3b/attn.qkv.M16.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.2820899418422154, "min_ms": 0.28175470261346724, "tflops": 2.141089370488193, "rot": 15, "id": "gemv/qwen4-35b-a3b/attn.qkv.M16.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.06910273086192996, "min_ms": 0.06909354897432549, "tflops": 8.74031703908744, "rot": 8, "id": "gemv/qwen4-35b-a3b/attn.qkv.M16.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.31683502197265623, "min_ms": 0.3163683573404948, "tflops": 1.9062910793116967, "rot": 15, "id": "gemv/qwen4-35b-a3b/attn.qkv.M16.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.06916175418429904, "min_ms": 0.06914086871676975, "tflops": 8.732857966420902, "rot": 8, "id": "gemv/qwen4-35b-a3b/attn.qkv.M16.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.06972448770390001, "min_ms": 0.0696886750154717, "tflops": 17.324753351073145, "rot": 8, "id": "gemv/qwen4-35b-a3b/attn.qkv.M32.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.06969937058382256, "min_ms": 0.06968297514804574, "tflops": 17.330996562548172, "rot": 8, "id": "gemv/qwen4-35b-a3b/attn.qkv.M32.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.2834084647042411, "min_ms": 0.28299015590122767, "tflops": 4.262256433521138, "rot": 15, "id": "gemv/qwen4-35b-a3b/attn.qkv.M32.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.0697375120118607, "min_ms": 0.06972855745359909, "tflops": 17.32151774778766, "rot": 8, "id": "gemv/qwen4-35b-a3b/attn.qkv.M32.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.31794348822699653, "min_ms": 0.31731412675645615, "tflops": 3.7992901151590006, "rot": 15, "id": "gemv/qwen4-35b-a3b/attn.qkv.M32.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.06975379101065703, "min_ms": 0.06973332582518112, "tflops": 17.317475286976837, "rot": 8, "id": "gemv/qwen4-35b-a3b/attn.qkv.M32.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.06952897707621257, "min_ms": 0.06949266365596227, "tflops": 34.74693869509753, "rot": 8, "id": "gemv/qwen4-35b-a3b/attn.qkv.M64.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.06931134157402571, "min_ms": 0.06929692556691724, "tflops": 34.85604302464347, "rot": 8, "id": "gemv/qwen4-35b-a3b/attn.qkv.M64.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.27597065880185084, "min_ms": 0.27557445707775297, "tflops": 8.754260740938584, "rot": 15, "id": "gemv/qwen4-35b-a3b/attn.qkv.M64.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.06911273335301599, "min_ms": 0.06909028873887173, "tflops": 34.956208310556896, "rot": 8, "id": "gemv/qwen4-35b-a3b/attn.qkv.M64.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.310490968492296, "min_ms": 0.31021185980902777, "tflops": 7.780964179832317, "rot": 15, "id": "gemv/qwen4-35b-a3b/attn.qkv.M64.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.06912319604740587, "min_ms": 0.0691059855527656, "tflops": 34.950917233964724, "rot": 8, "id": "gemv/qwen4-35b-a3b/attn.qkv.M64.wi4"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.048867285372030854, "min_ms": 0.048807244349007656, "tflops": 12.359593363982672, "rot": 15, "id": "gemv/qwen4-35b-a3b/attn.qkv.M16.fp8fp8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.05734571763026861, "min_ms": 0.05726966857910156, "tflops": 21.06451190982056, "rot": 15, "id": "gemv/qwen4-35b-a3b/attn.qkv.M32.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.03571136359012488, "min_ms": 0.035703182220458984, "tflops": 33.82563505175233, "rot": 15, "id": "gemv/qwen4-35b-a3b/attn.qkv.M32.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.04996871550877889, "min_ms": 0.04991588195164998, "tflops": 24.174316663948993, "rot": 15, "id": "gemv/qwen4-35b-a3b/attn.qkv.M32.fp8fp8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.08660726714552494, "min_ms": 0.08646578872412966, "tflops": 27.895108385541896, "rot": 15, "id": "gemv/qwen4-35b-a3b/attn.qkv.M64.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.05805120922270275, "min_ms": 0.058015973227364674, "tflops": 41.61703324269736, "rot": 15, "id": "gemv/qwen4-35b-a3b/attn.qkv.M64.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.05212874463809434, "min_ms": 0.05210164798203335, "tflops": 46.345238519987475, "rot": 15, "id": "gemv/qwen4-35b-a3b/attn.qkv.M64.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.010341629702994164, "min_ms": 0.010338066106146954, "tflops": 0.40557476146971716, "rot": 32, "id": "gemv/qwen4-35b-a3b/shared.gate_up.M1.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.01035901427268982, "min_ms": 0.0103580641746521, "tflops": 0.4048941230883069, "rot": 32, "id": "gemv/qwen4-35b-a3b/shared.gate_up.M1.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.04532698541879654, "min_ms": 0.045101746916770935, "tflops": 0.09253436912353483, "rot": 32, "id": "gemv/qwen4-35b-a3b/shared.gate_up.M1.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.010374081523522087, "min_ms": 0.01036856550237407, "tflops": 0.4043060574075766, "rot": 32, "id": "gemv/qwen4-35b-a3b/shared.gate_up.M1.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.04874061793088913, "min_ms": 0.04839615523815155, "tflops": 0.0860535663693726, "rot": 32, "id": "gemv/qwen4-35b-a3b/shared.gate_up.M1.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.010393225766242818, "min_ms": 0.010389050904740679, "tflops": 0.4035613287284775, "rot": 32, "id": "gemv/qwen4-35b-a3b/shared.gate_up.M1.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.01043516993522644, "min_ms": 0.0104229470094045, "tflops": 1.6077568553401749, "rot": 32, "id": "gemv/qwen4-35b-a3b/shared.gate_up.M4.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.010450347218402597, "min_ms": 0.01044031769730324, "tflops": 1.6054218725341554, "rot": 32, "id": "gemv/qwen4-35b-a3b/shared.gate_up.M4.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.04633933678269386, "min_ms": 0.046086132526397705, "tflops": 0.3620512757589942, "rot": 32, "id": "gemv/qwen4-35b-a3b/shared.gate_up.M4.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.010465301731799511, "min_ms": 0.010464343618839345, "tflops": 1.6031277864661388, "rot": 32, "id": "gemv/qwen4-35b-a3b/shared.gate_up.M4.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.04957637786865234, "min_ms": 0.04938287734985351, "tflops": 0.3384114919498467, "rot": 32, "id": "gemv/qwen4-35b-a3b/shared.gate_up.M4.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.010461031728320651, "min_ms": 0.010457754135131836, "tflops": 1.6037821541617014, "rot": 32, "id": "gemv/qwen4-35b-a3b/shared.gate_up.M4.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.010546337474476208, "min_ms": 0.010546024550091137, "tflops": 3.1816194087480127, "rot": 32, "id": "gemv/qwen4-35b-a3b/shared.gate_up.M8.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.010542033116022746, "min_ms": 0.010540031724505954, "tflops": 3.1829184779358077, "rot": 32, "id": "gemv/qwen4-35b-a3b/shared.gate_up.M8.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.046340275555849075, "min_ms": 0.046136680990457535, "tflops": 0.7240878824632875, "rot": 32, "id": "gemv/qwen4-35b-a3b/shared.gate_up.M8.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.010540428486737337, "min_ms": 0.010534064336256548, "tflops": 3.1834030316908275, "rot": 32, "id": "gemv/qwen4-35b-a3b/shared.gate_up.M8.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.049795134862263994, "min_ms": 0.04956979751586914, "tflops": 0.673849605846301, "rot": 32, "id": "gemv/qwen4-35b-a3b/shared.gate_up.M8.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.010548633891482686, "min_ms": 0.010539999534917433, "tflops": 3.1809267764134797, "rot": 32, "id": "gemv/qwen4-35b-a3b/shared.gate_up.M8.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.010589709100515945, "min_ms": 0.01058854033117709, "tflops": 6.33717728815897, "rot": 32, "id": "gemv/qwen4-35b-a3b/shared.gate_up.M16.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.01060121774673462, "min_ms": 0.010598891973495483, "tflops": 6.330297669875787, "rot": 32, "id": "gemv/qwen4-35b-a3b/shared.gate_up.M16.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.046303555369377136, "min_ms": 0.04609980434179306, "tflops": 1.4493242141916052, "rot": 32, "id": "gemv/qwen4-35b-a3b/shared.gate_up.M16.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.010595415597376616, "min_ms": 0.010594573357830877, "tflops": 6.333764200492135, "rot": 32, "id": "gemv/qwen4-35b-a3b/shared.gate_up.M16.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.04970730145772298, "min_ms": 0.04935962359110514, "tflops": 1.3500806125449676, "rot": 32, "id": "gemv/qwen4-35b-a3b/shared.gate_up.M16.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.010595755374177973, "min_ms": 0.01059293620129849, "tflops": 6.333561094053321, "rot": 32, "id": "gemv/qwen4-35b-a3b/shared.gate_up.M16.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.010698895321951972, "min_ms": 0.010696506500244141, "tflops": 12.54500805560854, "rot": 32, "id": "gemv/qwen4-35b-a3b/shared.gate_up.M32.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.010700062248441907, "min_ms": 0.010698145627975464, "tflops": 12.543639923173732, "rot": 32, "id": "gemv/qwen4-35b-a3b/shared.gate_up.M32.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.0466492660343647, "min_ms": 0.04642840102314949, "tflops": 2.8771669826729327, "rot": 32, "id": "gemv/qwen4-35b-a3b/shared.gate_up.M32.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.01070097021081231, "min_ms": 0.010694634508002888, "tflops": 12.542575612852916, "rot": 32, "id": "gemv/qwen4-35b-a3b/shared.gate_up.M32.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.04996538162231445, "min_ms": 0.049805716673533125, "tflops": 2.686214407698201, "rot": 32, "id": "gemv/qwen4-35b-a3b/shared.gate_up.M32.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.010700611874114635, "min_ms": 0.010693286047425381, "tflops": 12.542995632303981, "rot": 32, "id": "gemv/qwen4-35b-a3b/shared.gate_up.M32.wi4"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.010827735412952512, "min_ms": 0.010826893324075743, "tflops": 24.79146799975258, "rot": 32, "id": "gemv/qwen4-35b-a3b/shared.gate_up.M64.wbf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.010832335461269726, "min_ms": 0.010830375958572735, "tflops": 24.780940080721525, "rot": 32, "id": "gemv/qwen4-35b-a3b/shared.gate_up.M64.wi8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.047440677881240845, "min_ms": 0.047091614454984665, "tflops": 5.658339382754598, "rot": 32, "id": "gemv/qwen4-35b-a3b/shared.gate_up.M64.wi8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.01082872374113216, "min_ms": 0.010822328717209572, "tflops": 24.789205304071654, "rot": 32, "id": "gemv/qwen4-35b-a3b/shared.gate_up.M64.wfp8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.051147067546844484, "min_ms": 0.05092330773671468, "tflops": 5.248305892691616, "rot": 32, "id": "gemv/qwen4-35b-a3b/shared.gate_up.M64.wfp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.010830347510901365, "min_ms": 0.010825233025984331, "tflops": 24.785488713986727, "rot": 32, "id": "gemv/qwen4-35b-a3b/shared.gate_up.M64.wi4"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.010968749116106732, "min_ms": 0.01096350536113832, "tflops": 6.118187524360093, "rot": 32, "id": "gemv/qwen4-35b-a3b/shared.gate_up.M16.fp8fp8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.02212433381514116, "min_ms": 0.022117914123968643, "tflops": 6.066520651941431, "rot": 32, "id": "gemv/qwen4-35b-a3b/shared.gate_up.M32.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.006526566603604485, "min_ms": 0.006521297436134488, "tflops": 20.564829281888333, "rot": 32, "id": "gemv/qwen4-35b-a3b/shared.gate_up.M32.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.010671336948871613, "min_ms": 0.01066889837384224, "tflops": 12.57740512206319, "rot": 32, "id": "gemv/qwen4-35b-a3b/shared.gate_up.M32.fp8fp8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.02268155502236408, "min_ms": 0.022672425145688263, "tflops": 11.83496703534312, "rot": 32, "id": "gemv/qwen4-35b-a3b/shared.gate_up.M64.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.006750427889374067, "min_ms": 0.0067468437383759695, "tflops": 39.76569491580639, "rot": 32, "id": "gemv/qwen4-35b-a3b/shared.gate_up.M64.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.010892833151468417, "min_ms": 0.010888107666155188, "tflops": 24.643309253645672, "rot": 32, "id": "gemv/qwen4-35b-a3b/shared.gate_up.M64.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.8432811737060547, "min_ms": 0.8421840667724609, "tflops": 122.23587851604364, "rot": 5, "id": "gemm/qwen4-35b-a3b/gdn.in_proj_qkvz.M2048.bf16bf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.8428126743861607, "min_ms": 0.8423097882952009, "tflops": 122.30382650459653, "rot": 5, "id": "gemm/qwen4-35b-a3b/gdn.in_proj_qkvz.M2048.bf16i8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 1.1848862171173096, "min_ms": 1.1809495290120442, "tflops": 86.9950326156884, "rot": 8, "id": "gemm/qwen4-35b-a3b/gdn.in_proj_qkvz.M2048.bf16i8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 1.7876575469970704, "min_ms": 1.7813894271850585, "tflops": 57.6616115749651, "rot": 10, "id": "gemm/qwen4-35b-a3b/gdn.in_proj_qkvz.M2048.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.4882060050964355, "min_ms": 0.48743400573730467, "tflops": 211.13876934725275, "rot": 10, "id": "gemm/qwen4-35b-a3b/gdn.in_proj_qkvz.M2048.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.6011305618286132, "min_ms": 0.5993417739868164, "tflops": 171.47558558732644, "rot": 10, "id": "gemm/qwen4-35b-a3b/gdn.in_proj_qkvz.M2048.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.28410665724012585, "min_ms": 0.2826910866631402, "tflops": 120.93957495321654, "rot": 9, "id": "gemm/qwen4-35b-a3b/gdn.out_proj.M2048.bf16bf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.2840786616007487, "min_ms": 0.2826257493760851, "tflops": 120.95149341519372, "rot": 9, "id": "gemm/qwen4-35b-a3b/gdn.out_proj.M2048.bf16i8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.39056908000599255, "min_ms": 0.38974666595458984, "tflops": 87.97352408816596, "rot": 11, "id": "gemm/qwen4-35b-a3b/gdn.out_proj.M2048.bf16i8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.28892900546391803, "min_ms": 0.287653128306071, "tflops": 118.92104191072954, "rot": 16, "id": "gemm/qwen4-35b-a3b/gdn.out_proj.M2048.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.1589972972869873, "min_ms": 0.1585786739985148, "tflops": 216.10265680165168, "rot": 16, "id": "gemm/qwen4-35b-a3b/gdn.out_proj.M2048.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.24749771186283656, "min_ms": 0.24716768945966447, "tflops": 138.8285091986717, "rot": 16, "id": "gemm/qwen4-35b-a3b/gdn.out_proj.M2048.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.6259411403111049, "min_ms": 0.6252773375738234, "tflops": 123.50907513376693, "rot": 6, "id": "gemm/qwen4-35b-a3b/attn.qkv.M2048.bf16bf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.6265087581816173, "min_ms": 0.624739238194057, "tflops": 123.39717572725286, "rot": 6, "id": "gemm/qwen4-35b-a3b/attn.qkv.M2048.bf16i8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.8769936243693034, "min_ms": 0.8752269109090169, "tflops": 88.15276323541993, "rot": 10, "id": "gemm/qwen4-35b-a3b/attn.qkv.M2048.bf16i8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 1.3328678607940674, "min_ms": 1.3240211804707844, "tflops": 58.00230735696655, "rot": 12, "id": "gemm/qwen4-35b-a3b/attn.qkv.M2048.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.36560622851053876, "min_ms": 0.36520012219746906, "tflops": 211.45540009795408, "rot": 12, "id": "gemm/qwen4-35b-a3b/attn.qkv.M2048.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.4482149124145508, "min_ms": 0.44766623179117837, "tflops": 172.48290761128686, "rot": 12, "id": "gemm/qwen4-35b-a3b/attn.qkv.M2048.fp8fp8"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.07624241222034801, "min_ms": 0.07608410228382458, "tflops": 112.66609150789, "rot": 22, "id": "gemm/qwen4-35b-a3b/shared.gate_up.M2048.bf16bf16"}
+{"impl": "hipblaslt-bf16+tunableop", "ms": 0.07637927439305689, "min_ms": 0.07625264626044731, "tflops": 112.46420786606545, "rot": 22, "id": "gemm/qwen4-35b-a3b/shared.gate_up.M2048.bf16i8"}
+{"impl": "dequant+hipblaslt+tunableop", "ms": 0.10886255900065105, "min_ms": 0.10855657626421024, "tflops": 78.90623434590242, "rot": 26, "id": "gemm/qwen4-35b-a3b/shared.gate_up.M2048.bf16i8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "ms": 0.11474624701908656, "min_ms": 0.11409107276371547, "tflops": 74.86026615381309, "rot": 32, "id": "gemm/qwen4-35b-a3b/shared.gate_up.M2048.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "ms": 0.05715946214539664, "min_ms": 0.05707928538322449, "tflops": 150.28018580982737, "rot": 32, "id": "gemm/qwen4-35b-a3b/shared.gate_up.M2048.i8i8"}
+{"impl": "hipblaslt-fp8-rowwise+tunableop", "ms": 0.06134941748210362, "min_ms": 0.0611648644719805, "tflops": 140.01656322989197, "rot": 32, "id": "gemm/qwen4-35b-a3b/shared.gate_up.M2048.fp8fp8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "error": "self.size(0) needs to be greater than 16, but got 16", "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M16.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "error": "self.size(0) needs to be greater than 16, but got 16", "id": "gemv/qwen3.5-9b/gdn.in_proj_qkvz.M16.i8i8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "error": "self.size(0) needs to be greater than 16, but got 16", "id": "gemv/qwen3.5-9b/gdn.out_proj.M16.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "error": "self.size(0) needs to be greater than 16, but got 16", "id": "gemv/qwen3.5-9b/gdn.out_proj.M16.i8i8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "error": "self.size(0) needs to be greater than 16, but got 16", "id": "gemv/qwen3.5-9b/attn.qkv.M16.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "error": "self.size(0) needs to be greater than 16, but got 16", "id": "gemv/qwen3.5-9b/attn.qkv.M16.i8i8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "error": "self.size(0) needs to be greater than 16, but got 16", "id": "gemv/qwen3.5-9b/mlp.gate_up.M16.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "error": "self.size(0) needs to be greater than 16, but got 16", "id": "gemv/qwen3.5-9b/mlp.gate_up.M16.i8i8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "error": "self.size(0) needs to be greater than 16, but got 16", "id": "gemv/qwen3.5-9b/mlp.down.M16.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "error": "self.size(0) needs to be greater than 16, but got 16", "id": "gemv/qwen3.5-9b/mlp.down.M16.i8i8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "error": "self.size(0) needs to be greater than 16, but got 16", "id": "gemv/qwen3.5-9b/lm_head.M16.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "error": "self.size(0) needs to be greater than 16, but got 16", "id": "gemv/qwen3.5-9b/lm_head.M16.i8i8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "error": "self.size(0) needs to be greater than 16, but got 16", "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M16.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "error": "self.size(0) needs to be greater than 16, but got 16", "id": "gemv/qwen3.8-27b/gdn.in_proj_qkvz.M16.i8i8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "error": "self.size(0) needs to be greater than 16, but got 16", "id": "gemv/qwen3.8-27b/gdn.out_proj.M16.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "error": "self.size(0) needs to be greater than 16, but got 16", "id": "gemv/qwen3.8-27b/gdn.out_proj.M16.i8i8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "error": "self.size(0) needs to be greater than 16, but got 16", "id": "gemv/qwen3.8-27b/attn.qkv.M16.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "error": "self.size(0) needs to be greater than 16, but got 16", "id": "gemv/qwen3.8-27b/attn.qkv.M16.i8i8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "error": "self.size(0) needs to be greater than 16, but got 16", "id": "gemv/qwen3.8-27b/mlp.gate_up.M16.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "error": "self.size(0) needs to be greater than 16, but got 16", "id": "gemv/qwen3.8-27b/mlp.gate_up.M16.i8i8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "error": "self.size(0) needs to be greater than 16, but got 16", "id": "gemv/qwen3.8-27b/mlp.down.M16.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "error": "self.size(0) needs to be greater than 16, but got 16", "id": "gemv/qwen3.8-27b/mlp.down.M16.i8i8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "error": "self.size(0) needs to be greater than 16, but got 16", "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M16.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "error": "self.size(0) needs to be greater than 16, but got 16", "id": "gemv/qwen4-35b-a3b/gdn.in_proj_qkvz.M16.i8i8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "error": "self.size(0) needs to be greater than 16, but got 16", "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M16.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "error": "self.size(0) needs to be greater than 16, but got 16", "id": "gemv/qwen4-35b-a3b/gdn.out_proj.M16.i8i8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "error": "self.size(0) needs to be greater than 16, but got 16", "id": "gemv/qwen4-35b-a3b/attn.qkv.M16.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "error": "self.size(0) needs to be greater than 16, but got 16", "id": "gemv/qwen4-35b-a3b/attn.qkv.M16.i8i8"}
+{"impl": "hipblaslt-int8+scale+tunableop", "error": "self.size(0) needs to be greater than 16, but got 16", "id": "gemv/qwen4-35b-a3b/shared.gate_up.M16.i8i8"}
+{"impl": "hipblaslt-int8(gemm only)+tunableop", "error": "self.size(0) needs to be greater than 16, but got 16", "id": "gemv/qwen4-35b-a3b/shared.gate_up.M16.i8i8"}

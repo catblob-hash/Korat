@@ -1,0 +1,105 @@
+15:54:16 korat qwen3.5-9b
+{"impl": "korat", "scenario": "latency", "level": "in128", "ok": true, "out_tok_s": 60.66468, "ttft_p50": 0.04167, "ttft_p99": 0.04288, "itl_p99": 0.03278, "errors": []}
+{"impl": "korat", "scenario": "latency", "level": "in1024", "ok": true, "out_tok_s": 59.57799, "ttft_p50": 0.10385, "ttft_p99": 0.10731, "itl_p99": 0.01665, "errors": []}
+{"impl": "korat", "scenario": "latency", "level": "in4096", "ok": true, "out_tok_s": 55.53095, "ttft_p50": 0.36974, "ttft_p99": 0.37922, "itl_p99": 0.0168, "errors": []}
+{"impl": "korat", "scenario": "latency", "level": "in16384", "ok": true, "out_tok_s": 43.36652, "ttft_p50": 1.50219, "ttft_p99": 1.50895, "itl_p99": 0.01744, "errors": []}
+{"impl": "korat", "scenario": "latency", "level": "in32768", "ok": true, "out_tok_s": 32.2916, "ttft_p50": 3.31387, "ttft_p99": 3.31747, "itl_p99": 0.01844, "errors": []}
+{"impl": "korat", "scenario": "sweep", "level": "c1", "ok": true, "out_tok_s": 59.61183, "ttft_p50": 0.09941, "ttft_p99": 0.10465, "itl_p99": 0.01667, "errors": []}
+{"impl": "korat", "scenario": "sweep", "level": "c4", "ok": true, "out_tok_s": 211.66697, "ttft_p50": 0.1829, "ttft_p99": 0.39772, "itl_p99": 0.05631, "errors": []}
+{"impl": "korat", "scenario": "sweep", "level": "c8", "ok": true, "out_tok_s": 365.26667, "ttft_p50": 0.21162, "ttft_p99": 0.78739, "itl_p99": 0.07225, "errors": []}
+{"impl": "korat", "scenario": "sweep", "level": "c16", "ok": true, "out_tok_s": 586.10395, "ttft_p50": 0.22544, "ttft_p99": 1.5805, "itl_p99": 0.07539, "errors": []}
+{"impl": "korat", "scenario": "sweep", "level": "c32", "ok": true, "out_tok_s": 872.8159, "ttft_p50": 0.31477, "ttft_p99": 3.25847, "itl_p99": 0.07974, "errors": []}
+{"impl": "korat", "scenario": "sweep", "level": "c64", "ok": true, "out_tok_s": 1114.93342, "ttft_p50": 0.6017, "ttft_p99": 6.90994, "itl_p99": 0.08774, "errors": []}
+{"impl": "korat", "scenario": "mixed", "level": "r0.5", "ok": true, "out_tok_s": 161.42305, "ttft_p50": 0.20703, "ttft_p99": 1.77717, "itl_p99": 0.07664, "errors": []}
+{"impl": "korat", "scenario": "mixed", "level": "r1.0", "ok": true, "out_tok_s": 281.52784, "ttft_p50": 0.19498, "ttft_p99": 1.18548, "itl_p99": 0.07737, "errors": []}
+{"impl": "korat", "scenario": "mixed", "level": "r2.0", "ok": true, "out_tok_s": 540.49437, "ttft_p50": 0.33184, "ttft_p99": 2.76687, "itl_p99": 0.08587, "errors": []}
+{"impl": "korat", "scenario": "agent", "level": "s4", "ok": true, "out_tok_s": 127.41788, "ttft_p50": 0.24224, "ttft_p99": 0.74054, "itl_p99": 0.08187, "errors": []}
+{"impl": "korat", "scenario": "agent", "level": "s16", "ok": true, "out_tok_s": 300.22607, "ttft_p50": 0.27034, "ttft_p99": 4.38275, "itl_p99": 0.09507, "errors": []}
+{"impl": "korat", "scenario": "agent", "level": "s32", "ok": true, "out_tok_s": 282.13907, "ttft_p50": 4.04274, "ttft_p99": 22.03392, "itl_p99": 0.09711, "errors": []}
+{"impl": "korat", "scenario": "long1", "level": "in32768", "ok": true, "out_tok_s": 22.50222, "ttft_p50": 3.38988, "ttft_p99": 3.38988, "itl_p99": 0.01824, "errors": []}
+{"impl": "korat", "scenario": "long1", "level": "in65536", "ok": true, "out_tok_s": 11.99975, "ttft_p50": 8.15462, "ttft_p99": 8.15462, "itl_p99": 0.01992, "errors": []}
+{"impl": "korat", "scenario": "long1", "level": "in126976", "ok": true, "out_tok_s": 5.28194, "ttft_p50": 21.31219, "ttft_p99": 21.31219, "itl_p99": 0.02315, "errors": []}
+{"impl": "korat", "scenario": "long4", "level": "4x32k", "ok": true, "out_tok_s": 50.326, "ttft_p50": 8.94971, "ttft_p99": 14.61096, "itl_p99": 0.1077, "errors": []}
+16:12:43 korat-w8a16 qwen3.5-9b
+{"impl": "korat-w8a16", "scenario": "latency", "level": "in128", "ok": true, "out_tok_s": 60.53796, "ttft_p50": 0.04131, "ttft_p99": 0.04153, "itl_p99": 0.0167, "errors": []}
+{"impl": "korat-w8a16", "scenario": "latency", "level": "in1024", "ok": true, "out_tok_s": 58.70858, "ttft_p50": 0.16571, "ttft_p99": 0.16874, "itl_p99": 0.01668, "errors": []}
+{"impl": "korat-w8a16", "scenario": "latency", "level": "in4096", "ok": true, "out_tok_s": 53.05789, "ttft_p50": 0.58369, "ttft_p99": 0.59251, "itl_p99": 0.01679, "errors": []}
+{"impl": "korat-w8a16", "scenario": "latency", "level": "in16384", "ok": true, "out_tok_s": 37.76818, "ttft_p50": 2.3742, "ttft_p99": 2.37615, "itl_p99": 0.03452, "errors": []}
+{"impl": "korat-w8a16", "scenario": "latency", "level": "in32768", "ok": true, "out_tok_s": 26.35187, "ttft_p50": 5.09764, "ttft_p99": 5.0992, "itl_p99": 0.03626, "errors": []}
+{"impl": "korat-w8a16", "scenario": "sweep", "level": "c1", "ok": true, "out_tok_s": 58.73626, "ttft_p50": 0.16228, "ttft_p99": 0.16571, "itl_p99": 0.01669, "errors": []}
+{"impl": "korat-w8a16", "scenario": "sweep", "level": "c4", "ok": true, "out_tok_s": 194.41854, "ttft_p50": 0.28085, "ttft_p99": 0.61121, "itl_p99": 0.08105, "errors": []}
+{"impl": "korat-w8a16", "scenario": "sweep", "level": "c8", "ok": true, "out_tok_s": 338.81441, "ttft_p50": 0.33239, "ttft_p99": 1.2282, "itl_p99": 0.11237, "errors": []}
+{"impl": "korat-w8a16", "scenario": "sweep", "level": "c16", "ok": true, "out_tok_s": 521.19523, "ttft_p50": 0.34373, "ttft_p99": 2.45046, "itl_p99": 0.11471, "errors": []}
+{"impl": "korat-w8a16", "scenario": "sweep", "level": "c32", "ok": true, "out_tok_s": 726.8311, "ttft_p50": 0.46948, "ttft_p99": 4.97372, "itl_p99": 0.11834, "errors": []}
+{"impl": "korat-w8a16", "scenario": "sweep", "level": "c64", "ok": true, "out_tok_s": 890.45015, "ttft_p50": 0.86874, "ttft_p99": 10.33038, "itl_p99": 0.1258, "errors": []}
+{"impl": "korat-w8a16", "scenario": "mixed", "level": "r0.5", "ok": true, "out_tok_s": 160.31815, "ttft_p50": 0.32831, "ttft_p99": 2.94913, "itl_p99": 0.1172, "errors": []}
+{"impl": "korat-w8a16", "scenario": "mixed", "level": "r1.0", "ok": true, "out_tok_s": 280.4093, "ttft_p50": 0.38594, "ttft_p99": 1.78609, "itl_p99": 0.11881, "errors": []}
+{"impl": "korat-w8a16", "scenario": "mixed", "level": "r2.0", "ok": true, "out_tok_s": 498.47094, "ttft_p50": 5.50372, "ttft_p99": 13.95337, "itl_p99": 0.1265, "errors": []}
+16:24:42 vllm qwen3.5-9b
+{"impl": "vllm", "scenario": "latency", "level": "in128", "ok": true, "out_tok_s": 59.76835, "ttft_p50": 0.04458, "ttft_p99": 0.04496, "itl_p99": 0.03314, "errors": []}
+{"impl": "vllm", "scenario": "latency", "level": "in1024", "ok": true, "out_tok_s": 58.45359, "ttft_p50": 0.11285, "ttft_p99": 0.12136, "itl_p99": 0.03351, "errors": []}
+{"impl": "vllm", "scenario": "latency", "level": "in4096", "ok": true, "out_tok_s": 53.95225, "ttft_p50": 0.42948, "ttft_p99": 0.42965, "itl_p99": 0.01724, "errors": []}
+{"impl": "vllm", "scenario": "latency", "level": "in16384", "ok": true, "out_tok_s": 39.64917, "ttft_p50": 1.96564, "ttft_p99": 1.96918, "itl_p99": 0.03528, "errors": []}
+{"impl": "vllm", "scenario": "latency", "level": "in32768", "ok": true, "out_tok_s": 27.2042, "ttft_p50": 4.68378, "ttft_p99": 4.68806, "itl_p99": 0.03733, "errors": []}
+{"impl": "vllm", "scenario": "long1", "level": "in32768", "ok": true, "out_tok_s": 18.18865, "ttft_p50": 4.68185, "ttft_p99": 4.68185, "itl_p99": 0.01888, "errors": []}
+{"impl": "vllm", "scenario": "long1", "level": "in65536", "ok": false, "out_tok_s": 0.0, "ttft_p50": null, "ttft_p99": null, "itl_p99": null, "errors": ["HTTP 400: {\"error\":{\"message\":\"This model's maximum context length is 49152 tokens. However, your prompt contains at least 49153 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=49153)\",\"type\":\"BadRequestError\","]}
+{"impl": "vllm", "scenario": "long1", "level": "in126976", "ok": false, "out_tok_s": 0.0, "ttft_p50": null, "ttft_p99": null, "itl_p99": null, "errors": ["HTTP 400: {\"error\":{\"message\":\"This model's maximum context length is 49152 tokens. However, your prompt contains at least 49153 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=49153)\",\"type\":\"BadRequestError\","]}
+{"impl": "vllm", "scenario": "long4", "level": "4x32k", "ok": true, "out_tok_s": 27.83086, "ttft_p50": 18.31939, "ttft_p99": 31.80153, "itl_p99": 0.03699, "errors": []}
+{"impl": "vllm", "scenario": "sweep", "level": "c1", "ok": true, "out_tok_s": 58.45433, "ttft_p50": 0.11357, "ttft_p99": 0.11722, "itl_p99": 0.03354, "errors": []}
+{"impl": "vllm", "scenario": "sweep", "level": "c4", "ok": true, "out_tok_s": 202.88932, "ttft_p50": 0.28611, "ttft_p99": 0.41562, "itl_p99": 0.03652, "errors": []}
+{"impl": "vllm", "scenario": "sweep", "level": "c8", "ok": true, "out_tok_s": 312.8276, "ttft_p50": 0.4189, "ttft_p99": 0.80708, "itl_p99": 0.1014, "errors": []}
+{"impl": "vllm", "scenario": "sweep", "level": "c16", "ok": true, "out_tok_s": 357.19142, "ttft_p50": 1.50959, "ttft_p99": 7.83864, "itl_p99": 0.14831, "errors": []}
+{"impl": "vllm", "scenario": "sweep", "level": "c32", "ok": true, "out_tok_s": 355.89123, "ttft_p50": 12.81915, "ttft_p99": 16.40709, "itl_p99": 0.14917, "errors": []}
+{"impl": "vllm", "scenario": "sweep", "level": "c64", "ok": true, "out_tok_s": 365.10634, "ttft_p50": 34.74838, "ttft_p99": 40.90717, "itl_p99": 0.14628, "errors": []}
+{"impl": "vllm", "scenario": "mixed", "level": "r0.5", "ok": true, "out_tok_s": 160.53475, "ttft_p50": 0.27777, "ttft_p99": 7.11787, "itl_p99": 0.15283, "errors": []}
+{"impl": "vllm", "scenario": "mixed", "level": "r1.0", "ok": true, "out_tok_s": 257.4798, "ttft_p50": 8.77308, "ttft_p99": 16.22788, "itl_p99": 0.17834, "errors": []}
+{"impl": "vllm", "scenario": "mixed", "level": "r2.0", "ok": true, "out_tok_s": 281.13303, "ttft_p50": 59.26817, "ttft_p99": 120.9505, "itl_p99": 0.17619, "errors": []}
+{"impl": "vllm", "scenario": "agent", "level": "s4", "ok": true, "out_tok_s": 85.94483, "ttft_p50": 1.65745, "ttft_p99": 8.29773, "itl_p99": 0.2015, "errors": []}
+{"impl": "vllm", "scenario": "agent", "level": "s16", "ok": true, "out_tok_s": 111.21131, "ttft_p50": 20.59455, "ttft_p99": 39.6756, "itl_p99": 0.20215, "errors": []}
+{"impl": "vllm", "scenario": "agent", "level": "s32", "ok": true, "out_tok_s": 111.39948, "ttft_p50": 47.75056, "ttft_p99": 99.13191, "itl_p99": 0.20254, "errors": []}
+16:57:17 sglang qwen3.5-9b
+{"impl": "sglang", "scenario": "latency", "level": "in128", "ok": true, "out_tok_s": 42.96306, "ttft_p50": 0.04892, "ttft_p99": 0.05115, "itl_p99": 0.04634, "errors": []}
+{"impl": "sglang", "scenario": "latency", "level": "in1024", "ok": true, "out_tok_s": 42.23709, "ttft_p50": 0.13617, "ttft_p99": 0.13665, "itl_p99": 0.02334, "errors": []}
+{"impl": "sglang", "scenario": "latency", "level": "in4096", "ok": true, "out_tok_s": 39.2015, "ttft_p50": 0.55173, "ttft_p99": 0.55472, "itl_p99": 0.02358, "errors": []}
+{"impl": "sglang", "scenario": "latency", "level": "in16384", "ok": true, "out_tok_s": 28.89562, "ttft_p50": 2.6165, "ttft_p99": 2.81991, "itl_p99": 0.03544, "errors": []}
+{"impl": "sglang", "scenario": "latency", "level": "in32768", "ok": true, "out_tok_s": 19.35726, "ttft_p50": 6.80063, "ttft_p99": 6.80281, "itl_p99": 0.05031, "errors": []}
+{"impl": "sglang", "scenario": "long1", "level": "in32768", "ok": true, "out_tok_s": 12.78888, "ttft_p50": 6.80498, "ttft_p99": 6.80498, "itl_p99": 0.02543, "errors": []}
+{"impl": "sglang", "scenario": "long1", "level": "in65536", "ok": false, "out_tok_s": 0.0, "ttft_p50": null, "ttft_p99": null, "itl_p99": null, "errors": ["HTTP 400: {\"object\":\"error\",\"message\":\"Input length (65593 tokens) exceeds the maximum allowed length (57374 tokens). This model's maximum context length is 57374 tokens on this server. Use a shorter input or enable --allow-auto-truncate.\",\"type\":\"BadRequestError\",\"param\":null,\"code\":400}"]}
+{"impl": "sglang", "scenario": "long1", "level": "in126976", "ok": false, "out_tok_s": 0.0, "ttft_p50": null, "ttft_p99": null, "itl_p99": null, "errors": ["HTTP 400: {\"object\":\"error\",\"message\":\"Input length (127080 tokens) exceeds the maximum allowed length (57374 tokens). This model's maximum context length is 57374 tokens on this server. Use a shorter input or enable --allow-auto-truncate.\",\"type\":\"BadRequestError\",\"param\":null,\"code\":400}"]}
+{"impl": "sglang", "scenario": "long4", "level": "4x32k", "ok": true, "out_tok_s": 19.86071, "ttft_p50": 25.82978, "ttft_p99": 44.75109, "itl_p99": 0.05031, "errors": []}
+{"impl": "sglang", "scenario": "sweep", "level": "c1", "ok": true, "out_tok_s": 42.41995, "ttft_p50": 0.13301, "ttft_p99": 0.18524, "itl_p99": 0.0463, "errors": []}
+{"impl": "sglang", "scenario": "sweep", "level": "c4", "ok": true, "out_tok_s": 140.63022, "ttft_p50": 0.48823, "ttft_p99": 2.39494, "itl_p99": 0.0495, "errors": []}
+{"impl": "sglang", "scenario": "sweep", "level": "c8", "ok": true, "out_tok_s": 266.12039, "ttft_p50": 0.74226, "ttft_p99": 0.94586, "itl_p99": 0.05303, "errors": []}
+{"impl": "sglang", "scenario": "sweep", "level": "c16", "ok": true, "out_tok_s": 432.53497, "ttft_p50": 1.20975, "ttft_p99": 1.88457, "itl_p99": 0.05974, "errors": []}
+{"impl": "sglang", "scenario": "sweep", "level": "c32", "ok": true, "out_tok_s": 641.66484, "ttft_p50": 2.11958, "ttft_p99": 3.73165, "itl_p99": 0.07116, "errors": []}
+{"impl": "sglang", "scenario": "sweep", "level": "c64", "ok": true, "out_tok_s": 642.3061, "ttft_p50": 14.43321, "ttft_p99": 16.47653, "itl_p99": 0.07117, "errors": []}
+{"impl": "sglang", "scenario": "mixed", "level": "r0.5", "ok": true, "out_tok_s": 152.74319, "ttft_p50": 0.33309, "ttft_p99": 3.0005, "itl_p99": 0.12249, "errors": []}
+{"impl": "sglang", "scenario": "mixed", "level": "r1.0", "ok": true, "out_tok_s": 270.9513, "ttft_p50": 0.34675, "ttft_p99": 2.03226, "itl_p99": 0.30606, "errors": []}
+{"impl": "sglang", "scenario": "mixed", "level": "r2.0", "ok": true, "out_tok_s": 389.11154, "ttft_p50": 21.83478, "ttft_p99": 47.73821, "itl_p99": 0.4687, "errors": []}
+{"impl": "sglang", "scenario": "agent", "level": "s4", "ok": true, "out_tok_s": 82.71996, "ttft_p50": 0.8966, "ttft_p99": 1.59568, "itl_p99": 0.06824, "errors": []}
+{"impl": "sglang", "scenario": "agent", "level": "s16", "ok": true, "out_tok_s": 112.89587, "ttft_p50": 17.86343, "ttft_p99": 32.64755, "itl_p99": 0.79613, "errors": []}
+{"impl": "sglang", "scenario": "agent", "level": "s32", "ok": true, "out_tok_s": 114.71066, "ttft_p50": 43.36725, "ttft_p99": 85.22073, "itl_p99": 0.7022, "errors": []}
+17:28:56 done
+18:56:36 vllm qwen3.5-9b
+{"impl": "vllm", "scenario": "latency", "level": "in128", "ok": true, "out_tok_s": 59.57699, "ttft_p50": 0.04393, "ttft_p99": 0.04483, "itl_p99": 0.03334, "errors": []}
+{"impl": "vllm", "scenario": "latency", "level": "in1024", "ok": true, "out_tok_s": 58.40637, "ttft_p50": 0.11369, "ttft_p99": 0.12065, "itl_p99": 0.03359, "errors": []}
+{"impl": "vllm", "scenario": "latency", "level": "in4096", "ok": true, "out_tok_s": 53.94181, "ttft_p50": 0.42852, "ttft_p99": 0.43044, "itl_p99": 0.01727, "errors": []}
+{"impl": "vllm", "scenario": "latency", "level": "in16384", "ok": true, "out_tok_s": 39.62886, "ttft_p50": 1.9639, "ttft_p99": 1.96664, "itl_p99": 0.03532, "errors": []}
+{"impl": "vllm", "scenario": "latency", "level": "in32768", "ok": true, "out_tok_s": 27.20519, "ttft_p50": 4.68108, "ttft_p99": 4.68462, "itl_p99": 0.03727, "errors": []}
+{"impl": "vllm", "scenario": "long1", "level": "in32768", "ok": true, "out_tok_s": 18.16753, "ttft_p50": 4.68799, "ttft_p99": 4.68799, "itl_p99": 0.01897, "errors": []}
+{"impl": "vllm", "scenario": "long1", "level": "in65536", "ok": false, "out_tok_s": 0.0, "ttft_p50": null, "ttft_p99": null, "itl_p99": null, "errors": ["HTTP 400: {\"error\":{\"message\":\"This model's maximum context length is 49152 tokens. However, your prompt contains at least 49153 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=49153)\",\"type\":\"BadRequestError\","]}
+{"impl": "vllm", "scenario": "long1", "level": "in126976", "ok": false, "out_tok_s": 0.0, "ttft_p50": null, "ttft_p99": null, "itl_p99": null, "errors": ["HTTP 400: {\"error\":{\"message\":\"This model's maximum context length is 49152 tokens. However, your prompt contains at least 49153 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=49153)\",\"type\":\"BadRequestError\","]}
+{"impl": "vllm", "scenario": "long4", "level": "4x32k", "ok": true, "out_tok_s": 27.80293, "ttft_p50": 18.33734, "ttft_p99": 31.83627, "itl_p99": 0.037, "errors": []}
+{"impl": "vllm", "scenario": "sweep", "level": "c1", "ok": true, "out_tok_s": 58.53443, "ttft_p50": 0.11364, "ttft_p99": 0.11705, "itl_p99": 0.03353, "errors": []}
+{"impl": "vllm", "scenario": "sweep", "level": "c4", "ok": true, "out_tok_s": 203.0093, "ttft_p50": 0.28739, "ttft_p99": 0.41652, "itl_p99": 0.04377, "errors": []}
+{"impl": "vllm", "scenario": "sweep", "level": "c8", "ok": true, "out_tok_s": 312.67875, "ttft_p50": 0.41977, "ttft_p99": 0.80924, "itl_p99": 0.08701, "errors": []}
+{"impl": "vllm", "scenario": "sweep", "level": "c16", "ok": true, "out_tok_s": 361.97004, "ttft_p50": 1.22748, "ttft_p99": 7.81458, "itl_p99": 0.15638, "errors": []}
+{"impl": "vllm", "scenario": "sweep", "level": "c32", "ok": true, "out_tok_s": 355.75819, "ttft_p50": 12.85058, "ttft_p99": 16.41714, "itl_p99": 0.14868, "errors": []}
+{"impl": "vllm", "scenario": "sweep", "level": "c64", "ok": true, "out_tok_s": 361.48926, "ttft_p50": 35.13727, "ttft_p99": 42.17091, "itl_p99": 0.14777, "errors": []}
+{"impl": "vllm", "scenario": "mixed", "level": "r0.5", "ok": true, "out_tok_s": 160.52038, "ttft_p50": 0.27836, "ttft_p99": 7.12714, "itl_p99": 0.15584, "errors": []}
+{"impl": "vllm", "scenario": "mixed", "level": "r1.0", "ok": true, "out_tok_s": 257.22792, "ttft_p50": 8.85661, "ttft_p99": 16.31611, "itl_p99": 0.17909, "errors": []}
+{"impl": "vllm", "scenario": "mixed", "level": "r2.0", "ok": true, "out_tok_s": 280.91421, "ttft_p50": 59.38881, "ttft_p99": 121.14519, "itl_p99": 0.17667, "errors": []}
+{"impl": "vllm", "scenario": "agent", "level": "s4", "ok": true, "out_tok_s": 85.59924, "ttft_p50": 1.60667, "ttft_p99": 11.22282, "itl_p99": 0.20514, "errors": []}
+{"impl": "vllm", "scenario": "agent", "level": "s16", "ok": true, "out_tok_s": 109.34981, "ttft_p50": 21.6754, "ttft_p99": 39.69715, "itl_p99": 0.20223, "errors": []}
+{"impl": "vllm", "scenario": "agent", "level": "s32", "ok": true, "out_tok_s": 112.61846, "ttft_p50": 48.69842, "ttft_p99": 102.00342, "itl_p99": 0.20216, "errors": []}
+19:29:05 done

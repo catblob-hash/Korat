@@ -1,0 +1,64 @@
+[package]
+name = "korat-app"
+version = "1.0.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+description = "Korat's desktop app: a native front end for korat-serve on this machine, over SSH, or as a remote API."
+
+[[bin]]
+name = "korat"
+path = "src/main.rs"
+
+# Its own workspace: the root one (the backend) builds on the GPU box without the UI toolkit.
+[workspace]
+
+[dependencies]
+# The UI toolkit lives in the Mewrk repository next to this one.
+fluent = { path = "../../Mewrk/crates/fluent" }
+wgpu = { version = "30", default-features = false, features = ["metal", "dx12", "vulkan", "wgsl"] }
+winit = { version = "0.30", default-features = false, features = ["rwh_06", "x11"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif", "bmp"] }
+rfd = { version = "0.17", default-features = false, features = ["xdg-portal"] }
+arboard = { version = "3", default-features = false, features = ["image-data"] }
+base64-simd = "0.8"
+fastrand = "2"
+# HTTP and HTTPS (remote APIs) with a pure-Rust TLS provider.
+ureq = { version = "3.2", default-features = false, features = ["json", "rustls-no-provider", "rustls-webpki-roots"] }
+rustls-graviola = "0.4"
+rustls = { version = "0.23", default-features = false, features = ["std", "tls12"] }
+libc = "0.2"
+sha2 = "0.10"
+# Regex nodes (Python's re: look-around and back references too)
+fancy-regex = "0.14"
+# APNG (Save Animated PNG)
+png = "0.17"
+# Windows: the backend packages are zips (local.rs)
+zip = { version = "9.9", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+
+# Windows: what this computer is (registry, memory, display adapters, display language), processes, local time, the
+# Recycle Bin, the console of a command line (win.rs)
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Globalization",
+    "Win32_System_Console",
+    "Win32_System_Registry",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_UI_Shell",
+    "Win32_Devices_DeviceAndDriverInstallation",
+] }
+
+[profile.dev]
+debug = false
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+strip = "symbols"

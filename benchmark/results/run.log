@@ -1,0 +1,11 @@
+15:13:10 e2e
+15:54:16 llm
+17:28:56 graph
+17:28:58 done
+17:29:14 graph (rerun: cases.json path)
+17:29:16 graph
+18:56:31 done
+18:56:36 llm vllm (rerun: default memory utilization)
+19:29:06 done
+19:29:18 graph patch: gemv M16 i8i8 (torch._int_mm needs M > 16, which aborted those cases) and attn_dec/qwen3.8-27b (a vLLM decode kernel faulted)
+20:00:28 done
