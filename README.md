@@ -14,7 +14,7 @@ The app's interface is in English and Chinese, and it follows the system languag
 
 Korat is made with AI (by Claude Fable 5.2 and Claude Opus 5.5).
 
-[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/X5L4284056)
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/X5L4284056) [![Join the Korat Discord](https://img.shields.io/badge/Discord-Join%20the%20server-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/2geCAahrgM)
 
 ## What it runs
 
@@ -53,9 +53,13 @@ These numbers are from one RX 9070 XT, comparing Korat 1.0.0 with the newest AMD
 
 To serve a model without the app, see [Serving](docs/serving.md).
 
+## Community
+
+Questions, feedback and chat are on the [Korat Discord](https://discord.gg/2geCAahrgM): `#frontend` for the app, `#backend` for the server and the engine, and general chat in English (`#chat`) and Chinese (`#chat-zh`).
+
 ## Support the project
 
-Korat is an independent project. Sponsorship goes toward **buying consumer GPUs to test and tune on**: everything today is tuned on a single RX 9070 XT, and every additional card makes Korat faster and more reliable on that card. It also keeps the project **maintained for the long term**.
+Korat is an independent project. Sponsorship goes toward **buying consumer GPUs to test and tune on**: everything today is tuned on a single RX 9070 XT, and every additional card makes Korat faster and more reliable on that card. It also keeps the project **maintained for the long term**. Sponsors get the Sponsor role and a channel of their own on the Discord.
 
 [![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/X5L4284056)
 
