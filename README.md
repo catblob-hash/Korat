@@ -1,4 +1,9 @@
-# Korat
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="Korat-Profile/marks/korat-wordmark-on-dark.svg">
+    <img src="Korat-Profile/marks/korat-wordmark-on-light.svg" alt="Korat" width="300">
+  </picture>
+</h1>
 
 **Fast local AI on AMD Radeon graphics cards.** Korat runs today's leading open image, video and language models on a single consumer GPU, with its own GPU kernels instead of PyTorch. You can use it two ways:
 
@@ -72,6 +77,7 @@ Korat is an independent project. Sponsorship goes toward **buying consumer GPUs 
 | [Models](docs/models.md) | Each image / video model: implementation details, alignment with the official code |
 | [Benchmark](benchmark/README.md) | Korat vs ComfyUI, vLLM, SGLang and ROCm 10.2: method, conditions, every result |
 | [Engine](docs/engine.md) | Engine layers, Korat's kernels vs ROCm libraries, NVMe → RAM → VRAM weight loading, known limitations |
+| [Brand visuals](Korat-Profile/README.md) | The icon, the marks and the wordmark; rebuilding the pictures and the app's icon files |
 
 Engine internals, next to the code:
 

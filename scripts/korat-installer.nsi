@@ -1,6 +1,6 @@
 ; Korat's Windows installer (NSIS 3, Unicode), built by scripts/release-app.sh:
 ;
-;   makensis -DVERSION=<x.y.z> -DSRC=<folder with korat.exe, LICENSE and the notices> -DOUT=<setup.exe> korat-installer.nsi
+;   makensis -DVERSION=<x.y.z> -DSRC=<folder with korat.exe, korat.ico, LICENSE and the notices> -DOUT=<setup.exe> korat-installer.nsi
 ;
 ; Per user: installs to %LOCALAPPDATA%\Programs\Korat without administrator rights, adds a Start menu shortcut (and a
 ; desktop one unless unticked) and an entry in Settings > Apps. Uninstalling removes the program and leaves the user's
@@ -35,6 +35,9 @@ InstallDir "$LOCALAPPDATA\Programs\Korat"
 InstallDirRegKey HKCU "Software\Korat" "InstallDir"
 BrandingText "Korat ${VERSION}"
 
+; (the installer's and the uninstaller's own icon; the shortcuts show korat.exe's, which is the same picture)
+!define MUI_ICON "${SRC}/korat.ico"
+!define MUI_UNICON "${SRC}/korat.ico"
 !define MUI_ABORTWARNING
 !define MUI_FINISHPAGE_RUN "$INSTDIR\korat.exe"
 ; (the finish page's second box makes the desktop shortcut)

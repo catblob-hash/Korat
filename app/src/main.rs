@@ -652,7 +652,29 @@ impl Shell {
             use winit::platform::macos::WindowAttributesExtMacOS;
             attributes = attributes.with_titlebar_transparent(true).with_fullsize_content_view(true).with_title_hidden(true);
         }
+        // (the title bar and the task switcher on Linux; macOS takes the bundle's icon, Windows the program's below)
+        #[cfg(not(any(target_os = "macos", windows)))]
+        {
+            let icon = image::load_from_memory(include_bytes!("../icons/window.png")).ok().map(|icon| icon.to_rgba8());
+            let icon = icon.and_then(|rgba| {
+                let (w, h) = rgba.dimensions();
+                winit::window::Icon::from_rgba(rgba.into_raw(), w, h).ok()
+            });
+            attributes = attributes.with_window_icon(icon);
+        }
         let window = Arc::new(event_loop.create_window(attributes).map_err(|e| e.to_string())?);
+        // (korat.exe's own icon, group 1 of its resources (build.rs), at the title bar's and the taskbar's sizes)
+        #[cfg(windows)]
+        {
+            use winit::platform::windows::{IconExtWindows, WindowExtWindows};
+            let scale = window.scale_factor();
+            let icon = |points: f64| {
+                let px = (points * scale).round() as u32;
+                winit::window::Icon::from_resource(1, Some(PhysicalSize::new(px, px))).ok()
+            };
+            window.set_window_icon(icon(16.0));
+            window.set_taskbar_icon(icon(32.0));
+        }
         window.set_ime_allowed(true);
         let instance = wgpu::Instance::new(wgpu::InstanceDescriptor::new_with_display_handle(Box::new(event_loop.owned_display_handle())));
         let surface = instance.create_surface(window.clone()).map_err(|e| e.to_string())?;

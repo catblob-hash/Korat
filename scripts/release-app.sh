@@ -56,6 +56,8 @@ rm -rf "$app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cp "$ROOT/app/target/release/korat" "$app/Contents/MacOS/korat"
 for f in "${legal[@]}"; do cp "$ROOT/$f" "$app/Contents/Resources/"; done
+# (the icons come from Korat-Profile/build.py)
+cp "$ROOT/app/icons/Korat.icns" "$app/Contents/Resources/Korat.icns"
 cat > "$app/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -64,6 +66,7 @@ cat > "$app/Contents/Info.plist" <<PLIST
   <key>CFBundleDevelopmentRegion</key><string>zh_CN</string>
   <key>CFBundleDisplayName</key><string>Korat</string>
   <key>CFBundleExecutable</key><string>korat</string>
+  <key>CFBundleIconFile</key><string>Korat</string>
   <key>CFBundleIdentifier</key><string>$identifier</string>
   <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
   <key>CFBundleName</key><string>Korat</string>
@@ -103,7 +106,7 @@ if [[ $windows == 1 ]]; then
   mkdir -p "$stage"
   cp "$exe" "$stage/korat.exe"
   for f in "${legal[@]}"; do cp "$ROOT/$f" "$stage/"; done
-  cp "$ROOT/scripts/korat-installer.nsi" "$stage/"
+  cp "$ROOT/scripts/korat-installer.nsi" "$ROOT/app/icons/korat.ico" "$stage/"
   nsis=(makensis -V2 -DVERSION="$version" -DSRC=. -DOUT=setup-out.exe korat-installer.nsi)
   if command -v makensis >/dev/null; then
     (cd "$stage" && "${nsis[@]}")

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 128 128" role="img" aria-label="Korat">
+  <title>Korat</title>
+  <rect width="128" height="128" rx="27" fill="#E9EDF1"/>
+  <g fill="#343D47">
+    <path d="M30 24H46V47L69 24H98L67.3 54.7Q66.4 55.6 65.5 54.7L63.8 53Q62.4 51.6 60 51L57 45Q46 56 46 68V104H30Z"/>
+    <path d="M66 64L100 104H77L58 82Q49 71 66 64Z"/>
+  </g>
+</svg>

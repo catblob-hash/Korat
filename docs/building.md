@@ -48,3 +48,19 @@ Device-side compilation is kept identical to Linux. Two settings must be made ex
 - Keep wchar_t at 4 bytes. The Linux device libraries are built with 4 bytes.
 
 The module ships the Windows HIP runtime (amdhip64_7.dll). It only loads and runs code; it does not generate code. A native Windows build (`scripts\build_win.py`, using the clang bundled with the HIP SDK) is still kept, but the GPU code it produces differs from the Linux build.
+
+## Desktop app (macOS, Windows)
+
+The app is its own Cargo workspace in `app/`. Its UI toolkit, `fluent`, is a crate of the [Mewrk](https://github.com/catblob-hash/Mewrk) repository and is used by path, so clone Mewrk next to this repository first:
+
+```bash
+git clone https://github.com/catblob-hash/Mewrk ../Mewrk
+```
+
+```bash
+cd app && cargo build --release
+```
+
+The program is `app/target/release/korat` (`korat.exe` on Windows). `scripts/release-app.sh` builds what a release ships: the signed and notarized macOS `.app` and DMG, and the Windows installer (cross-built on the Mac with cargo-xwin, packed with NSIS).
+
+The icons are in `app/icons/`: `Korat.icns` goes into the macOS bundle, `korat.ico` into `korat.exe` (written into its resources by `app/build.rs`, with the version details, without a resource compiler) and into the installer, and `window.png` is the window's icon on Linux. They are made from the drawings in [`Korat-Profile/`](../Korat-Profile/README.md) by `Korat-Profile/build.py`.
