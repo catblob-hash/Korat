@@ -40,6 +40,8 @@ Every release that goes out is also a GitHub release `v<version>` on the commit 
 gh release create v1.0.0 dist/app-1.0.0/Korat-* dist/backend-1.0.0/korat-* --title "Korat 1.0.0" --notes-file notes.md
 ```
 
+The 1.0.0 packages were built before this repository's history was rewritten on 2026-12-15. Their manifests, and their folders on the release index, name commits of the old history: `e0e4e30` (backend) and `950841c` (app). In this history the same source is `c4663fa` and `bfbcc9b`: the code is identical, only text in the README and the documents differs.
+
 `release.py` uses the environment variables `CLOUDFLARE_API_TOKEN` (needs R2 write permission) and `CLOUDFLARE_ACCOUNT_ID`. Before publishing a new version, increase the version number. The same version number is never published twice. To reuse a deleted version number, add `--reuse` when publishing. The files then go under `v<version>/<commit>/`, because the old files were cached as immutable and the same URL might still return the old ones. The app can point at another index with `KORAT_RELEASES=<URL or file>` (for testing).
 
 Packaging on its own:
