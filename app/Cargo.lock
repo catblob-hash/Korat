@@ -1159,6 +1159,7 @@ dependencies = [
  "fluent",
  "image",
  "libc",
+ "objc2 0.5.3",
  "png 0.17.16",
  "rfd",
  "rustls",

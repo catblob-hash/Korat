@@ -40,13 +40,30 @@ pub fn view(app: &mut App) -> E {
     col().key("korat-home").w_full().h_full().child(top).child(col().key("korat-home-scroll").w_full().flex1().min_h(0.0).scroll_y().items_center().child(list))
 }
 
-/// This app's version, and a newer one when the release index has it (its download opens in the browser).
+/// This app's version; when the release index has a newer one, the button that puts it in: a click downloads it (the
+/// percentage shows), the next one restarts into it.
 fn app_version(app: &App) -> E {
+    use crate::update::State;
     let t = theme();
     let mut r = row().gap(8.0).items_center();
-    if let Some((rel, url)) = app.releases.as_ref().and_then(|r| r.as_ref().ok()).and_then(crate::releases::app_update) {
-        let tip = format!("{}（{}）{}", rel.version, rel.channel_name(), if rel.notes.is_empty() { String::new() } else { format!("：{}", rel.notes) });
-        r = r.child(button(format!("新版本 {}", rel.version)).tip(tip).on_click(move |_: &mut App| crate::proc::open(&url)));
+    let note = |words: String| text(words).ty(FINE).color(t.text_secondary);
+    match &app.update.state {
+        State::Downloading { got, total, .. } => {
+            let percent = if *total > 0 { (got * 100 / total).min(100) } else { 0 };
+            r = r.child(super::widgets::spinner(13.0)).child(note(format!("下载更新 {percent}%")));
+        }
+        State::Ready { version, .. } => r = r.child(accent_button("重启更新").tip(format!("换成 {version} 并重新打开")).on_click(crate::update::restart)),
+        State::Applying { .. } => r = r.child(super::widgets::spinner(13.0)).child(note("正在更新…".into())),
+        State::Idle | State::Failed(_) => {
+            if let State::Failed(e) = &app.update.state {
+                r = r.child(text("更新失败").ty(FINE).color(t.critical).tip(e.clone()));
+            }
+            if let Some(up) = crate::update::offered(app) {
+                let rel = &up.release;
+                let tip = format!("{}（{}）{}", rel.version, rel.channel_name(), if rel.notes.is_empty() { String::new() } else { format!("：{}", rel.notes) });
+                r = r.child(button(format!("新版本 {}", rel.version)).tip(tip).on_click(crate::update::start));
+            }
+        }
     }
     // (GPL-3.0 §5(d): the copyright, no warranty, the license and where it is)
     let legal = "Copyright (C) 2026 The Korat Authors · GPL-3.0-or-later\n不提供任何担保；可按这份许可证再发布、修改（全文：随附的 LICENSE）";

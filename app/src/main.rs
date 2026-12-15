@@ -30,6 +30,8 @@ mod instances;
 mod jobs;
 mod library;
 mod local;
+#[cfg(target_os = "macos")]
+mod mac;
 mod machine;
 mod net;
 mod ops;
@@ -38,6 +40,7 @@ mod pics;
 mod proc;
 mod releases;
 mod ui;
+mod update;
 #[cfg(windows)]
 mod win;
 
@@ -536,6 +539,7 @@ fn apply_args(app: &mut App, args: &Args) {
         app.saved.lang = l.to_owned();
     }
     crate::i18n::set(crate::i18n::of_setting(&app.saved.lang));
+    app.update.auto = args.flag("--update");
 }
 
 fn save_png(gpu: &Gpu, texture: &wgpu::Texture, size: (u32, u32), path: &str) -> Result<(), String> {
@@ -569,6 +573,26 @@ fn save_png(gpu: &Gpu, texture: &wgpu::Texture, size: (u32, u32), path: &str) ->
 enum UserEvent {
     /// Work posted to the app (its next frame runs it).
     Wake,
+    /// Debug builds: a step of `KORAT_DEV_IME` (see `mac::dev`): the input source, a key, the end.
+    #[cfg(all(debug_assertions, target_os = "macos"))]
+    DevIme(DevIme),
+}
+
+#[cfg(all(debug_assertions, target_os = "macos"))]
+#[derive(Debug)]
+enum DevIme {
+    Select(String),
+    Done,
+}
+
+/// Debug builds: the window's NSView, for `mac::dev`.
+#[cfg(all(debug_assertions, target_os = "macos"))]
+fn dev_ime_view(window: &Window) -> Option<*mut objc2::runtime::AnyObject> {
+    use winit::raw_window_handle::{HasWindowHandle, RawWindowHandle};
+    match window.window_handle().ok()?.as_raw() {
+        RawWindowHandle::AppKit(handle) => Some(handle.ns_view.as_ptr().cast()),
+        _ => None,
+    }
 }
 
 struct SystemClipboard(Option<arboard::Clipboard>);
@@ -606,6 +630,9 @@ struct Shell {
     modifiers: ModifiersState,
     clipboard: SystemClipboard,
     error: Option<String>,
+    /// Debug builds: the input source `KORAT_DEV_IME` took the place of.
+    #[cfg(all(debug_assertions, target_os = "macos"))]
+    dev_ime_before: Option<String>,
 }
 
 const BLOCKED_RETRY: Duration = Duration::from_millis(100);
@@ -676,6 +703,29 @@ impl Shell {
             window.set_taskbar_icon(icon(32.0));
         }
         window.set_ime_allowed(true);
+        // (what a Chinese input method types for the punctuation keys: see mac.rs)
+        #[cfg(target_os = "macos")]
+        mac::install();
+        #[cfg(all(debug_assertions, target_os = "macos"))]
+        if let Ok(plan) = std::env::var("KORAT_DEV_IME")
+            && let Some((source, keys)) = plan.split_once(':')
+            && let Some(view) = dev_ime_view(&window)
+        {
+            let (proxy, source, view) = (self.proxy.clone(), source.to_owned(), view as usize);
+            let keys: Vec<u16> = keys.split(',').filter_map(|k| k.trim().parse().ok()).collect();
+            std::thread::spawn(move || {
+                let pause = |ms| std::thread::sleep(Duration::from_millis(ms));
+                pause(2000);
+                let _ = proxy.send_event(UserEvent::DevIme(DevIme::Select(source)));
+                pause(1500);
+                for key in keys {
+                    eprintln!("dev-ime: key {key}");
+                    mac::dev::press(view as *mut _, key);
+                    pause(400);
+                }
+                let _ = proxy.send_event(UserEvent::DevIme(DevIme::Done));
+            });
+        }
         let instance = wgpu::Instance::new(wgpu::InstanceDescriptor::new_with_display_handle(Box::new(event_loop.owned_display_handle())));
         let surface = instance.create_surface(window.clone()).map_err(|e| e.to_string())?;
         let gpu = Arc::new(Gpu::new(instance, Some(&surface))?);
@@ -799,6 +849,10 @@ impl Shell {
         if let Some(key) = key {
             win.view.input.keys.push(KeyPress { key, shift: self.modifiers.shift_key(), cmd, alt: self.modifiers.alt_key(), ctrl: self.modifiers.control_key() });
         }
+        #[cfg(all(debug_assertions, target_os = "macos"))]
+        if std::env::var_os("KORAT_DEV_IME").is_some() {
+            eprintln!("dev-ime: a press typing {:?}", event.text.as_deref());
+        }
         if !cmd
             && let Some(text) = &event.text
             && !text.chars().any(|c| c.is_control())
@@ -820,8 +874,26 @@ impl ApplicationHandler<UserEvent> for Shell {
         }
     }
 
-    fn user_event(&mut self, _: &ActiveEventLoop, event: UserEvent) {
+    fn user_event(&mut self, _event_loop: &ActiveEventLoop, event: UserEvent) {
         match event {
+            #[cfg(all(debug_assertions, target_os = "macos"))]
+            UserEvent::DevIme(step) => {
+                let Some(view) = self.win.as_ref().and_then(|win| dev_ime_view(&win.window)) else { return };
+                match step {
+                    DevIme::Select(source) => {
+                        self.dev_ime_before = mac::dev::input_source(view);
+                        eprintln!("dev-ime: input source {:?} -> {source}", self.dev_ime_before);
+                        mac::dev::select_input_source(view, &source);
+                    }
+                    DevIme::Done => {
+                        if let Some(before) = self.dev_ime_before.take() {
+                            mac::dev::select_input_source(view, &before);
+                        }
+                        eprintln!("dev-ime: done, input source {:?}", mac::dev::input_source(view));
+                        self.close(_event_loop);
+                    }
+                }
+            }
             UserEvent::Wake => {
                 if let Some(win) = self.win.as_mut() {
                     if win.present_blocked {
@@ -920,8 +992,16 @@ impl ApplicationHandler<UserEvent> for Shell {
             },
             WindowEvent::Ime(ime) => match ime {
                 Ime::Commit(text) => {
+                    #[cfg(all(debug_assertions, target_os = "macos"))]
+                    if std::env::var_os("KORAT_DEV_IME").is_some() {
+                        eprintln!("dev-ime: a commit of {text:?}");
+                    }
                     input.ime_preedit = None;
-                    input.ime_commit = Some(text);
+                    // (two commits before a frame: both, in order)
+                    match &mut input.ime_commit {
+                        Some(before) => before.push_str(&text),
+                        None => input.ime_commit = Some(text),
+                    }
                 }
                 Ime::Preedit(text, _) => input.ime_preedit = Some(text),
                 Ime::Disabled => input.ime_preedit = None,
@@ -946,6 +1026,10 @@ impl ApplicationHandler<UserEvent> for Shell {
 
     fn about_to_wait(&mut self, event_loop: &ActiveEventLoop) {
         let now = Instant::now();
+        // (an update is in place: the app leaves, as when its window is closed, and the new one opens)
+        if self.win.as_ref().is_some_and(|win| win.view.app.update.leaving) {
+            self.close(event_loop);
+        }
         let Some(win) = self.win.as_mut() else {
             event_loop.set_control_flow(ControlFlow::Wait);
             return;
@@ -978,10 +1062,21 @@ impl ApplicationHandler<UserEvent> for Shell {
 
 fn run_windowed(args: Args) -> Result<(), String> {
     outputs::clear_temp(&app::data_dir());
+    update::clean(&app::data_dir());
     let event_loop = EventLoop::<UserEvent>::with_user_event().build().map_err(|e| e.to_string())?;
     let proxy = event_loop.create_proxy();
-    let mut shell = Shell { args, proxy, win: None, modifiers: ModifiersState::empty(), clipboard: SystemClipboard(arboard::Clipboard::new().ok()), error: None };
+    let mut shell = Shell {
+        args,
+        proxy,
+        win: None,
+        modifiers: ModifiersState::empty(),
+        clipboard: SystemClipboard(arboard::Clipboard::new().ok()),
+        error: None,
+        #[cfg(all(debug_assertions, target_os = "macos"))]
+        dev_ime_before: None,
+    };
     event_loop.run_app(&mut shell).map_err(|e| e.to_string())?;
+    update::relaunch();
     match shell.error {
         Some(e) => Err(e),
         None => Ok(()),
@@ -1001,7 +1096,7 @@ fn main() {
     }
     if args.flag("--help") || args.flag("-h") {
         println!(
-            "korat [--theme system|light|dark]\nkorat --headless (--demo SCENE | --live (--run-graph [--instance NAME] | --setup HOST [--name NAME] [--version V])) [--shot PNG] [--size WxH] [--scale F] [--frames N] [--wait SECONDS] [--data DIR] [--stop-after]"
+            "korat [--theme system|light|dark] [--lang zh|en] [--update]\nkorat --headless (--demo SCENE | --live (--run-graph [--instance NAME] | --setup HOST [--name NAME] [--version V])) [--shot PNG] [--size WxH] [--scale F] [--frames N] [--wait SECONDS] [--data DIR] [--stop-after]"
         );
         return;
     }

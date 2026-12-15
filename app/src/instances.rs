@@ -28,12 +28,14 @@ pub fn close(app: &mut App) {
         app.close_instance(true);
     }
     app.home = true;
+    app.recheck_releases();
     repaint();
 }
 
 /// Shows the instance manager; the open instance stays open behind it.
 pub fn home(app: &mut App) {
     app.home = true;
+    app.recheck_releases();
     repaint();
 }
 

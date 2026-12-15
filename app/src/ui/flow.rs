@@ -966,6 +966,48 @@ fn wired_words(g: &Graph, n: &Node, key: &str) -> Option<String> {
     Some(if count > 1 { format!("{first} …×{count}") } else { first })
 }
 
+/// A text as the rows that fit `max_w`: broken at its own line ends, then between the pieces a line keeps whole (a word
+/// with the spaces after it, a CJK character with the punctuation that stays beside it), and inside a piece wider than a
+/// row. At most `max_rows` of them; true when the text goes on after them.
+fn wrap_rows<'a>(ui: &mut Ui<'_>, text: &'a str, ty: &TypeStyle, max_w: f32, max_rows: usize) -> (Vec<&'a str>, bool) {
+    let mut rows = Vec::new();
+    for line in text.lines() {
+        let mut rest = line;
+        loop {
+            if rows.len() >= max_rows {
+                return (rows, true);
+            }
+            // (pieces as a line is shaped: their advances add up to the row's width)
+            let (mut end, mut w) = (0, 0.0);
+            while end < rest.len() {
+                let piece = &rest[end..end + fluent::text::next_segment(&rest[end..])];
+                if w + ui.measure(piece, ty) > max_w {
+                    break;
+                }
+                w += ui.advance_of(piece, ty);
+                end += piece.len();
+            }
+            if end == 0 && !rest.is_empty() {
+                // a piece wider than a row: the characters of it that fit, one at least
+                let piece = &rest[..fluent::text::next_segment(rest)];
+                let ends: Vec<usize> = piece.char_indices().map(|(i, c)| i + c.len_utf8()).collect();
+                let (mut lo, mut hi) = (0, ends.len() - 1);
+                while lo < hi {
+                    let mid = (lo + hi).div_ceil(2);
+                    if ui.measure(&piece[..ends[mid]], ty) <= max_w { lo = mid } else { hi = mid - 1 }
+                }
+                end = ends[lo];
+            }
+            rows.push(rest[..end].trim_end());
+            rest = &rest[end..];
+            if rest.is_empty() {
+                break;
+            }
+        }
+    }
+    (rows, false)
+}
+
 /// A node's picture area: Load Image's pictures (and the cell that adds one), a generation's live preview or results, an
 /// output's pictures, videos or text.
 #[allow(clippy::too_many_arguments)]
@@ -1020,9 +1062,27 @@ fn pictures(ui: &mut Ui<'_>, app: &App, n: &Node, area: Rect, z: f32, p: &Pal, d
             let shown: Vec<&crate::app::Job> = n.shown.iter().filter_map(|j| app.jobs.get(j)).collect();
             if shown.is_empty() {
                 if !n.texts.is_empty() && detail {
+                    // (wrapped to the area's width; what does not fit its height is cut, the last row says so)
+                    let (x, max_w) = (area.x + 6.0 * z, area.w - 12.0 * z);
+                    let room = (((area.h - 8.0 * z) / cty.line.max(1.0)) as usize).max(1);
+                    let mut rows: Vec<&str> = Vec::new();
+                    let mut cut = false;
+                    for t in &n.texts {
+                        if rows.len() >= room {
+                            cut |= !t.is_empty();
+                            continue;
+                        }
+                        let (more, rest) = wrap_rows(ui, t, &cty, max_w, room - rows.len());
+                        rows.extend(more);
+                        cut |= rest;
+                    }
                     let mut yy = area.y + 4.0 * z;
-                    for line in n.texts.iter().flat_map(|s| s.lines()).take(((area.h / cty.line.max(1.0)) as usize).max(1)) {
-                        ui.label_ellipsis(area.x + 6.0 * z, yy, area.w - 12.0 * z, line, &cty, p.widget_text);
+                    for (k, row) in rows.iter().enumerate() {
+                        if cut && k + 1 == rows.len() {
+                            ui.label_ellipsis(x, yy, max_w, &format!("{row}…"), &cty, p.widget_text);
+                        } else {
+                            ui.label(x, yy, row, &cty, p.widget_text);
+                        }
                         yy += cty.line;
                     }
                 }

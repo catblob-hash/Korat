@@ -227,8 +227,11 @@ pub struct App {
     pub draft_name: String,
     /// What the dialog found out about the draft's machine and the work it does there.
     pub setup: crate::machine::Setup,
-    /// The release index as last read (for "a newer app is out").
+    /// The release index as last read (for "a newer app is out"), and when it was asked for.
     pub releases: Option<Result<crate::releases::Index, String>>,
+    releases_asked: Option<std::time::Instant>,
+    /// The newer app being downloaded or waiting for a restart.
+    pub update: crate::update::Update,
     /// The instance open (its tabs loaded, its backend running and connected); one at a time.
     pub open: Option<u64>,
     /// The instance manager is in view (the open instance, if any, stays open behind it).
@@ -265,6 +268,8 @@ impl App {
             draft_name: String::new(),
             setup: Default::default(),
             releases: None,
+            releases_asked: None,
+            update: Default::default(),
             open: None,
             home: false,
             seen: 0,
@@ -342,18 +347,30 @@ impl App {
         Task { inbox: self.inbox.clone(), wake: self.wake.clone() }
     }
 
-    /// Runs `f` on a thread of its own with a handle to post back.
     /// Reads the release index in the background (for "a newer app is out").
     pub fn check_releases(&mut self) {
+        self.releases_asked = Some(std::time::Instant::now());
         self.spawn(|task| {
             let r = crate::releases::fetch();
             task.post(move |app| {
-                app.releases = Some(r);
+                // (an index that could not be read does not take the place of one that was)
+                if r.is_ok() || !matches!(app.releases, Some(Ok(_))) {
+                    app.releases = Some(r);
+                }
+                crate::update::index_read(app);
                 fluent::el::repaint();
             });
         });
     }
 
+    /// The same when the index was last asked for more than an hour ago: the instance manager coming into view.
+    pub fn recheck_releases(&mut self) {
+        if !self.demo && self.releases_asked.is_some_and(|at| at.elapsed() > std::time::Duration::from_secs(3600)) {
+            self.check_releases();
+        }
+    }
+
+    /// Runs `f` on a thread of its own with a handle to post back.
     pub fn spawn(&self, f: impl FnOnce(Task) + Send + 'static) {
         let task = self.task();
         std::thread::spawn(move || f(task));

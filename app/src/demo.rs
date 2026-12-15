@@ -382,6 +382,16 @@ fn llm_scene(app: &mut App, scene: &str) -> Result<(), String> {
     graph::refresh_families(app);
     app.graph.pan = (24.0, 24.0);
     app.graph.zoom = 0.8;
+    if scene == "graph-llm-said" {
+        // (what it wrote, in the preview: long lines, Chinese and English, a word wider than a row, more than fits)
+        if let Some(n) = app.graph.node_mut(shown) {
+            n.texts = vec![
+                "三原色是红、黄、蓝。把它们两两相混，就得到橙、绿、紫这三种间色；再把间色和相邻的原色相混，得到的是复色。\nThe three primary colors are red, yellow and blue. Mixing two of them gives the secondary colors: orange, green and purple.".into(),
+                "https://example.com/a/very/long/address/that/has/no/place/to/break/at/all/and/goes/on/and/on/and/on\n\n屏幕上的加色法用的是红、绿、蓝（RGB），印刷的减色法用的是青、品红、黄（CMY）。Additive mixing on a screen starts from red, green and blue; subtractive mixing in print starts from cyan, magenta and yellow, which is why a printer carries those inks and a display those sub-pixels.".into(),
+            ];
+        }
+        return Ok(());
+    }
     graph::open_editor(app, tg, graph::EditorKind::Advanced);
     Ok(())
 }
@@ -579,10 +589,18 @@ pub fn load(app: &mut App, scene: &str) -> Result<(), String> {
     app.conn.models = machine_models();
     instances(app);
     match scene {
-        "home" => {
+        // the instance manager; a newer app in the index, and as it is downloaded, ready, or failed
+        "home" | "home-downloading" | "home-ready" | "home-failed" => {
+            use crate::update::{Staged, State};
             // (the first instance open behind it)
             app.home = true;
             app.releases = Some(Ok(release_index()));
+            app.update.state = match scene {
+                "home-downloading" => State::Downloading { version: "9.9.0".into(), got: 13 << 20, total: 30 << 20 },
+                "home-ready" => State::Ready { version: "9.9.0".into(), staged: Staged::Installer(Default::default()) },
+                "home-failed" => State::Failed("Korat-9.9.0.dmg 和版本列表里的校验和对不上".into()),
+                _ => State::Idle,
+            };
             return Ok(());
         }
         "connect" => {
@@ -653,7 +671,7 @@ pub fn load(app: &mut App, scene: &str) -> Result<(), String> {
         "graph-vidu" => return vidu_scene(app),
         "graph-numbers" | "graph-numbers-drag" => return numbers_scene(app, scene),
         "graph-comfy" => return comfy_scene(app),
-        "graph-llm" | "graph-llm-dense" => return llm_scene(app, scene),
+        "graph-llm" | "graph-llm-dense" | "graph-llm-said" => return llm_scene(app, scene),
         s if s.starts_with("graph") => {}
         other => return Err(format!("no demo scene {other}")),
     }

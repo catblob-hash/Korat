@@ -6,6 +6,13 @@
 ; desktop one unless unticked) and an entry in Settings > Apps. Uninstalling removes the program and leaves the user's
 ; data alone: the app's folder (%APPDATA%\Korat) and the backend home (%USERPROFILE%\.korat) with its instances.
 ; Not signed: there is no Windows code-signing certificate, so SmartScreen asks once for the downloaded installer.
+;
+; The app updates itself with it (app/src/update.rs): it leaves and runs the newer installer as
+;
+;   Korat-<v>-windows-x86_64-setup.exe /S /RELAUNCH [/D=<the folder the app is in>]
+;
+; Silent (/S), the installer shows nothing: it waits up to a minute for korat.exe to close, installs, and with
+; /RELAUNCH opens the app again.
 
 !ifndef VERSION
   !error "-DVERSION=<x.y.z> is required"
@@ -73,8 +80,14 @@ VIAddVersionKey /LANG=${LANG_ENGLISH} "FileVersion" "${VERSION}"
 VIAddVersionKey /LANG=${LANG_ENGLISH} "FileDescription" "Korat ${VERSION} Setup"
 VIAddVersionKey /LANG=${LANG_ENGLISH} "LegalCopyright" "GPL-3.0-or-later"
 
-; A running program cannot be overwritten or deleted: wait until korat.exe opens for writing.
+Var Relaunch
+Var Waited
+
+; A running program cannot be overwritten or deleted: wait until korat.exe opens for writing. With a window, the user
+; is asked to close the app; silent (the app updating itself: it is on its way out), half a second at a time, a minute
+; at most.
 !macro WaitClosed
+  StrCpy $Waited 0
   ${Do}
     ${IfNot} ${FileExists} "$INSTDIR\korat.exe"
       ${Break}
@@ -85,15 +98,32 @@ VIAddVersionKey /LANG=${LANG_ENGLISH} "LegalCopyright" "GPL-3.0-or-later"
       FileClose $0
       ${Break}
     ${EndIf}
-    MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "$(Running)" IDRETRY +2
-    Abort
+    ${If} ${Silent}
+      IntOp $Waited $Waited + 1
+      ${If} $Waited > 120
+        SetErrorLevel 2
+        Abort
+      ${EndIf}
+      Sleep 500
+    ${Else}
+      MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "$(Running)" IDRETRY +2
+      Abort
+    ${EndIf}
   ${Loop}
 !macroend
 
 Function .onInit
   ${IfNot} ${AtLeastWin10}
-    MessageBox MB_OK|MB_ICONSTOP "$(OldWindows)"
+    MessageBox MB_OK|MB_ICONSTOP "$(OldWindows)" /SD IDOK
     Abort
+  ${EndIf}
+  ; (/RELAUNCH: open the app when it is installed; only a silent install looks at it, the finish page asks otherwise)
+  StrCpy $Relaunch 0
+  ${GetParameters} $0
+  ClearErrors
+  ${GetOptions} $0 "/RELAUNCH" $1
+  ${IfNot} ${Errors}
+    StrCpy $Relaunch 1
   ${EndIf}
 FunctionEnd
 
@@ -122,6 +152,11 @@ Section
   WriteRegDWORD HKCU "${UNINST_KEY}" "NoRepair" 1
   ${GetSize} "$INSTDIR" "/S=0K" $0 $1 $2
   WriteRegDWORD HKCU "${UNINST_KEY}" "EstimatedSize" $0
+
+  ${If} ${Silent}
+  ${AndIf} $Relaunch == 1
+    Exec '"$INSTDIR\korat.exe"'
+  ${EndIf}
 SectionEnd
 
 Section "Uninstall"

@@ -37,6 +37,10 @@ png = "0.17"
 # Windows: the backend packages are zips (local.rs)
 zip = { version = "9.9", default-features = false, features = ["deflate-flate2-zlib-rs"] }
 
+# macOS: winit's view, wrapped for what an input method inserts without composing (mac.rs); winit's own version of it
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.5"
+
 # Windows: what this computer is (registry, memory, display adapters, display language), processes, local time, the
 # Recycle Bin, the console of a command line (win.rs)
 [target.'cfg(windows)'.dependencies]

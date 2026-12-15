@@ -7,7 +7,8 @@
 //! bundled, and is named after both: "RDNA 4 Korat+HIP7.1.0" (Korat's own kernels over a thin HIP 7.1.0); later, say,
 //! "RDNA 3 ROCm7.2" or "Blackwell CUDA12.8". An architecture may have several (other runtimes, newer ones). Making an
 //! instance installs the newest stable version for the machine and, unless another is picked, the newest module of the
-//! architecture of its GPU. The engine loads only that module. The instance manager says when there is a newer app.
+//! architecture of its GPU. The engine loads only that module. The instance manager says when there is a newer app
+//! and puts it in (update.rs).
 //!
 //! `KORAT_RELEASES` points the app at another index: a URL, or a file (whose files are then beside it).
 
@@ -350,23 +351,44 @@ pub fn this_platform() -> (&'static str, &'static str) {
     (std::env::consts::OS, std::env::consts::ARCH)
 }
 
+/// A newer app for this computer: the release, its file here and where that is (a URL, or a path when the index is a
+/// file).
+#[derive(Clone, Debug, PartialEq)]
+pub struct AppUpdate {
+    pub release: Release,
+    pub file: File,
+    pub at: String,
+}
+
 /// A newer app than this one for this computer: the newest stable release above this version (a beta when this app
 /// is a beta that a newer beta follows).
-pub fn app_update(idx: &Index) -> Option<(Release, String)> {
+pub fn app_update(idx: &Index) -> Option<AppUpdate> {
     let (os, arch) = this_platform();
-    let mine = version_key(APP_VERSION);
-    let me_beta = idx.app.iter().any(|r| r.version == APP_VERSION && r.channel == "beta");
+    app_update_for(idx, APP_VERSION, os, arch)
+}
+
+/// The same for an app of version `mine` on another system.
+pub fn app_update_for(idx: &Index, mine: &str, os: &str, arch: &str) -> Option<AppUpdate> {
+    let me_beta = idx.app.iter().any(|r| r.version == mine && r.channel == "beta");
+    let mine = version_key(mine);
+    // (what the app can put in itself: the disk image on macOS, the installer on Windows; else whatever there is)
+    let kind = match os {
+        "macos" => ".dmg",
+        "windows" => "-setup.exe",
+        _ => "",
+    };
     let mut best: Option<(&Release, &File)> = None;
     for r in &idx.app {
         if version_key(&r.version) <= mine || !(r.stable() || me_beta && r.channel == "beta") {
             continue;
         }
-        let Some(f) = r.files.iter().find(|f| f.os == os && f.arch == arch) else { continue };
+        let here = || r.files.iter().filter(|f| f.os == os && f.arch == arch);
+        let Some(f) = here().find(|f| f.name.ends_with(kind)).or_else(|| here().next()) else { continue };
         if best.is_none_or(|(b, _)| version_key(&r.version) > version_key(&b.version)) {
             best = Some((r, f));
         }
     }
-    best.map(|(r, f)| (r.clone(), idx.locate(f)))
+    best.map(|(r, f)| AppUpdate { release: r.clone(), file: f.clone(), at: idx.locate(f) })
 }
 
 #[cfg(test)]
@@ -391,7 +413,9 @@ mod tests {
       {"version": "0.3.5", "channel": "withdrawn", "api": 5, "files": [
         {"name": "korat-backend-0.3.5-linux-x86_64.tar.gz", "kind": "trunk", "path": "backend/v0.3.5/y.tar.gz", "sha256": "dd", "bytes": 30, "os": "linux", "arch": "x86_64"}]}
     ], "app": [
-      {"version": "9.0.0", "channel": "stable", "files": [{"name": "Korat-9.0.0-macos-aarch64.dmg", "path": "app/v9.0.0/k.dmg", "sha256": "ff", "bytes": 5, "os": "macos", "arch": "aarch64"}]},
+      {"version": "9.0.0", "channel": "stable", "files": [{"name": "Korat-9.0.0-macos-aarch64.dmg", "path": "app/v9.0.0/k.dmg", "sha256": "ff", "bytes": 5, "os": "macos", "arch": "aarch64"},
+        {"name": "Korat-9.0.0-windows-x86_64.zip", "path": "app/v9.0.0/k.zip", "sha256": "fe", "bytes": 5, "os": "windows", "arch": "x86_64"},
+        {"name": "Korat-9.0.0-windows-x86_64-setup.exe", "path": "app/v9.0.0/k.exe", "sha256": "fd", "bytes": 5, "os": "windows", "arch": "x86_64"}]},
       {"version": "9.1.0", "channel": "beta", "files": [{"name": "Korat-9.1.0-macos-aarch64.dmg", "path": "app/v9.1.0/k.dmg", "sha256": "ff", "bytes": 5, "os": "macos", "arch": "aarch64"}]}
     ]}"#;
 
@@ -457,9 +481,21 @@ mod tests {
         let idx = parse(INDEX.as_bytes(), "https://x.dev").unwrap();
         let (os, arch) = this_platform();
         if (os, arch) == ("macos", "aarch64") {
-            let (r, at) = app_update(&idx).unwrap();
-            assert_eq!((r.version.as_str(), at.as_str()), ("9.0.0", "https://x.dev/app/v9.0.0/k.dmg"));
+            let up = app_update(&idx).unwrap();
+            assert_eq!((up.release.version.as_str(), up.at.as_str()), ("9.0.0", "https://x.dev/app/v9.0.0/k.dmg"));
         }
+        let found = |mine: &str, os: &str, arch: &str| app_update_for(&idx, mine, os, arch).map(|u| (u.release.version, u.file.name));
+        // the newest stable one above this version; the beta only for an app that is a beta itself
+        assert_eq!(found("1.0.0", "macos", "aarch64"), Some(("9.0.0".into(), "Korat-9.0.0-macos-aarch64.dmg".into())));
+        assert_eq!(found("9.0.0", "macos", "aarch64"), None);
+        assert_eq!(found("9.0.5", "macos", "aarch64"), None);
+        assert_eq!(found("1.0.0", "macos", "x86_64"), None);
+        // Windows: the installer, not the zip beside it
+        assert_eq!(found("1.0.0", "windows", "x86_64"), Some(("9.0.0".into(), "Korat-9.0.0-windows-x86_64-setup.exe".into())));
+        let beta = INDEX.replace(r#""version": "9.0.0", "channel": "stable""#, r#""version": "9.0.0", "channel": "beta""#);
+        let idx = parse(beta.as_bytes(), "https://x.dev").unwrap();
+        assert_eq!(app_update_for(&idx, "9.0.0", "macos", "aarch64").map(|u| u.release.version), Some("9.1.0".into()));
+        assert_eq!(app_update_for(&idx, "1.0.0", "macos", "aarch64"), None);
         assert!(parse(br#"{"schema": 2}"#, "").is_err());
     }
 }
