@@ -1,0 +1,16 @@
+{
+ "id": "neural4d",
+ "name": "Neural4D",
+ "keys_url": "https://www.neural4d.com/api",
+ "base": "https://api.neural4d.com/openapi/v1",
+ "cred": [{"key": "key", "label": "API Key"}],
+ "auth": {"kind": "header", "name": "Authorization", "value": "Bearer {cred.key}"},
+ "upload": {"send": {"method": "POST", "path": "/files", "form": {"file": "$file"}}, "value": "{sent.id}"},
+ "as": "url",
+ "flows": {
+  "std": {"submit": {"method": "POST"}, "task": "id", "poll": {"method": "GET", "path": "/tasks/task-info?id={task}", "every": 5, "status": "status", "done": ["succeeded"], "failed": ["failed"]}, "result": [{"path": "output.models.*.model_urls.glb", "as": "url"}], "error": ["error.message", "message"]}
+ },
+ "routes": [
+  {"model": "neural4d-3", "id": "dreamtech/neural4d-3.0", "doc": "https://docs.neural4d.com/en/v1-api-reference/3d-generation/create-3d-generation-tasks.md", "flow": "std", "path": "/3dmodels/generations", "variants": [{"if": ["image", "back"], "body": {"model": "$model", "with_texture": "$texture", "with_pbr": {"$if": "texture", "$value": "$pbr"}, "target_polycount": "$faces", "multi_view_images": [{"$if": "image", "view_type": "front", "file_id": "$image"}, {"$if": "back", "view_type": "back", "file_id": "$back"}, {"$if": "left", "view_type": "left", "file_id": "$left"}, {"$if": "right", "view_type": "right", "file_id": "$right"}]}}, {"if": ["image"], "body": {"model": "$model", "with_texture": "$texture", "with_pbr": {"$if": "texture", "$value": "$pbr"}, "mesh_quality": "$detail", "topology": {"$first": [{"$if": "quad", "$value": "quad"}, "triangle"]}, "target_polycount": "$faces", "pose": "$pose", "input_references": [{"type": "image", "file_id": "$image"}]}}, {"body": {"model": "$model", "with_texture": "$texture", "with_pbr": {"$if": "texture", "$value": "$pbr"}, "mesh_quality": "$detail", "topology": {"$first": [{"$if": "quad", "$value": "quad"}, "triangle"]}, "target_polycount": "$faces", "pose": "$pose", "prompt": "$prompt"}}], "rules": [{"needs": ["prompt", "image"]}, {"if": "left", "needs": ["back"]}, {"if": "right", "needs": ["back"]}]}
+ ]
+}

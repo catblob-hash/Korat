@@ -1,0 +1,154 @@
+{
+ "id": "vidu",
+ "name": "Vidu",
+ "keys_url": "https://platform.vidu.com/api-keys",
+ "base": "https://api.vidu.com",
+ "regions": [
+  {
+   "name": "国际",
+   "en": "International",
+   "base": "https://api.vidu.com"
+  },
+  {
+   "name": "中国",
+   "en": "China",
+   "base": "https://api.vidu.cn"
+  }
+ ],
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Key"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "Authorization",
+  "value": "Token {cred.key}"
+ },
+ "flows": {
+  "std": {
+   "submit": {
+    "method": "POST"
+   },
+   "task": "task_id",
+   "poll": {
+    "method": "GET",
+    "path": "/ent/v2/tasks/{task}/creations",
+    "every": 5,
+    "status": "state",
+    "done": [
+     "success"
+    ],
+    "failed": [
+     "failed"
+    ]
+   },
+   "cancel": {
+    "method": "POST",
+    "path": "/ent/v2/tasks/{task}/cancel",
+    "body": {
+     "id": "{task}"
+    }
+   },
+   "result": [
+    {
+     "path": "creations.*.url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "err_msg",
+    "err_code",
+    "message"
+   ]
+  },
+  "tts": {
+   "submit": {
+    "method": "POST",
+    "path": "/ent/v2/audio-tts",
+    "ok": {
+     "path": "state",
+     "is": [
+      "success"
+     ]
+    }
+   },
+   "result": [
+    {
+     "path": "file_url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "err_msg",
+    "err_code",
+    "message"
+   ]
+  },
+  "film": {
+   "submit": {
+    "method": "POST",
+    "path": "/ent/v2/one-click/general_one_click"
+   },
+   "task": "id",
+   "poll": {
+    "method": "GET",
+    "path": "/ent/v2/one-click/general_one_click/{task}",
+    "every": 10,
+    "status": "state",
+    "done": [
+     "success"
+    ],
+    "failed": [
+     "failed"
+    ]
+   },
+   "result": [
+    {
+     "path": "signed_url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "err_msg",
+    "err_code",
+    "message"
+   ]
+  }
+ },
+ "as": "data",
+ "mime": {
+  "audio": "audio/mpeg"
+ },
+ "options": [{"key": "off_peak", "kind": "toggle", "def": false, "name": "错峰生成", "en": "off-peak", "tip": "花的积分少，最慢 48 小时；Q4 没有", "tip_en": "Fewer credits, within 48 hours; not for Q4"}, {"key": "watermark", "kind": "toggle", "def": false, "tip": "只管 Q1、场景特效和短剧广告", "tip_en": "Only for Q1, scene templates and drama ads", "changes": true}],
+ "routes": [
+  {"model": "vidu-q4-preview", "id": "viduq4-preview", "doc": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q4-preview/reference-to-video", "flow": "std", "as": {"*": "data", "audio": "base64"}, "variants": [{"if": ["reference"], "path": "/ent/v2/reference2video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "audio": "$sound", "images": "$reference", "sounds": {"$each": "audio", "$as": "data:video/mp3;base64,{item}"}, "aspect_ratio": "$aspect"}}, {"if": ["!first_frame", "!last_frame"], "path": "/ent/v2/text2video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "audio": "$sound", "aspect_ratio": "$aspect"}}, {"if": ["!last_frame"], "path": "/ent/v2/img2video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "audio": "$sound", "images": ["$first_frame"]}}, {"path": "/ent/v2/start-end2video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "audio": "$sound", "aspect_ratio": "$aspect", "images": ["$first_frame", "$last_frame"]}}]},
+  {"model": "vidu-q3-pro", "id": "viduq3-pro", "doc": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q3/text-to-video", "flow": "std", "variants": [{"if": ["!first_frame", "!last_frame"], "path": "/ent/v2/text2video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "audio": "$sound", "aspect_ratio": "$aspect", "off_peak": {"$if": "opt.off_peak", "$value": true}}}, {"if": ["!last_frame"], "path": "/ent/v2/img2video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "audio": "$sound", "images": ["$first_frame"], "off_peak": {"$if": "opt.off_peak", "$value": true}}}, {"path": "/ent/v2/start-end2video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "audio": "$sound", "images": ["$first_frame", "$last_frame"], "off_peak": {"$if": "opt.off_peak", "$value": true}}}]},
+  {"model": "vidu-q3-pro-fast", "id": "viduq3-pro-fast", "doc": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q3/image-to-video", "flow": "std", "variants": [{"if": ["!last_frame"], "path": "/ent/v2/img2video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "audio": "$sound", "images": ["$first_frame"], "off_peak": {"$if": "opt.off_peak", "$value": true}}}, {"path": "/ent/v2/start-end2video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "audio": "$sound", "images": ["$first_frame", "$last_frame"], "off_peak": {"$if": "opt.off_peak", "$value": true}}}]},
+  {"model": "vidu-q3-turbo", "id": "viduq3-turbo", "doc": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q3/reference-to-video", "flow": "std", "variants": [{"if": ["reference"], "path": "/ent/v2/reference2video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "audio": "$sound", "aspect_ratio": "$aspect", "images": "$reference", "off_peak": {"$if": "opt.off_peak", "$value": true}}}, {"if": ["!first_frame", "!last_frame"], "path": "/ent/v2/text2video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "audio": "$sound", "aspect_ratio": {"$if": "aspect!=auto", "$value": "$aspect"}, "off_peak": {"$if": "opt.off_peak", "$value": true}}}, {"if": ["!last_frame"], "path": "/ent/v2/img2video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "audio": "$sound", "images": ["$first_frame"], "off_peak": {"$if": "opt.off_peak", "$value": true}}}, {"path": "/ent/v2/start-end2video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "audio": "$sound", "images": ["$first_frame", "$last_frame"], "off_peak": {"$if": "opt.off_peak", "$value": true}}}]},
+  {"model": "vidu-q3", "id": "viduq3", "doc": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q3/reference-to-video", "flow": "std", "path": "/ent/v2/reference2video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "audio": "$sound", "aspect_ratio": "$aspect", "images": "$reference", "off_peak": {"$if": "opt.off_peak", "$value": true}}},
+  {"model": "vidu-q3-mix", "id": "viduq3-mix", "doc": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q3/reference-to-video", "flow": "std", "path": "/ent/v2/reference2video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "aspect_ratio": "$aspect", "images": "$reference", "sounds": {"$each": "audio", "$as": "data:video/mp3;base64,{item}"}, "off_peak": {"$if": "opt.off_peak", "$value": true}}, "as": {"*": "data", "audio": "base64"}},
+  {"model": "vidu-q3-drama", "id": "viduq3-drama", "doc": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q3/reference-to-video", "flow": "std", "path": "/ent/v2/reference2video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "aspect_ratio": "$aspect", "images": "$reference", "sounds": {"$each": "audio", "$as": "data:video/mp3;base64,{item}"}, "audio": "$sound", "off_peak": {"$if": "opt.off_peak", "$value": true}}, "as": {"*": "data", "audio": "base64"}},
+  {"model": "vidu-q3-ad", "id": "viduq3-ad", "doc": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q3/reference-to-video", "flow": "std", "path": "/ent/v2/reference2video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "aspect_ratio": "$aspect", "images": "$reference", "sounds": {"$each": "audio", "$as": "data:video/mp3;base64,{item}"}, "off_peak": {"$if": "opt.off_peak", "$value": true}}, "as": {"*": "data", "audio": "base64"}},
+  {"model": "vidu-q2-pro", "id": "viduq2-pro", "doc": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q2/reference-to-video", "flow": "std", "variants": [{"if": ["keyframe"], "path": "/ent/v2/multiframe", "body": {"model": "$model", "start_image": "$first_frame", "image_settings": {"$each": "keyframe", "$as": {"prompt": "$prompt", "key_image": "$item", "duration": "$seconds"}}, "resolution": "$resolution"}}, {"if": ["first_frame", "!last_frame"], "path": "/ent/v2/img2video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "audio": "$sound", "voice_id": {"$if": "sound", "$value": "$voice"}, "images": ["$first_frame"], "off_peak": {"$if": "opt.off_peak", "$value": true}}}, {"if": ["last_frame"], "path": "/ent/v2/start-end2video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "images": ["$first_frame", "$last_frame"], "off_peak": {"$if": "opt.off_peak", "$value": true}}}, {"if": ["sound"], "path": "/ent/v2/reference2video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "aspect_ratio": "$aspect", "subjects": [{"$if": "reference>0", "name": "1", "images": ["$reference.0"]}, {"$if": "reference>1", "name": "2", "images": ["$reference.1"]}, {"$if": "reference>2", "name": "3", "images": ["$reference.2"]}, {"$if": "reference>3", "name": "4", "images": ["$reference.3"]}, {"$if": "reference>4", "name": "5", "images": ["$reference.4"]}, {"$if": "reference>5", "name": "6", "images": ["$reference.5"]}, {"$if": "reference>6", "name": "7", "images": ["$reference.6"]}, {"$if": "video>0", "name": "video1", "videos": ["$video.0"]}, {"$if": "video>1", "name": "video2", "videos": ["$video.1"]}], "audio": true, "off_peak": {"$if": "opt.off_peak", "$value": true}}}, {"path": "/ent/v2/reference2video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "aspect_ratio": "$aspect", "images": "$reference", "videos": "$video", "off_peak": {"$if": "opt.off_peak", "$value": true}}}]},
+  {"model": "vidu-q2-turbo", "id": "viduq2-turbo", "doc": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q2/image-to-video", "flow": "std", "variants": [{"if": ["keyframe"], "path": "/ent/v2/multiframe", "body": {"model": "$model", "start_image": "$first_frame", "image_settings": {"$each": "keyframe", "$as": {"prompt": "$prompt", "key_image": "$item", "duration": "$seconds"}}, "resolution": "$resolution"}}, {"if": ["!last_frame"], "path": "/ent/v2/img2video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "audio": "$sound", "voice_id": {"$if": "sound", "$value": "$voice"}, "images": ["$first_frame"], "off_peak": {"$if": "opt.off_peak", "$value": true}}}, {"path": "/ent/v2/start-end2video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "images": ["$first_frame", "$last_frame"], "off_peak": {"$if": "opt.off_peak", "$value": true}}}]},
+  {"model": "vidu-q2-pro-fast", "id": "viduq2-pro-fast", "doc": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q2/start-end-to-video", "flow": "std", "variants": [{"if": ["!last_frame"], "path": "/ent/v2/img2video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "images": ["$first_frame"], "off_peak": {"$if": "opt.off_peak", "$value": true}}}, {"path": "/ent/v2/start-end2video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "images": ["$first_frame", "$last_frame"], "off_peak": {"$if": "opt.off_peak", "$value": true}}}]},
+  {"model": "vidu-q2", "id": "viduq2", "doc": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q2/reference-to-video", "flow": "std", "variants": [{"if": ["!reference"], "path": "/ent/v2/text2video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "audio": "$sound", "aspect_ratio": {"$if": "aspect!=auto", "$value": "$aspect"}, "off_peak": {"$if": "opt.off_peak", "$value": true}}}, {"path": "/ent/v2/reference2video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "aspect_ratio": "$aspect", "subjects": [{"$if": "reference>0", "name": "1", "images": ["$reference.0"]}, {"$if": "reference>1", "name": "2", "images": ["$reference.1"]}, {"$if": "reference>2", "name": "3", "images": ["$reference.2"]}, {"$if": "reference>3", "name": "4", "images": ["$reference.3"]}, {"$if": "reference>4", "name": "5", "images": ["$reference.4"]}, {"$if": "reference>5", "name": "6", "images": ["$reference.5"]}, {"$if": "reference>6", "name": "7", "images": ["$reference.6"]}], "audio": "$sound", "off_peak": {"$if": "opt.off_peak", "$value": true}}}]},
+  {"model": "vidu-q1", "id": "viduq1", "doc": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q1/reference-to-video", "flow": "std", "variants": [{"if": ["reference", "sound"], "path": "/ent/v2/reference2video", "body": {"model": "$model", "prompt": "$prompt", "duration": 5, "resolution": "1080p", "seed": "$seed", "movement_amplitude": "$motion", "aspect_ratio": "$aspect", "subjects": [{"$if": "reference>0", "name": "1", "images": ["$reference.0"]}, {"$if": "reference>1", "name": "2", "images": ["$reference.1"]}, {"$if": "reference>2", "name": "3", "images": ["$reference.2"]}, {"$if": "reference>3", "name": "4", "images": ["$reference.3"]}, {"$if": "reference>4", "name": "5", "images": ["$reference.4"]}, {"$if": "reference>5", "name": "6", "images": ["$reference.5"]}, {"$if": "reference>6", "name": "7", "images": ["$reference.6"]}], "audio": true, "off_peak": {"$if": "opt.off_peak", "$value": true}, "watermark": {"$if": "opt.watermark", "$value": true}}}, {"if": ["reference"], "path": "/ent/v2/reference2video", "body": {"model": "$model", "prompt": "$prompt", "duration": 5, "resolution": "1080p", "seed": "$seed", "movement_amplitude": "$motion", "aspect_ratio": "$aspect", "images": "$reference", "off_peak": {"$if": "opt.off_peak", "$value": true}, "watermark": {"$if": "opt.watermark", "$value": true}}}, {"if": ["!first_frame", "!last_frame"], "path": "/ent/v2/text2video", "body": {"model": "$model", "prompt": "$prompt", "duration": 5, "resolution": "1080p", "seed": "$seed", "audio": "$sound", "aspect_ratio": {"$if": "aspect!=auto", "$value": "$aspect"}, "off_peak": {"$if": "opt.off_peak", "$value": true}, "watermark": {"$if": "opt.watermark", "$value": true}}}, {"if": ["!last_frame"], "path": "/ent/v2/img2video", "body": {"model": "$model", "prompt": "$prompt", "duration": 5, "resolution": "1080p", "seed": "$seed", "movement_amplitude": "$motion", "audio": "$sound", "voice_id": {"$if": "sound", "$value": "$voice"}, "images": ["$first_frame"], "off_peak": {"$if": "opt.off_peak", "$value": true}, "watermark": {"$if": "opt.watermark", "$value": true}}}, {"path": "/ent/v2/start-end2video", "body": {"model": "$model", "prompt": "$prompt", "duration": 5, "resolution": "1080p", "seed": "$seed", "movement_amplitude": "$motion", "bgm": "$bgm", "images": ["$first_frame", "$last_frame"], "off_peak": {"$if": "opt.off_peak", "$value": true}, "watermark": {"$if": "opt.watermark", "$value": true}}}]},
+  {"model": "vidu-q1-classic", "id": "viduq1-classic", "doc": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q1/image-to-video", "flow": "std", "variants": [{"if": ["!last_frame"], "path": "/ent/v2/img2video", "body": {"model": "$model", "prompt": "$prompt", "duration": 5, "resolution": "1080p", "seed": "$seed", "movement_amplitude": "$motion", "audio": "$sound", "voice_id": {"$if": "sound", "$value": "$voice"}, "images": ["$first_frame"], "off_peak": {"$if": "opt.off_peak", "$value": true}, "watermark": {"$if": "opt.watermark", "$value": true}}}, {"path": "/ent/v2/start-end2video", "body": {"model": "$model", "prompt": "$prompt", "duration": 5, "resolution": "1080p", "seed": "$seed", "movement_amplitude": "$motion", "bgm": "$bgm", "images": ["$first_frame", "$last_frame"], "off_peak": {"$if": "opt.off_peak", "$value": true}, "watermark": {"$if": "opt.watermark", "$value": true}}}]},
+  {"model": "vidu-q2-image", "id": "viduq2", "doc": "https://platform.vidu.com/docs/api-reference/image-generation", "flow": "std", "path": "/ent/v2/reference2image", "body": {"model": "$model", "prompt": "$prompt", "images": "$image", "seed": "$seed", "aspect_ratio": "$aspect", "resolution": "$resolution"}},
+  {"model": "vidu-q1-image", "id": "viduq1", "doc": "https://platform.vidu.com/docs/api-reference/image-generation", "flow": "std", "path": "/ent/v2/reference2image", "body": {"model": "$model", "prompt": "$prompt", "images": "$image", "seed": "$seed", "aspect_ratio": "$aspect", "resolution": "1080p"}},
+  {"model": "vidu-audio-1-0", "id": "audio1.0", "doc": "https://platform.vidu.com/docs/api-reference/audio-generation/text-to-audio", "flow": "std", "path": "/ent/v2/text2audio", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "seed": "$seed"}},
+  {"model": "vidu-tts", "id": "audio-tts", "doc": "https://platform.vidu.com/docs/api-reference/audio-generation/text-to-speech", "flow": "tts", "body": {"text": "$text", "voice_setting_voice_id": "$voice", "voice_setting_speed": "$speed", "voice_setting_volume": "$volume", "voice_setting_pitch": "$pitch", "voice_setting_emotion": "$emotion"}},
+  {"model": "vidu-templates", "id": "template", "doc": "https://platform.vidu.com/docs/api-reference/solutions/effects/scene-template", "flow": "std", "path": "/ent/v2/template", "body": {"template": "$template", "images": "$image", "prompt": "$prompt", "seed": "$seed", "aspect_ratio": "$aspect", "bgm": "$bgm", "watermark": {"$if": "opt.watermark", "$value": true}}},
+  {"model": "vidu-template-story", "id": "template-story", "doc": "https://platform.vidu.com/docs/api-reference/solutions/effects/template-story", "flow": "std", "path": "/ent/v2/template-story", "body": {"story": "$story", "images": "$image"}},
+  {"model": "vidu-drama-ads", "id": "drama-ads", "doc": "https://platform.vidu.com/docs/api-reference/solutions/advertising/drama-ads", "flow": "std", "path": "/ent/v2/template", "body": {"template": "$template", "images": "$image", "prompt": "$prompt", "duration": "$seconds", "aspect_ratio": "$aspect", "resolution": "$resolution", "bgm": "$bgm", "seed": "$seed", "watermark": "$opt.watermark"}},
+  {"model": "vidu-one-click-film", "id": "general_one_click", "doc": "https://platform.vidu.com/docs/api-reference/solutions/general/one-click-general-film", "flow": "film", "body": {"images": "$image", "prompt": "$prompt", "aspect_ratio": "$aspect", "duration": "$seconds"}},
+  {"model": "vidu-one-click-ad", "id": "ad-one-click", "doc": "https://platform.vidu.com/docs/api-reference/solutions/advertising/one-click-ad-film", "flow": "std", "path": "/ent/v2/ad-one-click", "body": {"images": "$image", "prompt": "$prompt", "duration": "$seconds", "aspect_ratio": "$aspect", "language": "$language", "creative": "$creative"}},
+  {"model": "vidu-mv-1-0", "id": "mv", "doc": "https://platform.vidu.com/docs/api-reference/solutions/entertainment/one-click-ai-mv", "flow": "std", "path": "/ent/v2/one-click/mv", "body": {"images": "$image", "audio_url": "$audio", "prompt": "$prompt", "style": "$style", "aspect_ratio": "$aspect", "resolution": "$resolution", "add_subtitle": "$subtitle", "language": "$language", "quality": "$quality", "lip_sync": "$lip_sync"}},
+  {"model": "vidu-mv-2-0", "id": "premium_mv", "doc": "https://platform.vidu.com/docs/api-reference/solutions/entertainment/one-click-ai-mv", "flow": "std", "path": "/ent/v2/one-click/premium_mv", "body": {"images": "$image", "audio_url": "$audio", "prompt": "$prompt", "style": "$style", "aspect_ratio": "$aspect", "resolution": "$resolution", "add_subtitle": "$subtitle", "language": "$language", "premium_mv_mode": "$kind"}},
+  {"model": "vidu-trending-replicate", "id": "trending-replicate", "doc": "https://platform.vidu.com/docs/api-reference/solutions/general/one-click-trending-replicate", "flow": "std", "path": "/ent/v2/trending-replicate", "body": {"video_url": "$video", "images": "$image", "prompt": "$prompt", "aspect_ratio": "$aspect", "resolution": "$resolution", "remove_audio": "$mute"}},
+  {"model": "vidu-2-0", "id": "vidu2.0", "doc": "https://platform.vidu.com/docs/api-reference/video-models/vidu-2-0/reference-to-video", "flow": "std", "variants": [{"if": ["reference"], "path": "/ent/v2/reference2video", "body": {"model": "$model", "prompt": "$prompt", "seed": "$seed", "resolution": "$resolution", "movement_amplitude": "$motion", "duration": 4, "aspect_ratio": "$aspect", "images": "$reference", "off_peak": {"$if": "opt.off_peak", "$value": true}, "watermark": {"$if": "opt.watermark", "$value": true}}}, {"if": ["first_frame", "last_frame"], "path": "/ent/v2/start-end2video", "body": {"model": "$model", "prompt": "$prompt", "seed": "$seed", "resolution": "$resolution", "movement_amplitude": "$motion", "duration": "$seconds", "bgm": "$bgm", "images": ["$first_frame", "$last_frame"], "off_peak": {"$if": "opt.off_peak", "$value": true}, "watermark": {"$if": "opt.watermark", "$value": true}}}, {"path": "/ent/v2/img2video", "body": {"model": "$model", "prompt": "$prompt", "seed": "$seed", "resolution": "$resolution", "movement_amplitude": "$motion", "duration": "$seconds", "images": ["$first_frame"], "off_peak": {"$if": "opt.off_peak", "$value": true}, "watermark": {"$if": "opt.watermark", "$value": true}}}]}
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "id": "stability",
+ "name": "Stability AI",
+ "keys_url": "https://platform.stability.ai/dashboard/api-keys",
+ "base": "https://api.stability.ai",
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Key"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "Authorization",
+  "value": "Bearer {cred.key}"
+ },
+ "headers": {
+  "accept": "application/json"
+ },
+ "as": "file",
+ "mime": {"audio": "audio/mpeg"},
+ "flows": {
+  "async": {
+   "submit": {
+    "method": "POST",
+    "form": true
+   },
+   "task": "id",
+   "poll": {
+    "method": "GET",
+    "path": "/v2beta/audio/results/{task}",
+    "every": 10,
+    "done_if": "audio"
+   },
+   "result": [
+    {
+     "path": "audio",
+     "as": "base64"
+    }
+   ],
+   "error": [
+    "errors.0",
+    "name"
+   ]
+  },
+  "sync": {
+   "submit": {
+    "method": "POST",
+    "form": true
+   },
+   "result": [
+    {
+     "path": "audio",
+     "as": "base64"
+    }
+   ],
+   "error": [
+    "errors.0",
+    "name"
+   ]
+  },
+  "3d": {"submit": {"method": "POST", "form": true, "headers": {"accept": "model/gltf-binary"}}, "result": [{"as": "binary"}], "error": ["errors.0", "name"]}
+ },
+ "routes": [
+  {"model": "stable-audio-3", "id": "stable-audio-3", "doc": "https://docs.stability.ai/api-reference/stable-audio/text-to-audio", "flow": "async", "variants": [{"if": ["audio", "redraw_to"], "path": "/v2beta/audio/stable-audio/inpaint", "body": {"prompt": "$prompt", "duration": "$seconds", "seed": "$seed", "steps": "$steps", "output_format": "wav", "model": "$model", "cfg_scale": "$guidance", "mask_start": "$redraw_from", "mask_end": "$redraw_to", "audio": "$audio"}}, {"if": ["audio"], "path": "/v2beta/audio/stable-audio/audio-to-audio", "body": {"prompt": "$prompt", "duration": "$seconds", "seed": "$seed", "steps": "$steps", "output_format": "wav", "model": "$model", "cfg_scale": "$guidance", "strength": "$strength", "audio": "$audio"}}, {"path": "/v2beta/audio/stable-audio/text-to-audio", "body": {"prompt": "$prompt", "duration": "$seconds", "seed": "$seed", "steps": "$steps", "output_format": "wav", "model": "$model", "cfg_scale": "$guidance"}}]},
+  {"model": "stable-audio-2-5", "id": "stable-audio-2.5", "doc": "https://docs.stability.ai/api-reference/stable-audio-2/text-to-audio", "flow": "sync", "variants": [{"if": ["audio", "redraw_to"], "path": "/v2beta/audio/stable-audio-2/inpaint", "body": {"prompt": "$prompt", "duration": "$seconds", "seed": "$seed", "steps": "$steps", "output_format": "wav", "mask_start": "$redraw_from", "mask_end": "$redraw_to", "audio": "$audio"}}, {"if": ["audio"], "path": "/v2beta/audio/stable-audio-2/audio-to-audio", "body": {"prompt": "$prompt", "duration": "$seconds", "seed": "$seed", "steps": "$steps", "output_format": "wav", "model": "$model", "cfg_scale": "$guidance", "strength": "$strength", "audio": "$audio"}}, {"path": "/v2beta/audio/stable-audio-2/text-to-audio", "body": {"prompt": "$prompt", "duration": "$seconds", "seed": "$seed", "steps": "$steps", "output_format": "wav", "model": "$model", "cfg_scale": "$guidance"}}]},
+  {"model": "stable-audio-2", "id": "stable-audio-2", "doc": "https://docs.stability.ai/api-reference/stable-audio-2/text-to-audio", "flow": "sync", "variants": [{"if": ["audio"], "path": "/v2beta/audio/stable-audio-2/audio-to-audio", "body": {"prompt": "$prompt", "duration": "$seconds", "seed": "$seed", "steps": "$steps", "output_format": "wav", "model": "$model", "cfg_scale": "$guidance", "strength": "$strength", "audio": "$audio"}}, {"path": "/v2beta/audio/stable-audio-2/text-to-audio", "body": {"prompt": "$prompt", "duration": "$seconds", "seed": "$seed", "steps": "$steps", "output_format": "wav", "model": "$model", "cfg_scale": "$guidance"}}]},
+  {"model": "stable-fast-3d", "id": "stable-fast-3d", "doc": "https://platform.stability.ai/docs/api-reference#tag/3D/paths/~1v2beta~13d~1stable-fast-3d/post", "flow": "3d", "path": "/v2beta/3d/stable-fast-3d", "body": {"image": "$image", "texture_resolution": "$texture_size", "foreground_ratio": "$margin", "remesh": "$remesh", "vertex_count": {"$if": "remesh!=none", "$value": "$faces"}}},
+  {"model": "stable-point-aware-3d", "id": "stable-point-aware-3d", "doc": "https://platform.stability.ai/docs/api-reference#tag/3D/paths/~1v2beta~13d~1stable-point-aware-3d/post", "flow": "3d", "path": "/v2beta/3d/stable-point-aware-3d", "body": {"image": "$image", "texture_resolution": "$texture_size", "foreground_ratio": "$margin", "remesh": "$remesh", "target_type": "$count", "target_count": {"$if": "count!=none", "$value": "$faces"}, "guidance_scale": "$guidance", "seed": "$seed"}}
+ ]
+}

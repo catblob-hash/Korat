@@ -1,0 +1,148 @@
+[
+  {
+    "key": "subtitle-parse", "title": "解析字幕", "category": "文件", "icon": "FileText",
+    "about": "读出字幕里每一条的文本、开始时间和时长（SRT、VTT、ASS、LRC 歌词）",
+    "width": 260,
+    "in": [
+      {"key": "subtitles", "name": "字幕", "type": "file"}
+    ],
+    "out": [
+      {"key": "text", "name": "文本", "type": "text"},
+      {"key": "start", "name": "开始（秒）", "type": "number"},
+      {"key": "seconds", "name": "时长（秒）", "type": "number"}
+    ],
+    "run": {"app": "subtitle.parse"}
+  },
+  {
+    "key": "subtitle-text", "title": "创建字幕", "category": "文件", "icon": "FileText",
+    "about": "把一个文本列表做成字幕文件，一项一条；时长自动时按字数算阅读时间",
+    "width": 260,
+    "in": [
+      {"key": "text", "name": "文本", "type": "text"}
+    ],
+    "out": [
+      {"key": "subtitles", "name": "字幕", "type": "file"}
+    ],
+    "options": [
+      {"key": "start", "name": "开始（秒，-1 接上一条）", "kind": "float", "min": -1, "max": 1000000, "step": 0.1, "start": -1},
+      {"key": "seconds", "name": "时长（秒，0 自动）", "kind": "float", "min": 0, "max": 1000000, "step": 0.1, "start": 0},
+      {"key": "format", "name": "格式", "kind": "choice", "of": ["srt", "vtt", "ass", "lrc"], "start": "srt"}
+    ],
+    "run": {"app": "subtitle.make"}
+  },
+  {
+    "key": "subtitle-shift", "title": "调整字幕时间轴", "category": "文件", "icon": "Timer",
+    "about": "先按时间缩放拉长或缩短整条时间轴（帧率不对时用），再整体平移：正数推迟，负数提前",
+    "width": 260,
+    "in": [
+      {"key": "subtitles", "name": "字幕", "type": "file"}
+    ],
+    "out": [
+      {"key": "subtitles", "name": "字幕", "type": "file"}
+    ],
+    "options": [
+      {"key": "shift", "name": "平移（秒）", "kind": "float", "min": -1000000, "max": 1000000, "step": 0.1, "start": 0},
+      {"key": "scale", "name": "时间缩放", "kind": "float", "min": 0.01, "max": 100, "step": 0.01, "start": 1},
+      {"key": "format", "name": "格式", "kind": "choice", "of": ["原格式", "srt", "vtt", "ass", "lrc"], "start": "原格式"}
+    ],
+    "run": {"app": "subtitle.shift"}
+  },
+  {
+    "key": "midi-info", "title": "MIDI 信息", "category": "文件", "icon": "Info",
+    "about": "MIDI 的钢琴卷帘图、时长、节拍速度（BPM）和音符数；文本里还有音域和音色",
+    "width": 260,
+    "in": [
+      {"key": "midi", "name": "MIDI", "type": "midi"}
+    ],
+    "out": [
+      {"key": "roll", "name": "钢琴卷帘", "type": "image"},
+      {"key": "seconds", "name": "时长（秒）", "type": "number"},
+      {"key": "bpm", "name": "BPM", "type": "number"},
+      {"key": "notes", "name": "音符数", "type": "number"},
+      {"key": "text", "name": "文本", "type": "text"}
+    ],
+    "options": [
+      {"key": "width", "name": "宽度", "kind": "int", "min": 16, "max": 16384, "step": 1, "start": 1024},
+      {"key": "height", "name": "高度", "kind": "int", "min": 16, "max": 8192, "step": 1, "start": 384}
+    ],
+    "run": {"app": "midi.info"}
+  },
+  {
+    "key": "midi-transpose", "title": "MIDI 变速变调", "category": "文件", "icon": "Timer",
+    "about": "速度 2 是快一倍，半音是移调；鼓不移调",
+    "width": 260,
+    "in": [
+      {"key": "midi", "name": "MIDI", "type": "midi"}
+    ],
+    "out": [
+      {"key": "midi", "name": "MIDI", "type": "midi"}
+    ],
+    "options": [
+      {"key": "speed", "name": "速度", "kind": "float", "min": 0.1, "max": 10, "step": 0.05, "start": 1},
+      {"key": "half_tones", "name": "半音", "kind": "int", "min": -24, "max": 24, "step": 1, "start": 0}
+    ],
+    "run": {"app": "midi.transpose"}
+  },
+  {
+    "key": "midi-synth", "title": "MIDI 转音频", "category": "文件", "icon": "Volume2",
+    "about": "用内置的合成音色弹奏 MIDI，得到音频",
+    "width": 260,
+    "in": [
+      {"key": "midi", "name": "MIDI", "type": "midi"}
+    ],
+    "out": [
+      {"key": "audio", "name": "音频", "type": "audio"}
+    ],
+    "options": [
+      {"key": "room", "name": "混响", "kind": "float", "min": 0, "max": 1, "step": 0.05, "start": 0.25},
+      {"key": "sample_rate", "name": "采样率（Hz）", "kind": "int", "min": 8000, "max": 192000, "step": 1, "start": 44100}
+    ],
+    "run": {"app": "midi.synth"}
+  },
+  {
+    "key": "file-text", "title": "文件转文本", "category": "文件", "icon": "FileText",
+    "about": "取出文件里的文字：文本、表格、网页、Word、PPT、Excel、字幕",
+    "width": 260,
+    "in": [
+      {"key": "file", "name": "文件", "type": "file"}
+    ],
+    "out": [
+      {"key": "text", "name": "文本", "type": "text"}
+    ],
+    "run": {"app": "file.to-text"}
+  },
+  {
+    "key": "text-file", "title": "文本转文件", "category": "文件", "icon": "FileText",
+    "about": "把文本写成文件，交给要文件的节点；列表里的每一项各一个",
+    "width": 260,
+    "in": [
+      {"key": "text", "name": "文本", "type": "text"}
+    ],
+    "out": [
+      {"key": "file", "name": "文件", "type": "file"}
+    ],
+    "options": [
+      {"key": "format", "name": "格式", "kind": "choice", "of": ["txt", "md", "csv", "json", "html", "svg", "xml", "srt"], "start": "txt"}
+    ],
+    "run": {"app": "file.from-text"}
+  },
+  {
+    "key": "table-column", "title": "提取表格列", "category": "文件", "icon": "FileText",
+    "about": "取出表格（CSV、TSV、Excel）里的一列，每格是列表里的一项，都是数字时也有数值。列写表头里的名字，或者第几列",
+    "width": 260,
+    "in": [
+      {"key": "file", "name": "文件", "type": "file"}
+    ],
+    "out": [
+      {"key": "text", "name": "文本", "type": "text"},
+      {"key": "number", "name": "数值", "type": "number"}
+    ],
+    "options": [
+      {"key": "column", "name": "列（空：第一列）", "kind": "text"},
+      {"key": "header", "name": "包含表头", "kind": "toggle", "start": true},
+      {"key": "start", "name": "起始行", "kind": "int", "min": -1000000000, "max": 1000000000, "step": 1, "start": 0},
+      {"key": "count", "name": "行数（0 全部）", "kind": "int", "min": 0, "max": 1000000000, "step": 1, "start": 0}
+    ],
+    "run": {"app": "file.table-column"}
+  }
+]

@@ -1,0 +1,210 @@
+{
+ "id": "minimax",
+ "name": "MiniMax",
+ "keys_url": "https://platform.minimax.io/user-center/basic-information/interface-key",
+ "base": "https://api.minimax.io",
+ "llm": {"format": "openai-chat", "path": "/v1"},
+ "regions": [
+  {
+   "name": "国际",
+   "en": "International",
+   "base": "https://api.minimax.io"
+  },
+  {
+   "name": "中国",
+   "en": "China",
+   "base": "https://api.minimax.cn"
+  }
+ ],
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Key"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "Authorization",
+  "value": "Bearer {cred.key}"
+ },
+ "upload": {
+  "send": {
+   "method": "POST",
+   "path": "/v1/files/upload",
+   "form": {
+    "purpose": "video_generation_input",
+    "file": "$file"
+   }
+  },
+  "value": "mm_file://{sent.file.file_id}"
+ },
+ "flows": {
+  "asr": {"submit": {"method": "POST", "form": true}, "result": [{"path": "text", "as": "text"}, {"path": "segments.*", "as": "srt", "to": "srt", "cue": {"text": "text", "start": "start", "end": "end"}}, {"path": "segments", "as": "json", "to": "json"}], "error": ["base_resp.status_msg", "error.message"]},
+  "v2": {
+   "submit": {
+    "method": "POST"
+   },
+   "task": "task_id",
+   "poll": {
+    "method": "GET",
+    "path": "/v2/query/video_generation/{task}",
+    "every": 10,
+    "status": "task.status",
+    "done": [
+     "succeeded"
+    ],
+    "failed": [
+     "failed",
+     "cancelled"
+    ]
+   },
+   "cancel": {
+    "method": "DELETE",
+    "path": "/v2/video_generation/{task}"
+   },
+   "result": [
+    {
+     "path": "task.content.url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "task.error.message",
+    "error.message"
+   ]
+  },
+  "v1": {
+   "submit": {
+    "method": "POST",
+    "ok": {
+     "path": "base_resp.status_code",
+     "is": [
+      0
+     ]
+    }
+   },
+   "task": "task_id",
+   "poll": {
+    "method": "GET",
+    "path": "/v1/query/video_generation?task_id={task}",
+    "every": 10,
+    "status": "status",
+    "done": [
+     "Success"
+    ],
+    "failed": [
+     "Fail"
+    ]
+   },
+   "fetch": {
+    "method": "GET",
+    "path": "/v1/files/retrieve?file_id={poll.file_id}"
+   },
+   "result": [
+    {
+     "path": "file.download_url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "base_resp.status_msg"
+   ]
+  },
+  "h3_image": {
+   "submit": {
+    "method": "POST"
+   },
+   "result": [
+    {
+     "path": "data.*.url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error.message"
+   ]
+  },
+  "image": {
+   "submit": {
+    "method": "POST",
+    "path": "/v1/image_generation",
+    "ok": {
+     "path": "base_resp.status_code",
+     "is": [
+      0
+     ]
+    }
+   },
+   "result": [
+    {
+     "path": "data.image_base64.*",
+     "as": "base64"
+    }
+   ],
+   "error": [
+    "base_resp.status_msg"
+   ]
+  },
+  "sound": {
+   "submit": {
+    "method": "POST",
+    "ok": {
+     "path": "base_resp.status_code",
+     "is": [
+      0
+     ]
+    }
+   },
+   "result": [
+    {
+     "path": "data.audio",
+     "as": "hex"
+    }
+   ],
+   "error": [
+    "base_resp.status_msg"
+   ]
+  }
+ },
+ "as": {
+  "*": "data",
+  "video": "url",
+  "audio": "url",
+  "base_video": "url"
+ },
+ "options": [{"key": "watermark", "kind": "toggle", "def": false, "tip": "只有中国站有", "tip_en": "China region only", "changes": true}],
+ "routes": [
+  {"model": "minimax-h3", "id": "MiniMax-H3", "doc": "https://platform.minimax.io/docs/api-reference/video-generation-v2-create", "mime": {"audio": "audio/mpeg"}, "flow": "v2", "variants": [{"if": ["base_video"], "path": "/v2/video_regeneration", "body": {"model": "$model", "content": [{"type": "text", "text": "$prompt"}, {"$if": "first_frame", "type": "image_url", "image_url": {"url": "$first_frame"}, "role": "first_frame"}, {"$if": "last_frame", "type": "image_url", "image_url": {"url": "$last_frame"}, "role": "last_frame"}, {"$each": "reference", "$as": {"type": "image_url", "image_url": {"url": "$item"}, "role": "reference_image"}}, {"$each": "video", "$as": {"type": "video_url", "video_url": {"url": "$item"}, "role": "reference_video"}}, {"$each": "audio", "$as": {"type": "audio_url", "audio_url": {"url": "$item"}, "role": "reference_audio"}}, {"type": "video_url", "video_url": {"url": "$base_video"}, "role": "base_video"}], "resolution": "2K", "generate_audio": "$sound"}}, {"path": "/v2/video_generation", "body": {"model": "$model", "content": [{"type": "text", "text": "$prompt"}, {"$if": "first_frame", "type": "image_url", "image_url": {"url": "$first_frame"}, "role": "first_frame"}, {"$if": "last_frame", "type": "image_url", "image_url": {"url": "$last_frame"}, "role": "last_frame"}, {"$each": "reference", "$as": {"type": "image_url", "image_url": {"url": "$item"}, "role": "reference_image"}}, {"$each": "video", "$as": {"type": "video_url", "video_url": {"url": "$item"}, "role": "reference_video"}}, {"$each": "audio", "$as": {"type": "audio_url", "audio_url": {"url": "$item"}, "role": "reference_audio"}}], "resolution": "$resolution", "duration": "$seconds", "ratio": {"$first": [{"$if": ["aspect=adaptive", "!first_frame", "!last_frame", "!reference", "!video", "!audio"], "$value": "16:9"}, "$aspect"]}, "generate_audio": "$sound", "aigc_watermark": {"$if": "opt.watermark", "$value": true}}}]},
+  {"model": "minimax-h3-highspeed", "id": "MiniMax-H3-Highspeed", "doc": "https://platform.minimax.io/docs/api-reference/video-generation-v2-create", "mime": {"audio": "audio/mpeg"}, "flow": "v2", "path": "/v2/video_generation", "body": {"model": "$model", "content": [{"type": "text", "text": "$prompt"}, {"$if": "first_frame", "type": "image_url", "image_url": {"url": "$first_frame"}, "role": "first_frame"}, {"$if": "last_frame", "type": "image_url", "image_url": {"url": "$last_frame"}, "role": "last_frame"}, {"$each": "reference", "$as": {"type": "image_url", "image_url": {"url": "$item"}, "role": "reference_image"}}, {"$each": "video", "$as": {"type": "video_url", "video_url": {"url": "$item"}, "role": "reference_video"}}, {"$each": "audio", "$as": {"type": "audio_url", "audio_url": {"url": "$item"}, "role": "reference_audio"}}], "resolution": "$resolution", "duration": "$seconds", "ratio": {"$first": [{"$if": ["aspect=adaptive", "!first_frame", "!last_frame", "!reference", "!video", "!audio"], "$value": "16:9"}, "$aspect"]}, "generate_audio": "$sound", "aigc_watermark": {"$if": "opt.watermark", "$value": true}}},
+  {"model": "minimax-h3-lite", "id": "MiniMax-H3-Lite", "doc": "https://platform.minimax.io/docs/api-reference/video-generation-v2-create", "mime": {"audio": "audio/mpeg"}, "flow": "v2", "path": "/v2/video_generation", "body": {"model": "$model", "content": [{"type": "text", "text": "$prompt"}, {"$if": "first_frame", "type": "image_url", "image_url": {"url": "$first_frame"}, "role": "first_frame"}, {"$if": "last_frame", "type": "image_url", "image_url": {"url": "$last_frame"}, "role": "last_frame"}, {"$each": "reference", "$as": {"type": "image_url", "image_url": {"url": "$item"}, "role": "reference_image"}}, {"$each": "video", "$as": {"type": "video_url", "video_url": {"url": "$item"}, "role": "reference_video"}}, {"$each": "audio", "$as": {"type": "audio_url", "audio_url": {"url": "$item"}, "role": "reference_audio"}}], "resolution": "$resolution", "duration": "$seconds", "ratio": "$aspect", "generate_audio": "$sound", "aigc_watermark": {"$if": "opt.watermark", "$value": true}}},
+  {"model": "minimax-h3-max", "id": "MiniMax-H3-Max", "doc": "https://platform.minimax.io/docs/api-reference/video-generation-v2-create", "mime": {"audio": "audio/mpeg"}, "flow": "v2", "path": "/v2/video_generation", "body": {"model": "$model", "content": [{"type": "text", "text": "$prompt"}, {"$if": "first_frame", "type": "image_url", "image_url": {"url": "$first_frame"}, "role": "first_frame"}, {"$if": "last_frame", "type": "image_url", "image_url": {"url": "$last_frame"}, "role": "last_frame"}, {"$each": "reference", "$as": {"type": "image_url", "image_url": {"url": "$item"}, "role": "reference_image"}}, {"$each": "video", "$as": {"type": "video_url", "video_url": {"url": "$item"}, "role": "reference_video"}}, {"$each": "audio", "$as": {"type": "audio_url", "audio_url": {"url": "$item"}, "role": "reference_audio"}}], "resolution": "$resolution", "duration": "$seconds", "ratio": {"$first": [{"$if": ["aspect=adaptive", "!first_frame", "!last_frame", "!reference", "!video", "!audio"], "$value": "16:9"}, "$aspect"]}, "generate_audio": "$sound", "extra": {"prompt_expansion_mode": "$enhance"}, "aigc_watermark": {"$if": "opt.watermark", "$value": true}}},
+  {"model": "minimax-h3-max-turbo", "id": "MiniMax-H3-Max-Turbo", "doc": "https://platform.minimax.io/docs/api-reference/video-generation-v2-create", "mime": {"audio": "audio/mpeg"}, "flow": "v2", "path": "/v2/video_generation", "body": {"model": "$model", "content": [{"type": "text", "text": "$prompt"}, {"$if": "first_frame", "type": "image_url", "image_url": {"url": "$first_frame"}, "role": "first_frame"}, {"$if": "last_frame", "type": "image_url", "image_url": {"url": "$last_frame"}, "role": "last_frame"}, {"$each": "reference", "$as": {"type": "image_url", "image_url": {"url": "$item"}, "role": "reference_image"}}, {"$each": "video", "$as": {"type": "video_url", "video_url": {"url": "$item"}, "role": "reference_video"}}, {"$each": "audio", "$as": {"type": "audio_url", "audio_url": {"url": "$item"}, "role": "reference_audio"}}], "resolution": "$resolution", "duration": "$seconds", "ratio": {"$first": [{"$if": ["aspect=adaptive", "!first_frame", "!last_frame", "!reference", "!video", "!audio"], "$value": "16:9"}, "$aspect"]}, "generate_audio": "$sound", "extra": {"prompt_expansion_mode": "$enhance"}, "aigc_watermark": {"$if": "opt.watermark", "$value": true}}},
+  {"model": "minimax-h3-mg", "id": "MiniMax-H3-MG", "doc": "https://platform.minimax.io/docs/api-reference/video-generation-v2-create", "mime": {"audio": "audio/mpeg"}, "flow": "v2", "path": "/v2/video_generation", "body": {"model": "$model", "content": [{"type": "text", "text": "$prompt"}, {"$if": "first_frame", "type": "image_url", "image_url": {"url": "$first_frame"}, "role": "first_frame"}, {"$if": "last_frame", "type": "image_url", "image_url": {"url": "$last_frame"}, "role": "last_frame"}, {"$each": "reference", "$as": {"type": "image_url", "image_url": {"url": "$item"}, "role": "reference_image"}}, {"$each": "video", "$as": {"type": "video_url", "video_url": {"url": "$item"}, "role": "reference_video"}}, {"$each": "audio", "$as": {"type": "audio_url", "audio_url": {"url": "$item"}, "role": "reference_audio"}}], "resolution": "$resolution", "duration": "$seconds", "ratio": {"$first": [{"$if": ["aspect=adaptive", "!first_frame", "!last_frame", "!reference", "!video", "!audio"], "$value": "16:9"}, "$aspect"]}, "generate_audio": "$sound", "aigc_watermark": {"$if": "opt.watermark", "$value": true}}},
+  {"model": "minimax-h3-nc", "id": "MiniMax-H3-NC", "doc": "https://platform.minimax.io/docs/api-reference/video-generation-v2-create", "mime": {"audio": "audio/mpeg"}, "flow": "v2", "path": "/v2/video_generation", "body": {"model": "$model", "content": [{"type": "text", "text": "$prompt"}, {"$if": "first_frame", "type": "image_url", "image_url": {"url": "$first_frame"}, "role": "first_frame"}, {"$if": "last_frame", "type": "image_url", "image_url": {"url": "$last_frame"}, "role": "last_frame"}, {"$each": "reference", "$as": {"type": "image_url", "image_url": {"url": "$item"}, "role": "reference_image"}}, {"$each": "video", "$as": {"type": "video_url", "video_url": {"url": "$item"}, "role": "reference_video"}}, {"$each": "audio", "$as": {"type": "audio_url", "audio_url": {"url": "$item"}, "role": "reference_audio"}}], "resolution": "$resolution", "duration": "$seconds", "ratio": "$aspect", "generate_audio": "$sound", "aigc_watermark": {"$if": "opt.watermark", "$value": true}}},
+  {"model": "minimax-h3-image", "id": "MiniMax-H3-Image", "doc": "https://platform.minimax.io/docs/api-reference/image-generation-h3-generations", "flow": "h3_image", "variants": [{"if": ["image"], "path": "/v1/images/edits", "body": {"model": "$model", "prompt": "$prompt", "n": "$count", "size": "{width}x{height}", "aspect_ratio": {"$if": "!width", "$value": "$aspect"}, "area": {"$if": "!width", "$value": "$resolution"}, "output_format": "png", "response_format": "url", "images": {"$each": "image", "$as": {"image_url": "$item"}}}}, {"path": "/v1/images/generations", "body": {"model": "$model", "prompt": "$prompt", "n": "$count", "size": "{width}x{height}", "aspect_ratio": {"$if": "!width", "$value": "$aspect"}, "area": {"$if": "!width", "$value": "$resolution"}, "output_format": "png", "response_format": "url", "disable_prompt_enhanced": {"$if": ["!enhance", "aspect!=auto"], "$value": true}}}]},
+  {"model": "minimax-h3-image-highspeed", "id": "MiniMax-H3-Image-Highspeed", "doc": "https://platform.minimax.io/docs/api-reference/image-generation-h3-generations", "flow": "h3_image", "variants": [{"if": ["image"], "path": "/v1/images/edits", "body": {"model": "$model", "prompt": "$prompt", "n": "$count", "size": "{width}x{height}", "aspect_ratio": {"$if": "!width", "$value": "$aspect"}, "area": {"$if": "!width", "$value": "$resolution"}, "output_format": "png", "response_format": "url", "images": {"$each": "image", "$as": {"image_url": "$item"}}}}, {"path": "/v1/images/generations", "body": {"model": "$model", "prompt": "$prompt", "n": "$count", "size": "{width}x{height}", "aspect_ratio": {"$if": "!width", "$value": "$aspect"}, "area": {"$if": "!width", "$value": "$resolution"}, "output_format": "png", "response_format": "url", "disable_prompt_enhanced": {"$if": ["!enhance", "aspect!=auto"], "$value": true}}}]},
+  {"model": "hailuo-2-3", "id": "MiniMax-Hailuo-2.3", "doc": "https://platform.minimax.io/docs/api-reference/video-generation-t2v", "body": {"model": "$model", "prompt": "$prompt", "first_frame_image": "$first_frame", "prompt_optimizer": "$enhance", "duration": "$seconds", "resolution": "$resolution", "aigc_watermark": {"$if": "opt.watermark", "$value": true}}, "flow": "v1", "path": "/v1/video_generation"},
+  {"model": "hailuo-2-3-fast", "id": "MiniMax-Hailuo-2.3-Fast", "doc": "https://platform.minimax.io/docs/api-reference/video-generation-i2v", "body": {"model": "$model", "prompt": "$prompt", "first_frame_image": "$first_frame", "prompt_optimizer": "$enhance", "duration": "$seconds", "resolution": "$resolution", "aigc_watermark": {"$if": "opt.watermark", "$value": true}}, "flow": "v1", "path": "/v1/video_generation"},
+  {"model": "hailuo-02", "id": "MiniMax-Hailuo-02", "doc": "https://platform.minimax.io/docs/api-reference/video-generation-fl2v", "body": {"model": "$model", "prompt": "$prompt", "first_frame_image": "$first_frame", "prompt_optimizer": "$enhance", "duration": "$seconds", "resolution": "$resolution", "last_frame_image": "$last_frame", "aigc_watermark": {"$if": "opt.watermark", "$value": true}}, "flow": "v1", "path": "/v1/video_generation"},
+  {"model": "minimax-t2v-01", "id": "T2V-01", "doc": "https://platform.minimax.io/docs/api-reference/video-generation-t2v", "body": {"model": "$model", "prompt": "$prompt", "prompt_optimizer": "$enhance", "aigc_watermark": {"$if": "opt.watermark", "$value": true}}, "flow": "v1", "path": "/v1/video_generation"},
+  {"model": "minimax-t2v-01-director", "id": "T2V-01-Director", "doc": "https://platform.minimax.io/docs/api-reference/video-generation-t2v", "body": {"model": "$model", "prompt": "$prompt", "prompt_optimizer": "$enhance", "aigc_watermark": {"$if": "opt.watermark", "$value": true}}, "flow": "v1", "path": "/v1/video_generation"},
+  {"model": "minimax-i2v-01", "id": "I2V-01", "doc": "https://platform.minimax.io/docs/api-reference/video-generation-i2v", "body": {"model": "$model", "prompt": "$prompt", "prompt_optimizer": "$enhance", "first_frame_image": "$first_frame", "aigc_watermark": {"$if": "opt.watermark", "$value": true}}, "flow": "v1", "path": "/v1/video_generation"},
+  {"model": "minimax-i2v-01-director", "id": "I2V-01-Director", "doc": "https://platform.minimax.io/docs/api-reference/video-generation-i2v", "body": {"model": "$model", "prompt": "$prompt", "prompt_optimizer": "$enhance", "first_frame_image": "$first_frame", "aigc_watermark": {"$if": "opt.watermark", "$value": true}}, "flow": "v1", "path": "/v1/video_generation"},
+  {"model": "minimax-i2v-01-live", "id": "I2V-01-live", "doc": "https://platform.minimax.io/docs/api-reference/video-generation-i2v", "body": {"model": "$model", "prompt": "$prompt", "prompt_optimizer": "$enhance", "first_frame_image": "$first_frame", "aigc_watermark": {"$if": "opt.watermark", "$value": true}}, "flow": "v1", "path": "/v1/video_generation"},
+  {"model": "minimax-s2v-01", "id": "S2V-01", "doc": "https://platform.minimax.io/docs/api-reference/video-generation-s2v", "body": {"model": "$model", "prompt": "$prompt", "prompt_optimizer": "$enhance", "subject_reference": [{"type": "character", "image": ["$face"]}], "aigc_watermark": {"$if": "opt.watermark", "$value": true}}, "flow": "v1", "path": "/v1/video_generation"},
+  {"model": "minimax-image-01", "id": "image-01", "doc": "https://platform.minimax.io/docs/api-reference/image-generation-t2i", "flow": "image", "body": {"model": "$model", "prompt": "$prompt", "subject_reference": {"$if": "face", "$value": [{"type": "character", "image_file": "$face"}]}, "aspect_ratio": {"$if": "!width", "$value": "$aspect"}, "seed": "$seed", "n": "$count", "prompt_optimizer": "$enhance", "response_format": "base64", "width": "$width", "height": "$height", "aigc_watermark": {"$if": "opt.watermark", "$value": true}}},
+  {"model": "minimax-image-01-live", "id": "image-01-live", "doc": "https://platform.minimax.io/docs/api-reference/image-generation-t2i", "flow": "image", "body": {"model": "$model", "prompt": "$prompt", "subject_reference": {"$if": "face", "$value": [{"type": "character", "image_file": "$face"}]}, "aspect_ratio": "$aspect", "seed": "$seed", "n": "$count", "prompt_optimizer": "$enhance", "response_format": "base64", "aigc_watermark": {"$if": "opt.watermark", "$value": true}}},
+  {"model": "minimax-speech-2-8-hd", "id": "speech-2.8-hd", "doc": "https://platform.minimax.io/docs/api-reference/speech-t2a-http", "flow": "sound", "path": "/v1/t2a_v2", "body": {"model": "$model", "text": "$text", "stream": false, "language_boost": "$language", "text_normalization_mode": "$normalize", "voice_setting": {"voice_id": "$voice", "speed": "$speed", "vol": "$volume", "pitch": "$pitch", "emotion": "$emotion"}, "voice_modify": {"pitch": "$deep", "intensity": "$soft", "timbre": "$crisp", "sound_effects": "$effect"}, "audio_setting": {"sample_rate": 44100, "format": "wav", "channel": 1}, "output_format": "hex", "aigc_watermark": {"$if": "opt.watermark", "$value": true}}},
+  {"model": "minimax-speech-2-8-turbo", "id": "speech-2.8-turbo", "doc": "https://platform.minimax.io/docs/api-reference/speech-t2a-http", "flow": "sound", "path": "/v1/t2a_v2", "body": {"model": "$model", "text": "$text", "stream": false, "language_boost": "$language", "text_normalization_mode": "$normalize", "voice_setting": {"voice_id": "$voice", "speed": "$speed", "vol": "$volume", "pitch": "$pitch", "emotion": "$emotion"}, "voice_modify": {"pitch": "$deep", "intensity": "$soft", "timbre": "$crisp", "sound_effects": "$effect"}, "audio_setting": {"sample_rate": 44100, "format": "wav", "channel": 1}, "output_format": "hex", "aigc_watermark": {"$if": "opt.watermark", "$value": true}}},
+  {"model": "minimax-speech-2-6-hd", "id": "speech-2.6-hd", "doc": "https://platform.minimax.io/docs/api-reference/speech-t2a-http", "flow": "sound", "path": "/v1/t2a_v2", "body": {"model": "$model", "text": "$text", "stream": false, "language_boost": "$language", "text_normalization_mode": "$normalize", "voice_setting": {"voice_id": "$voice", "speed": "$speed", "vol": "$volume", "pitch": "$pitch", "emotion": "$emotion"}, "voice_modify": {"pitch": "$deep", "intensity": "$soft", "timbre": "$crisp", "sound_effects": "$effect"}, "audio_setting": {"sample_rate": 44100, "format": "wav", "channel": 1}, "output_format": "hex", "aigc_watermark": {"$if": "opt.watermark", "$value": true}}},
+  {"model": "minimax-speech-2-6-turbo", "id": "speech-2.6-turbo", "doc": "https://platform.minimax.io/docs/api-reference/speech-t2a-http", "flow": "sound", "path": "/v1/t2a_v2", "body": {"model": "$model", "text": "$text", "stream": false, "language_boost": "$language", "text_normalization_mode": "$normalize", "voice_setting": {"voice_id": "$voice", "speed": "$speed", "vol": "$volume", "pitch": "$pitch", "emotion": "$emotion"}, "voice_modify": {"pitch": "$deep", "intensity": "$soft", "timbre": "$crisp", "sound_effects": "$effect"}, "audio_setting": {"sample_rate": 44100, "format": "wav", "channel": 1}, "output_format": "hex", "aigc_watermark": {"$if": "opt.watermark", "$value": true}}},
+  {"model": "minimax-speech-02-hd", "id": "speech-02-hd", "doc": "https://platform.minimax.io/docs/api-reference/speech-t2a-http", "flow": "sound", "path": "/v1/t2a_v2", "body": {"model": "$model", "text": "$text", "stream": false, "language_boost": "$language", "text_normalization_mode": "$normalize", "voice_setting": {"voice_id": "$voice", "speed": "$speed", "vol": "$volume", "pitch": "$pitch", "emotion": "$emotion"}, "voice_modify": {"pitch": "$deep", "intensity": "$soft", "timbre": "$crisp", "sound_effects": "$effect"}, "audio_setting": {"sample_rate": 44100, "format": "wav", "channel": 1}, "output_format": "hex", "aigc_watermark": {"$if": "opt.watermark", "$value": true}}},
+  {"model": "minimax-speech-02-turbo", "id": "speech-02-turbo", "doc": "https://platform.minimax.io/docs/api-reference/speech-t2a-http", "flow": "sound", "path": "/v1/t2a_v2", "body": {"model": "$model", "text": "$text", "stream": false, "language_boost": "$language", "text_normalization_mode": "$normalize", "voice_setting": {"voice_id": "$voice", "speed": "$speed", "vol": "$volume", "pitch": "$pitch", "emotion": "$emotion"}, "voice_modify": {"pitch": "$deep", "intensity": "$soft", "timbre": "$crisp", "sound_effects": "$effect"}, "audio_setting": {"sample_rate": 44100, "format": "wav", "channel": 1}, "output_format": "hex", "aigc_watermark": {"$if": "opt.watermark", "$value": true}}},
+  {"model": "minimax-speech-01-hd", "id": "speech-01-hd", "doc": "https://platform.minimax.io/docs/api-reference/speech-t2a-http", "flow": "sound", "path": "/v1/t2a_v2", "body": {"model": "$model", "text": "$text", "stream": false, "language_boost": "$language", "text_normalization_mode": "$normalize", "voice_setting": {"voice_id": "$voice", "speed": "$speed", "vol": "$volume", "pitch": "$pitch", "emotion": "$emotion"}, "voice_modify": {"pitch": "$deep", "intensity": "$soft", "timbre": "$crisp", "sound_effects": "$effect"}, "audio_setting": {"sample_rate": 44100, "format": "wav", "channel": 1}, "output_format": "hex", "aigc_watermark": {"$if": "opt.watermark", "$value": true}}},
+  {"model": "minimax-speech-01-turbo", "id": "speech-01-turbo", "doc": "https://platform.minimax.io/docs/api-reference/speech-t2a-http", "flow": "sound", "path": "/v1/t2a_v2", "body": {"model": "$model", "text": "$text", "stream": false, "language_boost": "$language", "text_normalization_mode": "$normalize", "voice_setting": {"voice_id": "$voice", "speed": "$speed", "vol": "$volume", "pitch": "$pitch", "emotion": "$emotion"}, "voice_modify": {"pitch": "$deep", "intensity": "$soft", "timbre": "$crisp", "sound_effects": "$effect"}, "audio_setting": {"sample_rate": 44100, "format": "wav", "channel": 1}, "output_format": "hex", "aigc_watermark": {"$if": "opt.watermark", "$value": true}}},
+  {"model": "minimax-music-3-0", "id": "music-3.0", "doc": "https://platform.minimax.io/docs/api-reference/music-generation", "flow": "sound", "path": "/v1/music_generation", "body": {"model": "$model", "prompt": "$prompt", "lyrics": {"$if": "!instrumental", "$value": "$lyrics"}, "is_instrumental": "$instrumental", "lyrics_optimizer": {"$if": ["!instrumental", "!lyrics"], "$value": true}, "audio_setting": {"sample_rate": 44100, "bitrate": 256000, "format": "wav"}, "output_format": "hex", "aigc_watermark": {"$if": "opt.watermark", "$value": true}}},
+  {"model": "minimax-music-2-6", "id": "music-2.6", "doc": "https://platform.minimax.io/docs/api-reference/music-generation", "flow": "sound", "path": "/v1/music_generation", "body": {"model": "$model", "prompt": "$prompt", "lyrics": {"$if": "!instrumental", "$value": "$lyrics"}, "is_instrumental": "$instrumental", "lyrics_optimizer": {"$if": ["!instrumental", "!lyrics"], "$value": true}, "audio_setting": {"sample_rate": 44100, "bitrate": 256000, "format": "wav"}, "output_format": "hex", "aigc_watermark": {"$if": "opt.watermark", "$value": true}}},
+  {"model": "minimax-music-cover", "id": "music-cover", "doc": "https://platform.minimax.io/docs/api-reference/music-generation", "flow": "sound", "path": "/v1/music_generation", "as": "base64", "body": {"model": "$model", "prompt": "$prompt", "lyrics": "$lyrics", "audio_base64": "$audio", "audio_setting": {"sample_rate": 44100, "bitrate": 256000, "format": "wav"}, "output_format": "hex", "aigc_watermark": {"$if": "opt.watermark", "$value": true}}},
+  {"model": "minimax-asr-1", "id": "asr-1.0", "doc": "https://platform.minimax.io/docs/api-reference/speech-to-text", "flow": "asr", "path": "/v1/speech_to_text", "body": {"model": "$model", "response_format": "verbose_json", "file": "$audio"}, "headers": {"language": "$language"}, "as": "file"}
+ ]
+}

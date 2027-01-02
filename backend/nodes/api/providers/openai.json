@@ -1,0 +1,60 @@
+{
+ "id": "openai",
+ "name": "OpenAI",
+ "builtin": true,
+ "keys_url": "https://platform.openai.com/api-keys",
+ "base": "https://api.openai.com/v1",
+ "llm": {"format": "openai-responses", "path": ""},
+ "regions": [
+  {"name": "全球", "en": "Global", "base": "https://api.openai.com/v1"},
+  {"name": "美国", "en": "US", "base": "https://us.api.openai.com/v1"},
+  {"name": "欧盟", "en": "EU", "base": "https://eu.api.openai.com/v1"}
+ ],
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Key"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "Authorization",
+  "value": "Bearer {cred.key}"
+ },
+ "as": "file",
+ "flows": {
+  "transcribe": {"submit": {"method": "POST", "form": true}, "result": [{"path": "text", "as": "text"}]},
+  "std": {
+   "submit": {
+    "method": "POST"
+   },
+   "result": [
+    {
+     "path": "data.*.b64_json",
+     "as": "base64"
+    }
+   ]
+  },
+  "chat": {
+   "submit": {
+    "method": "POST",
+    "path": "/chat/completions"
+   },
+   "result": [
+    {
+     "path": "choices.0.message.audio.data",
+     "as": "base64"
+    }
+   ]
+  }
+ },
+ "routes": [
+  {"model": "gpt-image-2-6-sunburst", "id": "gpt-image-2.6-sunburst", "doc": "https://developers.openai.com/api/reference/resources/images/methods/generate", "flow": "std", "mask": "alpha", "variants": [{"if": ["image"], "path": "/images/edits", "form": true, "body": {"model": "$model", "prompt": "$prompt", "size": {"$first": ["{width}x{height}", "$size"]}, "quality": "$quality", "complexity": "$thinking", "background": "$background", "moderation": "$safety", "n": "$count", "output_format": "png", "image[]": "$image", "mask": "$mask", "markup": "$markup"}}, {"path": "/images/generations", "body": {"model": "$model", "prompt": "$prompt", "size": {"$first": ["{width}x{height}", "$size"]}, "quality": "$quality", "complexity": "$thinking", "background": "$background", "moderation": "$safety", "n": "$count", "output_format": "png"}}]},
+  {"model": "gpt-image-2-6-flare", "id": "gpt-image-2.6-flare", "doc": "https://developers.openai.com/api/reference/resources/images/methods/generate", "flow": "std", "mask": "alpha", "variants": [{"if": ["image"], "path": "/images/edits", "form": true, "body": {"model": "$model", "prompt": "$prompt", "size": {"$first": ["{width}x{height}", "$size"]}, "quality": "$quality", "complexity": "$thinking", "background": "$background", "moderation": "$safety", "n": "$count", "output_format": "png", "image[]": "$image", "mask": "$mask", "markup": "$markup"}}, {"path": "/images/generations", "body": {"model": "$model", "prompt": "$prompt", "size": {"$first": ["{width}x{height}", "$size"]}, "quality": "$quality", "complexity": "$thinking", "background": "$background", "moderation": "$safety", "n": "$count", "output_format": "png"}}]},
+  {"model": "gpt-image-2-5-sunburst", "id": "gpt-image-2.5-sunburst", "doc": "https://developers.openai.com/api/reference/resources/images/methods/generate", "flow": "std", "mask": "alpha", "variants": [{"if": ["image"], "path": "/images/edits", "form": true, "body": {"model": "$model", "prompt": "$prompt", "size": {"$first": ["{width}x{height}", "$size"]}, "quality": "$quality", "background": "$background", "moderation": "$safety", "n": "$count", "output_format": "png", "image[]": "$image", "mask": "$mask", "markup": "$markup"}}, {"path": "/images/generations", "body": {"model": "$model", "prompt": "$prompt", "size": {"$first": ["{width}x{height}", "$size"]}, "quality": "$quality", "background": "$background", "moderation": "$safety", "n": "$count", "output_format": "png"}}]},
+  {"model": "gpt-image-2-5-flare", "id": "gpt-image-2.5-flare", "doc": "https://developers.openai.com/api/reference/resources/images/methods/generate", "flow": "std", "mask": "alpha", "variants": [{"if": ["image"], "path": "/images/edits", "form": true, "body": {"model": "$model", "prompt": "$prompt", "size": {"$first": ["{width}x{height}", "$size"]}, "quality": "$quality", "background": "$background", "moderation": "$safety", "n": "$count", "output_format": "png", "image[]": "$image", "mask": "$mask", "markup": "$markup"}}, {"path": "/images/generations", "body": {"model": "$model", "prompt": "$prompt", "size": {"$first": ["{width}x{height}", "$size"]}, "quality": "$quality", "background": "$background", "moderation": "$safety", "n": "$count", "output_format": "png"}}]},
+  {"model": "gpt-image-2", "id": "gpt-image-2", "doc": "https://developers.openai.com/api/docs/models/gpt-image-2", "flow": "std", "mask": "alpha", "variants": [{"if": ["image"], "path": "/images/edits", "form": true, "body": {"model": "$model", "prompt": "$prompt", "size": {"$first": ["{width}x{height}", "$size"]}, "quality": "$quality", "background": "$background", "moderation": "$safety", "n": "$count", "output_format": "png", "image[]": "$image", "mask": "$mask"}}, {"path": "/images/generations", "body": {"model": "$model", "prompt": "$prompt", "size": {"$first": ["{width}x{height}", "$size"]}, "quality": "$quality", "background": "$background", "moderation": "$safety", "n": "$count", "output_format": "png"}}], "of": {"background": ["auto", "opaque"]}},
+  {"model": "gpt-audio-1-5", "id": "gpt-audio-1.5", "doc": "https://developers.openai.com/api/docs/guides/audio-chat-completions", "flow": "chat", "as": {"audio": "base64"}, "mime": {"audio": "audio/mpeg"}, "body": {"model": "$model", "modalities": ["text", "audio"], "audio": {"voice": "$voice", "format": "wav"}, "store": false, "messages": [{"$if": "instructions", "role": "system", "content": "$instructions"}, {"role": "user", "content": {"$first": [{"$if": "audio", "$value": [{"$if": "prompt", "type": "text", "text": "$prompt"}, {"type": "input_audio", "input_audio": {"data": "$audio", "format": "{audio.ext}"}}]}, "$prompt"]}}]}},
+  {"model": "gpt-transcribe", "id": "gpt-transcribe", "doc": "https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/methods/create", "flow": "transcribe", "path": "/audio/transcriptions", "body": {"model": "$model", "file": "$audio", "languages[]": [{"$each": "language"}], "keywords[]": [{"$each": "keywords"}], "prompt": "$prompt", "response_format": "json"}}
+ ]
+}

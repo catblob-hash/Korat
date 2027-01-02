@@ -1,0 +1,15 @@
+{
+ "id": "rev",
+ "name": "Rev AI",
+ "keys_url": "https://www.rev.ai/access-token",
+ "base": "https://api.rev.ai/speechtotext/v1",
+ "cred": [{"key": "key", "label": "API Key"}],
+ "auth": {"kind": "header", "name": "Authorization", "value": "Bearer {cred.key}"},
+ "as": "file",
+ "flows": {
+  "std": {"submit": {"method": "POST", "path": "/jobs", "form": true}, "task": "id", "poll": {"method": "GET", "path": "/jobs/{task}", "every": 5, "status": "status", "done": ["transcribed"], "failed": ["failed"]}, "result": [{"get": "/jobs/{task}/transcript", "path": "monologues.*.elements.*.value", "as": "text", "join": ""}, {"get": "/jobs/{task}/captions", "as": "text", "ext": "srt", "to": "srt"}, {"get": "/jobs/{task}/transcript", "path": "monologues", "as": "json", "to": "json"}], "error": ["failure_detail", "detail", "title"]}
+ },
+ "routes": [
+  {"model": "rev-reverb", "id": "machine", "doc": "https://docs.rev.ai/api/asynchronous/reference/jobs/submittranscriptionjob", "flow": "std", "body": {"options": {"transcriber": "$model", "language": "$language", "verbatim": "$verbatim"}, "media": "$audio"}}
+ ]
+}

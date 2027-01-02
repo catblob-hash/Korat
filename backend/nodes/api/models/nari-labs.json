@@ -1,0 +1,8 @@
+{
+ "id": "nari-labs",
+ "maker": "Nari Labs",
+ "en": "Nari Labs",
+ "models": [
+  {"key": "dia2", "title": "Dia2 2B", "out": "audio", "zh": "开放权重，两个人的英语对话，台词前写 [S1] 和 [S2]", "en": "Open weights, an English dialogue of two, lines start with [S1] and [S2]", "inputs": [{"key": "audio", "ty": "audio", "max": 2, "name": "参考音频", "en": "reference audio"}], "widgets": [{"key": "text", "kind": "text", "lines": true, "required": true}, {"key": "guidance", "kind": "float", "min": 1.0, "max": 30.0, "step": 0.5, "def": 3.0}, {"key": "seed", "kind": "seed", "max": 2147483647}]}
+ ]
+}

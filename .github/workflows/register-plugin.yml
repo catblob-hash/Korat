@@ -1,0 +1,180 @@
+name: Register plugin
+on:
+  issues:
+    types: [opened]
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: korat-plugin-catalog
+  queue: max
+
+jobs:
+  verify:
+    if: >-
+      github.repository == 'korat-org/Korat' &&
+      ((github.event_name == 'issues' && github.event.issue.user.type == 'User' &&
+        github.event.issue.user.id == github.event.sender.id &&
+        (startsWith(github.event.issue.body, 'https://github.com/') || startsWith(github.event.issue.body, 'Korat request v1'))) ||
+       (github.event_name != 'issues' && github.ref == 'refs/heads/main'))
+    permissions:
+      contents: read
+      issues: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      base: ${{ steps.catalog.outputs.base }}
+      changed: ${{ steps.catalog.outputs.changed }}
+      catalog_changed: ${{ steps.catalog.outputs.catalog_changed }}
+      artifact: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - name: Limit repository submissions to five per account per hour
+        if: github.event_name == 'issues'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LOGIN: ${{ github.event.issue.user.login }}
+        run: |
+          [[ "$LOGIN" =~ ^[a-zA-Z0-9-]{1,39}$ ]] || exit 1
+          since=$(date -u --date='1 hour ago' +%Y-%m-%dT%H:%M:%SZ)
+          count=$(gh api "repos/$GITHUB_REPOSITORY/issues?creator=$LOGIN&state=all&per_page=100&since=$since" --jq \
+            '[.[] | select(.pull_request == null and ((.body // "") | (startswith("https://") or startswith("Korat request v1"))))] | length')
+          [[ "$count" =~ ^[0-9]+$ && "$count" -le 5 ]] || exit 1
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Prepare image reader and test registration
+        run: |
+          python3 -m venv "$RUNNER_TEMP/registry"
+          source "$RUNNER_TEMP/registry/bin/activate"
+          python3 -m pip install --only-binary=:all: -r scripts/registry-requirements.txt
+          python3 -IB scripts/test_registry.py
+          python3 -IB scripts/test_registry_review.py
+          python3 -IB scripts/test_repository_ci.py
+          python3 -IB scripts/test_registry_previews.py
+      - name: Inspect public releases
+        id: catalog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          source "$RUNNER_TEMP/registry/bin/activate"
+          if [[ "$GITHUB_EVENT_NAME" == issues ]]; then
+            python3 -IB scripts/registry.py register "$GITHUB_EVENT_PATH"
+          elif [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+            python3 -IB scripts/registry.py refresh --scheduled
+          else
+            python3 -IB scripts/registry.py refresh
+          fi
+          if ! git diff --quiet -- plugins/catalog.json; then
+            echo 'catalog_changed=true' >> "$GITHUB_OUTPUT"
+          fi
+          if [[ -n "$(git status --porcelain -- plugins/catalog.json plugins/registry-state.json)" ]]; then
+            /usr/bin/python3 -IB scripts/registry.py stage "$RUNNER_TEMP/catalog"
+            echo "base=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        id: upload
+        if: steps.catalog.outputs.changed == 'true'
+        with:
+          name: catalog
+          path: ${{ runner.temp }}/catalog/
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: verify
+    if: needs.verify.outputs.changed == 'true'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      commit: ${{ steps.commit.outputs.commit }}
+      catalog_changed: ${{ needs.verify.outputs.catalog_changed }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ needs.verify.outputs.base }}
+          persist-credentials: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          artifact-ids: ${{ needs.verify.outputs.artifact }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/catalog/
+      - name: Verify the catalog and content addresses
+        run: /usr/bin/python3 -IB scripts/registry.py publish "$RUNNER_TEMP/catalog"
+      - name: Publish the catalog
+        id: commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          gh auth setup-git
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          title="Refresh plugin catalog"
+          if [[ "$ISSUE" =~ ^[1-9][0-9]*$ ]]; then title="Process plugin request (closes #$ISSUE)"; fi
+          git add -- plugins/catalog.json plugins/registry-state.json plugins/index.json docs/plugins.json docs/catalog/
+          git commit -m "$title" -- plugins/catalog.json plugins/registry-state.json plugins/index.json docs/plugins.json docs/catalog/
+          git push origin HEAD:main
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  pages:
+    needs: publish
+    if: needs.publish.outputs.catalog_changed == 'true'
+    permissions:
+      pages: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Request a build of the Pages site from main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+
+  sync:
+    needs: publish
+    if: needs.publish.outputs.catalog_changed == 'true'
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ needs.publish.outputs.commit }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Mirror published content to R2 when configured
+        env:
+          ACCOUNT: ${{ secrets.KORAT_CATALOG_R2_ACCOUNT_ID }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.KORAT_CATALOG_R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.KORAT_CATALOG_R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+        run: |
+          cmp plugins/catalog.json plugins/index.json
+          cmp plugins/catalog.json docs/plugins.json
+          if [[ -z "$ACCOUNT$AWS_ACCESS_KEY_ID$AWS_SECRET_ACCESS_KEY" ]]; then
+            echo "::notice::R2 credentials absent. Only the GitHub catalog was published."
+            exit 0
+          fi
+          [[ "$ACCOUNT" =~ ^[0-9a-f]{32}$ && -n "$AWS_ACCESS_KEY_ID" && -n "$AWS_SECRET_ACCESS_KEY" ]] || exit 1
+          flags=(--endpoint-url "https://$ACCOUNT.r2.cloudflarestorage.com" --bucket korat-releases)
+          git diff --name-only --diff-filter=A -z HEAD^ HEAD -- docs/catalog/ > "$RUNNER_TEMP/files"
+          while IFS= read -r -d '' file; do
+            [[ "$file" =~ ^docs/catalog/([a-f0-9]{64})\.(txt|webp)$ && -f "$file" && ! -L "$file" ]] || exit 1
+            digest=${BASH_REMATCH[1]}
+            [[ "$(sha256sum "$file" | cut -d ' ' -f 1)" == "$digest" ]] || exit 1
+            mime="text/plain; charset=utf-8"
+            if [[ "$file" == *.webp ]]; then mime=image/webp; fi
+            aws s3api put-object "${flags[@]}" --key "${file#docs/}" --body "$file" --content-type "$mime" --cache-control 'public, max-age=31536000, immutable'
+          done < "$RUNNER_TEMP/files"
+          aws s3api put-object "${flags[@]}" --key plugins.json --body plugins/catalog.json --content-type application/json --cache-control no-cache
+          aws s3api get-object "${flags[@]}" --key plugins.json "$RUNNER_TEMP/plugins.json" >/dev/null
+          cmp plugins/catalog.json "$RUNNER_TEMP/plugins.json"

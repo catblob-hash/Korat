@@ -1,0 +1,82 @@
+{
+ "id": "mubert",
+ "name": "Mubert",
+ "keys_url": "https://mubert.com/api",
+ "base": "https://music-api.mubert.com/api/v3",
+ "cred": [
+  {
+   "key": "customer",
+   "label": "Customer ID"
+  },
+  {
+   "key": "token",
+   "label": "Access Token"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "access-token",
+  "value": "{cred.token}"
+ },
+ "headers": {
+  "customer-id": "{cred.customer}"
+ },
+ "as": "file",
+ "mime": "image/jpeg",
+ "flows": {
+  "json": {
+   "submit": {
+    "method": "POST",
+    "path": "/public/tracks"
+   },
+   "task": "data.id",
+   "poll": {
+    "method": "GET",
+    "path": "/public/tracks/{task}",
+    "every": 3,
+    "status": "data.generations.0.status",
+    "done": [
+     "done"
+    ],
+    "failed": [
+     "failed"
+    ]
+   },
+   "result": [
+    {
+     "path": "data.generations.*.url",
+     "as": "url"
+    }
+   ]
+  },
+  "form": {
+   "submit": {
+    "method": "POST",
+    "path": "/public/tracks",
+    "form": true
+   },
+   "task": "data.id",
+   "poll": {
+    "method": "GET",
+    "path": "/public/tracks/{task}",
+    "every": 3,
+    "status": "data.generations.0.status",
+    "done": [
+     "done"
+    ],
+    "failed": [
+     "failed"
+    ]
+   },
+   "result": [
+    {
+     "path": "data.generations.*.url",
+     "as": "url"
+    }
+   ]
+  }
+ },
+ "routes": [
+  {"model": "mubert-music", "id": "tracks", "doc": "https://mubert.com/api/docs", "variants": [{"if": ["image"], "flow": "form", "body": {"duration": "$seconds", "format": "wav", "intensity": "$intensity", "mode": "$mode", "image": "$image"}}, {"if": ["channel"], "flow": "json", "body": {"duration": "$seconds", "format": "wav", "intensity": "$intensity", "mode": "$mode", "playlist_index": "$channel"}}, {"flow": "json", "body": {"duration": "$seconds", "format": "wav", "intensity": "$intensity", "mode": "$mode", "prompt": "$prompt"}}]}
+ ]
+}

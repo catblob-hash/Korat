@@ -1,0 +1,310 @@
+{
+ "id": "heygen",
+ "name": "HeyGen",
+ "keys_url": "https://platform.heygen.com/api-keys",
+ "base": "https://api.heygen.com",
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Key"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "x-api-key",
+  "value": "{cred.key}"
+ },
+ "upload": {
+  "send": {
+   "method": "POST",
+   "path": "/v3/assets",
+   "form": {
+    "file": "$file"
+   }
+  },
+  "value": "{sent.data.asset_id}"
+ },
+ "as": "url",
+ "flows": {
+  "model": {
+   "submit": {
+    "method": "POST"
+   },
+   "task": "data.video_id",
+   "poll": {
+    "method": "GET",
+    "path": "/v3/models/videos/{task}",
+    "every": 5,
+    "status": "data.status",
+    "done": [
+     "completed"
+    ],
+    "failed": [
+     "failed",
+     "cancelled",
+     "deleted"
+    ]
+   },
+   "result": [
+    {
+     "path": "data.video_url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error.message",
+    "data.failure_message"
+   ]
+  },
+  "video": {
+   "submit": {
+    "method": "POST"
+   },
+   "task": "data.video_id",
+   "poll": {
+    "method": "GET",
+    "path": "/v3/videos/{task}",
+    "every": 5,
+    "status": "data.status",
+    "done": [
+     "completed"
+    ],
+    "failed": [
+     "failed",
+     "cancelled",
+     "deleted"
+    ]
+   },
+   "result": [
+    {
+     "path": "data.video_url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error.message",
+    "data.failure_message"
+   ]
+  },
+  "image": {
+   "submit": {
+    "method": "POST"
+   },
+   "task": "data.generation_id",
+   "poll": {
+    "method": "GET",
+    "path": "/v3/models/images/{task}",
+    "every": 5,
+    "status": "data.status",
+    "done": [
+     "completed"
+    ],
+    "failed": [
+     "failed",
+     "cancelled",
+     "deleted"
+    ]
+   },
+   "result": [
+    {
+     "path": "data.images.*.image_url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error.message",
+    "data.failure_message"
+   ]
+  },
+  "speech": {
+   "submit": {
+    "method": "POST"
+   },
+   "result": [
+    {
+     "path": "data.audio_url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error.message"
+   ]
+  },
+  "translate": {
+   "submit": {
+    "method": "POST"
+   },
+   "task": "data.video_translation_ids.0",
+   "poll": {
+    "method": "GET",
+    "path": "/v3/video-translations/{task}",
+    "every": 5,
+    "status": "data.status",
+    "done": [
+     "completed"
+    ],
+    "failed": [
+     "failed",
+     "cancelled",
+     "deleted"
+    ]
+   },
+   "result": [
+    {
+     "path": "data.video_url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error.message",
+    "data.failure_message"
+   ]
+  },
+  "lipsync": {
+   "submit": {
+    "method": "POST"
+   },
+   "task": "data.lipsync_id",
+   "poll": {
+    "method": "GET",
+    "path": "/v3/lipsyncs/{task}",
+    "every": 5,
+    "status": "data.status",
+    "done": [
+     "completed"
+    ],
+    "failed": [
+     "failed",
+     "cancelled",
+     "deleted"
+    ]
+   },
+   "result": [
+    {
+     "path": "data.video_url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error.message",
+    "data.failure_message"
+   ]
+  },
+  "background": {
+   "submit": {
+    "method": "POST"
+   },
+   "task": "data.id",
+   "poll": {
+    "method": "GET",
+    "path": "/v3/background-removals/{task}",
+    "every": 5,
+    "status": "data.status",
+    "done": [
+     "completed"
+    ],
+    "failed": [
+     "failed",
+     "cancelled",
+     "deleted"
+    ]
+   },
+   "result": [
+    {
+     "path": "data.layers.foreground",
+     "as": "url"
+    },
+    {
+     "path": "data.layers.mask",
+     "as": "url"
+    },
+    {
+     "path": "data.layers.background",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error.message",
+    "data.error"
+   ]
+  },
+  "filler": {
+   "submit": {
+    "method": "POST"
+   },
+   "task": "data.filler_word_removal_id",
+   "poll": {
+    "method": "GET",
+    "path": "/v3/filler-word-removals/{task}",
+    "every": 5,
+    "status": "data.status",
+    "done": [
+     "completed"
+    ],
+    "failed": [
+     "failed",
+     "cancelled",
+     "deleted"
+    ],
+    "progress": "data.progress"
+   },
+   "result": [
+    {
+     "path": "data.video_url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error.message",
+    "data.failure_message"
+   ]
+  },
+  "clips": {
+   "submit": {
+    "method": "POST"
+   },
+   "task": "data.ai_clipping_id",
+   "poll": {
+    "method": "GET",
+    "path": "/v3/ai-clipping/{task}",
+    "every": 5,
+    "status": "data.status",
+    "done": [
+     "completed"
+    ],
+    "failed": [
+     "failed",
+     "cancelled",
+     "deleted"
+    ],
+    "progress": "data.progress"
+   },
+   "result": [
+    {
+     "path": "data.clips.*.video_url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error.message",
+    "data.failure_message"
+   ]
+  }
+ },
+ "mime": {"video": ["video/mp4", "video/webm"]},
+ "routes": [
+  {"model": "heygen-video-1", "id": "heygen-video-1", "doc": "https://developers.heygen.com/docs/reference/create-heygen-video", "flow": "model", "path": "/v3/models/videos", "variants": [{"if": ["first_frame"], "body": {"model": "{model}", "prompt": "$prompt", "prompt_enhancement": "$enhance", "resolution": "$resolution", "duration": "$seconds", "seed": "$seed", "mode": "image_to_video", "image": {"type": "asset_id", "asset_id": "$first_frame"}, "end_image": {"$if": "last_frame", "type": "asset_id", "asset_id": "$last_frame"}}}, {"if": ["reference"], "body": {"model": "{model}", "prompt": "$prompt", "prompt_enhancement": "$enhance", "resolution": "$resolution", "duration": "$seconds", "seed": "$seed", "mode": "reference_to_video", "aspect_ratio": "$aspect", "reference_images": {"$each": "reference", "$as": {"type": "asset_id", "asset_id": "$item"}}, "reference_videos": {"$each": "video", "$as": {"type": "asset_id", "asset_id": "$item"}}, "reference_audio": {"$each": "audio", "$as": {"type": "asset_id", "asset_id": "$item"}}}}, {"if": ["video"], "body": {"model": "{model}", "prompt": "$prompt", "prompt_enhancement": "$enhance", "resolution": "$resolution", "duration": "$seconds", "seed": "$seed", "mode": "reference_to_video", "aspect_ratio": "$aspect", "reference_images": {"$each": "reference", "$as": {"type": "asset_id", "asset_id": "$item"}}, "reference_videos": {"$each": "video", "$as": {"type": "asset_id", "asset_id": "$item"}}, "reference_audio": {"$each": "audio", "$as": {"type": "asset_id", "asset_id": "$item"}}}}, {"if": ["audio"], "body": {"model": "{model}", "prompt": "$prompt", "prompt_enhancement": "$enhance", "resolution": "$resolution", "duration": "$seconds", "seed": "$seed", "mode": "reference_to_video", "aspect_ratio": "$aspect", "reference_images": {"$each": "reference", "$as": {"type": "asset_id", "asset_id": "$item"}}, "reference_videos": {"$each": "video", "$as": {"type": "asset_id", "asset_id": "$item"}}, "reference_audio": {"$each": "audio", "$as": {"type": "asset_id", "asset_id": "$item"}}}}, {"body": {"model": "{model}", "prompt": "$prompt", "prompt_enhancement": "$enhance", "resolution": "$resolution", "duration": "$seconds", "seed": "$seed", "mode": "text_to_video", "aspect_ratio": "$aspect"}}]},
+  {"model": "heygen-avatar-6", "id": "heygen-avatar-6", "doc": "https://developers.heygen.com/docs/models/avatar-6", "variants": [{"if": ["audio", "video"], "flow": "model", "path": "/v3/models/avatars", "body": {"model": "{model}", "reference_images": [{"$if": "face", "type": "asset_id", "asset_id": "$face"}], "reference_videos": [{"$if": "video", "type": "asset_id", "asset_id": "$video"}], "audio": {"type": "asset_id", "asset_id": "$audio"}, "resolution": "$resolution", "motion_prompt": "$prompt", "motion_expressiveness": "$motion", "service_tier": {"$if": "fast", "$value": "fast"}}}, {"if": ["audio", "face"], "flow": "model", "path": "/v3/models/avatars", "body": {"model": "{model}", "reference_images": [{"$if": "face", "type": "asset_id", "asset_id": "$face"}], "reference_videos": [{"$if": "video", "type": "asset_id", "asset_id": "$video"}], "audio": {"type": "asset_id", "asset_id": "$audio"}, "resolution": "$resolution", "motion_prompt": "$prompt", "motion_expressiveness": "$motion", "service_tier": {"$if": "fast", "$value": "fast"}}}, {"if": ["face"], "flow": "video", "path": "/v3/videos", "body": {"type": "image", "image": {"type": "asset_id", "asset_id": "$face"}, "script": {"$if": "!audio", "$value": "$text"}, "voice_id": {"$if": "!audio", "$value": "$voice"}, "audio_asset_id": "$audio", "resolution": "$resolution", "aspect_ratio": "$aspect", "motion_prompt": "$prompt", "engine": {"type": "{model}", "motion_expressiveness": "$motion"}, "service_tier": {"$if": "fast", "$value": "fast"}}}, {"flow": "video", "path": "/v3/videos", "body": {"type": "avatar", "avatar_id": "$avatar_id", "script": {"$if": "!audio", "$value": "$text"}, "voice_id": {"$if": "!audio", "$value": "$voice"}, "audio_asset_id": "$audio", "resolution": "$resolution", "aspect_ratio": "$aspect", "motion_prompt": "$prompt", "engine": {"type": "{model}", "motion_expressiveness": "$motion"}, "service_tier": {"$if": "fast", "$value": "fast"}}}], "rules": [{"if": "video", "needs": "audio"}, {"needs": ["face", "video", "avatar_id"]}, {"if": "!audio", "of": {"resolution": ["1080p"]}}, {"if": ["!face", "!video"], "of": {"resolution": ["1080p"]}}, {"if": "!audio", "needs": "text"}]},
+  {"model": "heygen-avatar-6-turbo", "id": "heygen-avatar-6-turbo", "doc": "https://developers.heygen.com/docs/models/avatar-6", "variants": [{"if": ["audio", "video"], "flow": "model", "path": "/v3/models/avatars", "body": {"model": "{model}", "reference_images": [{"$if": "face", "type": "asset_id", "asset_id": "$face"}], "reference_videos": [{"$if": "video", "type": "asset_id", "asset_id": "$video"}], "audio": {"type": "asset_id", "asset_id": "$audio"}, "resolution": "$resolution", "motion_prompt": "$prompt", "motion_expressiveness": "$motion", "service_tier": {"$if": "fast", "$value": "fast"}}}, {"if": ["audio", "face"], "flow": "model", "path": "/v3/models/avatars", "body": {"model": "{model}", "reference_images": [{"$if": "face", "type": "asset_id", "asset_id": "$face"}], "reference_videos": [{"$if": "video", "type": "asset_id", "asset_id": "$video"}], "audio": {"type": "asset_id", "asset_id": "$audio"}, "resolution": "$resolution", "motion_prompt": "$prompt", "motion_expressiveness": "$motion", "service_tier": {"$if": "fast", "$value": "fast"}}}, {"if": ["face"], "flow": "video", "path": "/v3/videos", "body": {"type": "image", "image": {"type": "asset_id", "asset_id": "$face"}, "script": {"$if": "!audio", "$value": "$text"}, "voice_id": {"$if": "!audio", "$value": "$voice"}, "audio_asset_id": "$audio", "resolution": "$resolution", "aspect_ratio": "$aspect", "motion_prompt": "$prompt", "engine": {"type": "{model}", "motion_expressiveness": "$motion"}, "service_tier": {"$if": "fast", "$value": "fast"}}}, {"flow": "video", "path": "/v3/videos", "body": {"type": "avatar", "avatar_id": "$avatar_id", "script": {"$if": "!audio", "$value": "$text"}, "voice_id": {"$if": "!audio", "$value": "$voice"}, "audio_asset_id": "$audio", "resolution": "$resolution", "aspect_ratio": "$aspect", "motion_prompt": "$prompt", "engine": {"type": "{model}", "motion_expressiveness": "$motion"}, "service_tier": {"$if": "fast", "$value": "fast"}}}], "rules": [{"if": "video", "needs": "audio"}, {"needs": ["face", "video", "avatar_id"]}, {"if": "!audio", "of": {"resolution": ["1080p"]}}, {"if": ["!face", "!video"], "of": {"resolution": ["1080p"]}}, {"if": "!audio", "needs": "text"}]},
+  {"model": "heygen-avatar-iv", "id": "avatar_iv", "doc": "https://developers.heygen.com/docs/reference/create-video", "flow": "video", "path": "/v3/videos", "variants": [{"if": ["face"], "body": {"type": "image", "image": {"type": "asset_id", "asset_id": "$face"}, "expressiveness": "$motion", "script": {"$if": "!audio", "$value": "$text"}, "voice_id": {"$if": "!audio", "$value": "$voice"}, "audio_asset_id": "$audio", "resolution": "$resolution", "aspect_ratio": "$aspect", "motion_prompt": "$prompt", "engine": {"type": "avatar_iv"}}}, {"body": {"type": "avatar", "avatar_id": "$avatar_id", "script": {"$if": "!audio", "$value": "$text"}, "voice_id": {"$if": "!audio", "$value": "$voice"}, "audio_asset_id": "$audio", "resolution": "$resolution", "aspect_ratio": "$aspect", "motion_prompt": "$prompt", "engine": {"type": "avatar_iv"}}}], "rules": [{"needs": ["face", "avatar_id"]}, {"if": "!audio", "needs": "text"}]},
+  {"model": "heygen-avatar-v", "id": "avatar_v", "doc": "https://developers.heygen.com/docs/reference/create-video", "flow": "video", "path": "/v3/videos", "body": {"type": "avatar", "avatar_id": "$avatar_id", "script": {"$if": "!audio", "$value": "$text"}, "voice_id": {"$if": "!audio", "$value": "$voice"}, "audio_asset_id": "$audio", "resolution": "$resolution", "aspect_ratio": "$aspect", "motion_prompt": "$prompt", "engine": {"type": "avatar_v"}}, "rules": [{"if": "!audio", "needs": "text"}]},
+  {"model": "heygen-image-1", "id": "heygen-image-1", "doc": "https://developers.heygen.com/docs/reference/create-heygen-image", "flow": "image", "path": "/v3/models/images", "body": {"model": "{model}", "mode": "identity_remix", "identity_images": {"$each": "face", "$as": {"type": "asset_id", "asset_id": "$item"}}, "reference_images": [{"$if": "reference", "type": "asset_id", "asset_id": "$reference"}], "prompt": "$prompt", "aspect_ratio": "$aspect", "num_images": "$count", "seed": "$seed"}},
+  {"model": "heygen-voice-1", "id": "heygen-voice-1", "doc": "https://developers.heygen.com/docs/reference/generate-model-speech", "flow": "speech", "path": "/v3/models/audio/tts", "body": {"model": "{model}", "voice_id": "$voice", "text": "$text", "language": "$language", "speed": "$speed", "pitch_shift": "$pitch", "pitch_variance": "$inflection", "expressiveness_boost": "$expressiveness", "seed": "$seed"}},
+  {"model": "heygen-voice-1-turbo", "id": "heygen-voice-1-turbo", "doc": "https://developers.heygen.com/docs/reference/generate-model-speech", "flow": "speech", "path": "/v3/models/audio/tts", "body": {"model": "{model}", "voice_id": "$voice", "text": "$text", "language": "$language", "speed": "$speed", "pitch_shift": "$pitch", "pitch_variance": "$inflection", "expressiveness_boost": "$expressiveness", "seed": "$seed"}},
+  {"model": "heygen-video-translation", "id": "video-translation", "doc": "https://developers.heygen.com/docs/reference/create-video-translation", "flow": "translate", "path": "/v3/video-translations", "body": {"video": {"type": "asset_id", "asset_id": "$video"}, "output_languages": ["$language"], "input_language": "$source_language", "translate_audio_only": "$audio_only", "speaker_num": "$speakers", "mode": "$quality", "enable_dynamic_duration": "$dynamic", "disable_music_track": "$drop_music", "enable_speech_enhancement": "$clean_speech"}},
+  {"model": "heygen-lipsync", "id": "lipsync", "doc": "https://developers.heygen.com/docs/reference/create-lipsync", "flow": "lipsync", "path": "/v3/lipsyncs", "body": {"video": {"type": "asset_id", "asset_id": "$video"}, "audio": {"type": "asset_id", "asset_id": "$audio"}, "mode": "$quality", "enable_dynamic_duration": "$dynamic", "disable_music_track": "$drop_music", "enable_speech_enhancement": "$clean_speech"}},
+  {"model": "heygen-background-removal", "id": "background-removal", "doc": "https://developers.heygen.com/openapi/external-api.json", "flow": "background", "path": "/v3/background-removals", "body": {"video": {"type": "asset_id", "asset_id": "$video"}, "layers": ["$output"]}},
+  {"model": "heygen-filler-word-removal", "id": "filler-word-removal", "doc": "https://developers.heygen.com/docs/reference/create-filler-word-removal", "flow": "filler", "path": "/v3/filler-word-removals", "body": {"video": {"type": "asset_id", "asset_id": "$video"}}},
+  {"model": "heygen-ai-clipping", "id": "ai-clipping", "doc": "https://developers.heygen.com/docs/reference/create-ai-clipping", "flow": "clips", "path": "/v3/ai-clipping", "body": {"video": {"type": "asset_id", "asset_id": "$video"}, "input_language": "$language", "output_settings": {"duration_types": ["$length"], "aspect_ratio": "$aspect", "captions": "$captions", "prompt": "$prompt"}}}
+ ]
+}

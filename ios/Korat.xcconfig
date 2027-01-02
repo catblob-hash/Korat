@@ -1,0 +1,23 @@
+// The app's settings. The core (../app, built by scripts/ios.sh) is a static library: its folder goes by the platform and the profile.
+
+// Who signs it: a line `DEVELOPMENT_TEAM = <your team>` in a file of your own, ios/Team.xcconfig (not in the repository).
+#include? "Team.xcconfig"
+PRODUCT_BUNDLE_IDENTIFIER = dev.mewrk.korat.ios
+PRODUCT_NAME = Korat
+MARKETING_VERSION = 1.0.0
+CURRENT_PROJECT_VERSION = 1
+INFOPLIST_FILE = Korat/Info.plist
+GENERATE_INFOPLIST_FILE = NO
+TARGETED_DEVICE_FAMILY = 1,2
+SUPPORTS_MACCATALYST = NO
+SUPPORTED_PLATFORMS = iphoneos iphonesimulator
+ARCHS = arm64
+CODE_SIGN_STYLE = Automatic
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon
+SWIFT_OBJC_BRIDGING_HEADER = Korat/Core/korat.h
+LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/Frameworks
+
+KORAT_TARGET[sdk=iphoneos*] = aarch64-apple-ios
+KORAT_TARGET[sdk=iphonesimulator*] = aarch64-apple-ios-sim
+LIBRARY_SEARCH_PATHS = $(SRCROOT)/../app/target/$(KORAT_TARGET)/$(KORAT_PROFILE)/examples
+OTHER_LDFLAGS = $(inherited) -lkorat_phone -framework Metal -framework QuartzCore -framework CoreText -framework CoreGraphics -framework ImageIO -framework Security -framework SystemConfiguration -framework AVFoundation -framework BackgroundTasks

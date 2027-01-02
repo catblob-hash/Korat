@@ -1,0 +1,18 @@
+[package]
+name = "agent-pane-terminal"
+version.workspace = true
+edition.workspace = true
+license = "GPL-3.0-or-later"
+description = "The terminal pane, upstream's TerminalPanel."
+
+[dependencies]
+agent-client = { path = "../../client" }
+agent-ui-common = { path = "../../ui/common" }
+agent-term.workspace = true
+fluent.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+accesskit.workspace = true
+libc.workspace = true

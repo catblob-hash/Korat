@@ -1,0 +1,8 @@
+{
+ "id": "mineru",
+ "maker": "上海人工智能实验室",
+ "en": "Shanghai AI Laboratory",
+ "models": [
+  {"key": "mineru", "title": "MinerU", "out": "text", "zh": "PDF、Office 文件和图片转成 Markdown，公式和表格都认", "en": "PDF, Office files and images made Markdown, with formulas and tables", "inputs": [{"key": "file", "ty": "file"}, {"key": "image", "ty": "image"}], "widgets": [{"key": "version", "kind": "choice", "of": ["vlm", "pipeline"], "def": "vlm", "name": "模型", "en": "Model"}]}
+ ]
+}

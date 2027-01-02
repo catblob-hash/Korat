@@ -1,0 +1,8 @@
+{
+ "id": "skywork",
+ "maker": "昆仑万维",
+ "en": "Skywork",
+ "models": [
+  {"key": "skyreels-v4", "title": "SkyReels V4", "out": "video", "zh": "首尾帧、参考图、参考视频，3 到 15 秒", "en": "First and last frames, reference images and a clip, 3 to 15 s", "inputs": [{"key": "first_frame", "ty": "image"}, {"key": "last_frame", "ty": "image"}, {"key": "reference", "ty": "image", "max": 3}, {"key": "video", "ty": "video", "name": "参考视频", "en": "reference video"}], "widgets": [{"key": "prompt", "kind": "text", "lines": true, "required": true}, {"key": "aspect", "kind": "choice", "of": ["16:9", "9:16", "1:1"], "def": "16:9", "show": ["!first_frame"]}, {"key": "resolution", "kind": "choice", "of": ["480p", "720p", "1080p"], "def": "720p"}, {"key": "seconds", "kind": "int", "min": 3, "max": 15, "step": 1, "def": 5}, {"key": "quality", "kind": "choice", "of": ["std", "fast"], "def": "std", "show": "!sound"}, {"key": "sound", "kind": "toggle", "def": false}]}
+ ]
+}

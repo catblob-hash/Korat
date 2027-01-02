@@ -1,0 +1,7 @@
+{
+ "id": "mubert",
+ "maker": "Mubert",
+ "models": [
+  {"key": "mubert-music", "title": "Mubert Music", "out": "audio", "zh": "按英文提示词、一张图或一个频道写配乐，最长 25 分钟", "en": "Music from an English prompt, an image or a channel, up to 25 minutes", "inputs": [{"key": "image", "ty": "image"}], "widgets": [{"key": "prompt", "kind": "text", "lines": true, "show": "!image"}, {"key": "channel", "kind": "text", "name": "播放列表编号（如 3.0.0）", "en": "Playlist index (e.g. 3.0.0)", "show": "!image"}, {"key": "seconds", "kind": "int", "min": 5, "max": 1500, "step": 1, "def": 60}, {"key": "mode", "kind": "choice", "of": ["track", "loop", "jingle", "mix"], "def": "track", "name": "音乐类型", "en": "Music type"}, {"key": "intensity", "kind": "choice", "of": ["low", "medium", "high"], "def": "high", "name": "音乐强度", "en": "Music intensity"}]}
+ ]
+}

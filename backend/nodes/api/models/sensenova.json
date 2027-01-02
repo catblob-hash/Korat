@@ -1,0 +1,8 @@
+{
+ "id": "sensenova",
+ "maker": "商汤",
+ "en": "SenseTime",
+ "models": [
+  {"key": "sensenova-u1-6-lite", "title": "SenseNova U1.6 Lite", "out": "image", "zh": "海报和信息图，会自己检查并修正图里的文字", "en": "Posters and infographics, checks and corrects the text in its images itself", "inputs": [{"key": "image", "ty": "image", "max": 5}], "widgets": [{"key": "prompt", "kind": "text", "lines": true, "required": true}, {"key": "size", "kind": "choice", "of": ["auto", "2048x2048", "2720x1536", "1536x2720", "1664x2496", "2496x1664", "4096x4096"], "def": "auto"}, {"key": "width", "kind": "int", "min": 0, "max": 4096, "step": 32, "def": 0, "omit": 0}, {"key": "height", "kind": "int", "min": 0, "max": 4096, "step": 32, "def": 0, "omit": 0}, {"key": "enhance", "kind": "toggle", "def": true}, {"key": "proofread", "kind": "toggle", "def": true, "name": "自我修正", "en": "Self-correction"}]}
+ ]
+}

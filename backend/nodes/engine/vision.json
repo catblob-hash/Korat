@@ -1,0 +1,27 @@
+[
+  {
+    "key": "segmentation", "title": "分割", "category": "遮罩", "icon": "MousePointerClick",
+    "about": "用提示词（英文最准，多个用逗号隔开）、点或框指定物体，得到遮罩和检测框；视频里会一直跟踪（SAM、目标检测）",
+    "width": 300, "ends": true, "model": ["in.model"],
+    "in": [
+      {"key": "model", "name": "视觉模型", "type": "vision", "takes": "it.family in ['sam3', 'sam31'] and (it.kind == 'video' or in.image != 'video')"},
+      {"key": "image", "name": "图像", "type": ["image", "video"]}
+    ],
+    "out": [
+      {"key": "mask", "name": "遮罩", "type": "mask", "as": ["image"]},
+      {"key": "boxes", "name": "检测框", "type": "text"},
+      {"key": "marked", "name": "标注图", "type": "image", "as": ["image"]}
+    ],
+    "options": [
+      {"key": "words", "name": "提示词", "kind": "text", "lines": true},
+      {"key": "marks", "name": "点选 / 框选…", "kind": "button", "opens": "marks", "on": "image", "show": "in.image"},
+      {"key": "like", "name": "以框为示例", "kind": "toggle", "start": false, "show": "in.image and in.image != 'video' and some(v.marks, it.box)"},
+      {"key": "score", "name": "置信度阈值", "kind": "float", "min": 0, "max": 1, "step": 0.05, "start": 0.5, "show": "in.words or v.words or v.like and in.image and in.image != 'video' and some(v.marks, it.box)"},
+      {"key": "merge", "name": "合并遮罩", "kind": "toggle", "start": true}
+    ],
+    "refuse": [
+      {"if": "not (in.words or v.words or some(v.marks, it.keep != false))", "say": "写提示词，或者在图上点选、框选"}
+    ],
+    "run": {"backend": "segmentation"}
+  }
+]

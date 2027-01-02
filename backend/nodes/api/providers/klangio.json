@@ -1,0 +1,20 @@
+{
+ "id": "klangio",
+ "name": "Klangio",
+ "keys_url": "https://api-dashboard.klang.io",
+ "base": "https://api.klang.io",
+ "cred": [{"key": "key", "label": "API Key"}],
+ "auth": {"kind": "header", "name": "kl-api-key", "value": "{cred.key}"},
+ "as": "file",
+ "flows": {
+  "score": {"submit": {"method": "POST", "form": true}, "task": "job_id", "poll": {"method": "GET", "path": "/job/{task}/status", "every": 5, "status": "status", "done": ["COMPLETED"], "failed": ["FAILED", "CANCELLED", "TIMED_OUT"]}, "result": [{"get": "/job/{task}/midi", "as": "binary", "ext": "mid"}, {"get": "/job/{task}/pdf", "as": "binary", "ext": "pdf", "to": "score"}, {"get": "/job/{task}/xml", "as": "binary", "ext": "musicxml", "to": "musicxml"}, {"get": "/job/{task}/midi_quant", "as": "binary", "ext": "mid", "to": "quantized"}], "error": ["error", "detail.*.msg"]},
+  "sheet": {"submit": {"method": "POST", "form": true}, "task": "job_id", "poll": {"method": "GET", "path": "/job/{task}/status", "every": 5, "status": "status", "done": ["COMPLETED"], "failed": ["FAILED", "CANCELLED", "TIMED_OUT"]}, "result": [{"get": "/job/{task}/pdf", "as": "binary", "ext": "pdf"}, {"get": "/job/{task}/xml", "as": "binary", "ext": "musicxml", "to": "musicxml"}, {"get": "/job/{task}/midi", "as": "binary", "ext": "mid", "to": "midi"}], "error": ["error", "detail.*.msg"]},
+  "json": {"submit": {"method": "POST", "form": true}, "task": "job_id", "poll": {"method": "GET", "path": "/job/{task}/status", "every": 5, "status": "status", "done": ["COMPLETED"], "failed": ["FAILED", "CANCELLED", "TIMED_OUT"]}, "result": [{"get": "/job/{task}/json", "as": "json"}], "error": ["error", "detail.*.msg"]}
+ },
+ "routes": [
+  {"model": "klangio-transcription", "id": "transcription", "doc": "https://api-docs.klang.io/", "flow": "score", "path": "/transcription?model={instrument}", "body": {"file": "$audio", "outputs": ["midi", "midi_quant", "mxml", "pdf"]}},
+  {"model": "klangio-lead-sheet", "id": "lead-sheet", "doc": "https://api-docs.klang.io/", "flow": "sheet", "path": "/lead-sheet?infer_lyrics={lyrics}", "body": {"file": "$audio"}},
+  {"model": "klangio-chords", "id": "chord-recognition-extended", "doc": "https://api-docs.klang.io/", "flow": "json", "path": "/chord-recognition-extended?vocabulary={vocabulary}", "body": {"file": "$audio"}},
+  {"model": "klangio-beats", "id": "beat-tracking", "doc": "https://api-docs.klang.io/", "flow": "json", "path": "/beat-tracking", "body": {"file": "$audio"}}
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "id": "mineru",
+ "name": "MinerU",
+ "keys_url": "https://mineru.net/apiManage/token",
+ "base": "https://mineru.net",
+ "cred": [{"key": "key", "label": "API Key"}],
+ "auth": {"kind": "header", "name": "Authorization", "value": "Bearer {cred.key}"},
+ "upload": {"start": {"method": "POST", "path": "/api/v4/file-urls/batch", "body": {"files": [{"name": "{file.name}"}], "model_version": "$version"}}, "send": {"method": "PUT", "path": "{up.data.file_urls.0}", "headers": {"content-type": ""}, "auth": false}, "value": "{up.data.batch_id}"},
+ "as": "url",
+ "flows": {
+  "std": {"submit": {"method": "GET", "path": "/api/v4/extract-results/batch/{file}", "ok": {"path": "code", "is": [0]}}, "task": "data.batch_id", "poll": {"method": "GET", "path": "/api/v4/extract-results/batch/{task}", "every": 5, "status": "data.extract_result.*.state", "done": ["done"], "failed": ["failed"]}, "result": [{"path": "data.extract_result.*.full_zip_url", "as": "zip"}], "error": ["data.extract_result.*.err_msg", "msg"]}
+ },
+ "routes": [
+  {"model": "mineru", "id": "vlm", "doc": "https://mineru.net/apiManage/docs", "flow": "std", "variants": [{"if": ["file"], "path": "/api/v4/extract-results/batch/{file}"}, {"path": "/api/v4/extract-results/batch/{image}"}], "rules": [{"needs": ["file", "image"]}], "mime": {"file": [".pdf", ".docx", ".pptx", ".xlsx"]}}
+ ]
+}

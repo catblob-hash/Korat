@@ -1,0 +1,7 @@
+{
+ "id": "datalab",
+ "maker": "Datalab",
+ "models": [
+  {"key": "datalab-convert", "title": "Datalab Convert", "out": "text", "more": [{"key": "json", "ty": "file", "name": "版面结构", "en": "layout"}], "zh": "文档和图片转成 Markdown（Marker 和 Chandra 的团队）", "en": "Documents and images made Markdown (by the makers of Marker and Chandra)", "inputs": [{"key": "file", "ty": "file"}, {"key": "image", "ty": "image"}], "widgets": [{"key": "level", "kind": "choice", "of": ["balanced", "accurate", "fast", "lite"], "def": "balanced", "name": "模式", "en": "Mode"}, {"key": "pages", "kind": "text", "name": "页码（如 0-5，空：全部）", "en": "Pages (e.g. 0-5, empty: all)"}, {"key": "exact", "kind": "toggle", "def": false, "name": "逐字转写", "en": "Verbatim transcription"}]}
+ ]
+}

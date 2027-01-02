@@ -1,0 +1,7 @@
+{
+ "id": "meigen",
+ "maker": "MeiGen-AI",
+ "models": [
+  {"key": "infinitetalk", "title": "InfiniteTalk", "out": "video", "zh": "让图像或视频里的人按音频说话，不限时长", "en": "A person in an image or clip speaks audio of any length", "inputs": [{"key": "image", "ty": "image"}, {"key": "video", "ty": "video"}, {"key": "mask", "ty": "mask"}, {"key": "audio", "ty": "audio", "required": true}], "widgets": [{"key": "prompt", "kind": "text", "lines": true}, {"key": "resolution", "kind": "choice", "of": ["480p", "720p"], "def": "480p"}, {"key": "seed", "kind": "seed", "max": 2147483647}]}
+ ]
+}

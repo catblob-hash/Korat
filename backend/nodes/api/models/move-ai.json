@@ -1,0 +1,7 @@
+{
+ "id": "move-ai",
+ "maker": "Move AI",
+ "models": [
+  {"key": "move-singlecam", "title": "Move AI Single-Camera", "out": "mesh", "more": [{"key": "render", "ty": "video", "name": "渲染视频", "en": "rendered video"}], "zh": "一段视频捕捉动作，出 FBX", "en": "Motion captured from one video, as FBX", "inputs": [{"key": "video", "ty": "video", "required": true}], "widgets": []}
+ ]
+}

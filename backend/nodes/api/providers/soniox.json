@@ -1,0 +1,16 @@
+{
+ "id": "soniox",
+ "name": "Soniox",
+ "keys_url": "https://console.soniox.com",
+ "base": "https://api.soniox.com",
+ "cred": [{"key": "key", "label": "API Key"}],
+ "auth": {"kind": "header", "name": "Authorization", "value": "Bearer {cred.key}"},
+ "upload": {"send": {"method": "POST", "path": "/v1/files", "form": {"file": "$file"}}, "value": "{sent.id}"},
+ "as": "url",
+ "flows": {
+  "std": {"submit": {"method": "POST", "path": "/v1/transcriptions"}, "task": "id", "poll": {"method": "GET", "path": "/v1/transcriptions/{task}", "every": 3, "status": "status", "done": ["completed"], "failed": ["error"]}, "fetch": {"method": "GET", "path": "/v1/transcriptions/{task}/transcript"}, "result": [{"path": "text", "as": "text"}, {"path": "tokens.*", "as": "srt", "to": "srt", "cue": {"text": "text", "start": "start_ms", "end": "end_ms", "per": 1000, "words": true, "spaced": true}}, {"path": "tokens", "as": "json", "to": "json"}], "error": ["error_message", "message"]}
+ },
+ "routes": [
+  {"model": "soniox-stt-v6", "id": "stt-async-v6", "doc": "https://docs.soniox.com/api-reference/stt/transcriptions/create_transcription", "flow": "std", "body": {"model": "$model", "file_id": "$audio", "language_hints": ["$language"], "enable_speaker_diarization": "$speakers", "context": {"text": "$prompt"}}}
+ ]
+}

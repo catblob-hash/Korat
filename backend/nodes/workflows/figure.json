@@ -1,0 +1,37 @@
+{
+  "title": "动作迁移",
+  "about": "SCAIL-2",
+  "workflow": {
+    "version": 13, "pan": [40, 60], "zoom": 0.8,
+    "nodes": [
+      {"id": 1, "op": "load-model", "x": 0, "y": 0, "params": {"dit": "wan2.1_14B_SCAIL_2_int8_convrot.safetensors", "loras": [["Wan21_I2V_14B_lightx2v_cfg_step_distill_lora_rank64.safetensors", 1.0]]}, "outs": ["model"], "models": [{"name": "clip_vision_h.safetensors", "folder": "clip_vision", "with": "wan2.1_14B_SCAIL_2_int8_convrot.safetensors"}]},
+      {"id": 2, "op": "load-te", "x": 0, "y": 272, "params": {"te": "umt5_xxl_int8_convrot.safetensors"}, "outs": ["text_encoder"]},
+      {"id": 3, "op": "load-vae", "x": 0, "y": 478, "params": {"vae": "wan_2.1_vae.safetensors"}, "outs": ["vae"]},
+      {"id": 4, "op": "load-vision", "x": 0, "y": 684, "params": {"model": "sam3.1_multiplex_fp16.safetensors"}, "outs": ["vision"]},
+      {"id": 5, "op": "load-image", "x": 384, "y": 0, "outs": ["image"]},
+      {"id": 6, "op": "load-video", "x": 384, "y": 396, "outs": ["video"]},
+      {"id": 7, "op": "resize", "x": 748, "y": 0, "params": {"width": 896, "height": 512}, "ins": ["image"], "outs": ["image"]},
+      {"id": 8, "op": "resize", "x": 748, "y": 336, "params": {"width": 896, "height": 512}, "ins": ["image"], "outs": ["image"]},
+      {"id": 9, "op": "segmentation", "x": 1072, "y": 0, "params": {"words": "person", "merge": false}, "ins": ["model", "image"], "outs": ["mask"]},
+      {"id": 10, "op": "segmentation", "x": 1072, "y": 290, "params": {"words": "person", "merge": false}, "ins": ["model", "image"], "outs": ["mask"]},
+      {"id": 11, "op": "move-figure", "x": 1436, "y": 0, "ins": ["model", "te", "vae", "image", "video", "mask", "mask_video"], "outs": ["video"]},
+      {"id": 12, "op": "save-any", "x": 1840, "y": 0, "ins": ["input"]}
+    ],
+    "wires": [
+      {"from": 1, "out": 0, "to": 11, "port": 0},
+      {"from": 2, "out": 0, "to": 11, "port": 1},
+      {"from": 3, "out": 0, "to": 11, "port": 2},
+      {"from": 5, "out": 0, "to": 7, "port": 0},
+      {"from": 6, "out": 0, "to": 8, "port": 0},
+      {"from": 4, "out": 0, "to": 9, "port": 0},
+      {"from": 7, "out": 0, "to": 9, "port": 1},
+      {"from": 4, "out": 0, "to": 10, "port": 0},
+      {"from": 8, "out": 0, "to": 10, "port": 1},
+      {"from": 7, "out": 0, "to": 11, "port": 3},
+      {"from": 8, "out": 0, "to": 11, "port": 4},
+      {"from": 9, "out": 0, "to": 11, "port": 5},
+      {"from": 10, "out": 0, "to": 11, "port": 6},
+      {"from": 11, "out": 0, "to": 12, "port": 0}
+    ]
+  }
+}

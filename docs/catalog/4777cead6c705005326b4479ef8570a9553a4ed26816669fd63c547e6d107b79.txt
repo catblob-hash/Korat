@@ -1,0 +1,35 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="preview-dark.png">
+    <img src="preview.png" alt="Three cats take their places between the curtains" width="600">
+  </picture>
+</p>
+
+# Drama 3 Model Executor
+
+Write dialogue for multiple speakers, continue a recording or repair a passage without replacing the rest.
+
+[Release files](https://github.com/korat-org/korat-plugin-drama-3/releases/latest) · [Plugin catalog](https://github.com/korat-org/Korat/blob/main/plugins/catalog.json)
+
+## Nodes
+
+- **Drama 3 (Multi-Speaker Dialogue)** · `drama3.speak`
+
+## Build
+
+The plugin uses the Korat SDK and shared support crates. To build it in its source layout, install Rust and run
+
+```sh
+git clone --branch main https://github.com/korat-org/Korat.git
+cd Korat
+git submodule update --init plugins/official/drama-3
+cd plugins/official/drama-3
+rustup target add wasm32-unknown-unknown
+cargo build --locked --release --lib --target wasm32-unknown-unknown
+```
+
+## Distribution
+
+Each plugin release contains a single WebAssembly file. All mirrors of this release share the same SHA-256 in the [registry](https://github.com/korat-org/Korat/blob/main/plugins/catalog.json). Korat’s plugin code is licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for attributions. Model weights are provided separately under their own terms.
+
+[Release checks](https://github.com/korat-org/korat-plugin-drama-3/actions/workflows/korat-review.yml) verify the published files and the plugin contract against each release tag.

@@ -1,0 +1,101 @@
+{
+ "id": "murf",
+ "name": "Murf AI",
+ "keys_url": "https://murf.ai/api/dashboard",
+ "base": "https://api.murf.ai",
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Key"
+  },
+  {
+   "key": "dub",
+   "label": "MurfDub Key",
+   "optional": true
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "api-key",
+  "value": "{cred.key}"
+ },
+ "as": "file",
+ "flows": {
+  "file": {
+   "submit": {
+    "method": "POST"
+   },
+   "result": [
+    {
+     "path": "audioFile",
+     "as": "url"
+    }
+   ]
+  },
+  "stream": {
+   "submit": {
+    "method": "POST"
+   },
+   "result": [
+    {
+     "as": "binary"
+    }
+   ]
+  },
+  "change": {
+   "submit": {
+    "method": "POST",
+    "form": true
+   },
+   "result": [
+    {
+     "path": "audio_file",
+     "as": "url"
+    }
+   ]
+  },
+  "dub": {
+   "submit": {
+    "method": "POST",
+    "form": true,
+    "auth": false,
+    "headers": {
+     "api-key": "{cred.dub}"
+    }
+   },
+   "task": "job_id",
+   "poll": {
+    "method": "GET",
+    "path": "/v1/murfdub/jobs/{task}/status",
+    "auth": false,
+    "headers": {
+     "api-key": "{cred.dub}"
+    },
+    "every": 10,
+    "status": "status",
+    "done": [
+     "COMPLETED"
+    ],
+    "failed": [
+     "FAILED",
+     "PARTIALLY_COMPLETED"
+    ]
+   },
+   "result": [
+    {
+     "path": "download_details.*.download_url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "failure_reason"
+   ]
+  }
+ },
+ "routes": [
+  {"model": "murf-gen3", "id": "GEN3", "doc": "https://murf.ai/api/docs/api-reference/text-to-speech/generate", "flow": "file", "path": "/v1/speech/generate", "body": {"text": "$text", "voiceId": "$voice", "modelVersion": "{model}", "locale": "$locale", "style": "$style", "rate": "$rate", "pitch": "$pitch", "variation": "$variation", "audioDuration": "$seconds", "format": "WAV", "sampleRate": 48000}},
+  {"model": "murf-falcon-2-1", "id": "falcon-2.1", "doc": "https://murf.ai/api/docs/api-reference/text-to-speech/stream", "flow": "stream", "path": "/v1/speech/stream", "body": {"model": "{model}", "text": "$text", "voiceId": "$voice", "locale": "$locale", "style": "$style", "rate": "$rate", "pitch": "$pitch", "volumeOffset": "$volume", "format": "WAV", "sampleRate": 48000}},
+  {"model": "murf-voice-changer", "id": "voice-changer", "doc": "https://murf.ai/api/docs/api-reference/voice-changer/convert", "mime": {"audio": "audio/mpeg"}, "flow": "change", "path": "/v1/voice-changer/convert", "body": {"file": "$audio", "voice_id": "$voice", "multi_native_locale": "$locale", "style": "$style", "rate": "$rate", "pitch": "$pitch", "variation": "$variation", "retain_accent": "$accent", "retain_prosody": "$prosody", "format": "WAV", "sample_rate": 48000}},
+  {"model": "murf-dub", "id": "murfdub", "doc": "https://murf.ai/api/docs/api-reference/dubbing/jobs/create", "flow": "dub", "path": "/v1/murfdub/jobs/create", "body": {"file": "$video", "target_locales": ["$language"], "source_locale": "$source_language"}}
+ ]
+}

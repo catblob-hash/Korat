@@ -1,0 +1,54 @@
+{
+ "id": "speechify",
+ "name": "Speechify",
+ "keys_url": "https://platform.speechify.ai",
+ "base": "https://api.speechify.ai",
+ "regions": [
+  {
+   "name": "全球",
+   "en": "Global",
+   "base": "https://api.speechify.ai"
+  },
+  {
+   "name": "欧盟",
+   "en": "EU",
+   "base": "https://eu.api.speechify.ai"
+  },
+  {
+   "name": "美国",
+   "en": "US",
+   "base": "https://us.api.speechify.ai"
+  }
+ ],
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Key"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "Authorization",
+  "value": "Bearer {cred.key}"
+ },
+ "as": "file",
+ "flows": {
+  "std": {
+   "submit": {
+    "method": "POST",
+    "path": "/v1/audio/speech"
+   },
+   "result": [
+    {
+     "path": "audio_data",
+     "as": "base64"
+    }
+   ]
+  }
+ },
+ "routes": [
+  {"model": "simba-3-5", "id": "simba-3.5", "doc": "https://docs.speechify.ai/build/api-reference/v1/audio/speech", "flow": "std", "body": {"input": "$text", "voice_id": "$voice", "model": "{model}", "output_format": "wav_48000", "options": {"loudness_normalization": "$loudness"}, "language": "$language"}},
+  {"model": "simba-3-2", "id": "simba-3.2", "doc": "https://docs.speechify.ai/build/api-reference/v1/audio/speech", "flow": "std", "body": {"input": "$text", "voice_id": "$voice", "model": "{model}", "output_format": "wav_48000", "options": {"loudness_normalization": "$loudness"}}},
+  {"model": "simba-3-0", "id": "simba-3.0", "doc": "https://docs.speechify.ai/build/api-reference/v1/audio/speech", "flow": "std", "body": {"input": "$text", "voice_id": "$voice", "model": "{model}", "output_format": "wav_48000", "options": {"loudness_normalization": "$loudness"}, "language": "$language"}}
+ ]
+}

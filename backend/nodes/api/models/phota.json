@@ -1,0 +1,9 @@
+{
+ "id": "phota",
+ "maker": "Phota",
+ "models": [
+  {"key": "phota-enhance", "title": "Phota Enhance", "out": "image", "zh": "修好一张照片，脸还是本人", "en": "Improves a photo and keeps the person", "inputs": [{"key": "image", "ty": "image", "required": true}], "widgets": [{"key": "prompt", "kind": "text", "lines": true}, {"key": "profile", "kind": "text", "lines": false, "name": "人物档案 ID", "en": "Profile ID"}, {"key": "count", "kind": "int", "min": 1, "max": 4, "step": 1, "def": 1}]},
+  {"key": "phota-remix", "title": "Phota Remix", "out": "image", "zh": "把一张图画成另一张的风格", "en": "Renders an image in the style of another", "inputs": [{"key": "image", "ty": "image", "required": true}, {"key": "style", "ty": "image", "required": true}], "widgets": [{"key": "prompt", "kind": "text", "lines": true}, {"key": "profile", "kind": "text", "lines": false, "name": "人物档案 ID", "en": "Profile ID"}, {"key": "count", "kind": "int", "min": 1, "max": 4, "step": 1, "def": 1}]},
+  {"key": "phota", "title": "Phota", "out": "image", "zh": "用人物档案让脸保持像本人", "en": "Keeps a person's likeness from a profile", "inputs": [{"key": "image", "ty": "image", "max": 10}], "widgets": [{"key": "prompt", "kind": "text", "lines": true, "required": true}, {"key": "profile", "kind": "text", "lines": false, "name": "人物档案 ID", "en": "Profile ID", "show": "image"}, {"key": "aspect", "kind": "choice", "of": ["auto", "1:1", "3:4", "4:3", "9:16", "16:9"], "def": "auto"}, {"key": "resolution", "kind": "choice", "of": ["1K", "2K", "4K"], "def": "1K"}, {"key": "base_model", "kind": "choice", "of": ["nb2", "nb2.1", "nb3", "qwen-image-2", "flux-2", "flux-2-pro", "seedream-5-pro", "gpt-image-2", "gpt-image-2.5-flare", "gpt-image-2.5-sunburst"], "def": "nb2", "name": "基础模型", "en": "Base model"}, {"key": "count", "kind": "int", "min": 1, "max": 4, "step": 1, "def": 1}]}
+ ]
+}

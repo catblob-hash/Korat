@@ -1,0 +1,136 @@
+[package]
+name = "agent-host"
+version.workspace = true
+description = "The Agent's host: conversations and their storage, tools, runs, machines, and what a model is asked with."
+license = "GPL-3.0-or-later"
+edition = "2021"
+rust-version = "1.89"
+
+[lib]
+name = "agent_host"
+crate-type = ["lib"]
+
+[dependencies]
+korat-parts.workspace = true
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+chacha20poly1305 = "0.10"
+dirs = "6"
+# Components fetched after install (`src/components`): gzip for Korat's own
+# builds on R2.
+flate2 = "1"
+fs2 = "0.4"
+globset = "0.4"
+# `.korat/agent/launch.json` and tool-description files are JSONC: comments and
+# trailing commas, which serde_json cannot read. `serde` (already in the tree)
+# lets them parse straight to a `serde_json::Value`; it pulls in no other crates.
+jsonc-parser = { version = "0.33.1", features = ["serde"] }
+# Engine-agnostic workflow decision layer. The host uses `workflow_core::`, and
+# `subagent_schema` is re-exported from its `schema` module.
+agent-workflow-core = { path = "workflow-core" }
+# The model layer.
+agent-aisdk = { path = "../aisdk-rs" }
+# rquickjs/QuickJS-NG script source for the workflow tool.
+agent-workflow-script = { path = "workflow-script" }
+agent-kernel = { path = "agent-kernel" }
+# The host's link to the agent it keeps on SSH machines. Only the `client` half:
+# the agent's own process and terminal code runs on the remote machine, not here.
+agent-remote = { path = "remote-agent", default-features = false, features = ["client"] }
+# Git status, diffs, review writes and worktrees. The remote agent links the
+# same crate to serve checkouts on other machines (`korat-remote git`).
+agent-git-core = { path = "git-core" }
+korat-lang.workspace = true
+regex = "1"
+regex-syntax = "0.8"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+# Persists the conversation data plane. `bundled` compiles SQLite from source,
+# avoiding system-library and OpenSSL toolchain dependencies; keys remain only
+# in the operating-system credential store.
+rusqlite = { version = "0.31", features = ["bundled"] }
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = "1"
+sha2 = "0.10"
+similar = "2.7"
+# The narrow part of Tauri the host writes against, without a webview: the client calls commands directly.
+tauri = { path = "../tauri-shim", package = "agent-tauri-shim" }
+tauri-plugin-dialog = { path = "../tauri-dialog-shim", package = "agent-tauri-dialog-shim" }
+tokio = { version = "1", features = ["macros", "net", "rt", "sync", "time"] }
+url = "2"
+uuid = { version = "1", features = ["v4"] }
+walkdir = "2"
+wait-timeout = "0.2"
+portable-pty = "0.9"
+# `portable_pty::MasterPty` spells its errors as `anyhow::Error`; the terminal an
+# SSH machine's agent serves implements that trait, so it names the same type.
+anyhow = "1"
+base64 = "0.22.1"
+gif = "=0.13.3"
+image-webp = "=0.2.4"
+zune-jpeg = "=0.4.21"
+# Encoders for Claude Code's prompt-image pipeline (`image_attachments`): the
+# JPEG quality ladder and the palette PNG, which `gif` already pulls in.
+jpeg-encoder = { version = "=0.7.1", default-features = false, features = ["std"] }
+color_quant = "=1.1.0"
+zeroize = "1.8"
+png = "=0.17.16"
+
+[target.'cfg(windows)'.dependencies]
+keyring = { version = "3", default-features = false, features = ["windows-native"] }
+webview2-com = "0.39.1"
+windows-core = "0.62"
+# Deliberately minimal. Korat has no desktop-automation line at all, so the
+# shipped binary must not even be able to reach the APIs one would need: no
+# Graphics_Capture / WinRT Direct3D (Windows Graphics Capture), no
+# Win32_UI_Input_KeyboardAndMouse (`SendInput`), no Win32_Storage_Xps
+# (`PrintWindow`), no Win32_System_StationsAndDesktops (desktop switching), no
+# Win32_Security_WinTrust (host Authenticode), and no Win32_System_Registry
+# (the deleted VM backend probe was its only user). A source audit is weaker
+# than an import audit; keep the `windows-sys` feature list below closed (and
+# the `windows` crate out) so reintroducing host control requires visibly
+# re-adding a dependency or feature here.
+#
+# Win32_System_Com is COM *initialization* only (CoInitializeEx/CoUninitialize).
+# `external_open` needs it because ShellExecuteW may delegate to a Shell
+# extension, which is a COM object, so the calling thread must have an
+# apartment. It buys no host-control capability and must not grow into one.
+# Win32_UI_Shell_Common exists only for `ITEMIDLIST`, the shell's name for a
+# path, which `reveal_path` hands to SHOpenFolderAndSelectItems so a file is
+# selected without going through Explorer's command-line parsing.
+# Win32_Security exists only because `CreateEventW` (instance_activation) spells
+# its always-null first argument as `*const SECURITY_ATTRIBUTES`; Korat calls no
+# ACL, token or privilege API and must not start to.
+# Wdk_System_SystemServices and Win32_System_SystemInformation exist only for
+# `RtlGetVersion` and the `OSVERSIONINFOW` it fills, which the system prompt's
+# environment block reports. Reading the OS version grants nothing; the manifest-
+# independent NT call is used because `GetVersionEx` reports 6.2 to an
+# unmanifested process.
+windows-sys = { version = "0.61", features = ["Wdk_System_SystemServices", "Win32_Foundation", "Win32_Globalization", "Win32_Security", "Win32_Storage_FileSystem", "Win32_Storage_Packaging_Appx", "Win32_System_Com", "Win32_System_JobObjects", "Win32_System_SystemInformation", "Win32_System_Threading", "Win32_UI_Shell", "Win32_UI_Shell_Common", "Win32_UI_WindowsAndMessaging"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+# The local helper model on llama.cpp (CPU, and a GPU where one is usable),
+# whose official release build is downloaded with the model and loaded at run
+# time; nothing of llama.cpp is compiled into the app.
+agent-local-model = { path = "local-model", features = ["llama"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+# The local helper model on the Neural Engine (Core ML) or the GPU (MLX, built
+# into a library the app loads at run time); no llama.cpp here.
+agent-local-model = { path = "local-model" }
+# Holds exactly one login-keychain item, the master key of `src/credential_vault.rs`;
+# every other credential is sealed under it, so macOS asks about one item instead of
+# one per credential.
+keyring = { version = "3", default-features = false, features = ["apple-native"] }
+# The same one `keyring` uses: a read of the master key with the keychain's user interaction off.
+security-framework = "3"
+objc2 = "0.6.4"
+objc2-foundation = { version = "0.3.2", features = ["NSArray", "NSThread", "NSTimer", "NSRunLoop", "NSValue", "NSObject", "NSGeometry", "NSString"] }
+objc2-app-kit = { version = "0.3.2", features = ["NSApplication", "NSEvent", "NSResponder", "NSView", "NSWindow", "NSGraphics", "NSImage"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+keyring = { version = "3", default-features = false, features = ["sync-secret-service"] }
+
+[dev-dependencies]
+tempfile = "3"
+

@@ -1,0 +1,7 @@
+{
+ "id": "swivid",
+ "maker": "SWivid",
+ "models": [
+  {"key": "f5-tts", "title": "F5-TTS", "out": "audio", "zh": "用几秒参考音频克隆音色", "en": "Clones a voice from a few seconds", "inputs": [{"key": "audio", "ty": "audio", "required": true, "name": "参考音频", "en": "reference audio"}], "widgets": [{"key": "text", "kind": "text", "lines": true, "required": true}, {"key": "transcript", "kind": "text", "lines": true, "name": "参考文本", "en": "Reference text", "show": "audio"}, {"key": "version", "kind": "choice", "of": ["F5-TTS", "E2-TTS"], "def": "F5-TTS", "name": "版本", "en": "Version"}, {"key": "remove_silence", "kind": "toggle", "def": true, "name": "移除静音", "en": "Remove silence"}, {"key": "speed", "kind": "float", "min": 0.1, "max": 3, "step": 0.1, "def": 1}]}
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "id": "openbmb",
+ "maker": "面壁智能 OpenBMB",
+ "en": "OpenBMB",
+ "models": [
+  {"key": "voxcpm2", "title": "VoxCPM2", "out": "audio", "zh": "开放权重的语音合成", "en": "Open-weight speech", "widgets": [{"key": "text", "kind": "text", "lines": true, "required": true}]}
+ ]
+}

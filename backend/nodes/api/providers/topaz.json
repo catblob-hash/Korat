@@ -1,0 +1,94 @@
+{
+ "id": "topaz",
+ "name": "Topaz Labs",
+ "keys_url": "https://account.topazlabs.com/manage-api",
+ "base": "https://api.topazlabs.com",
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Key"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "X-API-Key",
+  "value": "{cred.key}"
+ },
+ "as": "file",
+ "flows": {
+  "std": {
+   "submit": {
+    "method": "POST",
+    "form": true
+   },
+   "task": "process_id",
+   "poll": {
+    "method": "GET",
+    "path": "/image/v1/status/{task}",
+    "every": 2,
+    "status": "status",
+    "done": [
+     "Completed"
+    ],
+    "failed": [
+     "Failed",
+     "Cancelled"
+    ],
+    "progress": "progress"
+   },
+   "fetch": {
+    "method": "GET",
+    "path": "/image/v1/download/{task}"
+   },
+   "cancel": {
+    "method": "DELETE",
+    "path": "/image/v1/cancel/{task}"
+   },
+   "result": [
+    {
+     "path": "download_url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "message"
+   ]
+  }
+ },
+ "routes": [
+  {"model": "topaz-wonder-4", "id": "Wonder 4", "doc": "https://developer.topazlabs.com/image-models/upscaling-and-enhancement/generative/wonder-4", "flow": "std", "path": "/image/v1/enhance-gen/async", "body": {"image": "$image", "model": "$model", "output_format": "png", "output_width": "$width", "output_height": "$height", "crop_to_fill": {"$if": ["width", "height"], "$value": "$crop_to_fill"}}, "lacks": ["factor"]},
+  {"model": "topaz-wonder-3-5", "id": "Wonder 3.5", "doc": "https://developer.topazlabs.com/image-models/upscaling-and-enhancement/generative/wonder-3.5", "flow": "std", "path": "/image/v1/enhance-gen/async", "body": {"image": "$image", "model": "$model", "output_format": "png", "output_width": "$width", "output_height": "$height", "crop_to_fill": {"$if": ["width", "height"], "$value": "$crop_to_fill"}, "enhancement_strength": "$strength"}, "lacks": ["factor"]},
+  {"model": "topaz-recover-3", "id": "Recover 3", "doc": "https://developer.topazlabs.com/image-models/upscaling-and-enhancement/generative/recover-3", "flow": "std", "path": "/image/v1/enhance-gen/async", "body": {"image": "$image", "model": "$model", "output_format": "png", "output_width": "$width", "output_height": "$height", "crop_to_fill": {"$if": ["width", "height"], "$value": "$crop_to_fill"}, "enhancement_strength": "$strength"}},
+  {"model": "topaz-redefine", "id": "Redefine", "doc": "https://developer.topazlabs.com/image-models/upscaling-and-enhancement/generative/redefine", "flow": "std", "path": "/image/v1/enhance-gen/async", "body": {"image": "$image", "model": "$model", "output_format": "png", "output_width": "$width", "output_height": "$height", "crop_to_fill": {"$if": ["width", "height"], "$value": "$crop_to_fill"}, "prompt": "$prompt", "autoprompt": "$enhance", "creativity": "$creativity", "creativityBoost": "$creativity_boost", "detailLevel": "$detail", "texture": "$texture", "seed": "$seed"}, "lacks": ["factor"]},
+  {"model": "topaz-standard-max", "id": "Standard MAX", "doc": "https://developer.topazlabs.com/image-models/upscaling-and-enhancement/generative/standard-max", "flow": "std", "path": "/image/v1/enhance-gen/async", "body": {"image": "$image", "model": "$model", "output_format": "png", "output_width": "$width", "output_height": "$height", "crop_to_fill": {"$if": ["width", "height"], "$value": "$crop_to_fill"}}},
+  {"model": "topaz-bloom-2", "id": "Bloom 2", "doc": "https://developer.topazlabs.com/image-models/upscaling-and-enhancement/creative/bloom-2", "flow": "std", "path": "/image/v1/enhance-gen/async", "body": {"image": "$image", "model": "$model", "output_format": "png", "output_width": "$width", "output_height": "$height", "crop_to_fill": {"$if": ["width", "height"], "$value": "$crop_to_fill"}, "prompt": "$prompt", "autoprompt": "$enhance", "creativity": "$creativity", "seed": "$seed"}, "lacks": ["factor"]},
+  {"model": "topaz-bloom-1-creative", "id": "Bloom", "doc": "https://developer.topazlabs.com/image-models/upscaling-and-enhancement/creative/bloom-1-creative", "flow": "std", "path": "/image/v1/enhance-gen/async", "body": {"image": "$image", "model": "$model", "output_format": "png", "output_width": "$width", "output_height": "$height", "crop_to_fill": {"$if": ["width", "height"], "$value": "$crop_to_fill"}, "prompt": "$prompt", "creativity": "$creativity", "creativityBoost": "$creativity_boost", "colorPreservation": "$keep_color", "facePreservation": "$keep_face", "seed": "$seed"}},
+  {"model": "topaz-bloom-1-realism", "id": "Bloom Realism", "doc": "https://developer.topazlabs.com/image-models/upscaling-and-enhancement/creative/bloom-1-realism", "flow": "std", "path": "/image/v1/enhance-gen/async", "body": {"image": "$image", "model": "$model", "output_format": "png", "output_width": "$width", "output_height": "$height", "crop_to_fill": {"$if": ["width", "height"], "$value": "$crop_to_fill"}, "creativity": "$creativity", "seed": "$seed"}},
+  {"model": "topaz-detail-faces", "id": "Detail", "doc": "https://developer.topazlabs.com/image-models/upscaling-and-enhancement/precision/detail-faces", "flow": "std", "path": "/image/v1/enhance-gen/async", "body": {"image": "$image", "model": "$model", "output_format": "png", "output_width": "$width", "output_height": "$height", "crop_to_fill": {"$if": ["width", "height"], "$value": "$crop_to_fill"}, "detail_strength": "$strength"}},
+  {"model": "topaz-standard-2", "id": "Standard V2", "doc": "https://developer.topazlabs.com/image-models/upscaling-and-enhancement/precision/standard-2", "flow": "std", "path": "/image/v1/enhance/async", "body": {"image": "$image", "model": "$model", "output_format": "png", "output_width": "$width", "output_height": "$height", "crop_to_fill": {"$if": ["width", "height"], "$value": "$crop_to_fill"}, "sharpen": "$sharpen", "denoise": "$denoise", "fix_compression": "$fix_compression"}, "lacks": ["factor"]},
+  {"model": "topaz-high-fidelity-3", "id": "Upscale High Fidelity V3", "doc": "https://developer.topazlabs.com/image-models/upscaling-and-enhancement/precision/high-fidelity-3", "flow": "std", "path": "/image/v1/enhance/async", "body": {"image": "$image", "model": "$model", "output_format": "png", "output_width": "$width", "output_height": "$height", "crop_to_fill": {"$if": ["width", "height"], "$value": "$crop_to_fill"}, "recovery_strength": "$recovery", "opacity": "$opacity"}},
+  {"model": "topaz-low-resolution-2", "id": "Low Resolution V2", "doc": "https://developer.topazlabs.com/image-models/upscaling-and-enhancement/precision/low-resolution-2", "flow": "std", "path": "/image/v1/enhance/async", "body": {"image": "$image", "model": "$model", "output_format": "png", "output_width": "$width", "output_height": "$height", "crop_to_fill": {"$if": ["width", "height"], "$value": "$crop_to_fill"}, "sharpen": "$sharpen", "denoise": "$denoise", "fix_compression": "$fix_compression", "opacity": "$opacity"}},
+  {"model": "topaz-art-cgi", "id": "CGI", "doc": "https://developer.topazlabs.com/image-models/upscaling-and-enhancement/precision/art-and-cgi", "flow": "std", "path": "/image/v1/enhance/async", "body": {"image": "$image", "model": "$model", "output_format": "png", "output_width": "$width", "output_height": "$height", "crop_to_fill": {"$if": ["width", "height"], "$value": "$crop_to_fill"}, "sharpen": "$sharpen", "denoise": "$denoise"}},
+  {"model": "topaz-text-shapes", "id": "Text Refine", "doc": "https://developer.topazlabs.com/image-models/upscaling-and-enhancement/precision/text-and-shapes", "flow": "std", "path": "/image/v1/enhance/async", "body": {"image": "$image", "model": "$model", "output_format": "png", "output_width": "$width", "output_height": "$height", "crop_to_fill": {"$if": ["width", "height"], "$value": "$crop_to_fill"}, "sharpen": "$sharpen", "denoise": "$denoise", "fix_compression": "$fix_compression", "opacity": "$opacity"}, "lacks": ["factor"]},
+  {"model": "topaz-transparent-upscale", "id": "Transparency Upscale", "doc": "https://developer.topazlabs.com/image-models/upscaling-and-enhancement/precision/transparent-image-upscale", "flow": "std", "path": "/image/v1/tool/async", "body": {"image": "$image", "model": "$model", "output_width": "$width", "output_height": "$height", "crop_to_fill": {"$if": ["width", "height"], "$value": "$crop_to_fill"}}},
+  {"model": "topaz-face-recovery-3", "id": "Face Recovery V3", "doc": "https://developer.topazlabs.com/image-models/upscaling-and-enhancement/precision/face-recovery-3", "flow": "std", "path": "/image/v1/restore-gen/async", "body": {"image": "$image", "model": "$model", "output_format": "png", "strength": "$strength"}},
+  {"model": "topaz-denoise-max", "id": "Denoise Max", "doc": "https://developer.topazlabs.com/image-models/denoising/denoise-max", "flow": "std", "path": "/image/v1/denoise-gen/async", "body": {"image": "$image", "model": "$model", "output_format": "png", "strength": "$strength"}},
+  {"model": "topaz-dust-scratch-2", "id": "Dust-Scratch V2", "doc": "https://developer.topazlabs.com/image-models/removal-and-cleanup/dust-and-scratch-2", "flow": "std", "path": "/image/v1/restore-gen/async", "body": {"image": "$image", "model": "$model", "output_format": "png"}},
+  {"model": "topaz-remove-background", "id": "RemoveBG", "doc": "https://developer.topazlabs.com/image-models/removal-and-cleanup/background-removal", "flow": "std", "path": "/image/v1/matting/async", "body": {"image": "$image", "model": "$model", "output_type": "$output"}},
+  {"model": "topaz-object-matting", "id": "Object", "doc": "https://developer.topazlabs.com/image-models/removal-and-cleanup/image-object-matting", "flow": "std", "path": "/image/v1/matting/async", "body": {"image": "$image", "model": "$model", "box": "[{left}, {top}, {right}, {bottom}]"}},
+  {"model": "topaz-super-focus-3", "id": "Super Focus V3", "doc": "https://developer.topazlabs.com/image-models/sharpening/super-focus-3", "flow": "std", "path": "/image/v1/sharpen-gen/async", "body": {"image": "$image", "model": "$model", "output_format": "png"}},
+  {"model": "topaz-noise-aware-sharpen", "id": "Auto Sharpen", "doc": "https://developer.topazlabs.com/image-models/sharpening/noise-aware-sharpen", "flow": "std", "path": "/image/v1/sharpen/async", "body": {"image": "$image", "model": "$model", "output_format": "png", "preset": "$preset", "sharpen_strength": "$sharpen", "denoise_strength": "$denoise", "opacity": "$opacity"}},
+  {"model": "topaz-sharpen-standard", "id": "Standard", "doc": "https://developer.topazlabs.com/image-models/sharpening/sharpen-standard", "flow": "std", "path": "/image/v1/sharpen/async", "body": {"image": "$image", "model": "$model", "output_format": "png", "strength": "$strength", "minor_denoise": "$minor_denoise", "opacity": "$opacity"}},
+  {"model": "topaz-sharpen-strong", "id": "Strong", "doc": "https://developer.topazlabs.com/image-models/sharpening/sharpen-strong", "flow": "std", "path": "/image/v1/sharpen/async", "body": {"image": "$image", "model": "$model", "output_format": "png", "strength": "$strength"}},
+  {"model": "topaz-sharpen-portrait", "id": "Portrait", "doc": "https://developer.topazlabs.com/image-models/sharpening/sharpen-portrait", "flow": "std", "path": "/image/v1/sharpen/async", "body": {"image": "$image", "model": "$model", "output_format": "png", "sharpen_strength": "$sharpen", "denoise_strength": "$denoise", "opacity": "$opacity"}},
+  {"model": "topaz-sharpen-wildlife", "id": "Wildlife", "doc": "https://developer.topazlabs.com/image-models/sharpening/sharpen-wildlife", "flow": "std", "path": "/image/v1/sharpen/async", "body": {"image": "$image", "model": "$model", "output_format": "png", "sharpen_strength": "$sharpen", "denoise_strength": "$denoise", "opacity": "$opacity"}},
+  {"model": "topaz-sharpen-natural", "id": "Natural", "doc": "https://developer.topazlabs.com/image-models/sharpening/sharpen-natural", "flow": "std", "path": "/image/v1/sharpen/async", "body": {"image": "$image", "model": "$model", "output_format": "png", "strength": "$strength", "minor_denoise": "$minor_denoise"}},
+  {"model": "topaz-sharpen-refocus", "id": "Refocus", "doc": "https://developer.topazlabs.com/image-models/sharpening/sharpen-refocus", "flow": "std", "path": "/image/v1/sharpen/async", "body": {"image": "$image", "model": "$model", "output_format": "png", "strength": "$strength", "minor_denoise": "$minor_denoise"}},
+  {"model": "topaz-sharpen-motion-blur", "id": "Motion Blur", "doc": "https://developer.topazlabs.com/image-models/sharpening/sharpen-motion-blur", "flow": "std", "path": "/image/v1/sharpen/async", "body": {"image": "$image", "model": "$model", "output_format": "png", "strength": "$strength", "minor_denoise": "$minor_denoise", "opacity": "$opacity"}},
+  {"model": "topaz-sharpen-lens-blur-2", "id": "Lens Blur V2", "doc": "https://developer.topazlabs.com/image-models/sharpening/sharpen-lens-blur-2", "flow": "std", "path": "/image/v1/sharpen/async", "body": {"image": "$image", "model": "$model", "output_format": "png", "strength": "$strength", "minor_denoise": "$minor_denoise", "opacity": "$opacity"}},
+  {"model": "topaz-relight-creative-1", "id": "Relight Creative V1", "doc": "https://developer.topazlabs.com/image-models/color-and-lighting/relight-creative-1", "flow": "std", "path": "/image/v1/lighting/async", "body": {"image": "$image", "model": "$model", "output_format": "png", "style": "$style", "gain": "$brightness", "dehaze": "$dehaze", "seed": "$seed"}},
+  {"model": "topaz-adjust-lighting-2", "id": "Adjust V2", "doc": "https://developer.topazlabs.com/image-models/color-and-lighting/adjust-lighting-2", "flow": "std", "path": "/image/v1/lighting/async", "body": {"image": "$image", "model": "$model", "output_format": "png", "lighting": "$exposure", "highlight": "$highlight", "shadow": "$shadow", "lab_blend_alpha": "$color"}},
+  {"model": "topaz-balance-color", "id": "White Balance", "doc": "https://developer.topazlabs.com/image-models/color-and-lighting/balance-color", "flow": "std", "path": "/image/v1/lighting/async", "body": {"image": "$image", "model": "$model", "output_format": "png", "temperature": "$temperature", "opacity": "$opacity"}},
+  {"model": "topaz-colorize", "id": "Colorize", "doc": "https://developer.topazlabs.com/image-models/color-and-lighting/image-colorization", "flow": "std", "path": "/image/v1/lighting/async", "body": {"image": "$image", "model": "$model", "output_format": "png", "saturation": "$saturation"}}
+ ]
+}

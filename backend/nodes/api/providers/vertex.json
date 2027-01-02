@@ -1,0 +1,43 @@
+{
+ "id": "vertex",
+ "name": "Vertex AI",
+ "builtin": true,
+ "keys_url": "https://console.cloud.google.com/agent-platform/api-keys",
+ "base": "https://aiplatform.googleapis.com",
+ "llm": {"format": "vertex", "path": "/v1/publishers/google", "list": false},
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Key"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "x-goog-api-key",
+  "value": "{cred.key}"
+ },
+ "as": "base64",
+ "flows": {
+  "std": {
+   "submit": {
+    "method": "POST"
+   },
+   "result": [
+    {
+     "path": "candidates.*.content.parts.*.inlineData.data",
+     "as": "base64"
+    }
+   ],
+   "error": [
+    "error.message",
+    "promptFeedback.blockReasonMessage",
+    "candidates.0.finishMessage",
+    "candidates.*.content.parts.*.text"
+   ]
+  }
+ },
+ "routes": [
+  {"model": "gemini-3-pro-image", "id": "gemini-3-pro-image", "doc": "https://docs.cloud.google.com/gemini/platform/models/gemini/3-pro-image", "flow": "std", "path": "/v1/publishers/google/models/{model}:generateContent", "body": {"contents": [{"role": "user", "parts": [{"$each": "image", "$as": {"inlineData": {"mimeType": "image/png", "data": "$item"}}}, {"text": "$prompt"}]}], "tools": [{"$if": "search", "googleSearch": {}}], "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": "$aspect", "imageSize": "$resolution", "imageOutputOptions": {"mimeType": "image/png"}}, "thinkingConfig": {"includeThoughts": false}}}},
+  {"model": "gemini-3-1-flash-image", "id": "gemini-3.1-flash-image", "doc": "https://docs.cloud.google.com/gemini/platform/models/gemini/3-1-flash-image", "flow": "std", "path": "/v1/publishers/google/models/{model}:generateContent", "map": {"thinking": {"minimal": "MINIMAL", "high": "HIGH"}}, "body": {"contents": [{"role": "user", "parts": [{"$each": "image", "$as": {"inlineData": {"mimeType": "image/png", "data": "$item"}}}, {"$if": "video", "inlineData": {"mimeType": "$video.mime", "data": "$video"}}, {"text": "$prompt"}]}], "tools": [{"$if": "search!=off", "googleSearch": {"searchTypes": {"webSearch": {"$if": "search=web|both", "$value": {}}, "imageSearch": {"$if": "search=image|both", "$value": {}}}}}], "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": "$aspect", "imageSize": "$resolution", "imageOutputOptions": {"mimeType": "image/png"}}, "thinkingConfig": {"thinkingLevel": "$thinking", "includeThoughts": false}}}}
+ ]
+}

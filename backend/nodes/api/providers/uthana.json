@@ -1,0 +1,14 @@
+{
+ "id": "uthana",
+ "name": "Uthana",
+ "keys_url": "https://uthana.com/app/settings",
+ "base": "https://uthana.com",
+ "cred": [{"key": "key", "label": "API Key"}],
+ "auth": {"kind": "basic", "value": "{cred.key}:"},
+ "flows": {
+  "ttm": {"submit": {"method": "POST", "path": "/graphql"}, "result": [{"get": "/motion/file/motion_viewer/cXi2eAP19XwQ/{submit.data.create_text_to_motion.motion.id}/{format}/motion.{format}?fps={fps}", "as": "binary"}], "error": ["errors.*.message"]}
+ },
+ "routes": [
+  {"model": "uthana-text-to-motion", "id": "ttm", "doc": "https://uthana.com/docs/api", "flow": "ttm", "body": {"query": "$$mutation($p: String!) { create_text_to_motion(prompt: $p) { motion { id name } } }", "variables": {"p": "$prompt"}}}
+ ]
+}

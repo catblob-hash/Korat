@@ -1,0 +1,36 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="preview-dark.png">
+    <img src="preview.png" alt="A cat scratches a record on a turntable" width="600">
+  </picture>
+</p>
+
+# ACE-Music Model Executor
+
+Turn a prompt or a score into music with ACE-Music V1 Flash. Extend a track or create a new arrangement.
+
+[Release files](https://github.com/korat-org/korat-plugin-ace-music/releases/latest) · [Plugin catalog](https://github.com/korat-org/Korat/blob/main/plugins/catalog.json)
+
+## Nodes
+
+- **ACE-Music (Text to Music)** · `ace-music.sing`
+- **ACE-Music (Write Score)** · `ace-music.write`
+
+## Build
+
+The plugin uses the Korat SDK and shared support crates. To build it in its source layout, install Rust and run
+
+```sh
+git clone --branch main https://github.com/korat-org/Korat.git
+cd Korat
+git submodule update --init plugins/official/ace-music
+cd plugins/official/ace-music
+rustup target add wasm32-unknown-unknown
+cargo build --locked --release --lib --target wasm32-unknown-unknown
+```
+
+## Distribution
+
+Each plugin release contains a single WebAssembly file. All mirrors of this release share the same SHA-256 in the [registry](https://github.com/korat-org/Korat/blob/main/plugins/catalog.json). Korat’s plugin code is licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for attributions. Model weights are provided separately under their own terms.
+
+[Release checks](https://github.com/korat-org/korat-plugin-ace-music/actions/workflows/korat-review.yml) verify the published files and the plugin contract against each release tag.

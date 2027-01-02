@@ -1,0 +1,12 @@
+{
+ "id": "deepseek",
+ "name": "DeepSeek",
+ "builtin": true,
+ "keys_url": "https://platform.deepseek.com/api_keys",
+ "base": "https://api.deepseek.com",
+ "llm": {"format": "openai-chat", "path": ""},
+ "cred": [{"key": "key", "label": "API Key"}],
+ "auth": {"kind": "header", "name": "Authorization", "value": "Bearer {cred.key}"},
+ "flows": {},
+ "routes": []
+}

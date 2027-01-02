@@ -1,0 +1,59 @@
+{
+ "id": "xiaomi",
+ "name": "小米 MiMo",
+ "keys_url": "https://mimo.mi.com/platform/console/api-keys",
+ "base": "https://api.xiaomimimo.com",
+ "regions": [
+  {
+   "name": "按量付费",
+   "en": "Pay as you go",
+   "base": "https://api.xiaomimimo.com"
+  },
+  {
+   "name": "套餐（中国）",
+   "en": "Token Plan (China)",
+   "base": "https://token-plan-cn.xiaomimimo.com"
+  },
+  {
+   "name": "套餐（新加坡）",
+   "en": "Token Plan (Singapore)",
+   "base": "https://token-plan-sgp.xiaomimimo.com"
+  },
+  {
+   "name": "套餐（欧洲）",
+   "en": "Token Plan (Europe)",
+   "base": "https://token-plan-ams.xiaomimimo.com"
+  }
+ ],
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Key"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "Authorization",
+  "value": "Bearer {cred.key}"
+ },
+ "flows": {
+  "chat": {
+   "submit": {
+    "method": "POST",
+    "path": "/v1/chat/completions"
+   },
+   "result": [
+    {
+     "path": "choices.*.message.audio.data",
+     "as": "base64"
+    }
+   ]
+  }
+ },
+ "as": "data",
+ "routes": [
+  {"model": "mimo-v2-5-tts", "id": "mimo-v2.5-tts", "doc": "https://mimo.mi.com/docs/en-US/api/audio/tts-post", "flow": "chat", "body": {"model": "{model}", "messages": [{"$if": "instructions", "role": "user", "content": "$instructions"}, {"$if": "text", "role": "assistant", "content": "$text"}], "audio": {"format": "wav", "voice": "$voice"}}},
+  {"model": "mimo-v2-5-tts-voicedesign", "id": "mimo-v2.5-tts-voicedesign", "doc": "https://mimo.mi.com/docs/en-US/api/audio/tts-post", "flow": "chat", "body": {"model": "{model}", "messages": [{"role": "user", "content": "$prompt"}, {"$if": "text", "role": "assistant", "content": "$text"}], "audio": {"format": "wav", "optimize_text_preview": {"$if": "enhance", "$value": true}}}},
+  {"model": "mimo-v2-5-tts-voiceclone", "id": "mimo-v2.5-tts-voiceclone", "doc": "https://mimo.mi.com/docs/en-US/api/audio/tts-post", "mime": {"audio": "audio/mpeg"}, "flow": "chat", "body": {"model": "{model}", "messages": [{"$if": "instructions", "role": "user", "content": "$instructions"}, {"$if": "text", "role": "assistant", "content": "$text"}], "audio": {"format": "wav", "voice": "$audio"}}}
+ ]
+}

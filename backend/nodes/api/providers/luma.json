@@ -1,0 +1,55 @@
+{
+ "id": "luma",
+ "name": "Luma",
+ "keys_url": "https://platform.lumalabs.ai/",
+ "base": "https://agents.lumalabs.ai/v1",
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Key"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "Authorization",
+  "value": "Bearer {cred.key}"
+ },
+ "as": "base64",
+ "flows": {
+  "std": {
+   "submit": {
+    "method": "POST"
+   },
+   "task": "id",
+   "poll": {
+    "method": "GET",
+    "path": "/generations/{task}",
+    "every": 5,
+    "status": "state",
+    "done": [
+     "completed"
+    ],
+    "failed": [
+     "failed"
+    ]
+   },
+   "result": [
+    {
+     "path": "output.*.url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "failure_reason",
+    "detail"
+   ]
+  }
+ },
+ "routes": [
+  {"model": "uni-1", "id": "uni-1", "doc": "https://docs.agents.lumalabs.ai/guides/images/generation/", "flow": "std", "path": "/generations", "variants": [{"if": ["image"], "body": {"model": "{model}", "prompt": "$prompt", "image_ref": {"$each": "reference", "$as": {"data": "$item", "media_type": "image/png"}}, "style": "$style", "output_format": "png", "type": "image_edit", "source": {"data": "$image", "media_type": "image/png"}}}, {"body": {"model": "{model}", "prompt": "$prompt", "image_ref": {"$each": "reference", "$as": {"data": "$item", "media_type": "image/png"}}, "style": "$style", "output_format": "png", "type": "image", "aspect_ratio": "$aspect", "web_search": "$search"}}]},
+  {"model": "uni-1-max", "id": "uni-1-max", "doc": "https://docs.agents.lumalabs.ai/guides/images/generation/", "flow": "std", "path": "/generations", "variants": [{"if": ["image"], "body": {"model": "{model}", "prompt": "$prompt", "image_ref": {"$each": "reference", "$as": {"data": "$item", "media_type": "image/png"}}, "style": "$style", "output_format": "png", "type": "image_edit", "source": {"data": "$image", "media_type": "image/png"}}}, {"body": {"model": "{model}", "prompt": "$prompt", "image_ref": {"$each": "reference", "$as": {"data": "$item", "media_type": "image/png"}}, "style": "$style", "output_format": "png", "type": "image", "aspect_ratio": "$aspect", "web_search": "$search"}}]},
+  {"model": "uni-1-layering", "id": "uni-1", "doc": "https://docs.agents.lumalabs.ai/guides/images/layering/", "flow": "std", "path": "/generations", "body": {"model": "{model}", "type": "layering", "prompt": {"$first": ["$prompt", ""]}, "source": {"data": "$image", "media_type": "image/png"}, "layering": {"resolution": "$resolution"}}},
+  {"model": "ray-3-2", "id": "ray-3.2", "doc": "https://docs.agents.lumalabs.ai/guides/videos/generation/", "flow": "std", "path": "/generations", "variants": [{"if": ["video", "image"], "body": {"model": "{model}", "type": "video_edit", "prompt": "$prompt", "source": {"data": "$video", "media_type": "{video.mime}"}, "video": {"resolution": "$resolution", "hdr": {"$if": "hdr", "$value": true}, "edit": {"auto_controls": {"$if": "edit=auto", "$value": true}, "strength": {"$if": "edit!=auto", "$value": "$edit"}, "keyframes": [{"$if": "first_frame", "data": "$first_frame", "media_type": "image/png"}, {"$if": "image>0", "data": "$image.0", "media_type": "image/png"}, {"$if": "image>1", "data": "$image.1", "media_type": "image/png"}, {"$if": "image>2", "data": "$image.2", "media_type": "image/png"}, {"$if": "image>3", "data": "$image.3", "media_type": "image/png"}], "keyframe_indexes": [{"$if": "first_frame", "$value": 0}, {"$if": "image>0", "$value": "$at_1"}, {"$if": "image>1", "$value": "$at_2"}, {"$if": "image>2", "$value": "$at_3"}, {"$if": "image>3", "$value": "$at_4"}]}}}}, {"if": ["video"], "body": {"model": "{model}", "type": "video_edit", "prompt": "$prompt", "source": {"data": "$video", "media_type": "{video.mime}"}, "video": {"resolution": "$resolution", "hdr": {"$if": "hdr", "$value": true}, "start_frame": {"$if": "first_frame", "data": "$first_frame", "media_type": "image/png"}, "edit": {"auto_controls": {"$if": "edit=auto", "$value": true}, "strength": {"$if": "edit!=auto", "$value": "$edit"}}}}}, {"if": ["!image", "seconds=5s"], "body": {"model": "{model}", "type": "video", "prompt": "$prompt", "aspect_ratio": "$aspect", "video": {"resolution": "$resolution", "duration": "$seconds", "hdr": {"$if": "hdr", "$value": true}, "start_frame": {"$if": "first_frame", "data": "$first_frame", "media_type": "image/png"}, "end_frame": {"$if": "last_frame", "data": "$last_frame", "media_type": "image/png"}, "loop": {"$if": "loop", "$value": true}}}}, {"body": {"model": "{model}", "type": "video", "prompt": "$prompt", "aspect_ratio": "$aspect", "video": {"resolution": "$resolution", "duration": "$seconds", "hdr": {"$if": "hdr", "$value": true}, "keyframes": [{"$if": "first_frame", "data": "$first_frame", "media_type": "image/png"}, {"$if": "image>0", "data": "$image.0", "media_type": "image/png"}, {"$if": "image>1", "data": "$image.1", "media_type": "image/png"}, {"$if": "image>2", "data": "$image.2", "media_type": "image/png"}, {"$if": "image>3", "data": "$image.3", "media_type": "image/png"}, {"$if": "last_frame", "data": "$last_frame", "media_type": "image/png"}], "keyframe_indexes": [{"$if": "first_frame", "$value": 0}, {"$if": "image>0", "$value": "$at_1"}, {"$if": "image>1", "$value": "$at_2"}, {"$if": "image>2", "$value": "$at_3"}, {"$if": "image>3", "$value": "$at_4"}, {"$if": ["last_frame", "seconds=5s"], "$value": 120}, {"$if": ["last_frame", "seconds=10s"], "$value": 240}]}}}], "rules": [{"if": "first_frame", "of": {"seconds": ["5s"]}}, {"if": "last_frame", "of": {"seconds": ["5s"]}}]},
+  {"model": "ray-3-2-reframe", "id": "ray-3.2", "doc": "https://docs.agents.lumalabs.ai/guides/videos/reframing/", "flow": "std", "path": "/generations", "body": {"model": "{model}", "type": "video_reframe", "prompt": "$prompt", "aspect_ratio": "$aspect", "source": {"data": "$video", "media_type": "{video.mime}"}, "video": {"resolution": "$resolution", "duration": "$seconds"}}}
+ ]
+}

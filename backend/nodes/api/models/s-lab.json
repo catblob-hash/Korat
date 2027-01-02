@@ -1,0 +1,7 @@
+{
+ "id": "s-lab",
+ "maker": "S-Lab",
+ "models": [
+  {"key": "codeformer", "title": "CodeFormer", "out": "image", "zh": "人脸修复，把模糊的脸变清晰", "en": "Face restoration for blurred faces", "inputs": [{"key": "image", "ty": "image", "required": true}], "widgets": [{"key": "fidelity", "kind": "float", "min": 0, "max": 1, "step": 0.05, "def": 0.5, "name": "保真度", "en": "Fidelity"}, {"key": "scale", "kind": "float", "min": 1, "max": 4, "step": 1, "def": 2, "name": "放大倍数", "en": "Upscale factor"}, {"key": "face_upscale", "kind": "toggle", "def": true, "name": "人脸放大", "en": "Face upscaling"}]}
+ ]
+}

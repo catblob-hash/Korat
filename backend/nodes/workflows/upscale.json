@@ -1,0 +1,20 @@
+{
+  "title": "高清放大",
+  "about": "Kandinsky ImageSR 2.0 Flash",
+  "workflow": {
+    "version": 13, "pan": [40, 60], "zoom": 0.8,
+    "nodes": [
+      {"id": 1, "op": "load-model", "x": 0, "y": 0, "params": {"dit": "Kandinsky-ImageSR-2.0-Flash-INT8-ConvRot.safetensors"}, "outs": ["model"]},
+      {"id": 2, "op": "load-vae", "x": 0, "y": 250, "params": {"vae": "ae.safetensors"}, "outs": ["vae"]},
+      {"id": 3, "op": "load-image", "x": 0, "y": 456, "outs": ["image"]},
+      {"id": 4, "op": "upscale", "x": 384, "y": 0, "ins": ["model", "vae", "image"], "outs": ["image"]},
+      {"id": 5, "op": "save-any", "x": 748, "y": 0, "ins": ["input"]}
+    ],
+    "wires": [
+      {"from": 1, "out": 0, "to": 4, "port": 0},
+      {"from": 2, "out": 0, "to": 4, "port": 1},
+      {"from": 3, "out": 0, "to": 4, "port": 2},
+      {"from": 4, "out": 0, "to": 5, "port": 0}
+    ]
+  }
+}

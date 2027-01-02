@@ -1,0 +1,111 @@
+{
+ "id": "openai-compatible",
+ "name": "OpenAI 兼容",
+ "en": "OpenAI compatible",
+ "base": "http://localhost:8000/v1",
+ "llm": {"format": "openai-compatible", "path": ""},
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Key",
+   "optional": true
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "Authorization",
+  "value": "Bearer {cred.key}"
+ },
+ "as": "file",
+ "mask": "alpha",
+ "flows": {
+  "transcribe": {"submit": {"method": "POST", "path": "/audio/transcriptions", "form": true}, "result": [{"path": "text", "as": "text"}, {"path": "segments.*", "as": "srt", "to": "srt", "cue": {"text": "text", "start": "start", "end": "end"}}, {"path": "segments", "as": "json", "to": "json"}]},
+  "std": {
+   "submit": {
+    "method": "POST"
+   },
+   "result": [
+    {
+     "path": "data.*.b64_json",
+     "as": "base64"
+    },
+    {
+     "path": "data.*.url",
+     "as": "url"
+    },
+    {
+     "path": "images.*.url",
+     "as": "url"
+    }
+   ]
+  },
+  "chat": {
+   "submit": {
+    "method": "POST",
+    "path": "/chat/completions"
+   },
+   "result": [
+    {
+     "path": "choices.0.message.audio.data",
+     "as": "base64"
+    }
+   ]
+  },
+  "video": {
+   "submit": {
+    "method": "POST",
+    "path": "/videos",
+    "form": true
+   },
+   "task": "id",
+   "poll": {
+    "method": "GET",
+    "path": "/videos/{task}",
+    "every": 5,
+    "status": "status",
+    "done": [
+     "completed"
+    ],
+    "failed": [
+     "failed"
+    ],
+    "progress": "progress"
+   },
+   "fetch": {
+    "method": "GET",
+    "path": "/videos/{task}/content"
+   },
+   "result": [
+    {
+     "as": "binary"
+    }
+   ],
+   "error": [
+    "error.message"
+   ]
+  },
+  "speech": {
+   "submit": {
+    "method": "POST",
+    "path": "/audio/speech"
+   },
+   "result": [
+    {
+     "as": "binary"
+    }
+   ]
+  }
+ },
+ "routes": [
+  {"model": "gpt-image-2-6-sunburst", "id": "gpt-image-2.6-sunburst", "doc": "https://developers.openai.com/api/reference/resources/images/methods/generate", "flow": "std", "mask": "alpha", "variants": [{"if": ["image"], "path": "/images/edits", "form": true, "body": {"model": "$model", "prompt": "$prompt", "size": {"$first": ["{width}x{height}", "$size"]}, "quality": "$quality", "complexity": "$thinking", "background": "$background", "moderation": "$safety", "n": "$count", "output_format": "png", "image[]": "$image", "mask": "$mask", "markup": "$markup"}}, {"path": "/images/generations", "body": {"model": "$model", "prompt": "$prompt", "size": {"$first": ["{width}x{height}", "$size"]}, "quality": "$quality", "complexity": "$thinking", "background": "$background", "moderation": "$safety", "n": "$count", "output_format": "png"}}]},
+  {"model": "gpt-image-2-6-flare", "id": "gpt-image-2.6-flare", "doc": "https://developers.openai.com/api/reference/resources/images/methods/generate", "flow": "std", "mask": "alpha", "variants": [{"if": ["image"], "path": "/images/edits", "form": true, "body": {"model": "$model", "prompt": "$prompt", "size": {"$first": ["{width}x{height}", "$size"]}, "quality": "$quality", "complexity": "$thinking", "background": "$background", "moderation": "$safety", "n": "$count", "output_format": "png", "image[]": "$image", "mask": "$mask", "markup": "$markup"}}, {"path": "/images/generations", "body": {"model": "$model", "prompt": "$prompt", "size": {"$first": ["{width}x{height}", "$size"]}, "quality": "$quality", "complexity": "$thinking", "background": "$background", "moderation": "$safety", "n": "$count", "output_format": "png"}}]},
+  {"model": "gpt-image-2-5-sunburst", "id": "gpt-image-2.5-sunburst", "doc": "https://developers.openai.com/api/reference/resources/images/methods/generate", "flow": "std", "mask": "alpha", "variants": [{"if": ["image"], "path": "/images/edits", "form": true, "body": {"model": "$model", "prompt": "$prompt", "size": {"$first": ["{width}x{height}", "$size"]}, "quality": "$quality", "background": "$background", "moderation": "$safety", "n": "$count", "output_format": "png", "image[]": "$image", "mask": "$mask", "markup": "$markup"}}, {"path": "/images/generations", "body": {"model": "$model", "prompt": "$prompt", "size": {"$first": ["{width}x{height}", "$size"]}, "quality": "$quality", "background": "$background", "moderation": "$safety", "n": "$count", "output_format": "png"}}]},
+  {"model": "gpt-image-2-5-flare", "id": "gpt-image-2.5-flare", "doc": "https://developers.openai.com/api/reference/resources/images/methods/generate", "flow": "std", "mask": "alpha", "variants": [{"if": ["image"], "path": "/images/edits", "form": true, "body": {"model": "$model", "prompt": "$prompt", "size": {"$first": ["{width}x{height}", "$size"]}, "quality": "$quality", "background": "$background", "moderation": "$safety", "n": "$count", "output_format": "png", "image[]": "$image", "mask": "$mask", "markup": "$markup"}}, {"path": "/images/generations", "body": {"model": "$model", "prompt": "$prompt", "size": {"$first": ["{width}x{height}", "$size"]}, "quality": "$quality", "background": "$background", "moderation": "$safety", "n": "$count", "output_format": "png"}}]},
+  {"model": "gpt-image-2", "id": "gpt-image-2", "doc": "https://developers.openai.com/api/docs/models/gpt-image-2", "flow": "std", "mask": "alpha", "variants": [{"if": ["image"], "path": "/images/edits", "form": true, "body": {"model": "$model", "prompt": "$prompt", "size": {"$first": ["{width}x{height}", "$size"]}, "quality": "$quality", "background": "$background", "moderation": "$safety", "n": "$count", "output_format": "png", "image[]": "$image", "mask": "$mask"}}, {"path": "/images/generations", "body": {"model": "$model", "prompt": "$prompt", "size": {"$first": ["{width}x{height}", "$size"]}, "quality": "$quality", "background": "$background", "moderation": "$safety", "n": "$count", "output_format": "png"}}], "of": {"background": ["auto", "opaque"]}},
+  {"model": "gpt-audio-1-5", "id": "gpt-audio-1.5", "doc": "https://developers.openai.com/api/docs/guides/audio-chat-completions", "flow": "chat", "as": {"audio": "base64"}, "mime": {"audio": "audio/mpeg"}, "body": {"model": "$model", "modalities": ["text", "audio"], "audio": {"voice": "$voice", "format": "wav"}, "store": false, "messages": [{"$if": "instructions", "role": "system", "content": "$instructions"}, {"role": "user", "content": {"$first": [{"$if": "audio", "$value": [{"$if": "prompt", "type": "text", "text": "$prompt"}, {"type": "input_audio", "input_audio": {"data": "$audio", "format": "{audio.ext}"}}]}, "$prompt"]}}]}},
+  {"model": "*", "out": "image", "having": ["prompt"], "flow": "std", "variants": [{"if": ["image>1"], "path": "/images/edits", "form": true, "body": {"model": "$model", "prompt": "$prompt", "negative_prompt": "$negative", "size": {"$first": ["{width}x{height}", {"$if": "size!=auto", "$value": "$size"}, {"$if": "aspect=1:1", "$value": "1024x1024"}, {"$if": "aspect=16:9", "$value": "1536x864"}, {"$if": "aspect=9:16", "$value": "864x1536"}, {"$if": "aspect=4:3", "$value": "1152x864"}, {"$if": "aspect=3:4", "$value": "864x1152"}, {"$if": "aspect=3:2", "$value": "1536x1024"}, {"$if": "aspect=2:3", "$value": "1024x1536"}, {"$if": "aspect=21:9", "$value": "1344x576"}, {"$if": "aspect=9:21", "$value": "576x1344"}, {"$if": "aspect=5:4", "$value": "1280x1024"}, {"$if": "aspect=4:5", "$value": "1024x1280"}, {"$if": "aspect=2:1", "$value": "1536x768"}, {"$if": "aspect=1:2", "$value": "768x1536"}, {"$if": "aspect=7:5|14:10", "$value": "1216x864"}, {"$if": "aspect=5:7|10:14", "$value": "864x1216"}, {"$if": "aspect=6:10|3:5", "$value": "800x1328"}, {"$if": "aspect=10:6|5:3", "$value": "1328x800"}, {"$if": "aspect=5:2", "$value": "1616x640"}, {"$if": "aspect=3:1", "$value": "1776x592"}, {"$if": "aspect=1:3", "$value": "592x1776"}, {"$if": "aspect=4:1", "$value": "2048x512"}, {"$if": "aspect=1:4", "$value": "512x2048"}, {"$if": "aspect=8:1", "$value": "2896x368"}, {"$if": "aspect=1:8", "$value": "368x2896"}]}, "n": "$count", "seed": "$seed", "image[]": "$image", "mask": "$mask"}}, {"if": ["image"], "path": "/images/edits", "form": true, "body": {"model": "$model", "prompt": "$prompt", "negative_prompt": "$negative", "size": {"$first": ["{width}x{height}", {"$if": "size!=auto", "$value": "$size"}, {"$if": "aspect=1:1", "$value": "1024x1024"}, {"$if": "aspect=16:9", "$value": "1536x864"}, {"$if": "aspect=9:16", "$value": "864x1536"}, {"$if": "aspect=4:3", "$value": "1152x864"}, {"$if": "aspect=3:4", "$value": "864x1152"}, {"$if": "aspect=3:2", "$value": "1536x1024"}, {"$if": "aspect=2:3", "$value": "1024x1536"}, {"$if": "aspect=21:9", "$value": "1344x576"}, {"$if": "aspect=9:21", "$value": "576x1344"}, {"$if": "aspect=5:4", "$value": "1280x1024"}, {"$if": "aspect=4:5", "$value": "1024x1280"}, {"$if": "aspect=2:1", "$value": "1536x768"}, {"$if": "aspect=1:2", "$value": "768x1536"}, {"$if": "aspect=7:5|14:10", "$value": "1216x864"}, {"$if": "aspect=5:7|10:14", "$value": "864x1216"}, {"$if": "aspect=6:10|3:5", "$value": "800x1328"}, {"$if": "aspect=10:6|5:3", "$value": "1328x800"}, {"$if": "aspect=5:2", "$value": "1616x640"}, {"$if": "aspect=3:1", "$value": "1776x592"}, {"$if": "aspect=1:3", "$value": "592x1776"}, {"$if": "aspect=4:1", "$value": "2048x512"}, {"$if": "aspect=1:4", "$value": "512x2048"}, {"$if": "aspect=8:1", "$value": "2896x368"}, {"$if": "aspect=1:8", "$value": "368x2896"}]}, "n": "$count", "seed": "$seed", "image": "$image", "mask": "$mask"}}, {"path": "/images/generations", "body": {"model": "$model", "prompt": "$prompt", "negative_prompt": "$negative", "size": {"$first": ["{width}x{height}", {"$if": "size!=auto", "$value": "$size"}, {"$if": "aspect=1:1", "$value": "1024x1024"}, {"$if": "aspect=16:9", "$value": "1536x864"}, {"$if": "aspect=9:16", "$value": "864x1536"}, {"$if": "aspect=4:3", "$value": "1152x864"}, {"$if": "aspect=3:4", "$value": "864x1152"}, {"$if": "aspect=3:2", "$value": "1536x1024"}, {"$if": "aspect=2:3", "$value": "1024x1536"}, {"$if": "aspect=21:9", "$value": "1344x576"}, {"$if": "aspect=9:21", "$value": "576x1344"}, {"$if": "aspect=5:4", "$value": "1280x1024"}, {"$if": "aspect=4:5", "$value": "1024x1280"}, {"$if": "aspect=2:1", "$value": "1536x768"}, {"$if": "aspect=1:2", "$value": "768x1536"}, {"$if": "aspect=7:5|14:10", "$value": "1216x864"}, {"$if": "aspect=5:7|10:14", "$value": "864x1216"}, {"$if": "aspect=6:10|3:5", "$value": "800x1328"}, {"$if": "aspect=10:6|5:3", "$value": "1328x800"}, {"$if": "aspect=5:2", "$value": "1616x640"}, {"$if": "aspect=3:1", "$value": "1776x592"}, {"$if": "aspect=1:3", "$value": "592x1776"}, {"$if": "aspect=4:1", "$value": "2048x512"}, {"$if": "aspect=1:4", "$value": "512x2048"}, {"$if": "aspect=8:1", "$value": "2896x368"}, {"$if": "aspect=1:8", "$value": "368x2896"}]}, "n": "$count", "seed": "$seed"}}]},
+  {"model": "*", "out": "video", "having": ["prompt"], "flow": "video", "max": {"image": 1}, "map": {"seconds": {"5s": 5, "10s": 10}}, "body": {"model": "$model", "prompt": "$prompt", "seconds": {"$if": ["seconds!=auto", "seconds!=-1"], "$value": "{seconds}"}, "size": {"$first": ["{width}x{height}", {"$if": "size!=auto", "$value": "$size"}, {"$if": ["aspect=16:9|landscape", "resolution=720p|720P|hd"], "$value": "1280x720"}, {"$if": ["aspect=9:16|portrait", "resolution=720p|720P|hd"], "$value": "720x1280"}, {"$if": ["aspect=1:1|square", "resolution=720p|720P|hd"], "$value": "960x960"}, {"$if": ["aspect=4:3", "resolution=720p|720P|hd"], "$value": "1104x832"}, {"$if": ["aspect=3:4", "resolution=720p|720P|hd"], "$value": "832x1104"}, {"$if": ["aspect=3:2", "resolution=720p|720P|hd"], "$value": "1168x784"}, {"$if": ["aspect=2:3", "resolution=720p|720P|hd"], "$value": "784x1168"}, {"$if": ["aspect=21:9", "resolution=720p|720P|hd"], "$value": "1472x624"}, {"$if": ["aspect=9:21", "resolution=720p|720P|hd"], "$value": "624x1472"}, {"$if": ["aspect=5:4", "resolution=720p|720P|hd"], "$value": "1072x864"}, {"$if": ["aspect=4:5", "resolution=720p|720P|hd"], "$value": "864x1072"}, {"$if": ["aspect=2:1", "resolution=720p|720P|hd"], "$value": "1360x672"}, {"$if": ["aspect=1:2", "resolution=720p|720P|hd"], "$value": "672x1360"}, {"$if": ["aspect=5:2", "resolution=720p|720P|hd"], "$value": "1520x608"}, {"$if": ["aspect=16:9|landscape", "resolution=1080p|1080P|fhd"], "$value": "1920x1080"}, {"$if": ["aspect=9:16|portrait", "resolution=1080p|1080P|fhd"], "$value": "1080x1920"}, {"$if": ["aspect=1:1|square", "resolution=1080p|1080P|fhd"], "$value": "1440x1440"}, {"$if": ["aspect=4:3", "resolution=1080p|1080P|fhd"], "$value": "1648x1248"}, {"$if": ["aspect=3:4", "resolution=1080p|1080P|fhd"], "$value": "1248x1648"}, {"$if": ["aspect=3:2", "resolution=1080p|1080P|fhd"], "$value": "1760x1168"}, {"$if": ["aspect=2:3", "resolution=1080p|1080P|fhd"], "$value": "1168x1760"}, {"$if": ["aspect=21:9", "resolution=1080p|1080P|fhd"], "$value": "2192x944"}, {"$if": ["aspect=9:21", "resolution=1080p|1080P|fhd"], "$value": "944x2192"}, {"$if": ["aspect=5:4", "resolution=1080p|1080P|fhd"], "$value": "1616x1280"}, {"$if": ["aspect=4:5", "resolution=1080p|1080P|fhd"], "$value": "1280x1616"}, {"$if": ["aspect=2:1", "resolution=1080p|1080P|fhd"], "$value": "2032x1024"}, {"$if": ["aspect=1:2", "resolution=1080p|1080P|fhd"], "$value": "1024x2032"}, {"$if": ["aspect=5:2", "resolution=1080p|1080P|fhd"], "$value": "2272x912"}, {"$if": ["aspect=16:9|landscape", "resolution=480p|480P"], "$value": "832x480"}, {"$if": ["aspect=9:16|portrait", "resolution=480p|480P"], "$value": "480x832"}, {"$if": ["aspect=1:1|square", "resolution=480p|480P"], "$value": "624x624"}, {"$if": ["aspect=4:3", "resolution=480p|480P"], "$value": "736x544"}, {"$if": ["aspect=3:4", "resolution=480p|480P"], "$value": "544x736"}, {"$if": ["aspect=3:2", "resolution=480p|480P"], "$value": "768x512"}, {"$if": ["aspect=2:3", "resolution=480p|480P"], "$value": "512x768"}, {"$if": ["aspect=21:9", "resolution=480p|480P"], "$value": "960x416"}, {"$if": ["aspect=9:21", "resolution=480p|480P"], "$value": "416x960"}, {"$if": ["aspect=5:4", "resolution=480p|480P"], "$value": "704x560"}, {"$if": ["aspect=4:5", "resolution=480p|480P"], "$value": "560x704"}, {"$if": ["aspect=2:1", "resolution=480p|480P"], "$value": "896x448"}, {"$if": ["aspect=1:2", "resolution=480p|480P"], "$value": "448x896"}, {"$if": ["aspect=5:2", "resolution=480p|480P"], "$value": "992x400"}, {"$if": ["aspect=16:9|landscape", "resolution=768p|768P"], "$value": "1360x768"}, {"$if": ["aspect=9:16|portrait", "resolution=768p|768P"], "$value": "768x1360"}, {"$if": ["aspect=1:1|square", "resolution=768p|768P"], "$value": "768x768"}, {"$if": ["aspect=4:3", "resolution=768p|768P"], "$value": "1024x768"}, {"$if": ["aspect=3:4", "resolution=768p|768P"], "$value": "768x1024"}, {"$if": ["aspect=3:2", "resolution=768p|768P"], "$value": "1248x832"}, {"$if": ["aspect=2:3", "resolution=768p|768P"], "$value": "832x1248"}, {"$if": ["aspect=21:9", "resolution=768p|768P"], "$value": "1568x672"}, {"$if": ["aspect=9:21", "resolution=768p|768P"], "$value": "672x1568"}, {"$if": ["aspect=5:4", "resolution=768p|768P"], "$value": "1136x912"}, {"$if": ["aspect=4:5", "resolution=768p|768P"], "$value": "912x1136"}, {"$if": ["aspect=2:1", "resolution=768p|768P"], "$value": "1440x720"}, {"$if": ["aspect=1:2", "resolution=768p|768P"], "$value": "720x1440"}, {"$if": ["aspect=5:2", "resolution=768p|768P"], "$value": "1616x640"}, {"$if": ["aspect=16:9|landscape", "resolution=540p|540P"], "$value": "960x540"}, {"$if": ["aspect=9:16|portrait", "resolution=540p|540P"], "$value": "540x960"}, {"$if": ["aspect=1:1|square", "resolution=540p|540P"], "$value": "720x720"}, {"$if": ["aspect=4:3", "resolution=540p|540P"], "$value": "832x624"}, {"$if": ["aspect=3:4", "resolution=540p|540P"], "$value": "624x832"}, {"$if": ["aspect=3:2", "resolution=540p|540P"], "$value": "880x592"}, {"$if": ["aspect=2:3", "resolution=540p|540P"], "$value": "592x880"}, {"$if": ["aspect=21:9", "resolution=540p|540P"], "$value": "1104x464"}, {"$if": ["aspect=9:21", "resolution=540p|540P"], "$value": "464x1104"}, {"$if": ["aspect=5:4", "resolution=540p|540P"], "$value": "800x640"}, {"$if": ["aspect=4:5", "resolution=540p|540P"], "$value": "640x800"}, {"$if": ["aspect=2:1", "resolution=540p|540P"], "$value": "1024x512"}, {"$if": ["aspect=1:2", "resolution=540p|540P"], "$value": "512x1024"}, {"$if": ["aspect=5:2", "resolution=540p|540P"], "$value": "1136x448"}, {"$if": ["aspect=16:9|landscape", "resolution=360p|360P"], "$value": "640x360"}, {"$if": ["aspect=9:16|portrait", "resolution=360p|360P"], "$value": "360x640"}, {"$if": ["aspect=1:1|square", "resolution=360p|360P"], "$value": "480x480"}, {"$if": ["aspect=4:3", "resolution=360p|360P"], "$value": "560x416"}, {"$if": ["aspect=3:4", "resolution=360p|360P"], "$value": "416x560"}, {"$if": ["aspect=3:2", "resolution=360p|360P"], "$value": "592x384"}, {"$if": ["aspect=2:3", "resolution=360p|360P"], "$value": "384x592"}, {"$if": ["aspect=21:9", "resolution=360p|360P"], "$value": "736x320"}, {"$if": ["aspect=9:21", "resolution=360p|360P"], "$value": "320x736"}, {"$if": ["aspect=5:4", "resolution=360p|360P"], "$value": "544x432"}, {"$if": ["aspect=4:5", "resolution=360p|360P"], "$value": "432x544"}, {"$if": ["aspect=2:1", "resolution=360p|360P"], "$value": "672x336"}, {"$if": ["aspect=1:2", "resolution=360p|360P"], "$value": "336x672"}, {"$if": ["aspect=5:2", "resolution=360p|360P"], "$value": "752x304"}, {"$if": ["aspect=16:9|landscape", "resolution=2k|2K|qhd|1440p"], "$value": "2560x1440"}, {"$if": ["aspect=9:16|portrait", "resolution=2k|2K|qhd|1440p"], "$value": "1440x2560"}, {"$if": ["aspect=1:1|square", "resolution=2k|2K|qhd|1440p"], "$value": "1920x1920"}, {"$if": ["aspect=4:3", "resolution=2k|2K|qhd|1440p"], "$value": "2224x1664"}, {"$if": ["aspect=3:4", "resolution=2k|2K|qhd|1440p"], "$value": "1664x2224"}, {"$if": ["aspect=3:2", "resolution=2k|2K|qhd|1440p"], "$value": "2352x1568"}, {"$if": ["aspect=2:3", "resolution=2k|2K|qhd|1440p"], "$value": "1568x2352"}, {"$if": ["aspect=21:9", "resolution=2k|2K|qhd|1440p"], "$value": "2928x1264"}, {"$if": ["aspect=9:21", "resolution=2k|2K|qhd|1440p"], "$value": "1264x2928"}, {"$if": ["aspect=5:4", "resolution=2k|2K|qhd|1440p"], "$value": "2144x1712"}, {"$if": ["aspect=4:5", "resolution=2k|2K|qhd|1440p"], "$value": "1712x2144"}, {"$if": ["aspect=2:1", "resolution=2k|2K|qhd|1440p"], "$value": "2720x1360"}, {"$if": ["aspect=1:2", "resolution=2k|2K|qhd|1440p"], "$value": "1360x2720"}, {"$if": ["aspect=5:2", "resolution=2k|2K|qhd|1440p"], "$value": "3040x1216"}, {"$if": ["aspect=16:9|landscape", "resolution=4k|4K|uhd|2160p"], "$value": "3840x2160"}, {"$if": ["aspect=9:16|portrait", "resolution=4k|4K|uhd|2160p"], "$value": "2160x3840"}, {"$if": ["aspect=1:1|square", "resolution=4k|4K|uhd|2160p"], "$value": "2880x2880"}, {"$if": ["aspect=4:3", "resolution=4k|4K|uhd|2160p"], "$value": "3328x2496"}, {"$if": ["aspect=3:4", "resolution=4k|4K|uhd|2160p"], "$value": "2496x3328"}, {"$if": ["aspect=3:2", "resolution=4k|4K|uhd|2160p"], "$value": "3520x2352"}, {"$if": ["aspect=2:3", "resolution=4k|4K|uhd|2160p"], "$value": "2352x3520"}, {"$if": ["aspect=21:9", "resolution=4k|4K|uhd|2160p"], "$value": "4400x1888"}, {"$if": ["aspect=9:21", "resolution=4k|4K|uhd|2160p"], "$value": "1888x4400"}, {"$if": ["aspect=5:4", "resolution=4k|4K|uhd|2160p"], "$value": "3216x2576"}, {"$if": ["aspect=4:5", "resolution=4k|4K|uhd|2160p"], "$value": "2576x3216"}, {"$if": ["aspect=2:1", "resolution=4k|4K|uhd|2160p"], "$value": "4080x2032"}, {"$if": ["aspect=1:2", "resolution=4k|4K|uhd|2160p"], "$value": "2032x4080"}, {"$if": ["aspect=5:2", "resolution=4k|4K|uhd|2160p"], "$value": "4560x1824"}, {"$if": "resolution=720p|720P|hd", "$value": "1280x720"}, {"$if": "resolution=1080p|1080P|fhd", "$value": "1920x1080"}, {"$if": "resolution=480p|480P", "$value": "832x480"}, {"$if": "resolution=768p|768P", "$value": "1360x768"}, {"$if": "resolution=540p|540P", "$value": "960x540"}, {"$if": "resolution=360p|360P", "$value": "640x360"}, {"$if": "resolution=2k|2K|qhd|1440p", "$value": "2560x1440"}, {"$if": "resolution=4k|4K|uhd|2160p", "$value": "3840x2160"}, {"$if": "aspect=16:9|landscape", "$value": "1280x720"}, {"$if": "aspect=9:16|portrait", "$value": "720x1280"}, {"$if": "aspect=1:1|square", "$value": "960x960"}, {"$if": "aspect=4:3", "$value": "1104x832"}, {"$if": "aspect=3:4", "$value": "832x1104"}, {"$if": "aspect=3:2", "$value": "1168x784"}, {"$if": "aspect=2:3", "$value": "784x1168"}, {"$if": "aspect=21:9", "$value": "1472x624"}, {"$if": "aspect=9:21", "$value": "624x1472"}, {"$if": "aspect=5:4", "$value": "1072x864"}, {"$if": "aspect=4:5", "$value": "864x1072"}, {"$if": "aspect=2:1", "$value": "1360x672"}, {"$if": "aspect=1:2", "$value": "672x1360"}, {"$if": "aspect=5:2", "$value": "1520x608"}]}, "input_reference": {"$first": ["$first_frame", "$image"]}}},
+  {"model": "*", "out": "audio", "having": ["voice"], "flow": "speech", "body": {"model": "$model", "input": {"$first": ["$text", "$prompt"]}, "voice": "$voice", "speed": "$speed", "response_format": "wav"}},
+  {"model": "*", "out": "text", "having": ["audio"], "flow": "transcribe", "as": {"audio": "file"}, "body": {"file": "$audio", "model": "$model", "language": "$language", "prompt": "$prompt", "response_format": {"$first": [{"$if": "speakers", "$value": "verbose_json"}, "json"]}}}
+ ]
+}

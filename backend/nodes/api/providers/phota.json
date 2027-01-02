@@ -1,0 +1,26 @@
+{
+ "id": "phota",
+ "name": "Phota",
+ "keys_url": "https://platform.photalabs.com",
+ "base": "https://api.photalabs.com",
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Key"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "X-API-Key",
+  "value": "{cred.key}"
+ },
+ "as": "base64",
+ "flows": {
+  "job": {"submit": {"method": "POST"}, "task": "job_id", "poll": {"method": "GET", "path": "/v2/phota/jobs/{task}", "every": 3, "status": "status", "done": ["succeeded"], "failed": ["failed"]}, "result": [{"path": "result.download_urls.*", "as": "url"}], "error": ["error.message"]}
+ },
+ "routes": [
+  {"model": "phota", "id": "phota", "doc": "https://docs.photalabs.com/api/studio/edit", "flow": "job", "variants": [{"if": ["image"], "path": "/v2/phota/edit", "body": {"async": true, "response_mode": "urls", "prompt": "$prompt", "num_output_images": "$count", "output_format": "png", "aspect_ratio": "$aspect", "resolution": "$resolution", "base_model": "$base_model", "profile_ids": ["$profile"], "images": "$image"}}, {"path": "/v2/phota/generate", "body": {"async": true, "response_mode": "urls", "prompt": "$prompt", "num_output_images": "$count", "output_format": "png", "aspect_ratio": "$aspect", "resolution": "$resolution", "base_model": "$base_model"}}]},
+  {"model": "phota-remix", "id": "phota-remix", "doc": "https://docs.photalabs.com/api/studio/remix", "flow": "job", "path": "/v2/phota/remix", "body": {"async": true, "response_mode": "urls", "prompt": "$prompt", "num_output_images": "$count", "output_format": "png", "profile_ids": ["$profile"], "input_image": "$image", "reference_image": "$style"}},
+  {"model": "phota-enhance", "id": "phota-enhance", "doc": "https://docs.photalabs.com/api/studio/enhance", "flow": "job", "path": "/v2/phota/enhance", "body": {"async": true, "response_mode": "urls", "prompt": "$prompt", "num_output_images": "$count", "output_format": "png", "profile_ids": ["$profile"], "image": "$image"}}
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "id": "bfl",
+ "name": "Black Forest Labs",
+ "keys_url": "https://dashboard.bfl.ai/",
+ "base": "https://api.bfl.ai",
+ "regions": [
+  {
+   "name": "全球",
+   "en": "Global",
+   "base": "https://api.bfl.ai"
+  },
+  {
+   "name": "欧盟",
+   "en": "EU",
+   "base": "https://api.eu.bfl.ai"
+  },
+  {
+   "name": "美国",
+   "en": "US",
+   "base": "https://api.us.bfl.ai"
+  }
+ ],
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Key"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "x-key",
+  "value": "{cred.key}"
+ },
+ "as": "base64",
+ "flows": {
+  "std": {
+   "submit": {
+    "method": "POST"
+   },
+   "task": "id",
+   "poll": {
+    "method": "GET",
+    "path": "{submit.polling_url}",
+    "every": 1.5,
+    "status": "status",
+    "done": [
+     "Ready"
+    ],
+    "failed": [
+     "Error",
+     "Failed",
+     "Request Moderated",
+     "Content Moderated",
+     "Task not found",
+     "No Card Generated"
+    ],
+    "progress": "progress"
+   },
+   "result": [
+    {
+     "path": "result.sample",
+     "as": "url"
+    },
+    {
+     "path": "result.samples.*",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "details",
+    "status"
+   ]
+  }
+ },
+ "routes": [
+  {"model": "flux-3-1-image", "id": "flux-3.1-image", "doc": "https://docs.bfl.ai/flux_3_1/flux31_image_overview", "flow": "std", "path": "/v1/flux-3.1-image", "body": {"prompt": "$prompt", "images": "$image", "mask": "$mask", "aspect_ratio": "$aspect", "resolution": "$resolution", "width": "$width", "height": "$height", "mode": "$quality", "grounding": "$search", "safety_tolerance": "$safety", "output_format": "png"}, "range": {"safety": [0, 4]}},
+  {"model": "flux-3-image", "id": "flux-3-image", "doc": "https://docs.bfl.ai/flux_3/flux3_image_overview", "flow": "std", "path": "/v1/flux-3-image", "body": {"prompt": "$prompt", "images": "$image", "aspect_ratio": "$aspect", "resolution": "$resolution", "width": "$width", "height": "$height", "grounding": "$search", "safety_tolerance": "$safety"}},
+  {"model": "flux-3-image-klein", "id": "flux-3-image-klein", "doc": "https://docs.bfl.ai/flux_3/flux3_image_klein", "flow": "std", "path": "/v1/flux-3-image-klein", "body": {"prompt": "$prompt", "images": "$image", "aspect_ratio": "$aspect", "resolution": "$resolution", "width": "$width", "height": "$height", "steps": "$steps", "seed": "$seed", "safety_tolerance": "$safety", "output_format": "png"}},
+  {"model": "flux-2-max", "id": "flux-2-max", "doc": "https://docs.bfl.ai/flux_2/flux2_text_to_image", "flow": "std", "path": "/v1/flux-2-max", "body": {"prompt": "$prompt", "input_image": "$image.0", "input_image_2": "$image.1", "input_image_3": "$image.2", "input_image_4": "$image.3", "input_image_5": "$image.4", "input_image_6": "$image.5", "input_image_7": "$image.6", "input_image_8": "$image.7", "width": "$width", "height": "$height", "seed": "$seed", "safety_tolerance": "$safety", "output_format": "png", "disable_pup": {"$if": "!enhance", "$value": true}}},
+  {"model": "flux-2-pro", "id": "flux-2-pro", "doc": "https://docs.bfl.ai/flux_2/flux2_text_to_image", "flow": "std", "path": "/v1/flux-2-pro", "body": {"prompt": "$prompt", "input_image": "$image.0", "input_image_2": "$image.1", "input_image_3": "$image.2", "input_image_4": "$image.3", "input_image_5": "$image.4", "input_image_6": "$image.5", "input_image_7": "$image.6", "input_image_8": "$image.7", "width": "$width", "height": "$height", "seed": "$seed", "safety_tolerance": "$safety", "output_format": "png", "disable_pup": {"$if": "!enhance", "$value": true}}, "range": {"safety": [0, 5]}},
+  {"model": "flux-2-flex", "id": "flux-2-flex", "doc": "https://docs.bfl.ai/flux_2/flux2_text_to_image", "flow": "std", "path": "/v1/flux-2-flex", "body": {"prompt": "$prompt", "input_image": "$image.0", "input_image_2": "$image.1", "input_image_3": "$image.2", "input_image_4": "$image.3", "input_image_5": "$image.4", "input_image_6": "$image.5", "input_image_7": "$image.6", "input_image_8": "$image.7", "width": "$width", "height": "$height", "seed": "$seed", "safety_tolerance": "$safety", "output_format": "png", "steps": "$steps", "guidance": "$guidance", "prompt_upsampling": "$enhance"}},
+  {"model": "flux-2-klein-9b", "id": "flux-2-klein-9b", "doc": "https://docs.bfl.ai/flux_2/flux2_text_to_image", "flow": "std", "path": "/v1/flux-2-klein-9b", "body": {"prompt": "$prompt", "input_image": "$image.0", "input_image_2": "$image.1", "input_image_3": "$image.2", "input_image_4": "$image.3", "width": "$width", "height": "$height", "seed": "$seed", "safety_tolerance": "$safety", "output_format": "png"}},
+  {"model": "flux-2-klein-4b", "id": "flux-2-klein-4b", "doc": "https://docs.bfl.ai/flux_2/flux2_text_to_image", "flow": "std", "path": "/v1/flux-2-klein-4b", "body": {"prompt": "$prompt", "input_image": "$image.0", "input_image_2": "$image.1", "input_image_3": "$image.2", "input_image_4": "$image.3", "width": "$width", "height": "$height", "seed": "$seed", "safety_tolerance": "$safety", "output_format": "png"}},
+  {"model": "flux-1-kontext-max", "id": "flux-kontext-max", "doc": "https://docs.bfl.ai/kontext/kontext_image_editing", "flow": "std", "path": "/v1/flux-kontext-max", "body": {"prompt": "$prompt", "input_image": "$image.0", "input_image_2": "$image.1", "input_image_3": "$image.2", "input_image_4": "$image.3", "aspect_ratio": "$aspect", "seed": "$seed", "prompt_upsampling": "$enhance", "safety_tolerance": "$safety", "output_format": "png"}},
+  {"model": "flux-1-kontext-pro", "id": "flux-kontext-pro", "doc": "https://docs.bfl.ai/kontext/kontext_image_editing", "flow": "std", "path": "/v1/flux-kontext-pro", "body": {"prompt": "$prompt", "input_image": "$image.0", "input_image_2": "$image.1", "input_image_3": "$image.2", "input_image_4": "$image.3", "aspect_ratio": "$aspect", "seed": "$seed", "prompt_upsampling": "$enhance", "safety_tolerance": "$safety", "output_format": "png"}},
+  {"model": "flux-1-1-pro", "id": "flux-pro-1.1", "doc": "https://docs.bfl.ai/flux_models/flux_1_1_pro", "flow": "std", "path": "/v1/flux-pro-1.1", "body": {"prompt": "$prompt", "image_prompt": "$image", "width": "$width", "height": "$height", "prompt_upsampling": "$enhance", "seed": "$seed", "safety_tolerance": "$safety", "output_format": "png"}},
+  {"model": "flux-1-1-pro-ultra", "id": "flux-pro-1.1-ultra", "doc": "https://docs.bfl.ai/flux_models/flux_1_1_pro_ultra_raw", "flow": "std", "path": "/v1/flux-pro-1.1-ultra", "body": {"prompt": "$prompt", "image_prompt": "$image", "image_prompt_strength": {"$if": "image", "$value": "$strength"}, "aspect_ratio": "$aspect", "raw": "$raw", "prompt_upsampling": "$enhance", "seed": "$seed", "safety_tolerance": "$safety", "output_format": "png"}},
+  {"model": "flux-1-dev", "id": "flux-dev", "doc": "https://docs.bfl.ai/api-reference/models/generate-an-image-with-flux1-[dev]", "flow": "std", "path": "/v1/flux-dev", "body": {"prompt": "$prompt", "image_prompt": "$image", "width": "$width", "height": "$height", "steps": "$steps", "guidance": "$guidance", "prompt_upsampling": "$enhance", "seed": "$seed", "safety_tolerance": "$safety", "output_format": "png"}},
+  {"model": "flux-1-fill-pro", "id": "flux-pro-1.0-fill", "doc": "https://docs.bfl.ai/flux_1_fill", "flow": "std", "path": "/v1/flux-pro-1.0-fill", "body": {"image": "$image", "mask": "$mask", "prompt": "$prompt", "steps": "$steps", "guidance": "$guidance", "prompt_upsampling": "$enhance", "seed": "$seed", "safety_tolerance": "$safety", "output_format": "png"}},
+  {"model": "flux-1-expand-pro", "id": "flux-pro-1.0-expand", "doc": "https://docs.bfl.ai/api-reference/models/expand-an-image-by-adding-pixels-on-any-side", "flow": "std", "path": "/v1/flux-pro-1.0-expand", "body": {"image": "$image", "top": "$top", "bottom": "$bottom", "left": "$left", "right": "$right", "prompt": "$prompt", "steps": "$steps", "guidance": "$guidance", "prompt_upsampling": "$enhance", "seed": "$seed", "safety_tolerance": "$safety", "output_format": "png"}},
+  {"model": "flux-outpainting", "id": "outpainting-v1", "doc": "https://docs.bfl.ai/flux_tools/flux_outpainting", "flow": "std", "path": "/v1/flux-tools/outpainting-v1", "body": {"input_image": "$image", "prompt": "$prompt", "width": "$width", "height": "$height", "mode": "$quality", "disable_pup": {"$if": "!enhance", "$value": true}, "safety_tolerance": "$safety", "output_format": "png"}},
+  {"model": "flux-erase", "id": "erase-v1", "doc": "https://docs.bfl.ai/flux_tools/flux_erase", "flow": "std", "path": "/v1/flux-tools/erase-v1", "body": {"image": "$image", "mask": "$mask", "dilate_pixels": "$dilate", "seed": "$seed", "safety_tolerance": "$safety", "output_format": "png"}},
+  {"model": "flux-deblur", "id": "deblur-v1", "doc": "https://docs.bfl.ai/flux_tools/flux_deblur", "flow": "std", "path": "/v1/flux-tools/deblur-v1", "body": {"image": "$image", "seed": "$seed", "safety_tolerance": "$safety", "output_format": "png"}},
+  {"model": "flux-vto", "id": "vto-v2", "doc": "https://docs.bfl.ai/flux_tools/flux_vto", "flow": "std", "path": "/v1/flux-tools/vto-v2", "body": {"prompt": "$prompt", "person": "$face", "garment": "$garment", "seed": "$seed", "safety_tolerance": "$safety", "output_format": "png"}},
+  {"model": "flux-3-1-video", "id": "flux-3.1-video", "doc": "https://docs.bfl.ai/flux_3_1/flux31_video_overview", "flow": "std", "path": "/v1/flux-3.1-video", "body": {"prompt": "$prompt", "aspect_ratio": "$aspect", "duration": "$seconds", "resolution": "$resolution", "safety_tolerance": "$safety", "mode": "$quality", "start_frame": "$first_frame", "references": [{"$each": "reference", "$as": {"type": "image", "base64": "$item"}}, {"$if": "video", "type": "video", "base64": "$video"}, {"$if": "audio", "type": "audio", "base64": "$audio"}]}, "as": {"*": "base64", "audio": "data"}},
+  {"model": "flux-3-video", "id": "flux-3-video", "doc": "https://docs.bfl.ai/flux_3/flux3_video", "flow": "std", "path": "/v1/flux-3-video", "variants": [{"if": ["video"], "body": {"prompt": "$prompt", "aspect_ratio": "$aspect", "duration": "$seconds", "resolution": "$resolution", "safety_tolerance": "$safety", "generate_audio": "$sound", "mode": "v2v", "start_video": "$video"}}, {"if": ["first_frame", "last_frame", "seconds!=auto"], "body": {"prompt": "$prompt", "aspect_ratio": "$aspect", "duration": "$seconds", "resolution": "$resolution", "safety_tolerance": "$safety", "generate_audio": "$sound", "mode": "i2v", "keyframes": [[0, "$first_frame"], ["$seconds", "$last_frame"]]}}, {"if": ["first_frame", "last_frame"], "body": {"prompt": "$prompt", "aspect_ratio": "$aspect", "duration": "$seconds", "resolution": "$resolution", "safety_tolerance": "$safety", "generate_audio": "$sound", "mode": "i2v", "keyframes": ["$first_frame", "$last_frame"]}}, {"if": ["first_frame"], "body": {"prompt": "$prompt", "aspect_ratio": "$aspect", "duration": "$seconds", "resolution": "$resolution", "safety_tolerance": "$safety", "generate_audio": "$sound", "mode": "i2v", "keyframes": "$first_frame"}}, {"body": {"prompt": "$prompt", "aspect_ratio": "$aspect", "duration": "$seconds", "resolution": "$resolution", "safety_tolerance": "$safety", "generate_audio": "$sound", "mode": "t2v"}}], "rules": [{"if": "video", "range": {"seconds": [5, 15]}}]},
+  {"model": "flux-video-edit", "id": "video-edit-v1", "doc": "https://docs.bfl.ai/flux_tools/flux_video_edit", "flow": "std", "path": "/v1/flux-tools/video-edit-v1", "body": {"video": "$video", "prompt": "$prompt", "safety_tolerance": "$safety"}},
+  {"model": "flux-video-upscale", "id": "video-upscale-v1", "doc": "https://docs.bfl.ai/flux_tools/flux_video_upscale", "flow": "std", "path": "/v1/flux-tools/video-upscale-v1", "body": {"input_video": "$video", "prompt": "$prompt", "upscale_factor": "$scale", "creativity": "$creativity", "safety_tolerance": "$safety"}}
+ ]
+}

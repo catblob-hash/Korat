@@ -1,0 +1,7 @@
+{
+ "id": "blockade",
+ "maker": "Blockade Labs",
+ "models": [
+  {"key": "skybox-ai", "title": "Skybox AI", "out": "image", "more": [{"key": "depth", "ty": "image", "name": "深度图", "en": "depth map"}], "zh": "文字或一张照片生成 360° 全景图，附深度图", "en": "A 360° panorama from text or a photo, with its depth map", "inputs": [{"key": "image", "ty": "image"}], "widgets": [{"key": "prompt", "kind": "text", "lines": true, "required": true}, {"key": "negative", "kind": "text", "lines": true}, {"key": "style", "kind": "int", "min": 1, "max": 100000, "step": 1, "def": 155, "name": "风格 ID", "en": "Style ID"}, {"key": "enhance", "kind": "toggle", "def": false}, {"key": "seed", "kind": "seed", "max": 2147483647}]}
+ ]
+}

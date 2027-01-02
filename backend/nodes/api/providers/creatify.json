@@ -1,0 +1,91 @@
+{
+ "id": "creatify",
+ "name": "Creatify",
+ "keys_url": "https://app.creatify.ai",
+ "base": "https://api.creatify.ai",
+ "cred": [
+  {
+   "key": "id",
+   "label": "API ID"
+  },
+  {
+   "key": "key",
+   "label": "API Key"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "X-API-KEY",
+  "value": "{cred.key}"
+ },
+ "headers": {
+  "X-API-ID": "{cred.id}"
+ },
+ "flows": {
+  "boreal": {
+   "submit": {
+    "method": "POST",
+    "path": "/api/boreal/"
+   },
+   "task": "id",
+   "poll": {
+    "method": "GET",
+    "path": "/api/boreal/{task}/",
+    "every": 8,
+    "status": "status",
+    "done": [
+     "done"
+    ],
+    "failed": [
+     "failed",
+     "rejected"
+    ]
+   },
+   "result": [
+    {
+     "path": "video_output",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "failed_reason",
+    "detail"
+   ]
+  },
+  "avatar": {
+   "submit": {
+    "method": "POST",
+    "path": "/api/lipsyncs/"
+   },
+   "task": "id",
+   "poll": {
+    "method": "GET",
+    "path": "/api/lipsyncs/{task}/",
+    "every": 8,
+    "status": "status",
+    "done": [
+     "done"
+    ],
+    "failed": [
+     "failed",
+     "rejected"
+    ]
+   },
+   "result": [
+    {
+     "path": "output",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "failed_reason",
+    "detail"
+   ]
+  }
+ },
+ "routes": [
+  {"model": "boreal", "id": "boreal", "doc": "https://docs.creatify.ai/api-documentation/boreal/model-boreal", "flow": "boreal", "body": {"model": "{model}", "prompt": "$prompt", "aspect_ratio": "$aspect", "resolution": "$resolution", "duration": "$seconds", "negative_prompt": "$negative"}},
+  {"model": "boreal-h3", "id": "boreal-h3", "doc": "https://docs.creatify.ai/api-documentation/boreal/model-boreal-h3", "flow": "boreal", "body": {"model": "{model}", "prompt": "$prompt", "aspect_ratio": "$aspect", "resolution": "$resolution", "duration": "$seconds", "prompt_enhancement": "$enhance"}},
+  {"model": "creatify-avatar", "id": "lipsyncs", "doc": "https://docs.creatify.ai/api-reference/lipsyncs/post-apilipsyncs", "flow": "avatar", "body": {"text": "$text", "creator": "$avatar", "accent": "$voice", "model_version": "$version", "aspect_ratio": "$aspect", "green_screen": {"$if": "background=green_screen", "$value": true}, "transparent_background": {"$if": "background=transparent", "$value": true}, "no_caption": {"$if": "captions", "$value": false}, "no_music": {"$if": "bgm", "$value": false}}}
+ ]
+}

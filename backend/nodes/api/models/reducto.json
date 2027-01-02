@@ -1,0 +1,8 @@
+{
+ "id": "reducto",
+ "maker": "Reducto",
+ "models": [
+  {"key": "reducto-r-1", "title": "Reducto R-1", "out": "text", "more": [{"key": "json", "ty": "file", "name": "版面结构", "en": "layout"}], "zh": "复杂文档转成 Markdown，图表也读", "en": "Hard documents made Markdown, charts read too", "inputs": [{"key": "file", "ty": "file"}, {"key": "image", "ty": "image"}], "widgets": [{"key": "table", "kind": "choice", "of": ["dynamic", "md", "html", "csv"], "def": "dynamic", "name": "表格格式", "en": "Table format"}, {"key": "page_from", "kind": "int", "min": 0, "max": 9999, "step": 1, "def": 0, "omit": 0, "name": "起始页（0 首页）", "en": "Start page (0: first)"}, {"key": "page_to", "kind": "int", "min": 0, "max": 9999, "step": 1, "def": 0, "omit": 0, "name": "结束页（0 末页）", "en": "End page (0: last)"}]},
+  {"key": "reducto-r-1-mini", "title": "Reducto R-1 Mini", "out": "text", "more": [{"key": "json", "ty": "file", "name": "版面结构", "en": "layout"}], "zh": "便宜的一档", "en": "The cheap one", "inputs": [{"key": "file", "ty": "file"}, {"key": "image", "ty": "image"}], "widgets": [{"key": "table", "kind": "choice", "of": ["dynamic", "md", "html", "csv"], "def": "dynamic", "name": "表格格式", "en": "Table format"}, {"key": "page_from", "kind": "int", "min": 0, "max": 9999, "step": 1, "def": 0, "omit": 0, "name": "起始页（0 首页）", "en": "Start page (0: first)"}, {"key": "page_to", "kind": "int", "min": 0, "max": 9999, "step": 1, "def": 0, "omit": 0, "name": "结束页（0 末页）", "en": "End page (0: last)"}]}
+ ]
+}

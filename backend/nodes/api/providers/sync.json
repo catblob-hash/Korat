@@ -1,0 +1,75 @@
+{
+ "id": "sync",
+ "name": "Sync",
+ "keys_url": "https://sync.so/settings/api-keys",
+ "base": "https://api.sync.so",
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Key"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "x-api-key",
+  "value": "{cred.key}"
+ },
+ "upload": {
+  "start": {
+   "method": "POST",
+   "path": "/v2/assets/upload",
+   "body": {
+    "fileName": "{file.name}",
+    "contentType": "{file.mime}",
+    "size": "$file.size"
+   }
+  },
+  "send": {
+   "method": "PUT",
+   "path": "{up.uploadUrl}",
+   "headers": {
+    "content-type": "{file.mime}"
+   },
+   "auth": false
+  },
+  "value": "{up.url}"
+ },
+ "as": "url",
+ "flows": {
+  "std": {
+   "submit": {
+    "method": "POST"
+   },
+   "task": "id",
+   "poll": {
+    "method": "GET",
+    "path": "/v2/generate/{task}",
+    "every": 5,
+    "status": "status",
+    "done": [
+     "COMPLETED"
+    ],
+    "failed": [
+     "FAILED",
+     "REJECTED",
+     "NO_OP"
+    ]
+   },
+   "result": [
+    {
+     "path": "outputUrl",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error"
+   ]
+  }
+ },
+ "routes": [
+  {"model": "sync-3", "id": "sync-3", "doc": "https://sync.so/docs/api-reference/api/generate-api/create", "flow": "std", "path": "/v2/generate", "body": {"model": "{model}", "input": [{"$if": "!image", "type": "video", "url": "$video"}, {"$if": "image", "type": "image", "url": "$image"}, {"$if": "audio", "type": "audio", "url": "$audio"}, {"$if": ["!audio", "text"], "type": "text", "provider": {"name": "elevenlabs", "voiceId": "$voice", "script": "$text", "stability": "$stability", "similarityBoost": "$similarity"}}], "options": {"sync_mode": "$length"}, "dubParams": {"$if": ["!audio", "!text", "dub", "!image"], "providerName": "elevenlabs", "targetLang": "$dub", "cloningStrength": "$cloning"}}},
+  {"model": "lipsync-2-pro", "id": "lipsync-2-pro", "doc": "https://sync.so/docs/api-reference/api/generate-api/create", "flow": "std", "path": "/v2/generate", "body": {"model": "{model}", "input": [{"type": "video", "url": "$video"}, {"$if": "audio", "type": "audio", "url": "$audio"}, {"$if": ["!audio", "text"], "type": "text", "provider": {"name": "elevenlabs", "voiceId": "$voice", "script": "$text", "stability": "$stability", "similarityBoost": "$similarity"}}], "options": {"sync_mode": "$length", "temperature": "$expressiveness", "occlusion_detection_enabled": "$occlusion", "reasoning_enabled": "$reasoning"}, "dubParams": {"$if": ["!audio", "!text", "dub"], "providerName": "elevenlabs", "targetLang": "$dub", "cloningStrength": "$cloning"}}},
+  {"model": "lipsync-2", "id": "lipsync-2", "doc": "https://sync.so/docs/api-reference/api/generate-api/create", "flow": "std", "path": "/v2/generate", "body": {"model": "{model}", "input": [{"type": "video", "url": "$video"}, {"$if": "audio", "type": "audio", "url": "$audio"}, {"$if": ["!audio", "text"], "type": "text", "provider": {"name": "elevenlabs", "voiceId": "$voice", "script": "$text", "stability": "$stability", "similarityBoost": "$similarity"}}], "options": {"sync_mode": "$length", "temperature": "$expressiveness", "occlusion_detection_enabled": "$occlusion"}, "dubParams": {"$if": ["!audio", "!text", "dub"], "providerName": "elevenlabs", "targetLang": "$dub", "cloningStrength": "$cloning"}}},
+  {"model": "react-1", "id": "react-1", "doc": "https://sync.so/docs/api-reference/api/generate-api/create", "flow": "std", "path": "/v2/generate", "body": {"model": "{model}", "input": [{"type": "video", "url": "$video"}, {"$if": "audio", "type": "audio", "url": "$audio"}, {"$if": ["!audio", "text"], "type": "text", "provider": {"name": "elevenlabs", "voiceId": "$voice", "script": "$text", "stability": "$stability", "similarityBoost": "$similarity"}}], "options": {"sync_mode": "$length", "prompt": "$emotion", "model_mode": "$region", "occlusion_detection_enabled": "$occlusion"}, "dubParams": {"$if": ["!audio", "!text", "dub"], "providerName": "elevenlabs", "targetLang": "$dub", "cloningStrength": "$cloning"}}}
+ ]
+}

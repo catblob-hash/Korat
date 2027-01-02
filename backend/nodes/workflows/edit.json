@@ -1,0 +1,27 @@
+{
+  "title": "图像编辑",
+  "about": "Qwen-Image 2.1 Turbo",
+  "workflow": {
+    "version": 13, "pan": [40, 60], "zoom": 0.8,
+    "nodes": [
+      {"id": 1, "op": "load-model", "x": 0, "y": 0, "params": {"dit": "qwen_image_2.1_turbo_int8_convrot.safetensors"}, "outs": ["model"]},
+      {"id": 2, "op": "load-te", "x": 0, "y": 250, "params": {"te": "qwen3vl_8b_int8_convrot.safetensors"}, "outs": ["text_encoder"]},
+      {"id": 3, "op": "load-vae", "x": 0, "y": 456, "params": {"vae": "qwen_image_2.1_vae_bf16.safetensors"}, "outs": ["vae"]},
+      {"id": 4, "op": "load-image", "x": 0, "y": 662, "outs": ["image"]},
+      {"id": 5, "op": "text-encode", "x": 384, "y": 0, "ins": ["te", "vae", "image_1"], "outs": ["positive"]},
+      {"id": 6, "op": "sample", "x": 788, "y": 0, "ins": ["model", "positive"], "outs": ["latent"]},
+      {"id": 7, "op": "vae-decode", "x": 1172, "y": 0, "ins": ["latent", "vae"], "outs": ["image"]},
+      {"id": 8, "op": "save-any", "x": 1556, "y": 0, "ins": ["input"]}
+    ],
+    "wires": [
+      {"from": 1, "out": 0, "to": 6, "port": 0},
+      {"from": 2, "out": 0, "to": 5, "port": 0},
+      {"from": 3, "out": 0, "to": 5, "port": 1},
+      {"from": 4, "out": 0, "to": 5, "port": 2},
+      {"from": 5, "out": 0, "to": 6, "port": 1},
+      {"from": 6, "out": 0, "to": 7, "port": 0},
+      {"from": 3, "out": 0, "to": 7, "port": 1},
+      {"from": 7, "out": 0, "to": 8, "port": 0}
+    ]
+  }
+}

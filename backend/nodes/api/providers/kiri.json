@@ -1,0 +1,17 @@
+{
+ "id": "kiri",
+ "name": "KIRI Engine",
+ "keys_url": "https://www.kiriengine.app/api",
+ "base": "https://api.kiriengine.app/api/v1/open",
+ "cred": [{"key": "key", "label": "API Key"}],
+ "auth": {"kind": "header", "name": "Authorization", "value": "Bearer {cred.key}"},
+ "as": "file",
+ "flows": {
+  "std": {"submit": {"method": "POST", "form": true, "ok": {"path": "code", "is": [0]}}, "task": "data.serialize", "poll": {"method": "GET", "path": "/model/getStatus?serialize={task}", "every": 15, "status": "data.status", "done": ["2"], "failed": ["1", "4"]}, "fetch": {"method": "GET", "path": "/model/getModelZip?serialize={task}"}, "result": [{"path": "data.modelUrl", "as": "zip"}], "error": ["msg"]}
+ },
+ "routes": [
+  {"model": "kiri-photo-scan", "id": "photo", "doc": "https://docs.kiriengine.app/photo-scan/video-upload", "flow": "std", "variants": [{"if": ["video"], "path": "/photo/video", "body": {"videoFile": "$video", "modelQuality": "$detail", "textureQuality": "$texture_size", "isMask": {"$first": [{"$if": "mask", "$value": 1}, 0]}, "textureSmoothing": {"$first": [{"$if": "smooth", "$value": 1}, 0]}, "fileFormat": "$format"}}, {"path": "/photo/image", "body": {"imagesFiles": "$image", "modelQuality": "$detail", "textureQuality": "$texture_size", "isMask": {"$first": [{"$if": "mask", "$value": 1}, 0]}, "textureSmoothing": {"$first": [{"$if": "smooth", "$value": 1}, 0]}, "fileFormat": "$format"}}], "mime": {"video": "video/mp4", "image": "image/jpeg"}, "rules": [{"needs": ["video", "image"]}, {"if": ["!video"], "needs": ["image>19"]}], "map": {"detail": {"high": 0, "medium": 1, "low": 2, "ultra": 3}, "texture_size": {"4K": 0, "2K": 1, "1K": 2, "8K": 3}}},
+  {"model": "kiri-featureless-scan", "id": "featureless", "doc": "https://docs.kiriengine.app/featureless-object-scan/video-upload", "flow": "std", "variants": [{"if": ["video"], "path": "/featureless/video", "body": {"videoFile": "$video", "fileFormat": "$format"}}, {"path": "/featureless/image", "body": {"imagesFiles": "$image", "fileFormat": "$format"}}], "mime": {"video": "video/mp4", "image": "image/jpeg"}, "rules": [{"needs": ["video", "image"]}, {"if": ["!video"], "needs": ["image>19"]}]},
+  {"model": "kiri-3dgs-scan", "id": "3dgs", "doc": "https://docs.kiriengine.app/3dgs-scan/video-upload", "flow": "std", "variants": [{"if": ["video"], "path": "/3dgs/video", "body": {"videoFile": "$video", "isMesh": 0, "isMask": {"$first": [{"$if": "mask", "$value": 1}, 0]}}}, {"path": "/3dgs/image", "body": {"imagesFiles": "$image", "isMesh": 0, "isMask": {"$first": [{"$if": "mask", "$value": 1}, 0]}}}], "mime": {"video": "video/mp4", "image": "image/jpeg"}, "rules": [{"needs": ["video", "image"]}, {"if": ["!video"], "needs": ["image>19"]}]}
+ ]
+}

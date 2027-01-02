@@ -1,0 +1,10 @@
+engine/build/
+engine/build-win/
+target/
+*.f32
+*.rgba
+__pycache__/
+.DS_Store
+dist/
+app/web/fonts/
+ios/Team.xcconfig

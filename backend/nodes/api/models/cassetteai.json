@@ -1,0 +1,10 @@
+{
+ "id": "cassetteai",
+ "maker": "CassetteAI",
+ "en": "CassetteAI",
+ "models": [
+  {"key": "cassetteai-music", "title": "CassetteAI Music", "out": "audio", "zh": "按一句话写曲，10 秒到 3 分钟", "en": "Music from a sentence, 10 s to 3 minutes", "widgets": [{"key": "prompt", "kind": "text", "lines": true, "required": true}, {"key": "seconds", "kind": "int", "min": 10, "max": 180, "step": 1, "def": 30}], "names": ["cassetteai/music-generator"]},
+  {"key": "cassetteai-video-sfx", "title": "CassetteAI Video Sound Effects", "out": "video", "zh": "看视频自动配音效", "en": "Adds sound effects to a clip by looking at it", "inputs": [{"key": "video", "ty": "video", "required": true}], "widgets": [], "names": ["cassetteai/video-sound-effects-generator"]},
+  {"key": "cassetteai-sfx", "title": "CassetteAI Sound Effects", "out": "audio", "zh": "按一句话出音效，最长 30 秒", "en": "Sound effects from a sentence, up to 30 s", "widgets": [{"key": "prompt", "kind": "text", "lines": true, "required": true}, {"key": "seconds", "kind": "int", "min": 1, "max": 30, "step": 1, "def": 10}], "names": ["cassetteai/sound-effects-generator"]}
+ ]
+}

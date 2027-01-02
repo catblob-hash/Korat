@@ -1,0 +1,9 @@
+{
+ "id": "kiri",
+ "maker": "KIRI Innovation",
+ "models": [
+  {"key": "kiri-photo-scan", "title": "KIRI Photo Scan", "out": "mesh", "zh": "拍一圈的视频或 20 张以上照片重建成模型", "en": "A model rebuilt from a video or 20 and more photos taken all around", "inputs": [{"key": "video", "ty": "video"}, {"key": "image", "ty": "image", "max": 48}], "widgets": [{"key": "detail", "kind": "choice", "of": ["ultra", "high", "medium", "low"], "def": "high", "name": "几何质量", "en": "Geometry quality"}, {"key": "texture_size", "kind": "choice", "of": ["8K", "4K", "2K", "1K"], "def": "4K", "name": "贴图分辨率", "en": "Texture resolution"}, {"key": "mask", "kind": "toggle", "def": false, "name": "自动主体遮罩", "en": "Auto object masking"}, {"key": "smooth", "kind": "toggle", "def": false, "name": "贴图平滑", "en": "Texture smoothing"}, {"key": "format", "kind": "choice", "of": ["glb", "fbx", "obj", "usdz", "stl", "ply", "gltf"], "def": "glb"}]},
+  {"key": "kiri-featureless-scan", "title": "KIRI Featureless Object Scan", "out": "mesh", "zh": "没有纹理、反光的物体也能重建", "en": "For objects that are featureless or shiny", "inputs": [{"key": "video", "ty": "video"}, {"key": "image", "ty": "image", "max": 48}], "widgets": [{"key": "format", "kind": "choice", "of": ["glb", "fbx", "obj", "usdz", "stl", "ply", "gltf"], "def": "glb"}]},
+  {"key": "kiri-3dgs-scan", "title": "KIRI 3DGS Scan", "out": "splat", "zh": "拍一圈的视频或 20 张以上照片重建成高斯泼溅", "en": "Gaussian splats from a video or 20 and more photos taken all around", "inputs": [{"key": "video", "ty": "video"}, {"key": "image", "ty": "image", "max": 48}], "widgets": [{"key": "mask", "kind": "toggle", "def": false, "name": "自动主体遮罩", "en": "Auto object masking"}]}
+ ]
+}

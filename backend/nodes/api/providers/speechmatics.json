@@ -1,0 +1,17 @@
+{
+ "id": "speechmatics",
+ "name": "Speechmatics",
+ "keys_url": "https://portal.speechmatics.com/settings/api-keys",
+ "base": "https://eu1.asr.api.speechmatics.com/v2",
+ "cred": [{"key": "key", "label": "API Key"}],
+ "auth": {"kind": "header", "name": "Authorization", "value": "Bearer {cred.key}"},
+ "as": "file",
+ "flows": {
+  "std": {"submit": {"method": "POST", "path": "/jobs", "form": true}, "task": "id", "poll": {"method": "GET", "path": "/jobs/{task}", "every": 4, "status": "job.status", "done": ["done"], "failed": ["rejected", "deleted", "expired"]}, "result": [{"get": "/jobs/{task}/transcript?format=txt", "as": "text"}, {"get": "/jobs/{task}/transcript?format=srt", "as": "text", "ext": "srt", "to": "srt"}, {"get": "/jobs/{task}/transcript?format=json-v2", "path": "results", "as": "json", "to": "json"}], "error": ["job.errors.*.message", "detail", "error"]}
+ },
+ "routes": [
+  {"model": "speechmatics-melia-1", "id": "melia-1", "doc": "https://docs.speechmatics.com/api-ref/batch/create-a-new-job", "flow": "std", "body": {"data_file": "$audio", "config": {"type": "transcription", "transcription_config": {"language": "multi", "model": "$model", "diarization": {"$if": "speakers", "$value": "speaker"}}}}},
+  {"model": "speechmatics-oak-1", "id": "oak-1", "doc": "https://docs.speechmatics.com/api-ref/batch/create-a-new-job", "flow": "std", "body": {"data_file": "$audio", "config": {"type": "transcription", "transcription_config": {"language": "multi", "model": "$model", "diarization": {"$if": "speakers", "$value": "speaker"}}}}},
+  {"model": "speechmatics-enhanced", "id": "enhanced", "doc": "https://docs.speechmatics.com/api-ref/batch/create-a-new-job", "flow": "std", "body": {"data_file": "$audio", "config": {"type": "transcription", "transcription_config": {"language": "$language", "model": "$model", "diarization": {"$if": "speakers", "$value": "speaker"}}}}}
+ ]
+}

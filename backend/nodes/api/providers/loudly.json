@@ -1,0 +1,46 @@
+{
+ "id": "loudly",
+ "name": "Loudly",
+ "keys_url": "https://www.loudly.com/developers/apps",
+ "base": "https://soundtracks.loudly.com",
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Key"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "API-KEY",
+  "value": "{cred.key}"
+ },
+ "headers": {
+  "Accept": "application/json"
+ },
+ "as": "file",
+ "flows": {
+  "std": {
+   "submit": {
+    "method": "POST",
+    "form": true
+   },
+   "result": [
+    {
+     "path": "music_file_path_wav",
+     "as": "url"
+    },
+    {
+     "path": "music_file_path_mp3",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error_description"
+   ]
+  }
+ },
+ "routes": [
+  {"model": "loudly-vega-2", "id": "VEGA_2", "doc": "https://www.loudly.com/developers", "flow": "std", "variants": [{"if": ["genre"], "path": "/api/ai/songs", "body": {"genre": "$genre", "genre_blend": "$genre_blend", "energy": "$energy", "bpm": "$bpm", "key_root": "$key_root", "key_quality": "$key_quality", "duration": "$seconds", "model": "{model}"}}, {"path": "/api/ai/prompt/songs", "body": {"prompt": "$prompt", "duration": "$seconds", "model": "{model}"}}]},
+  {"model": "loudly-vega-1", "id": "VEGA_1", "doc": "https://www.loudly.com/developers", "flow": "std", "variants": [{"if": ["genre"], "path": "/api/ai/songs", "body": {"genre": "$genre", "genre_blend": "$genre_blend", "energy": "$energy", "bpm": "$bpm", "key_root": "$key_root", "key_quality": "$key_quality", "duration": "$seconds", "model": "{model}"}}, {"path": "/api/ai/prompt/songs", "body": {"prompt": "$prompt", "duration": "$seconds", "model": "{model}"}}]}
+ ]
+}

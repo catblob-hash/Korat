@@ -1,0 +1,7 @@
+{
+ "id": "gradium",
+ "maker": "Gradium",
+ "models": [
+  {"key": "gradium-tts", "title": "Gradium TTS", "out": "audio", "zh": "15 种语言，文字里写 <break time=\"1s\" /> 停顿", "en": "15 languages, <break time=\"1s\" /> in the text pauses", "widgets": [{"key": "text", "kind": "text", "lines": true, "required": true}, {"key": "voice", "kind": "text", "def": "Bla6SbVMczYnOhfK"}, {"key": "padding", "kind": "float", "min": -2, "max": 4, "step": 0.1, "def": 0, "name": "语速（负值加快）", "en": "Pace (negative: faster)"}, {"key": "temperature", "kind": "float", "min": 0, "max": 1.4, "step": 0.05, "def": 0.7, "name": "温度", "en": "Temperature"}]}
+ ]
+}

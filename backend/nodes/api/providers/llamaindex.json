@@ -1,0 +1,16 @@
+{
+ "id": "llamaindex",
+ "name": "LlamaIndex",
+ "keys_url": "https://cloud.llamaindex.ai/api-key",
+ "base": "https://api.cloud.llamaindex.ai",
+ "regions": [{"name": "北美", "en": "North America", "base": "https://api.cloud.llamaindex.ai"}, {"name": "欧洲", "en": "Europe", "base": "https://api.cloud.eu.llamaindex.ai"}],
+ "cred": [{"key": "key", "label": "API Key"}],
+ "auth": {"kind": "header", "name": "Authorization", "value": "Bearer {cred.key}"},
+ "as": "file",
+ "flows": {
+  "std": {"submit": {"method": "POST", "path": "/api/v2/parse/upload", "form": true}, "task": "id", "poll": {"method": "GET", "path": "/api/v2/parse/{task}", "every": 3, "status": "job.status", "done": ["COMPLETED"], "failed": ["FAILED", "CANCELLED"]}, "result": [{"get": "/api/v2/parse/{task}?expand=markdown", "path": "markdown.pages.*.markdown", "as": "text", "join": "\n\n"}, {"get": "/api/v2/parse/{task}?expand=text", "path": "text.pages.*.text", "as": "text", "join": "\n\n"}, {"get": "/api/v2/parse/{task}?expand=items", "path": "items", "as": "json", "to": "json"}], "error": ["job.error_message", "detail.*.msg"]}
+ },
+ "routes": [
+  {"model": "llamaparse", "id": "v2", "doc": "https://developers.api.llamaindex.ai/api/resources/parsing", "flow": "std", "body": {"file": {"$first": ["$file", "$image"]}, "configuration": {"tier": "$level", "version": "latest", "page_ranges": {"target_pages": "$pages"}, "agentic_options": {"custom_prompt": "$prompt"}}}, "rules": [{"needs": ["file", "image"]}], "mime": {"file": [".pdf", ".docx", ".pptx", ".xlsx"]}}
+ ]
+}

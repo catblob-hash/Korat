@@ -1,0 +1,7 @@
+{
+ "id": "sand-ai",
+ "maker": "Sand AI",
+ "models": [
+  {"key": "magi-2", "title": "MAGI-2", "out": "video", "zh": "最长三十秒，支持图像、视频、音频参考", "en": "Up to 30 seconds, image, video and audio references", "inputs": [{"key": "first_frame", "ty": "image"}, {"key": "last_frame", "ty": "image"}, {"key": "reference", "ty": "image", "max": 10}, {"key": "video", "ty": "video", "max": 5, "name": "参考视频", "en": "reference video"}, {"key": "audio", "ty": "audio", "max": 5, "name": "参考音频", "en": "reference audio"}], "widgets": [{"key": "prompt", "kind": "text", "lines": true, "required": true}, {"key": "aspect", "kind": "choice", "of": ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"], "def": "16:9"}, {"key": "seconds", "kind": "int", "min": 4, "max": 30, "step": 1, "def": 5}, {"key": "sound", "kind": "toggle", "def": true}, {"key": "enhance", "kind": "toggle", "def": false}, {"key": "seed", "kind": "seed", "max": 4294967295}]}
+ ]
+}

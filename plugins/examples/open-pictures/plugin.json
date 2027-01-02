@@ -1,0 +1,30 @@
+{
+  "name": "open-pictures",
+  "version": "1.0.0",
+  "about": "Pictures of The Metropolitan Museum of Art that are in the public domain: an example of a plugin that has the network",
+  "words": {
+    "en": {
+      "开放图片": "Open pictures",
+      "找博物馆藏品": "Museum Pictures",
+      "在大都会艺术博物馆的公有领域藏品里找图片": "Finds pictures among the works of The Met that are in the public domain",
+      "搜索": "Search",
+      "从第几张起": "Start at",
+      "张数": "How many",
+      "图像": "Image",
+      "名称": "Titles"
+    }
+  },
+  "nodes": [
+    {
+      "key": "met", "title": "找博物馆藏品", "category": "开放图片", "icon": "Search",
+      "about": "在大都会艺术博物馆的公有领域藏品里找图片",
+      "out": [{"key": "image", "name": "图像", "type": "image"}, {"key": "title", "name": "名称", "type": "text"}],
+      "options": [
+        {"key": "query", "name": "搜索", "kind": "text", "start": "cat"},
+        {"key": "from", "name": "从第几张起", "kind": "int", "min": 1, "max": 1000, "start": 1},
+        {"key": "count", "name": "张数", "kind": "int", "min": 1, "max": 20, "start": 4}
+      ],
+      "run": {"plugin": "met", "net": ["https://collectionapi.metmuseum.org/public/collection/", "https://images.metmuseum.org/CRDImages/", "https://images2.metmuseum.org/CRDImages/"]}
+    }
+  ]
+}

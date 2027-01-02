@@ -1,0 +1,164 @@
+[
+  {
+    "key": "text-box", "title": "文本", "category": "文本", "icon": "TextCursorInput",
+    "about": "一段文本，写上 {name} 就多一个输入，接进来的内容填在那里；{name:.2f} 保留两位小数。用于提示词模板、格式化文本、连接文本",
+    "width": 320, "written": {"option": "text", "as": "template", "type": "any", "optional": true},
+    "out": [
+      {"key": "text", "name": "文本", "type": "text"}
+    ],
+    "options": [
+      {"key": "text", "name": "文本", "kind": "text", "lines": true},
+      {"key": "split", "name": "按行拆分", "kind": "toggle", "start": false}
+    ],
+    "run": {"app": "text.template"}
+  },
+  {
+    "key": "text-join", "title": "合并文本", "category": "文本", "icon": "Link2",
+    "about": "把接进来的文本和文本列表拼接成一段；分隔符里 \\n 是换行，\\t 是制表符",
+    "width": 260,
+    "in": [
+      {"key": "text_1", "name": "文本1", "type": "text"},
+      {"key": "text_2", "name": "文本2", "type": "text", "optional": true, "more": true},
+      {"key": "text_3", "name": "文本3", "type": "text", "optional": true, "more": true},
+      {"key": "text_4", "name": "文本4", "type": "text", "optional": true, "more": true},
+      {"key": "text_5", "name": "文本5", "type": "text", "optional": true, "more": true},
+      {"key": "text_6", "name": "文本6", "type": "text", "optional": true, "more": true},
+      {"key": "text_7", "name": "文本7", "type": "text", "optional": true, "more": true},
+      {"key": "text_8", "name": "文本8", "type": "text", "optional": true, "more": true}
+    ],
+    "out": [
+      {"key": "text", "name": "文本", "type": "text"}
+    ],
+    "options": [
+      {"key": "separator", "name": "分隔符", "kind": "text", "start": "\\n"}
+    ],
+    "run": {"app": "text.join"}
+  },
+  {
+    "key": "text-slice", "title": "截取文本", "category": "文本", "icon": "Scissors",
+    "about": "取出一段字符；起始负数从结尾数，长度负数去掉结尾的几个。用于截断文本、子字符串",
+    "width": 260,
+    "out": [
+      {"key": "text", "name": "文本", "type": "text"}
+    ],
+    "options": [
+      {"key": "string", "name": "文本", "kind": "text", "lines": true},
+      {"key": "start", "name": "起始", "kind": "int", "min": -1000000000, "max": 1000000000, "step": 1, "start": 0},
+      {"key": "length", "name": "长度（0 到结尾）", "kind": "int", "min": -1000000000, "max": 1000000000, "step": 1, "start": 0}
+    ],
+    "run": {"app": "text.slice"}
+  },
+  {
+    "key": "find-replace", "title": "替换文本", "category": "文本", "icon": "RefreshCw",
+    "about": "查找并替换；用正则表达式时，替换为里 \\1、\\g<name> 是分组",
+    "width": 260,
+    "out": [
+      {"key": "text", "name": "文本", "type": "text"}
+    ],
+    "options": [
+      {"key": "string", "name": "文本", "kind": "text", "lines": true},
+      {"key": "find", "name": "查找", "kind": "text", "lines": true},
+      {"key": "replace", "name": "替换为", "kind": "text", "lines": true},
+      {"key": "regex", "name": "正则表达式", "kind": "toggle", "start": false},
+      {"key": "case_sensitive", "name": "区分大小写", "kind": "toggle", "start": true},
+      {"key": "count", "name": "最多替换（0 不限）", "kind": "int", "min": 0, "max": 1000000, "step": 1, "start": 0}
+    ],
+    "run": {"app": "text.replace"}
+  },
+  {
+    "key": "compare-text", "title": "比较文本", "category": "文本", "icon": "GitCompareArrows",
+    "about": "判断文本是否相同、包含某段文字，或匹配正则表达式",
+    "width": 260,
+    "out": [
+      {"key": "bool", "name": "布尔", "type": "bool"}
+    ],
+    "options": [
+      {"key": "string", "name": "文本", "kind": "text", "lines": true},
+      {"key": "mode", "name": "比较方式", "kind": "choice", "of": ["相同", "包含", "开头是", "结尾是", "匹配正则"], "start": "相同"},
+      {"key": "value", "name": "值", "kind": "text", "lines": true},
+      {"key": "case_sensitive", "name": "区分大小写", "kind": "toggle", "start": true}
+    ],
+    "run": {"app": "text.compare"}
+  },
+  {
+    "key": "regex-find", "title": "正则提取", "category": "文本", "icon": "Search",
+    "about": "取出匹配正则表达式的部分；全部匹配是一个列表",
+    "width": 260,
+    "out": [
+      {"key": "text", "name": "文本", "type": "text"}
+    ],
+    "options": [
+      {"key": "string", "name": "文本", "kind": "text", "lines": true},
+      {"key": "regex_pattern", "name": "正则表达式", "kind": "text", "lines": true},
+      {"key": "mode", "name": "提取", "kind": "choice", "of": ["第一个匹配", "全部匹配"], "start": "第一个匹配"},
+      {"key": "group_index", "name": "分组（0 整个匹配）", "kind": "int", "min": 0, "max": 100, "step": 1, "start": 0},
+      {"key": "case_sensitive", "name": "区分大小写", "kind": "toggle", "start": true}
+    ],
+    "run": {"app": "text.regex"}
+  },
+  {
+    "key": "json-extract", "title": "JSON 取值", "category": "文本", "icon": "FileCode2",
+    "about": "取出文本里第一段 JSON 的一个值，路径写成 a.b[0]；没有就是空",
+    "width": 260,
+    "out": [
+      {"key": "text", "name": "文本", "type": "text"}
+    ],
+    "options": [
+      {"key": "json_string", "name": "JSON", "kind": "text", "lines": true},
+      {"key": "key", "name": "路径", "kind": "text"}
+    ],
+    "run": {"app": "text.json"}
+  },
+  {
+    "key": "text-case", "title": "大小写转换", "category": "文本", "icon": "WrapText",
+    "about": "转换字母的大小写",
+    "width": 260,
+    "out": [
+      {"key": "text", "name": "文本", "type": "text"}
+    ],
+    "options": [
+      {"key": "string", "name": "文本", "kind": "text", "lines": true},
+      {"key": "mode", "name": "转换为", "kind": "choice", "of": ["全大写", "全小写", "句首大写", "单词首字母大写"], "start": "全大写"}
+    ],
+    "run": {"app": "text.case"}
+  },
+  {
+    "key": "text-trim", "title": "去除空白", "category": "文本", "icon": "Scissors",
+    "about": "去除开头、结尾的空格和换行",
+    "width": 260,
+    "out": [
+      {"key": "text", "name": "文本", "type": "text"}
+    ],
+    "options": [
+      {"key": "string", "name": "文本", "kind": "text", "lines": true},
+      {"key": "mode", "name": "位置", "kind": "choice", "of": ["两端", "开头", "结尾"], "start": "两端"}
+    ],
+    "run": {"app": "text.trim"}
+  },
+  {
+    "key": "text-length", "title": "文本长度", "category": "文本", "icon": "Info",
+    "about": "字符数",
+    "width": 260,
+    "out": [
+      {"key": "length", "name": "长度", "type": "number"}
+    ],
+    "options": [
+      {"key": "string", "name": "文本", "kind": "text", "lines": true}
+    ],
+    "run": {"app": "text.length"}
+  },
+  {
+    "key": "custom-combo", "title": "下拉选项", "category": "文本", "icon": "ChevronsUpDown",
+    "about": "自己写选项，一行一个，再从中选一个",
+    "width": 260,
+    "out": [
+      {"key": "text", "name": "文本", "type": "text"},
+      {"key": "index", "name": "序号", "type": "number"}
+    ],
+    "options": [
+      {"key": "options", "name": "选项", "kind": "text", "lines": true},
+      {"key": "choice", "name": "选择", "kind": "choice", "from": "lines(v.options)"}
+    ],
+    "run": {"app": "text.choice"}
+  }
+]

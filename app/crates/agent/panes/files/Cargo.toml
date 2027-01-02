@@ -1,0 +1,35 @@
+[package]
+name = "agent-pane-files"
+version.workspace = true
+edition.workspace = true
+license = "GPL-3.0-or-later"
+description = "The files pane and file previews."
+
+[dependencies]
+agent-client = { path = "../../client" }
+agent-pane-kit.workspace = true
+agent-ui-common = { path = "../../ui/common" }
+fluent.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+regex.workspace = true
+base64-simd.workspace = true
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif", "bmp", "ico", "tiff"] }
+resvg = { version = "0.45", default-features = false }
+html5ever = "0.38"
+markup5ever_rcdom = "0.38"
+swash.workspace = true
+korat-parts.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2.workspace = true
+block2 = "0.6"
+objc2-foundation = { workspace = true, features = ["NSData", "NSError", "NSString", "NSURL", "NSURLRequest", "NSGeometry", "NSThread", "NSObject", "NSRunLoop", "NSDate", "block2"] }
+objc2-app-kit = { workspace = true, features = ["NSView", "NSResponder", "NSImage"] }
+objc2-web-kit = { workspace = true, features = ["WKWebpagePreferences", "WKNavigationDelegate", "WKNavigationAction", "WKPreferences", "WKFrameInfo", "block2"] }
+objc2-pdf-kit = { version = "0.3", features = ["PDFView", "PDFDocument", "PDFPage", "objc2-app-kit"] }
+
+[dev-dependencies]
+miniz_oxide = "0.8"
+accesskit.workspace = true
+wgpu.workspace = true

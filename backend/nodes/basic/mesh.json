@@ -1,0 +1,93 @@
+[
+  {
+    "key": "render-3d", "title": "渲染 3D 图像", "category": "3D", "icon": "Image",
+    "about": "3D 模型或高斯泼溅在一个角度的图像，带深度图和法线图；接了骨骼动画就摆成动画里那一刻的姿势；六视图是前、左、后、右、上、下六张（截图、多视图）",
+    "width": 260,
+    "in": [
+      {"key": "model", "name": [["in.model == 'splat'", "高斯泼溅"], "3D 网格"], "type": ["mesh", "splat"]},
+      {"key": "texture", "name": "贴图", "type": "image", "optional": true, "show": "in.model != 'splat'"},
+      {"key": "normal", "name": "法线贴图", "type": "image", "optional": true, "show": "in.model != 'splat'"},
+      {"key": "rig", "name": "骨骼动画", "type": "rig", "optional": true, "show": "in.model != 'splat'"}
+    ],
+    "out": [
+      {"key": "image", "name": "图像", "type": "image"},
+      {"key": "mask", "name": "遮罩", "type": "mask"},
+      {"key": "depth", "name": "深度图", "type": "image"},
+      {"key": "normal", "name": "法线图", "type": "image", "show": "in.model != 'splat'"}
+    ],
+    "options": [
+      {"key": "clip", "name": "第几段动画（0 不动）", "kind": "int", "min": 0, "max": 100000, "step": 1, "start": 1, "show": "in.rig"},
+      {"key": "time", "name": "时刻（秒）", "kind": "float", "min": 0, "max": 100000, "step": 0.1, "start": 0, "show": "in.rig and v.clip != 0"},
+      {"key": "views", "name": "视角", "kind": "choice", "of": ["自定义", "六视图"], "start": "自定义"},
+      {"key": "yaw", "name": "水平角（度）", "kind": "float", "min": -360, "max": 360, "step": 5, "start": 35, "show": "v.views == '自定义'"},
+      {"key": "pitch", "name": "俯仰角（度）", "kind": "float", "min": -90, "max": 90, "step": 5, "start": 18, "show": "v.views == '自定义'"},
+      {"key": "zoom", "name": "视图缩放", "kind": "float", "min": 0.05, "max": 50, "step": 0.05, "start": 1},
+      {"key": "flat", "name": "正交", "kind": "toggle", "start": false},
+      {"key": "width", "name": "宽度", "kind": "int", "min": 16, "max": 8192, "step": 8, "start": 1024},
+      {"key": "height", "name": "高度", "kind": "int", "min": 16, "max": 8192, "step": 8, "start": 1024},
+      {"key": "shade", "name": "着色", "kind": "choice", "of": ["贴图", "白模", "线框"], "start": "贴图", "show": "not in.model in ['splat', 'motion']"},
+      {"key": "up", "name": "向上轴", "kind": "choice", "of": ["Y", "-Y", "Z"], "start": "Y", "show": "in.model in ['splat', 'any']"},
+      {"key": "background", "name": "背景颜色（空：透明）", "kind": "color", "start": ""}
+    ],
+    "run": {"app": "mesh.render"}
+  },
+  {
+    "key": "render-3d-video", "title": "渲染 3D 视频", "category": "3D", "icon": "MonitorPlay",
+    "about": "3D 模型播放骨骼动画的视频，3D 模型或高斯泼溅旋转一周的视频（转盘），或者动作的火柴人，左蓝右橙；要 ffmpeg",
+    "width": 260,
+    "in": [
+      {"key": "model", "name": [["in.model == 'splat'", "高斯泼溅"], ["in.model == 'motion'", "动作"], "3D 网格"], "type": ["mesh", "splat", "motion"]},
+      {"key": "texture", "name": "贴图", "type": "image", "optional": true, "show": "not in.model in ['splat', 'motion']"},
+      {"key": "normal", "name": "法线贴图", "type": "image", "optional": true, "show": "not in.model in ['splat', 'motion']"},
+      {"key": "rig", "name": "骨骼动画", "type": "rig", "optional": true, "show": "not in.model in ['splat', 'motion']"}
+    ],
+    "out": [
+      {"key": "video", "name": "视频", "type": "video"}
+    ],
+    "options": [
+      {"key": "motion", "name": "内容", "kind": "choice", "of": ["播放动画", "旋转一周"], "start": "播放动画", "show": "in.rig"},
+      {"key": "clip", "name": "第几段动画", "kind": "int", "min": 1, "max": 100000, "step": 1, "start": 1, "show": "in.rig and v.motion == '播放动画'"},
+      {"key": "yaw", "name": "水平角（度）", "kind": "float", "min": -360, "max": 360, "step": 5, "start": 35},
+      {"key": "pitch", "name": "俯仰角（度）", "kind": "float", "min": -90, "max": 90, "step": 5, "start": 18},
+      {"key": "zoom", "name": "视图缩放", "kind": "float", "min": 0.05, "max": 50, "step": 0.05, "start": 1},
+      {"key": "flat", "name": "正交", "kind": "toggle", "start": false},
+      {"key": "width", "name": "宽度", "kind": "int", "min": 16, "max": 4096, "step": 8, "start": 768},
+      {"key": "height", "name": "高度", "kind": "int", "min": 16, "max": 4096, "step": 8, "start": 768},
+      {"key": "seconds", "name": "时长（秒）", "kind": "float", "min": 0.1, "max": 600, "step": 0.5, "start": 6, "show": "in.model != 'motion' and not (in.rig and v.motion == '播放动画')"},
+      {"key": "fps", "name": "帧率", "kind": "float", "min": 1, "max": 120, "step": 1, "start": 30},
+      {"key": "shade", "name": "着色", "kind": "choice", "of": ["贴图", "白模", "线框"], "start": "贴图", "show": "not in.model in ['splat', 'motion']"},
+      {"key": "up", "name": "向上轴", "kind": "choice", "of": ["Y", "-Y", "Z"], "start": "Y", "show": "in.model in ['splat', 'any']"},
+      {"key": "background", "name": "背景颜色", "kind": "color", "start": "#000000"}
+    ],
+    "run": {"app": "mesh.render-video"}
+  },
+  {
+    "key": "mesh-transform", "title": "变换 3D 模型", "category": "3D", "icon": "SlidersHorizontal",
+    "about": "3D 模型连同骨骼动画依次转正向上轴、镜像、缩放、旋转（先 X，再 Y、Z）、平移",
+    "width": 260,
+    "in": [
+      {"key": "mesh", "name": "3D 网格", "type": "mesh"},
+      {"key": "texture", "name": "贴图", "type": "image", "optional": true},
+      {"key": "normal", "name": "法线贴图", "type": "image", "optional": true},
+      {"key": "rig", "name": "骨骼动画", "type": "rig", "optional": true}
+    ],
+    "out": [
+      {"key": "mesh", "name": "3D 网格", "type": "mesh"},
+      {"key": "texture", "name": "贴图", "type": "image"},
+      {"key": "normal", "name": "法线贴图", "type": "image"},
+      {"key": "rig", "name": "骨骼动画", "type": "rig"}
+    ],
+    "options": [
+      {"key": "up", "name": "向上轴", "kind": "choice", "of": ["Y", "Z", "X"], "start": "Y"},
+      {"key": "mirror", "name": "镜像", "kind": "choice", "of": ["无", "X", "Y", "Z"], "start": "无"},
+      {"key": "scale", "name": "缩放倍数", "kind": "float", "min": 0.0001, "max": 10000, "step": 0.1, "start": 1},
+      {"key": "rx", "name": "旋转 X（度）", "kind": "float", "min": -360, "max": 360, "step": 5, "start": 0},
+      {"key": "ry", "name": "旋转 Y（度）", "kind": "float", "min": -360, "max": 360, "step": 5, "start": 0},
+      {"key": "rz", "name": "旋转 Z（度）", "kind": "float", "min": -360, "max": 360, "step": 5, "start": 0},
+      {"key": "x", "name": "平移 X（米）", "kind": "float", "min": -100000, "max": 100000, "step": 0.1, "start": 0},
+      {"key": "y", "name": "平移 Y（米）", "kind": "float", "min": -100000, "max": 100000, "step": 0.1, "start": 0},
+      {"key": "z", "name": "平移 Z（米）", "kind": "float", "min": -100000, "max": 100000, "step": 0.1, "start": 0}
+    ],
+    "run": {"app": "mesh.place"}
+  }
+]

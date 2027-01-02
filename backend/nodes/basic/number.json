@@ -1,0 +1,80 @@
+[
+  {
+    "key": "number", "title": "数值", "category": "数值", "icon": "PenLine",
+    "about": "整数或小数，可以接到多个节点",
+    "width": 220,
+    "out": [
+      {"key": "number", "name": "数值", "type": "number"}
+    ],
+    "options": [
+      {"key": "value", "name": "值", "kind": "float", "min": -1000000000000, "max": 1000000000000, "step": 0, "start": 0}
+    ],
+    "run": {"app": "number.value"}
+  },
+  {
+    "key": "expression", "title": "数学表达式", "category": "数值", "icon": "Code2",
+    "about": "按表达式计算，写到的变量名就是输入，如 round(width / 16) * 16。能用 + - * / // % **、比较、and or not、x if a else b，和 round floor ceil int abs min max sum pow sqrt log log2 log10 sin cos tan",
+    "written": {"option": "expression", "as": "expression", "type": "number"},
+    "out": [
+      {"key": "number", "name": "数值", "type": "number"},
+      {"key": "bool", "name": "布尔", "type": "bool"}
+    ],
+    "options": [
+      {"key": "expression", "name": "表达式", "kind": "text", "lines": true, "start": "a + b"}
+    ],
+    "run": {"app": "number.expression"}
+  },
+  {
+    "key": "to-number", "title": "转换为数值", "category": "数值", "icon": "RefreshCw",
+    "about": "把文本或布尔变成数值：真是 1，假是 0",
+    "width": 260,
+    "in": [
+      {"key": "value", "name": "值", "type": "any"}
+    ],
+    "out": [
+      {"key": "number", "name": "数值", "type": "number"}
+    ],
+    "run": {"app": "number.parse"}
+  },
+  {
+    "key": "seed", "title": "种子", "category": "数值", "icon": "Sparkles",
+    "about": "一个种子，可以接到多个采样器；骰子亮着时每次运行后换一个",
+    "width": 240,
+    "out": [
+      {"key": "seed", "name": "种子", "type": "number"}
+    ],
+    "options": [
+      {"key": "seed", "name": "种子", "kind": "seed"}
+    ],
+    "run": {"app": "number.seed"}
+  },
+  {
+    "key": "resolution", "title": "分辨率", "category": "数值", "icon": "Maximize",
+    "about": "由宽高比和百万像素算出宽度和高度",
+    "width": 260,
+    "out": [
+      {"key": "width", "name": "宽度", "type": "number"},
+      {"key": "height", "name": "高度", "type": "number"}
+    ],
+    "options": [
+      {"key": "aspect_ratio", "name": "宽高比", "kind": "choice", "of": ["1:1", "2:3", "3:2", "3:4", "4:3", "4:5", "5:4", "9:16", "16:9", "9:21", "21:9"], "start": "1:1"},
+      {"key": "megapixels", "name": "百万像素", "kind": "float", "min": 0.1, "max": 16, "step": 0.01, "start": 1},
+      {"key": "multiple", "name": "取整到倍数", "kind": "int", "min": 1, "max": 256, "step": 1, "start": 8}
+    ],
+    "run": {"app": "number.resolution"}
+  },
+  {
+    "key": "color-picker", "title": "颜色", "category": "数值", "icon": "Palette",
+    "about": "一个颜色，可以接到多个节点",
+    "width": 260,
+    "out": [
+      {"key": "rgb", "name": "RGB 整数", "type": "number"},
+      {"key": "hex", "name": "十六进制", "type": "text"},
+      {"key": "alpha", "name": "不透明度", "type": "number"}
+    ],
+    "options": [
+      {"key": "color", "name": "颜色", "kind": "color", "start": "#000000"}
+    ],
+    "run": {"app": "number.color"}
+  }
+]

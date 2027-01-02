@@ -1,0 +1,7 @@
+{
+ "id": "fish-audio-open",
+ "maker": "Fish Audio",
+ "models": [
+  {"key": "fish-speech-1-5", "title": "Fish Speech 1.5", "out": "audio", "zh": "开放权重，多种语言", "en": "Open weights, many languages", "inputs": [], "widgets": [{"key": "text", "kind": "text", "lines": true, "required": true}, {"key": "voice", "kind": "choice", "of": ["alex", "anna", "bella", "benjamin", "charles", "claire", "david", "diana"], "def": "alex"}, {"key": "speed", "kind": "float", "min": 0.25, "max": 4, "step": 0.05, "def": 1}, {"key": "volume", "kind": "float", "min": -10, "max": 10, "step": 0.5, "def": 0}]}
+ ]
+}

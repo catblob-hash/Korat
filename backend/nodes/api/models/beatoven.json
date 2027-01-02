@@ -1,0 +1,7 @@
+{
+ "id": "beatoven",
+ "maker": "Beatoven.ai",
+ "models": [
+  {"key": "beatoven-compose", "title": "Beatoven Compose", "out": "audio", "zh": "按提示词生成配乐，时长也写在提示词里", "en": "Background music from a prompt, which also says how long", "widgets": [{"key": "prompt", "kind": "text", "lines": true, "required": true}, {"key": "looping", "kind": "toggle", "def": false, "name": "增加循环", "en": "More looping"}]}
+ ]
+}

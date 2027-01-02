@@ -1,0 +1,18 @@
+{
+ "id": "assemblyai",
+ "name": "AssemblyAI",
+ "keys_url": "https://www.assemblyai.com/dashboard/api-keys",
+ "base": "https://api.assemblyai.com",
+ "regions": [{"name": "美国", "en": "US", "base": "https://api.assemblyai.com"}, {"name": "欧洲", "en": "EU", "base": "https://api.eu.assemblyai.com"}],
+ "cred": [{"key": "key", "label": "API Key"}],
+ "auth": {"kind": "header", "name": "Authorization", "value": "{cred.key}"},
+ "upload": {"send": {"method": "POST", "path": "/v2/upload"}, "value": "{sent.upload_url}"},
+ "as": "url",
+ "flows": {
+  "std": {"submit": {"method": "POST", "path": "/v2/transcript"}, "task": "id", "poll": {"method": "GET", "path": "/v2/transcript/{task}", "every": 3, "status": "status", "done": ["completed"], "failed": ["error"]}, "result": [{"path": "text", "as": "text"}, {"get": "/v2/transcript/{task}/srt", "as": "text", "ext": "srt", "to": "srt"}, {"path": "utterances", "as": "json", "to": "json"}, {"path": "words", "as": "json", "to": "json"}], "error": ["error"]}
+ },
+ "routes": [
+  {"model": "assemblyai-stt-3-7", "id": "assemblyai-stt-3-7", "doc": "https://www.assemblyai.com/docs/pre-recorded-audio/api-reference/transcripts/submit", "flow": "std", "body": {"audio_url": "$audio", "speech_models": ["$model"], "language_code": "$language", "language_detection": {"$if": "!language", "$value": true}, "speaker_labels": "$speakers", "keyterms_prompt": [{"$each": "keywords"}], "prompt": "$prompt"}},
+  {"model": "universal-2", "id": "universal-2", "doc": "https://www.assemblyai.com/docs/pre-recorded-audio/api-reference/transcripts/submit", "flow": "std", "body": {"audio_url": "$audio", "speech_models": ["$model"], "language_code": "$language", "language_detection": {"$if": "!language", "$value": true}, "speaker_labels": "$speakers", "keyterms_prompt": [{"$each": "keywords"}]}}
+ ]
+}

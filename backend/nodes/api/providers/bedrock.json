@@ -1,0 +1,12 @@
+{
+ "id": "bedrock",
+ "name": "Amazon Bedrock",
+ "keys_url": "https://console.aws.amazon.com/bedrock/home#/api-keys",
+ "base": "https://bedrock-runtime.us-east-1.amazonaws.com",
+ "llm": {"format": "bedrock", "path": ""},
+ "regions": [{"name": "us-east-1", "en": "us-east-1", "base": "https://bedrock-runtime.us-east-1.amazonaws.com"}, {"name": "us-east-2", "en": "us-east-2", "base": "https://bedrock-runtime.us-east-2.amazonaws.com"}, {"name": "us-west-2", "en": "us-west-2", "base": "https://bedrock-runtime.us-west-2.amazonaws.com"}, {"name": "ca-central-1", "en": "ca-central-1", "base": "https://bedrock-runtime.ca-central-1.amazonaws.com"}, {"name": "sa-east-1", "en": "sa-east-1", "base": "https://bedrock-runtime.sa-east-1.amazonaws.com"}, {"name": "eu-west-1", "en": "eu-west-1", "base": "https://bedrock-runtime.eu-west-1.amazonaws.com"}, {"name": "eu-west-2", "en": "eu-west-2", "base": "https://bedrock-runtime.eu-west-2.amazonaws.com"}, {"name": "eu-west-3", "en": "eu-west-3", "base": "https://bedrock-runtime.eu-west-3.amazonaws.com"}, {"name": "eu-central-1", "en": "eu-central-1", "base": "https://bedrock-runtime.eu-central-1.amazonaws.com"}, {"name": "eu-north-1", "en": "eu-north-1", "base": "https://bedrock-runtime.eu-north-1.amazonaws.com"}, {"name": "ap-northeast-1", "en": "ap-northeast-1", "base": "https://bedrock-runtime.ap-northeast-1.amazonaws.com"}, {"name": "ap-northeast-2", "en": "ap-northeast-2", "base": "https://bedrock-runtime.ap-northeast-2.amazonaws.com"}, {"name": "ap-south-1", "en": "ap-south-1", "base": "https://bedrock-runtime.ap-south-1.amazonaws.com"}, {"name": "ap-southeast-1", "en": "ap-southeast-1", "base": "https://bedrock-runtime.ap-southeast-1.amazonaws.com"}, {"name": "ap-southeast-2", "en": "ap-southeast-2", "base": "https://bedrock-runtime.ap-southeast-2.amazonaws.com"}],
+ "cred": [{"key": "key", "label": "API Key"}],
+ "auth": {"kind": "header", "name": "Authorization", "value": "Bearer {cred.key}"},
+ "flows": {},
+ "routes": []
+}

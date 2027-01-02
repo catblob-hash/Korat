@@ -1,0 +1,8 @@
+{
+ "id": "recast",
+ "maker": "Recast",
+ "en": "Recast",
+ "models": [
+  {"key": "recast-pro", "title": "Recast Pro", "out": "video", "zh": "把视频里的人或动物换成照片里的，5 到 45 秒", "en": "Replaces a person or an animal in a clip by the one in photos, 5 to 45 s", "inputs": [{"key": "video", "ty": "video", "required": true}, {"key": "reference", "ty": "image", "max": 10, "required": true}], "widgets": [{"key": "prompt", "kind": "text", "lines": true}, {"key": "resolution", "kind": "choice", "of": ["480p", "720p", "1080p"], "def": "720p"}, {"key": "keep_outfit", "kind": "toggle", "def": false, "name": "保留服装", "en": "Keep outfit"}]}
+ ]
+}

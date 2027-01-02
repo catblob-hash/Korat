@@ -1,0 +1,25 @@
+[package]
+name = "korat-plugin"
+version = "1.0.0"
+edition = "2024"
+license = "GPL-3.0-or-later OR Apache-2.0"
+description = "Nodes for Korat, written in Rust: a plugin is one .wasm file, run in a sandbox (docs/plugins.md)."
+
+[features]
+# tests of a model executor against the engine itself, without a sandbox between them (src/line.rs)
+line = []
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[[example]]
+name = "ops"
+required-features = ["line"]
+
+[[example]]
+name = "graph"
+required-features = ["line"]
+
+# The SDK is distributed on its own. Keep cargo from joining an outer checkout when this is a nested worktree.
+[workspace]

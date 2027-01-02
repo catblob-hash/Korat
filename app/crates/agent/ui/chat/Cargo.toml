@@ -1,0 +1,37 @@
+[package]
+name = "agent-ui-chat"
+version.workspace = true
+edition.workspace = true
+license = "GPL-3.0-or-later"
+description = "The conversation view."
+
+[dependencies]
+agent-client = { path = "../../client" }
+fluent.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+agent-ui-common = { path = "../common" }
+agent-pane-kit.workspace = true
+agent-pane-tasks = { path = "../../panes/tasks" }
+agent-pane-git = { path = "../../panes/git" }
+agent-pane-files = { path = "../../panes/files" }
+agent-pane-browser = { path = "../../panes/browser" }
+agent-ui-composer = { path = "../composer" }
+regex.workspace = true
+taffy = "0.9"
+url = "2"
+image.workspace = true
+
+[lib]
+# The disk runs full: every test lives in the one `tests/suite` binary.
+test = false
+doctest = false
+
+[dev-dependencies]
+accesskit.workspace = true
+wgpu.workspace = true
+image.workspace = true
+
+[[test]]
+name = "suite"
+path = "tests/suite/main.rs"

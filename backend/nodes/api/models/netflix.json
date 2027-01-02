@@ -1,0 +1,7 @@
+{
+ "id": "netflix",
+ "maker": "Netflix",
+ "models": [
+  {"key": "void", "title": "VOID", "out": "video", "zh": "移除视频里的物体，连同它造成的影响", "en": "Removes an object from a clip and what it did to the scene", "inputs": [{"key": "video", "ty": "video", "required": true}, {"key": "mask_video", "ty": "video", "name": "遮罩视频（黑色为移除区域）", "en": "mask video (black: removed area)"}], "widgets": [{"key": "prompt", "kind": "text", "lines": true, "required": true, "name": "提示词（移除后的画面）", "en": "Prompt (scene after removal)"}, {"key": "target", "kind": "text", "lines": false, "name": "移除对象", "en": "Object to remove"}, {"key": "negative", "kind": "text", "lines": true}, {"key": "refine", "kind": "toggle", "def": false, "name": "精修", "en": "Refine"}, {"key": "frames", "kind": "int", "min": 1, "max": 197, "step": 1, "def": 85, "name": "帧数", "en": "Frames"}, {"key": "steps", "kind": "int", "min": 1, "max": 50, "step": 1, "def": 30}, {"key": "guidance", "kind": "float", "min": 0, "max": 20, "step": 0.1, "def": 1}, {"key": "strength", "kind": "float", "min": 0, "max": 1, "step": 0.05, "def": 1}, {"key": "seed", "kind": "seed", "max": 2147483647}], "names": ["fal-ai/void-video-inpainting"]}
+ ]
+}

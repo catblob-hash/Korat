@@ -1,0 +1,16 @@
+{
+ "id": "auphonic",
+ "name": "Auphonic",
+ "keys_url": "https://auphonic.com/accounts/settings/",
+ "base": "https://auphonic.com",
+ "cred": [{"key": "key", "label": "API Key"}],
+ "auth": {"kind": "header", "name": "Authorization", "value": "bearer {cred.key}"},
+ "upload": {"start": {"method": "POST", "path": "/api/productions.json", "body": {"output_files": [{"format": "wav"}]}}, "send": {"method": "POST", "path": "/api/production/{up.data.uuid}/upload.json", "form": {"input_file": "$file"}}, "value": "{up.data.uuid}"},
+ "as": "url",
+ "flows": {
+  "std": {"submit": {"method": "POST"}, "task": "data.uuid", "poll": {"method": "GET", "path": "/api/production/{task}.json", "every": 6, "status": "data.status", "done": [3], "failed": [2, 9, 11, 13]}, "result": [{"path": "data.output_files.*.download_url", "as": "url", "auth": true}], "error": ["data.error_message", "error_message"]}
+ },
+ "routes": [
+  {"model": "auphonic", "id": "auphonic", "doc": "https://auphonic.com/help/api/details.html", "flow": "std", "path": "/api/production/{audio}.json", "body": {"algorithms": {"filtering": "$filtering", "leveler": "$level", "normloudness": true, "loudnesstarget": "$loudness", "denoise": "$noise", "silence_cutter": "$silences", "filler_cutter": "$fillers", "cough_cutter": "$coughs"}, "action": "start"}}
+ ]
+}

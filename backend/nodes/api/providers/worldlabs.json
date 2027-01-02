@@ -1,0 +1,17 @@
+{
+ "id": "worldlabs",
+ "name": "World Labs",
+ "keys_url": "https://platform.worldlabs.ai/api-keys",
+ "base": "https://api.atlas.worldlabs.ai/api/v2",
+ "cred": [{"key": "key", "label": "API Key"}],
+ "auth": {"kind": "header", "name": "WLT-Api-Key", "value": "{cred.key}"},
+ "as": "data",
+ "flows": {
+  "splats": {"submit": {"method": "POST", "path": "/tasks:images2PosedRGBD"}, "task": "id", "poll": {"method": "GET", "path": "/operations/{task}", "every": 10, "done_if": "done", "failed_if": "error"}, "fetch": {"method": "POST", "path": "/tasks:posedImages2Splats", "body": {"posedFrames": "$poll.response.frames", "prompt": "$prompt", "enhancePrompt": "$enhance", "refine": "$refine"}, "task": "id", "poll": {"method": "GET", "path": "/operations/{task}", "every": 10, "done_if": "done", "failed_if": "error"}}, "result": [{"path": "response.refinedSplats.*.url", "as": "url"}, {"path": "response.draftSplat.url", "as": "url"}], "error": ["error.message"]},
+  "std": {"submit": {"method": "POST"}, "task": "id", "poll": {"method": "GET", "path": "/operations/{task}", "every": 10, "done_if": "done", "failed_if": "error"}, "result": [{"path": "response.mesh.url", "as": "url"}], "error": ["error.message"]}
+ },
+ "routes": [
+  {"model": "atlas-splats", "id": "posedImages2Splats", "doc": "https://docs.atlas.worldlabs.ai/api-reference/posed-images2-splats", "flow": "splats", "body": {"frames": [{"$each": "image", "$as": {"imageAsset": {"base64": "$item"}}}], "targetResolution": {"$first": [{"$if": "size=1280x720", "$value": [1280, 720]}, {"$if": "size=720x1280", "$value": [720, 1280]}, {"$if": "size=960x720", "$value": [960, 720]}, [528, 704]]}, "refinePoses": "$poses"}, "mime": "image/jpeg", "rules": [{"needs": ["image>1"]}]},
+  {"model": "atlas-splats-to-mesh", "id": "splats2Mesh", "doc": "https://docs.atlas.worldlabs.ai/api-reference/splats2-mesh", "flow": "std", "path": "/tasks:splats2Mesh", "body": {"splatAsset": {"base64": "$splat"}, "targetFaces": "$faces", "textureMode": "$texture_mode", "textureSize": {"$if": "texture_mode=image_texture", "$value": {"$first": [{"$if": "texture_size=1024", "$value": 1024}, {"$if": "texture_size=2048", "$value": 2048}, {"$if": "texture_size=4096", "$value": 4096}, {"$if": "texture_size=8192", "$value": 8192}]}}}, "mime": {"splat": [".spz"]}}
+ ]
+}

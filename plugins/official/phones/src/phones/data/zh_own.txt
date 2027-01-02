@@ -1,0 +1,463 @@
+# Readings of our own for the Chinese voices of Kokoro 1.1, laid over the tables pack.py reads: common words those have wrong or
+# only in full tones. Written by hand; an entry that is no word (都县, 似火, 余处) is there for the longer words that end so.
+# light last syllables
+晚上: wǎn shang
+心里: xīn li
+心里话: xīn li huà
+夜里: yè li
+小姐: xiǎo jie
+学生: xué sheng
+学生会: xué sheng huì
+道理: dào li
+势力: shì li
+味道: wèi dao
+情形: qíng xing
+教训: jiào xun
+基本上: jī běn shang
+原则上: yuán zé shang
+看上去: kàn shang qu
+坐下: zuò xia
+跪下: guì xia
+撇下: piē xia
+反过来: fǎn guo lai
+上个: shàng ge
+下个: xià ge
+一下子: yī xià zi
+东边: dōng bian
+左边: zuǒ bian
+右边: yòu bian
+里边: lǐ bian
+外边: wài bian
+前边: qián bian
+后边: hòu bian
+下边: xià bian
+胡子: hú zi
+大胡子: dà hú zi
+新娘子: xīn niáng zi
+老妈子: lǎo mā zi
+没法子: méi fǎ zi
+梅子: méi zi
+苗子: miáo zi
+段子: duàn zi
+时辰: shí chen
+方丈: fāng zhang
+报酬: bào chou
+尸首: shī shou
+抽屉: chōu ti
+近乎: jìn hu
+牡丹: mǔ dan
+牡丹江: mǔ dan jiāng
+摸索: mō suo
+胡涂: hú tu
+丫鬟: yā huan
+丫环: yā huan
+名头: míng tou
+硬骨头: yìng gǔ tou
+歇息: xiē xi
+宽敞: kuān chang
+篇幅: piān fu
+操持: cāo chi
+忽悠: hū you
+咕哝: gū nong
+奸细: jiān xi
+晌午: shǎng wu
+恭维: gōng wei
+鞋匠: xié jiang
+皮匠: pí jiang
+伏侍: fú shi
+待见: dài jian
+作践: zuò jian
+闹腾: nào teng
+姑爷: gū ye
+厚实: hòu shi
+娇嫩: jiāo nen
+门面: mén mian
+泼辣: pō la
+富余: fù yu
+做作: zuò zuo
+敢情: gǎn qing
+矫情: jiáo qing
+罗嗦: luō suo
+揉搓: róu cuo
+憨厚: hān hou
+茉莉花: mò li huā
+茉莉花茶: mò li huā chá
+山药: shān yao
+架式: jià shi
+帅气: shuài qi
+牛气: niú qi
+杂碎: zá sui
+傻里傻气: shǎ li shǎ qì
+花里胡哨: huā li hú shào
+窝里斗: wō li dòu
+显摆: xiǎn bai
+黄历: huáng li
+妈咪: mā mi
+娘儿们: niáng er men
+# 为 as wéi
+列为: liè wéi
+最为: zuì wéi
+评为: píng wéi
+视为: shì wéi
+称之为: chēng zhī wéi
+变为: biàn wéi
+大为: dà wéi
+名为: míng wéi
+尤为: yóu wéi
+身为: shēn wéi
+沦为: lún wéi
+合为: hé wéi
+广为: guǎng wéi
+另存为: lìng cún wéi
+不失为: bù shī wéi
+华为: huá wéi
+性行为: xìng xíng wéi
+占为己有: zhàn wéi jǐ yǒu
+以和为贵: yǐ hé wéi guì
+以史为鉴: yǐ shǐ wéi jiàn
+为重: wéi zhòng
+# 得
+变得: biàn de
+经得起: jīng de qǐ
+受得了: shòu de liǎo
+想得开: xiǎng de kāi
+行得通: xíng de tōng
+用得上: yòng de shàng
+怎么得了: zěn me dé liǎo
+难得一见: nán dé yī jiàn
+势在必得: shì zài bì dé
+挣得: zhèng dé
+# 长
+营长: yíng zhǎng
+全长: quán cháng
+体长: tǐ cháng
+片长: piàn cháng
+边长: biān cháng
+加长: jiā cháng
+长效: cháng xiào
+长裙: cháng qún
+长凳: cháng dèng
+长椅: cháng yǐ
+长尾: cháng wěi
+长距离: cháng jù lí
+长白: cháng bái
+长治: cháng zhì
+长岭: cháng lǐng
+长阳: cháng yáng
+长岛: cháng dǎo
+长野: cháng yě
+长宁: cháng níng
+长葛: cháng gě
+长清: cháng qīng
+长顺: cháng shùn
+天长: tiān cháng
+田长霖: tián cháng lín
+# 都 as dū
+都县: dū xiàn
+都区: dū qū
+都灵: dū líng
+宜都: yí dū
+宁都: níng dū
+武都: wǔ dū
+昌都: chāng dū
+商都: shāng dū
+花都: huā dū
+丰都: fēng dū
+加德满都: jiā dé mǎn dū
+# 地 and 的 as dì
+地标: dì biāo
+地级: dì jí
+地陪: dì péi
+空地导弹: kōng dì dǎo dàn
+地儿: dì er
+甘地: gān dì
+征地: zhēng dì
+居住地: jū zhù dì
+聚居地: jù jū dì
+出生地: chū shēng dì
+空对地: kōng duì dì
+危地马拉: wēi dì mǎ lā
+麦地那: mài dì nà
+卡地亚: kǎ dì yà
+地拉那: dì lā nà
+斯堪的纳维亚: sī kān dì nà wéi yà
+巴尔的摩: bā ěr dì mó
+的黎波里: dì lí bō lǐ
+亚的斯亚贝巴: yà dì sī yà bèi bā
+地地道道: dì dì dào dào
+# names
+朝鲜: cháo xiǎn
+朝阳门: cháo yáng mén
+朝阳市: cháo yáng shì
+蒙古: měng gǔ
+内蒙: nèi měng
+蒙文: měng wén
+蒙牛: měng niú
+缅甸: miǎn diàn
+草甸: cǎo diàn
+蔡甸: cài diàn
+布什: bù shí
+纳什: nà shí
+乌什: wū shí
+什叶派: shí yè pài
+什尼科夫: shí ní kē fū
+什库尔干: shí kù ěr gān
+耶鲁: yē lǔ
+耶路撒冷: yē lù sā lěng
+耶夫: yē fū
+几内亚: jī nèi yà
+乌干达: wū gān dá
+塔克拉玛干: tǎ kè lā mǎ gān
+塞浦路斯: sài pǔ lù sī
+塞拉利昂: sài lā lì áng
+塞舌尔: sài shé ěr
+塞罗那: sài luó nà
+马萨诸塞: mǎ sà zhū sài
+西塞山: xī sài shān
+泰勒: tài lè
+石勒: shí lè
+塔勒: tǎ lè
+席勒: xí lè
+加勒比: jiā lè bǐ
+多普勒: duō pǔ lè
+开普勒: kāi pǔ lè
+托勒密: tuō lè mì
+巴勒莫: bā lè mò
+库尔勒: kù ěr lè
+洛克菲勒: luò kè fēi lè
+克莱斯勒: kè lái sī lè
+布加勒斯特: bù jiā lè sī tè
+科迪勒拉: kē dí lè lā
+锡林郭勒: xī lín guō lè
+阿勒泰: ā lè tài
+多佛: duō fó
+佛跳墙: fó tiào qiáng
+澎湃: péng pài
+澎湖: péng hú
+柏柏尔: bó bó ěr
+哥德堡: gē dé bǎo
+肖邦: xiāo bāng
+肖恩: xiāo ēn
+阿卜杜拉: ā bǔ dù lā
+新罕布什尔: xīn hǎn bù shí ěr
+刘少奇: liú shào qí
+张国焘: zhāng guó tāo
+华国锋: huà guó fēng
+华罗庚: huà luó gēng
+何应钦: hé yìng qīn
+贾平凹: jiǎ píng wā
+贺子珍: hè zǐ zhēn
+薄一波: bó yī bō
+曾国藩: zēng guó fān
+曾庆红: zēng qìng hóng
+曾子墨: zēng zǐ mò
+曾都: zēng dū
+米芾: mǐ fú
+武侯: wǔ hóu
+庄子: zhuāng zǐ
+燕国: yān guó
+九华山: jiǔ huá shān
+张掖: zhāng yè
+廊坊: láng fáng
+应城: yìng chéng
+曲靖: qǔ jìng
+曲阳: qǔ yáng
+河曲: hé qǔ
+珲春: hún chūn
+洪洞: hóng tóng
+百色: bǎi sè
+闵行区: mǐn háng qū
+南朝鲜: nán cháo xiǎn
+北朝鲜: běi cháo xiǎn
+图们江: tú mén jiāng
+孙子兵法: sūn zǐ bīng fǎ
+乌拉尔: wū lā ěr
+# other characters of several readings
+大山: dà shān
+藏文: zàng wén
+藏语: zàng yǔ
+藏经洞: zàng jīng dòng
+青藏: qīng zàng
+名胜古迹: míng shèng gǔ jì
+花岗岩: huā gāng yán
+脚本: jiǎo běn
+取而代之: qǔ ér dài zhī
+感兴趣: gǎn xìng qù
+处在: chǔ zài
+身处: shēn chǔ
+无处不在: wú chù bù zài
+余处: yú chù
+僻静处: pì jìng chù
+身着: shēn zhuó
+看似: kàn sì
+似火: sì huǒ
+似水: sì shuǐ
+直奔: zhí bèn
+各奔东西: gè bèn dōng xī
+深知: shēn zhī
+冠以: guàn yǐ
+冠词: guàn cí
+欧冠杯: ōu guàn bēi
+三通: sān tōng
+挑起: tiǎo qǐ
+变故: biàn gù
+兀自: wù zì
+载入: zǎi rù
+载明: zǎi míng
+染发: rǎn fà
+染发剂: rǎn fà jì
+美发: měi fà
+发丝: fà sī
+发梢: fà shāo
+银发: yín fà
+启发式: qǐ fā shì
+副将: fù jiàng
+杨家将: yáng jiā jiàng
+支行: zhī háng
+世行: shì háng
+命令行: mìng lìng háng
+随行: suí xíng
+工商行政: gōng shāng xíng zhèng
+本色: běn sè
+退色: tuì sè
+玻色子: bō sè zǐ
+裸子植物: luǒ zǐ zhí wù
+子系统: zǐ xì tǒng
+子程序: zǐ chéng xù
+子集: zǐ jí
+庚子: gēng zǐ
+壬子: rén zǐ
+切块: qiē kuài
+切换: qiē huàn
+切线: qiē xiàn
+切碎: qiē suì
+切成: qiē chéng
+清查: qīng chá
+盘查: pán chá
+探查: tàn chá
+唱片: chàng piàn
+选中: xuǎn zhòng
+射中: shè zhòng
+刺中: cì zhòng
+投中: tóu zhòng
+几近: jī jìn
+颇具: pō jù
+景颇: jǐng pō
+多重: duō chóng
+重振: chóng zhèn
+重回: chóng huí
+重整: chóng zhěng
+重塑: chóng sù
+重开: chóng kāi
+重排: chóng pái
+重蹈: chóng dǎo
+重构: chóng gòu
+重置: chóng zhì
+重游: chóng yóu
+吓倒: xià dǎo
+病倒: bìng dǎo
+昏倒: hūn dǎo
+击倒: jī dǎo
+撞倒: zhuàng dǎo
+倒时差: dǎo shí chā
+问卷: wèn juàn
+淋巴结: lín bā jié
+跌宕: diē dàng
+寻死: xún sǐ
+划破: huá pò
+划伤: huá shāng
+压根: yà gēn
+受尽: shòu jìn
+用尽: yòng jìn
+意犹未尽: yì yóu wèi jìn
+一饮而尽: yī yǐn ér jìn
+不菲: bù fěi
+咬紧牙关: yǎo jǐn yá guān
+淳朴: chún pǔ
+悄无声息: qiǎo wú shēng xī
+轻骑: qīng qí
+散客: sǎn kè
+结出: jiē chū
+割舍: gē shě
+伺服: sì fú
+大汗淋漓: dà hàn lín lí
+耳濡目染: ěr rú mù rǎn
+应力: yìng lì
+应激: yìng jī
+海相: hǎi xiàng
+单相: dān xiàng
+三相: sān xiàng
+把儿: bà er
+脾脏: pí zàng
+调酒: tiáo jiǔ
+调速: tiáo sù
+可调: kě tiáo
+微调: wēi tiáo
+鳞甲: lín jiǎ
+花甲: huā jiǎ
+保甲: bǎo jiǎ
+脑脊液: nǎo jǐ yè
+室内乐: shì nèi yuè
+爱乐: ài yuè
+箭杆: jiàn gǎn
+主题曲: zhǔ tí qǔ
+唱曲: chàng qǔ
+名曲: míng qǔ
+编曲: biān qǔ
+单曲: dān qǔ
+四部曲: sì bù qǔ
+曲张: qū zhāng
+曲面: qū miàn
+介壳: jiè qiào
+一览无余: yī lǎn wú yú
+创可贴: chuāng kě tiē
+干妈: gān mā
+吹干: chuī gān
+薄礼: bó lǐ
+柴门: chái mén
+屡战屡败: lǚ zhàn lǚ bài
+拜拜: bái bái
+协方差: xié fāng chā
+差速器: chā sù qì
+开征: kāi zhēng
+情急智生: qíng jí zhì shēng
+快刀斩乱麻: kuài dāo zhǎn luàn má
+脏兮兮: zāng xī xī
+退耕还林: tuì gēng huán lín
+对话框: duì huà kuàng
+相框: xiàng kuàng
+可数: kě shǔ
+史传: shǐ zhuàn
+掺水: chān shuǐ
+炸鸡: zhá jī
+炸薯条: zhá shǔ tiáo
+晕机: yùn jī
+嘌呤: piào lìng
+丧尸: sāng shī
+叱吒风云: chì zhà fēng yún
+功不可没: gōng bù kě mò
+踏踏实实: tā tā shí shí
+少男少女: shào nán shào nǚ
+马马虎虎: mǎ mǎ hū hū
+密密麻麻: mì mì má má
+一板一眼: yī bǎn yī yǎn
+勤学苦练: qín xué kǔ liàn
+以身报国: yǐ shēn bào guó
+数不尽: shǔ bù jìn
+使尽: shǐ jìn
+丧尽: sàng jìn
+不对称: bù duì chèn
+不协调: bù xié tiáo
+不正当: bù zhèng dàng
+不适当: bù shì dàng
+不干涉: bù gān shè
+不作为: bù zuò wéi
+发小: fà xiǎo
+重连: chóng lián
+弧长: hú cháng
+背锅: bēi guō
+蒙圈: mēng quān
+亚投行: yà tóu háng
+都伯林: dū bó lín
+长谷川: cháng gǔ chuān
+朴槿惠: piáo jǐn huì

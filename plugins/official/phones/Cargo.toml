@@ -1,0 +1,15 @@
+[package]
+name = "korat-phones"
+version = "1.0.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Text as phonemes (misaki's rules), for the sound plugins: also used by the service."
+
+[dependencies]
+anyhow = "1"
+flate2 = "1"
+unicode_categories = "0.1"
+unicode-normalization-alignments = "0.1"
+
+[dev-dependencies]
+serde_json = "1"

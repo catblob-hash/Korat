@@ -1,0 +1,10 @@
+{
+ "id": "klangio",
+ "maker": "Klangio",
+ "models": [
+  {"key": "klangio-transcription", "title": "Klangio", "out": "midi", "more": [{"key": "score", "ty": "file", "name": "乐谱 PDF", "en": "sheet music PDF"}, {"key": "musicxml", "ty": "file", "name": "MusicXML", "en": "MusicXML"}, {"key": "quantized", "ty": "midi", "name": "量化 MIDI", "en": "quantized MIDI"}], "zh": "把演奏转成乐谱和 MIDI", "en": "A performance transcribed into a score and MIDI", "inputs": [{"key": "audio", "ty": "audio", "required": true}], "widgets": [{"key": "instrument", "kind": "choice", "of": ["universal", "detect", "multi", "piano", "guitar", "bass", "vocal", "lead", "drums", "wind", "string", "piano_arrangement"], "def": "universal", "name": "乐器", "en": "Instrument"}]},
+  {"key": "klangio-lead-sheet", "title": "Klangio Lead Sheet", "out": "file", "more": [{"key": "musicxml", "ty": "file", "name": "MusicXML", "en": "MusicXML"}, {"key": "midi", "ty": "midi", "name": "MIDI", "en": "MIDI"}], "zh": "歌曲的旋律谱（lead sheet），带和弦", "en": "The lead sheet of a song: melody with chords", "inputs": [{"key": "audio", "ty": "audio", "required": true}], "widgets": [{"key": "lyrics", "kind": "toggle", "def": false, "name": "识别歌词", "en": "Transcribe lyrics"}]},
+  {"key": "klangio-chords", "title": "Klangio Chords", "out": "file", "zh": "识别和弦和调性", "en": "Recognizes the chords and the key", "inputs": [{"key": "audio", "ty": "audio", "required": true}], "widgets": [{"key": "vocabulary", "kind": "choice", "of": ["full", "major-minor", "root"], "def": "full", "name": "和弦类型", "en": "Chord types"}]},
+  {"key": "klangio-beats", "title": "Klangio Beat Tracking", "out": "file", "zh": "识别节拍和小节", "en": "Tracks the beats and the bars", "inputs": [{"key": "audio", "ty": "audio", "required": true}], "widgets": []}
+ ]
+}

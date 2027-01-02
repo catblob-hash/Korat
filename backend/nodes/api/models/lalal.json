@@ -1,0 +1,7 @@
+{
+ "id": "lalal",
+ "maker": "LALAL.AI",
+ "models": [
+  {"key": "lalal-splitter", "title": "LALAL.AI", "out": "audio", "more": [{"key": "rest", "ty": "audio", "name": "剩余音轨", "en": "residual"}], "zh": "从歌里分离一个分轨，或从录音里分离人声、去除音乐", "en": "One stem out of a song, or the voice or the music out of a recording", "inputs": [{"key": "audio", "ty": "audio", "required": true}], "widgets": [{"key": "part", "kind": "choice", "of": ["vocals", "drum", "bass", "guitar", "electric_guitar", "acoustic_guitar", "piano", "synthesizer", "strings", "wind", "voice", "music"], "def": "vocals", "name": "分轨", "en": "Stem"}, {"key": "splitter", "kind": "choice", "of": [null, "andromeda", "perseus", "orion", "phoenix", "lyra", "lynx", "cepheus"], "def": null, "name": "分离模型", "en": "Separation model"}, {"key": "dereverb", "kind": "toggle", "def": false, "name": "去混响", "en": "Dereverb"}, {"key": "extraction", "kind": "choice", "of": ["deep_extraction", "clear_cut"], "def": "deep_extraction", "name": "分离级别", "en": "Extraction level", "show": "part!=voice|music"}, {"key": "denoise", "kind": "int", "min": 0, "max": 2, "step": 1, "def": 0, "name": "降噪等级", "en": "Denoise level", "show": "part=voice"}]}
+ ]
+}

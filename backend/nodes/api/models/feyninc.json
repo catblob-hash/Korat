@@ -1,0 +1,7 @@
+{
+ "id": "feyninc",
+ "maker": "Feyn",
+ "models": [
+  {"key": "feynobg", "title": "FeyNobg", "out": "image", "zh": "新一代的开放权重抠图", "en": "A recent open-weight background remover", "inputs": [{"key": "image", "ty": "image", "required": true}], "widgets": [{"key": "seed", "kind": "seed", "max": 2147483647}]}
+ ]
+}

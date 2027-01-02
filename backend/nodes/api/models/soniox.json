@@ -1,0 +1,7 @@
+{
+ "id": "soniox",
+ "maker": "Soniox",
+ "models": [
+  {"key": "soniox-stt-v6", "title": "Soniox STT v6", "out": "text", "more": [{"key": "srt", "ty": "file", "name": "字幕", "en": "subtitles"}, {"key": "json", "ty": "file", "name": "时间戳", "en": "timestamps"}], "zh": "录音转文字，60 多种语言", "en": "Recordings to text in 60 languages and more", "inputs": [{"key": "audio", "ty": "audio", "required": true}], "widgets": [{"key": "language", "kind": "text", "name": "语言代码（空：自动）", "en": "Language code (empty: auto)"}, {"key": "speakers", "kind": "toggle", "def": false, "name": "说话人分离", "en": "Speaker diarization"}, {"key": "prompt", "kind": "text", "lines": true, "name": "上下文提示", "en": "Context prompt"}]}
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "id": "baidu-ocr",
+ "name": "百度智能云文字识别",
+ "en": "Baidu AI Cloud OCR",
+ "keys_url": "https://console.bce.baidu.com/ai/#/ai/ocr/overview/index",
+ "base": "https://aip.baidubce.com",
+ "cred": [{"key": "id", "label": "API Key"}, {"key": "secret", "label": "Secret Key"}],
+ "auth": {"kind": "oauth", "url": "https://aip.baidubce.com/oauth/2.0/token?grant_type=client_credentials&client_id={cred.id}&client_secret={cred.secret}", "query": "access_token"},
+ "as": "base64",
+ "flows": {
+  "std": {"submit": {"method": "POST", "path": "/rest/2.0/brain/online/v2/paddle-vl-parser/task", "form": "url", "ok": {"path": "error_code", "is": [0, ""]}}, "task": "result.task_id", "poll": {"method": "POST", "path": "/rest/2.0/brain/online/v2/paddle-vl-parser/task/query", "form": "url", "body": {"task_id": "{task}"}, "every": 5, "status": "result.status", "done": ["success"], "failed": ["failed"]}, "result": [{"path": "result.markdown_url", "as": "url"}, {"path": "result.parse_result_url", "as": "url", "ext": "json", "to": "json"}], "error": ["result.task_error", "error_msg"]}
+ },
+ "routes": [
+  {"model": "paddleocr-vl", "id": "paddle-vl-parser", "doc": "https://cloud.baidu.com/doc/OCR/s/7mh8u7ruk", "flow": "std", "rules": [{"needs": ["file", "image"]}], "mime": {"file": [".pdf", ".docx", ".pptx", ".xlsx"]}, "variants": [{"if": ["file"], "body": {"file_data": "$file", "file_name": "file.{file.ext}"}}, {"body": {"file_data": "$image", "file_name": "image.{image.ext}"}}]}
+ ]
+}

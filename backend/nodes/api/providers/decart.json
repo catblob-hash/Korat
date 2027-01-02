@@ -1,0 +1,56 @@
+{
+ "id": "decart",
+ "name": "Decart",
+ "keys_url": "https://platform.decart.ai/api-keys",
+ "base": "https://api.decart.ai",
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Key"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "x-api-key",
+  "value": "{cred.key}"
+ },
+ "as": "file",
+ "flows": {
+  "job": {
+   "submit": {
+    "method": "POST",
+    "form": true
+   },
+   "task": "job_id",
+   "poll": {
+    "method": "GET",
+    "path": "/v1/jobs/{task}",
+    "every": 2,
+    "status": "status",
+    "done": [
+     "completed"
+    ],
+    "failed": [
+     "failed"
+    ]
+   },
+   "fetch": {
+    "method": "GET",
+    "path": "/v1/jobs/{task}/content"
+   },
+   "result": [
+    {
+     "as": "binary"
+    }
+   ]
+  }
+ },
+ "routes": [
+  {"model": "lucy-2-6", "id": "lucy-2.6", "doc": "https://docs.platform.decart.ai/api-reference/lucy-26", "flow": "job", "path": "/v1/jobs/lucy-2.6", "body": {"data": "$video", "prompt": "$prompt", "reference_image": "$reference", "enhance_prompt": "$enhance", "seed": "$seed"}},
+  {"model": "lucy-2-5", "id": "lucy-2.5", "doc": "https://docs.platform.decart.ai/api-reference/lucy-25", "flow": "job", "path": "/v1/jobs/lucy-2.5", "body": {"data": "$video", "prompt": "$prompt", "reference_image": "$reference", "enhance_prompt": "$enhance", "seed": "$seed"}},
+  {"model": "lucy-2-1", "id": "lucy-2.1", "doc": "https://docs.platform.decart.ai/api-reference/lucy-21", "flow": "job", "path": "/v1/jobs/lucy-2.1", "body": {"data": "$video", "prompt": "$prompt", "reference_image": "$reference", "enhance_prompt": "$enhance", "seed": "$seed"}},
+  {"model": "lucy-vton-3-6", "id": "lucy-vton-3.6", "doc": "https://docs.platform.decart.ai/api-reference/lucy-vton-36", "flow": "job", "path": "/v1/jobs/lucy-vton-3.6", "body": {"data": "$video", "prompt": "$prompt", "reference_image": "$garment", "enhance_prompt": "$enhance", "seed": "$seed"}},
+  {"model": "lucy-vton-3-5", "id": "lucy-vton-3.5", "doc": "https://docs.platform.decart.ai/api-reference/lucy-vton-35", "flow": "job", "path": "/v1/jobs/lucy-vton-3.5", "body": {"data": "$video", "prompt": "$prompt", "reference_image": "$garment", "enhance_prompt": "$enhance", "seed": "$seed"}},
+  {"model": "lucy-restyle-2", "id": "lucy-restyle-2", "doc": "https://docs.platform.decart.ai/api-reference/lucy-restyle-2", "flow": "job", "path": "/v1/jobs/lucy-restyle-2", "body": {"data": "$video", "prompt": {"$if": "!reference", "$value": "$prompt"}, "reference_image": "$reference", "enhance_prompt": {"$if": "!reference", "$value": "$enhance"}, "seed": "$seed"}}
+ ]
+}

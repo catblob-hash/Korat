@@ -1,0 +1,8 @@
+{
+ "id": "mmaudio",
+ "maker": "MMAudio",
+ "models": [
+  {"key": "mmaudio-v2", "title": "MMAudio V2", "out": "video", "zh": "给无声视频配上同步的声音", "en": "Adds sound in step with a silent clip", "inputs": [{"key": "video", "ty": "video", "required": true}], "widgets": [{"key": "prompt", "kind": "text", "lines": true}, {"key": "negative", "kind": "text", "lines": true}, {"key": "seconds", "kind": "float", "min": 1, "max": 30, "step": 0.5, "def": 8}, {"key": "steps", "kind": "int", "min": 4, "max": 50, "step": 1, "def": 25}, {"key": "guidance", "kind": "float", "min": 0, "max": 20, "step": 0.1, "def": 4.5}, {"key": "seed", "kind": "seed", "max": 65535}]},
+  {"key": "mmaudio-v2-audio", "title": "MMAudio V2 Text to Audio", "out": "audio", "zh": "按一句话出音效", "en": "Sound effects from a sentence", "inputs": [], "widgets": [{"key": "prompt", "kind": "text", "lines": true, "required": true}, {"key": "negative", "kind": "text", "lines": true}, {"key": "seconds", "kind": "float", "min": 1, "max": 30, "step": 0.5, "def": 8}, {"key": "steps", "kind": "int", "min": 4, "max": 50, "step": 1, "def": 25}, {"key": "guidance", "kind": "float", "min": 0, "max": 20, "step": 0.1, "def": 4.5}, {"key": "seed", "kind": "seed", "max": 65535}]}
+ ]
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "key": "gateway", "title": "网关", "category": "服务", "icon": "Network",
+    "about": "接在它上面的 LLM 服务和 MCP 工具在这个地址上：Agent 直接用，别的程序填这个地址（/v1 和 /mcp）",
+    "out": [
+      {"key": "gateway", "name": "网关", "type": "gateway"}
+    ],
+    "options": [
+      {"key": "name", "name": "名称", "kind": "text", "socket": false},
+      {"key": "port", "name": "端口", "kind": "int", "min": 1024, "max": 65535, "step": 1, "start": 8000, "socket": false},
+      {"key": "address", "name": "复制地址", "kind": "button", "opens": "address"},
+      {"key": "mcp_address", "name": "复制 MCP 地址", "kind": "button", "opens": "mcp_address"}
+    ],
+    "run": {"service": "gateway"}
+  },
+  {
+    "key": "mcp-tool", "title": "MCP 工具", "category": "服务", "icon": "Wrench",
+    "about": "把一段图做成工具：右边的口是参数（接到哪个输入，就按那个输入定类型），左边接回结果；Korat 的 Agent 直接能用，给别的程序用才接网关",
+    "width": 300,
+    "in": [
+      {"key": "gateway", "name": "网关", "type": "gateway", "optional": true},
+      {"key": "result_1", "name": "结果", "type": "any", "optional": true},
+      {"key": "result_2", "name": "结果", "type": "any", "optional": true, "more": true},
+      {"key": "result_3", "name": "结果", "type": "any", "optional": true, "more": true},
+      {"key": "result_4", "name": "结果", "type": "any", "optional": true, "more": true},
+      {"key": "result_5", "name": "结果", "type": "any", "optional": true, "more": true},
+      {"key": "result_6", "name": "结果", "type": "any", "optional": true, "more": true}
+    ],
+    "out": [
+      {"key": "param_1", "name": "参数", "type": "any"},
+      {"key": "param_2", "name": "参数", "type": "any", "more": true},
+      {"key": "param_3", "name": "参数", "type": "any", "more": true},
+      {"key": "param_4", "name": "参数", "type": "any", "more": true},
+      {"key": "param_5", "name": "参数", "type": "any", "more": true},
+      {"key": "param_6", "name": "参数", "type": "any", "more": true},
+      {"key": "param_7", "name": "参数", "type": "any", "more": true},
+      {"key": "param_8", "name": "参数", "type": "any", "more": true},
+      {"key": "param_9", "name": "参数", "type": "any", "more": true},
+      {"key": "param_10", "name": "参数", "type": "any", "more": true},
+      {"key": "param_11", "name": "参数", "type": "any", "more": true},
+      {"key": "param_12", "name": "参数", "type": "any", "more": true}
+    ],
+    "options": [
+      {"key": "enabled", "name": "启用", "kind": "toggle", "start": true, "socket": false},
+      {"key": "name", "name": "工具 ID", "kind": "text", "socket": false},
+      {"key": "about", "name": "工具描述", "kind": "text", "lines": true, "socket": false}
+    ],
+    "run": {"service": "tool"}
+  }
+]

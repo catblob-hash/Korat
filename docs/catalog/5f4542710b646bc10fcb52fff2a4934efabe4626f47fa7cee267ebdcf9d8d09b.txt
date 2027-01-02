@@ -1,0 +1,36 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="preview-dark.png">
+    <img src="preview.png" alt="A cat draws a loop of tape from a cassette" width="600">
+  </picture>
+</p>
+
+# VoxCPM Model Executor
+
+Generate speech, continue a recording or remove background noise. Use a reference clip or describe a voice.
+
+[Release files](https://github.com/korat-org/korat-plugin-voxcpm/releases/latest) · [Plugin catalog](https://github.com/korat-org/Korat/blob/main/plugins/catalog.json)
+
+## Nodes
+
+- **VoxCPM (Text to Speech)** · `voxcpm.speak`
+- **Denoise Recording (ZipEnhancer)** · `voxcpm.clean`
+
+## Build
+
+The plugin uses the Korat SDK and shared support crates. To build it in its source layout, install Rust and run
+
+```sh
+git clone --branch main https://github.com/korat-org/Korat.git
+cd Korat
+git submodule update --init plugins/official/voxcpm
+cd plugins/official/voxcpm
+rustup target add wasm32-unknown-unknown
+cargo build --locked --release --lib --target wasm32-unknown-unknown
+```
+
+## Distribution
+
+Each plugin release contains a single WebAssembly file. All mirrors of this release share the same SHA-256 in the [registry](https://github.com/korat-org/Korat/blob/main/plugins/catalog.json). Korat’s plugin code is licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for attributions. Model weights are provided separately under their own terms.
+
+[Release checks](https://github.com/korat-org/korat-plugin-voxcpm/actions/workflows/korat-review.yml) verify the published files and the plugin contract against each release tag.

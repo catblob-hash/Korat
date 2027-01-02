@@ -1,0 +1,48 @@
+{
+ "id": "beatoven",
+ "name": "Beatoven.ai",
+ "keys_url": "https://sync.beatoven.ai/apiDashboard",
+ "base": "https://public-api.beatoven.ai",
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Token"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "Authorization",
+  "value": "Bearer {cred.key}"
+ },
+ "as": "file",
+ "flows": {
+  "std": {
+   "submit": {
+    "method": "POST",
+    "path": "/api/v1/tracks/compose"
+   },
+   "task": "task_id",
+   "poll": {
+    "method": "GET",
+    "path": "/api/v1/tasks/{task}",
+    "every": 5,
+    "status": "status",
+    "done": [
+     "composed"
+    ],
+    "failed": [
+     "failed"
+    ]
+   },
+   "result": [
+    {
+     "path": "meta.track_url",
+     "as": "url"
+    }
+   ]
+  }
+ },
+ "routes": [
+  {"model": "beatoven-compose", "id": "tracks/compose", "doc": "https://github.com/Beatoven/public-api/blob/main/docs/api-spec.md", "flow": "std", "body": {"prompt": {"text": "$prompt"}, "format": "wav", "looping": "$looping"}}
+ ]
+}

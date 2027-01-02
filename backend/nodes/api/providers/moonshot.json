@@ -1,0 +1,17 @@
+{
+ "id": "moonshot",
+ "name": "Kimi",
+ "en": "Kimi (Moonshot AI)",
+ "builtin": true,
+ "keys_url": "https://platform.kimi.com/console/api-keys",
+ "base": "https://api.moonshot.cn/v1",
+ "llm": {"format": "openai-chat", "path": ""},
+ "regions": [
+  {"name": "中国", "en": "China", "base": "https://api.moonshot.cn/v1"},
+  {"name": "国际", "en": "International", "base": "https://api.moonshot.ai/v1"}
+ ],
+ "cred": [{"key": "key", "label": "API Key"}],
+ "auth": {"kind": "header", "name": "Authorization", "value": "Bearer {cred.key}"},
+ "flows": {},
+ "routes": []
+}

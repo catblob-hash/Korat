@@ -1,0 +1,450 @@
+[
+ {
+  "messages": [
+   {
+    "role": "system",
+    "content": "Be brief."
+   },
+   {
+    "role": "user",
+    "content": "Hi"
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "read",
+     "description": "Read a file — 读文件",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "path"
+      ],
+      "properties": {
+       "path": {
+        "type": "string",
+        "description": "a \"path\""
+       },
+       "limit": {
+        "type": "integer"
+       },
+       "all": {
+        "type": "boolean"
+       }
+      }
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "edit",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "edits": {
+        "type": "array",
+        "items": {
+         "type": "object"
+        }
+       }
+      }
+     }
+    }
+   }
+  ],
+  "qwen35": "<|im_start|>system\n# Tools\n\nYou have access to the following functions:\n\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"read\", \"description\": \"Read a file — 读文件\", \"parameters\": {\"type\": \"object\", \"required\": [\"path\"], \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"a \\\"path\\\"\"}, \"limit\": {\"type\": \"integer\"}, \"all\": {\"type\": \"boolean\"}}}}}\n{\"type\": \"function\", \"function\": {\"name\": \"edit\", \"parameters\": {\"type\": \"object\", \"properties\": {\"edits\": {\"type\": \"array\", \"items\": {\"type\": \"object\"}}}}}}\n</tools>\n\nIf you choose to call a function ONLY reply in the following format with NO suffix:\n\n<tool_call>\n<function=example_function_name>\n<parameter=example_parameter_1>\nvalue_1\n</parameter>\n<parameter=example_parameter_2>\nThis is the value for the second parameter\nthat can span\nmultiple lines\n</parameter>\n</function>\n</tool_call>\n\n<IMPORTANT>\nReminder:\n- Function calls MUST follow the specified format: an inner <function=...></function> block must be nested within <tool_call></tool_call> XML tags\n- Required parameters MUST be specified\n- You may provide optional reasoning for your function call in natural language BEFORE the function call, but NOT after\n- If there is no function call available, answer the question like normal with your current knowledge and do not tell the user about function calls\n</IMPORTANT>\n\nBe brief.<|im_end|>\n<|im_start|>user\nHi<|im_end|>\n<|im_start|>assistant\n<think>\n",
+  "qwen4": "<|im_start|>system\nReasoning effort is set to high.\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"read\", \"description\": \"Read a file — 读文件\", \"parameters\": {\"type\": \"object\", \"required\": [\"path\"], \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"a \\\"path\\\"\"}, \"limit\": {\"type\": \"integer\"}, \"all\": {\"type\": \"boolean\"}}}}}\n{\"type\": \"function\", \"function\": {\"name\": \"edit\", \"parameters\": {\"type\": \"object\", \"properties\": {\"edits\": {\"type\": \"array\", \"items\": {\"type\": \"object\"}}}}}}\n</tools>\n\nIf you choose to call a function, use exactly this format:\n<tool_call>\n<function={function-name}>\n<parameter={parameter-name}>\n{parameter-value}\n</parameter>\n</function>\n</tool_call><|im_end|>\n<|im_start|>system\nBe brief.<|im_end|>\n<|im_start|>user\nHi<|im_end|>\n<|im_start|>assistant\n<think>"
+ },
+ {
+  "messages": [
+   {
+    "role": "system",
+    "content": "Be brief."
+   },
+   {
+    "role": "user",
+    "content": "Hi"
+   }
+  ],
+  "tools": [],
+  "qwen35": "<|im_start|>system\nBe brief.<|im_end|>\n<|im_start|>user\nHi<|im_end|>\n<|im_start|>assistant\n<think>\n",
+  "qwen4": "<|im_start|>system\nReasoning effort is set to high.<|im_end|>\n<|im_start|>system\nBe brief.<|im_end|>\n<|im_start|>user\nHi<|im_end|>\n<|im_start|>assistant\n<think>"
+ },
+ {
+  "messages": [
+   {
+    "role": "user",
+    "content": "Hi"
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "read",
+     "description": "Read a file — 读文件",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "path"
+      ],
+      "properties": {
+       "path": {
+        "type": "string",
+        "description": "a \"path\""
+       },
+       "limit": {
+        "type": "integer"
+       },
+       "all": {
+        "type": "boolean"
+       }
+      }
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "edit",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "edits": {
+        "type": "array",
+        "items": {
+         "type": "object"
+        }
+       }
+      }
+     }
+    }
+   }
+  ],
+  "qwen35": "<|im_start|>system\n# Tools\n\nYou have access to the following functions:\n\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"read\", \"description\": \"Read a file — 读文件\", \"parameters\": {\"type\": \"object\", \"required\": [\"path\"], \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"a \\\"path\\\"\"}, \"limit\": {\"type\": \"integer\"}, \"all\": {\"type\": \"boolean\"}}}}}\n{\"type\": \"function\", \"function\": {\"name\": \"edit\", \"parameters\": {\"type\": \"object\", \"properties\": {\"edits\": {\"type\": \"array\", \"items\": {\"type\": \"object\"}}}}}}\n</tools>\n\nIf you choose to call a function ONLY reply in the following format with NO suffix:\n\n<tool_call>\n<function=example_function_name>\n<parameter=example_parameter_1>\nvalue_1\n</parameter>\n<parameter=example_parameter_2>\nThis is the value for the second parameter\nthat can span\nmultiple lines\n</parameter>\n</function>\n</tool_call>\n\n<IMPORTANT>\nReminder:\n- Function calls MUST follow the specified format: an inner <function=...></function> block must be nested within <tool_call></tool_call> XML tags\n- Required parameters MUST be specified\n- You may provide optional reasoning for your function call in natural language BEFORE the function call, but NOT after\n- If there is no function call available, answer the question like normal with your current knowledge and do not tell the user about function calls\n</IMPORTANT><|im_end|>\n<|im_start|>user\nHi<|im_end|>\n<|im_start|>assistant\n<think>\n",
+  "qwen4": "<|im_start|>system\nReasoning effort is set to high.\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"read\", \"description\": \"Read a file — 读文件\", \"parameters\": {\"type\": \"object\", \"required\": [\"path\"], \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"a \\\"path\\\"\"}, \"limit\": {\"type\": \"integer\"}, \"all\": {\"type\": \"boolean\"}}}}}\n{\"type\": \"function\", \"function\": {\"name\": \"edit\", \"parameters\": {\"type\": \"object\", \"properties\": {\"edits\": {\"type\": \"array\", \"items\": {\"type\": \"object\"}}}}}}\n</tools>\n\nIf you choose to call a function, use exactly this format:\n<tool_call>\n<function={function-name}>\n<parameter={parameter-name}>\n{parameter-value}\n</parameter>\n</function>\n</tool_call><|im_end|>\n<|im_start|>user\nHi<|im_end|>\n<|im_start|>assistant\n<think>"
+ },
+ {
+  "messages": [
+   {
+    "role": "user",
+    "content": "Hi"
+   }
+  ],
+  "tools": [],
+  "qwen35": "<|im_start|>user\nHi<|im_end|>\n<|im_start|>assistant\n<think>\n",
+  "qwen4": "<|im_start|>system\nReasoning effort is set to high.<|im_end|>\n<|im_start|>user\nHi<|im_end|>\n<|im_start|>assistant\n<think>"
+ },
+ {
+  "messages": [
+   {
+    "role": "system",
+    "content": "Be brief."
+   },
+   {
+    "role": "user",
+    "content": "look"
+   },
+   {
+    "role": "assistant",
+    "content": "On it.",
+    "reasoning_content": "I should read it.",
+    "tool_calls": [
+     {
+      "id": "a",
+      "type": "function",
+      "function": {
+       "name": "read",
+       "arguments": "{\"path\": \"x.rs\", \"limit\": 3}"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "tool_call_id": "a",
+    "content": "fn main() {}"
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "read",
+     "description": "Read a file — 读文件",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "path"
+      ],
+      "properties": {
+       "path": {
+        "type": "string",
+        "description": "a \"path\""
+       },
+       "limit": {
+        "type": "integer"
+       },
+       "all": {
+        "type": "boolean"
+       }
+      }
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "edit",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "edits": {
+        "type": "array",
+        "items": {
+         "type": "object"
+        }
+       }
+      }
+     }
+    }
+   }
+  ],
+  "qwen35": "<|im_start|>system\n# Tools\n\nYou have access to the following functions:\n\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"read\", \"description\": \"Read a file — 读文件\", \"parameters\": {\"type\": \"object\", \"required\": [\"path\"], \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"a \\\"path\\\"\"}, \"limit\": {\"type\": \"integer\"}, \"all\": {\"type\": \"boolean\"}}}}}\n{\"type\": \"function\", \"function\": {\"name\": \"edit\", \"parameters\": {\"type\": \"object\", \"properties\": {\"edits\": {\"type\": \"array\", \"items\": {\"type\": \"object\"}}}}}}\n</tools>\n\nIf you choose to call a function ONLY reply in the following format with NO suffix:\n\n<tool_call>\n<function=example_function_name>\n<parameter=example_parameter_1>\nvalue_1\n</parameter>\n<parameter=example_parameter_2>\nThis is the value for the second parameter\nthat can span\nmultiple lines\n</parameter>\n</function>\n</tool_call>\n\n<IMPORTANT>\nReminder:\n- Function calls MUST follow the specified format: an inner <function=...></function> block must be nested within <tool_call></tool_call> XML tags\n- Required parameters MUST be specified\n- You may provide optional reasoning for your function call in natural language BEFORE the function call, but NOT after\n- If there is no function call available, answer the question like normal with your current knowledge and do not tell the user about function calls\n</IMPORTANT>\n\nBe brief.<|im_end|>\n<|im_start|>user\nlook<|im_end|>\n<|im_start|>assistant\n<think>\nI should read it.\n</think>\n\nOn it.\n\n<tool_call>\n<function=read>\n<parameter=path>\nx.rs\n</parameter>\n<parameter=limit>\n3\n</parameter>\n</function>\n</tool_call><|im_end|>\n<|im_start|>user\n<tool_response>\nfn main() {}\n</tool_response><|im_end|>\n<|im_start|>assistant\n<think>\n",
+  "qwen4": "<|im_start|>system\nReasoning effort is set to high.\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"read\", \"description\": \"Read a file — 读文件\", \"parameters\": {\"type\": \"object\", \"required\": [\"path\"], \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"a \\\"path\\\"\"}, \"limit\": {\"type\": \"integer\"}, \"all\": {\"type\": \"boolean\"}}}}}\n{\"type\": \"function\", \"function\": {\"name\": \"edit\", \"parameters\": {\"type\": \"object\", \"properties\": {\"edits\": {\"type\": \"array\", \"items\": {\"type\": \"object\"}}}}}}\n</tools>\n\nIf you choose to call a function, use exactly this format:\n<tool_call>\n<function={function-name}>\n<parameter={parameter-name}>\n{parameter-value}\n</parameter>\n</function>\n</tool_call><|im_end|>\n<|im_start|>system\nBe brief.<|im_end|>\n<|im_start|>user\nlook<|im_end|>\n<|im_start|>assistant\n<think>I should read it.</think>On it.<tool_call>\n<function=read>\n<parameter=path>\nx.rs\n</parameter>\n<parameter=limit>\n3\n</parameter>\n</function>\n</tool_call><|im_end|>\n<|im_start|>tool\nfn main() {}\n<|im_end|>\n<|im_start|>assistant\n<think>"
+ },
+ {
+  "messages": [
+   {
+    "role": "system",
+    "content": "Be brief."
+   },
+   {
+    "role": "user",
+    "content": "look"
+   },
+   {
+    "role": "assistant",
+    "content": "On it.",
+    "reasoning_content": "I should read it.",
+    "tool_calls": [
+     {
+      "id": "a",
+      "type": "function",
+      "function": {
+       "name": "read",
+       "arguments": "{\"path\": \"x.rs\", \"limit\": 3}"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "tool_call_id": "a",
+    "content": "fn main() {}"
+   }
+  ],
+  "tools": [],
+  "qwen35": "<|im_start|>system\nBe brief.<|im_end|>\n<|im_start|>user\nlook<|im_end|>\n<|im_start|>assistant\n<think>\nI should read it.\n</think>\n\nOn it.\n\n<tool_call>\n<function=read>\n<parameter=path>\nx.rs\n</parameter>\n<parameter=limit>\n3\n</parameter>\n</function>\n</tool_call><|im_end|>\n<|im_start|>user\n<tool_response>\nfn main() {}\n</tool_response><|im_end|>\n<|im_start|>assistant\n<think>\n",
+  "qwen4": "<|im_start|>system\nReasoning effort is set to high.<|im_end|>\n<|im_start|>system\nBe brief.<|im_end|>\n<|im_start|>user\nlook<|im_end|>\n<|im_start|>assistant\n<think>I should read it.</think>On it.<tool_call>\n<function=read>\n<parameter=path>\nx.rs\n</parameter>\n<parameter=limit>\n3\n</parameter>\n</function>\n</tool_call><|im_end|>\n<|im_start|>tool\nfn main() {}\n<|im_end|>\n<|im_start|>assistant\n<think>"
+ },
+ {
+  "messages": [
+   {
+    "role": "system",
+    "content": "Be brief."
+   },
+   {
+    "role": "user",
+    "content": "look"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "reasoning_content": "two",
+    "tool_calls": [
+     {
+      "id": "a",
+      "type": "function",
+      "function": {
+       "name": "read",
+       "arguments": "{\"path\": \"x\"}"
+      }
+     },
+     {
+      "id": "b",
+      "type": "function",
+      "function": {
+       "name": "edit",
+       "arguments": "{\"edits\": [{\"old\": \"é\", \"n\": 1.5}]}"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "tool_call_id": "b",
+    "content": "edited"
+   },
+   {
+    "role": "tool",
+    "tool_call_id": "a",
+    "content": "text"
+   },
+   {
+    "role": "assistant",
+    "content": "Done.",
+    "reasoning_content": "fine"
+   },
+   {
+    "role": "user",
+    "content": "and now?"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "reasoning_content": "again",
+    "tool_calls": [
+     {
+      "id": "d",
+      "type": "function",
+      "function": {
+       "name": "read",
+       "arguments": "{\"path\": \"y\"}"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "tool_call_id": "d",
+    "content": ""
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "read",
+     "description": "Read a file — 读文件",
+     "parameters": {
+      "type": "object",
+      "required": [
+       "path"
+      ],
+      "properties": {
+       "path": {
+        "type": "string",
+        "description": "a \"path\""
+       },
+       "limit": {
+        "type": "integer"
+       },
+       "all": {
+        "type": "boolean"
+       }
+      }
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "edit",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "edits": {
+        "type": "array",
+        "items": {
+         "type": "object"
+        }
+       }
+      }
+     }
+    }
+   }
+  ],
+  "qwen35": "<|im_start|>system\n# Tools\n\nYou have access to the following functions:\n\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"read\", \"description\": \"Read a file — 读文件\", \"parameters\": {\"type\": \"object\", \"required\": [\"path\"], \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"a \\\"path\\\"\"}, \"limit\": {\"type\": \"integer\"}, \"all\": {\"type\": \"boolean\"}}}}}\n{\"type\": \"function\", \"function\": {\"name\": \"edit\", \"parameters\": {\"type\": \"object\", \"properties\": {\"edits\": {\"type\": \"array\", \"items\": {\"type\": \"object\"}}}}}}\n</tools>\n\nIf you choose to call a function ONLY reply in the following format with NO suffix:\n\n<tool_call>\n<function=example_function_name>\n<parameter=example_parameter_1>\nvalue_1\n</parameter>\n<parameter=example_parameter_2>\nThis is the value for the second parameter\nthat can span\nmultiple lines\n</parameter>\n</function>\n</tool_call>\n\n<IMPORTANT>\nReminder:\n- Function calls MUST follow the specified format: an inner <function=...></function> block must be nested within <tool_call></tool_call> XML tags\n- Required parameters MUST be specified\n- You may provide optional reasoning for your function call in natural language BEFORE the function call, but NOT after\n- If there is no function call available, answer the question like normal with your current knowledge and do not tell the user about function calls\n</IMPORTANT>\n\nBe brief.<|im_end|>\n<|im_start|>user\nlook<|im_end|>\n<|im_start|>assistant\n<tool_call>\n<function=read>\n<parameter=path>\nx\n</parameter>\n</function>\n</tool_call>\n<tool_call>\n<function=edit>\n<parameter=edits>\n[{\"old\": \"é\", \"n\": 1.5}]\n</parameter>\n</function>\n</tool_call><|im_end|>\n<|im_start|>user\n<tool_response>\nedited\n</tool_response>\n<tool_response>\ntext\n</tool_response><|im_end|>\n<|im_start|>assistant\nDone.<|im_end|>\n<|im_start|>user\nand now?<|im_end|>\n<|im_start|>assistant\n<think>\nagain\n</think>\n\n<tool_call>\n<function=read>\n<parameter=path>\ny\n</parameter>\n</function>\n</tool_call><|im_end|>\n<|im_start|>user\n<tool_response>\n\n</tool_response><|im_end|>\n<|im_start|>assistant\n<think>\n",
+  "qwen4": "<|im_start|>system\nReasoning effort is set to high.\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"read\", \"description\": \"Read a file — 读文件\", \"parameters\": {\"type\": \"object\", \"required\": [\"path\"], \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"a \\\"path\\\"\"}, \"limit\": {\"type\": \"integer\"}, \"all\": {\"type\": \"boolean\"}}}}}\n{\"type\": \"function\", \"function\": {\"name\": \"edit\", \"parameters\": {\"type\": \"object\", \"properties\": {\"edits\": {\"type\": \"array\", \"items\": {\"type\": \"object\"}}}}}}\n</tools>\n\nIf you choose to call a function, use exactly this format:\n<tool_call>\n<function={function-name}>\n<parameter={parameter-name}>\n{parameter-value}\n</parameter>\n</function>\n</tool_call><|im_end|>\n<|im_start|>system\nBe brief.<|im_end|>\n<|im_start|>user\nlook<|im_end|>\n<|im_start|>assistant\n<think>two</think><tool_call>\n<function=read>\n<parameter=path>\nx\n</parameter>\n</function>\n</tool_call><tool_call>\n<function=edit>\n<parameter=edits>\n[{\"old\": \"é\", \"n\": 1.5}]\n</parameter>\n</function>\n</tool_call><|im_end|>\n<|im_start|>tool\ntext\n<|im_end|>\n<|im_start|>tool\nedited\n<|im_end|>\n<|im_start|>assistant\n<think>fine</think>Done.<|im_end|>\n<|im_start|>user\nand now?<|im_end|>\n<|im_start|>assistant\n<think>again</think><tool_call>\n<function=read>\n<parameter=path>\ny\n</parameter>\n</function>\n</tool_call><|im_end|>\n<|im_start|>tool\n\n<|im_end|>\n<|im_start|>assistant\n<think>"
+ },
+ {
+  "messages": [
+   {
+    "role": "system",
+    "content": "Be brief."
+   },
+   {
+    "role": "user",
+    "content": "look"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "reasoning_content": "two",
+    "tool_calls": [
+     {
+      "id": "a",
+      "type": "function",
+      "function": {
+       "name": "read",
+       "arguments": "{\"path\": \"x\"}"
+      }
+     },
+     {
+      "id": "b",
+      "type": "function",
+      "function": {
+       "name": "edit",
+       "arguments": "{\"edits\": [{\"old\": \"é\", \"n\": 1.5}]}"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "tool_call_id": "b",
+    "content": "edited"
+   },
+   {
+    "role": "tool",
+    "tool_call_id": "a",
+    "content": "text"
+   },
+   {
+    "role": "assistant",
+    "content": "Done.",
+    "reasoning_content": "fine"
+   },
+   {
+    "role": "user",
+    "content": "and now?"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "reasoning_content": "again",
+    "tool_calls": [
+     {
+      "id": "d",
+      "type": "function",
+      "function": {
+       "name": "read",
+       "arguments": "{\"path\": \"y\"}"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "tool_call_id": "d",
+    "content": ""
+   }
+  ],
+  "tools": [],
+  "qwen35": "<|im_start|>system\nBe brief.<|im_end|>\n<|im_start|>user\nlook<|im_end|>\n<|im_start|>assistant\n<tool_call>\n<function=read>\n<parameter=path>\nx\n</parameter>\n</function>\n</tool_call>\n<tool_call>\n<function=edit>\n<parameter=edits>\n[{\"old\": \"é\", \"n\": 1.5}]\n</parameter>\n</function>\n</tool_call><|im_end|>\n<|im_start|>user\n<tool_response>\nedited\n</tool_response>\n<tool_response>\ntext\n</tool_response><|im_end|>\n<|im_start|>assistant\nDone.<|im_end|>\n<|im_start|>user\nand now?<|im_end|>\n<|im_start|>assistant\n<think>\nagain\n</think>\n\n<tool_call>\n<function=read>\n<parameter=path>\ny\n</parameter>\n</function>\n</tool_call><|im_end|>\n<|im_start|>user\n<tool_response>\n\n</tool_response><|im_end|>\n<|im_start|>assistant\n<think>\n",
+  "qwen4": "<|im_start|>system\nReasoning effort is set to high.<|im_end|>\n<|im_start|>system\nBe brief.<|im_end|>\n<|im_start|>user\nlook<|im_end|>\n<|im_start|>assistant\n<think>two</think><tool_call>\n<function=read>\n<parameter=path>\nx\n</parameter>\n</function>\n</tool_call><tool_call>\n<function=edit>\n<parameter=edits>\n[{\"old\": \"é\", \"n\": 1.5}]\n</parameter>\n</function>\n</tool_call><|im_end|>\n<|im_start|>tool\ntext\n<|im_end|>\n<|im_start|>tool\nedited\n<|im_end|>\n<|im_start|>assistant\n<think>fine</think>Done.<|im_end|>\n<|im_start|>user\nand now?<|im_end|>\n<|im_start|>assistant\n<think>again</think><tool_call>\n<function=read>\n<parameter=path>\ny\n</parameter>\n</function>\n</tool_call><|im_end|>\n<|im_start|>tool\n\n<|im_end|>\n<|im_start|>assistant\n<think>"
+ }
+]

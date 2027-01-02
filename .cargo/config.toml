@@ -1,0 +1,3 @@
+# `cargo test` starts each test program through this: what it leaves in the temporary folder goes when it ends.
+[target.'cfg(unix)']
+runner = "scripts/test-tmp.sh"

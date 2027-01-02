@@ -1,0 +1,18 @@
+{
+ "id": "gladia",
+ "name": "Gladia",
+ "keys_url": "https://app.gladia.io/api-keys",
+ "base": "https://api.gladia.io",
+ "cred": [{"key": "key", "label": "API Key"}],
+ "auth": {"kind": "header", "name": "x-gladia-key", "value": "{cred.key}"},
+ "upload": {"send": {"method": "POST", "path": "/v2/upload", "form": {"audio": "$file"}}, "value": "{sent.audio_url}"},
+ "as": "url",
+ "flows": {
+  "std": {"submit": {"method": "POST", "path": "/v2/pre-recorded"}, "task": "id", "poll": {"method": "GET", "path": "/v2/pre-recorded/{task}", "every": 3, "status": "status", "done": ["done"], "failed": ["error"]}, "result": [{"path": "result.transcription.full_transcript", "as": "text"}, {"path": "result.transcription.subtitles.*.subtitles", "as": "text", "ext": "srt", "to": "srt"}, {"path": "result.transcription.utterances", "as": "json", "to": "json"}], "error": ["message"]}
+ },
+ "routes": [
+  {"model": "solaria-3", "id": "solaria-3", "doc": "https://docs.gladia.io/api-reference/v2/pre-recorded/init", "flow": "std", "body": {"audio_url": "$audio", "model": "$model", "language_config": {"languages": ["$language"]}, "diarization": "$speakers", "subtitles": true, "subtitles_config": {"formats": ["srt"]}}},
+  {"model": "solaria-1", "id": "solaria-1", "doc": "https://docs.gladia.io/api-reference/v2/pre-recorded/init", "flow": "std", "body": {"audio_url": "$audio", "model": "$model", "language_config": {"languages": ["$language"]}, "diarization": "$speakers", "subtitles": true, "subtitles_config": {"formats": ["srt"]}}},
+  {"model": "solaria-fusion", "id": "solaria-fusion", "doc": "https://docs.gladia.io/api-reference/v2/pre-recorded/init", "flow": "std", "body": {"audio_url": "$audio", "model": "$model", "language_config": {"languages": ["$language"]}, "diarization": "$speakers", "subtitles": true, "subtitles_config": {"formats": ["srt"]}}}
+ ]
+}

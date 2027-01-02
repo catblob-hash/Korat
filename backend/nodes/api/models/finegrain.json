@@ -1,0 +1,7 @@
+{
+ "id": "finegrain",
+ "maker": "Finegrain",
+ "models": [
+  {"key": "finegrain-eraser", "title": "Finegrain Eraser", "out": "image", "zh": "移除物体，连同它的阴影和倒影", "en": "Erases a thing with its shadow and reflection", "inputs": [{"key": "image", "ty": "image", "required": true}, {"key": "mask", "ty": "mask"}], "widgets": [{"key": "prompt", "kind": "text", "lines": true, "show": "!mask"}, {"key": "mode", "kind": "choice", "of": ["express", "standard", "premium"], "def": "standard", "name": "模式", "en": "Mode"}, {"key": "seed", "kind": "seed", "max": 999}]}
+ ]
+}

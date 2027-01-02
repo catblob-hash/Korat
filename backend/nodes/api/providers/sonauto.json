@@ -1,0 +1,60 @@
+{
+ "id": "sonauto",
+ "name": "Treblo (Sonauto)",
+ "keys_url": "https://treblo.com/developers/account/keys",
+ "base": "https://api.treblo.com/v1",
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Key"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "Authorization",
+  "value": "Bearer {cred.key}"
+ },
+ "upload": {
+  "send": {
+   "method": "POST",
+   "path": "/uploads",
+   "form": {
+    "file": "$file"
+   }
+  },
+  "value": "{sent.audio_upload_id}"
+ },
+ "as": "url",
+ "flows": {
+  "std": {
+   "submit": {
+    "method": "POST"
+   },
+   "task": "task_id",
+   "poll": {
+    "method": "GET",
+    "path": "/generations/{task}",
+    "every": 5,
+    "status": "status",
+    "done": [
+     "SUCCESS"
+    ],
+    "failed": [
+     "FAILURE"
+    ]
+   },
+   "result": [
+    {
+     "path": "song_paths.*",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error_message"
+   ]
+  }
+ },
+ "routes": [
+  {"model": "treblo-v3", "id": "v3", "doc": "https://treblo.com/developers/docs", "flow": "std", "map": {"seconds": {"0–60": [0, 60], "60–120": [60, 120], "120–180": [120, 180], "180–240": [180, 240], "240–300": [240, 300]}}, "variants": [{"if": ["audio"], "path": "/generations/v3/extend", "body": {"prompt": "$prompt", "lyrics": {"$if": "!instrumental", "$value": "$lyrics"}, "instrumental": "$instrumental", "length_range": "$seconds", "variants": ["$flavor"], "style_scale": "$guidance", "output_format": "wav", "audio_upload_id": "$audio", "crop_duration": "$cut", "context_seconds": "$context"}}, {"if": ["cover"], "path": "/generations/v3/reference", "body": {"prompt": "$prompt", "lyrics": {"$if": "!instrumental", "$value": "$lyrics"}, "instrumental": "$instrumental", "length_range": "$seconds", "variants": ["$flavor"], "style_scale": "$guidance", "output_format": "wav", "audio_upload_id": "$cover", "reference_mode": "cover", "reference_scale": "$follow", "clip": "$clip"}}, {"if": ["singer"], "path": "/generations/v3/reference", "body": {"prompt": "$prompt", "lyrics": {"$if": "!instrumental", "$value": "$lyrics"}, "instrumental": "$instrumental", "length_range": "$seconds", "variants": ["$flavor"], "style_scale": "$guidance", "output_format": "wav", "audio_upload_id": "$singer", "reference_mode": "voice", "reference_scale": "$follow", "clip": "$clip", "voice_from_song": "$from_song"}}, {"if": ["reference"], "path": "/generations/v3/reference", "body": {"prompt": "$prompt", "lyrics": {"$if": "!instrumental", "$value": "$lyrics"}, "instrumental": "$instrumental", "length_range": "$seconds", "variants": ["$flavor"], "style_scale": "$guidance", "output_format": "wav", "audio_upload_id": "$reference", "reference_mode": "style", "reference_scale": "$follow", "clip": "$clip"}}, {"path": "/generations/v3", "body": {"prompt": "$prompt", "lyrics": {"$if": "!instrumental", "$value": "$lyrics"}, "instrumental": "$instrumental", "length_range": "$seconds", "variants": ["$flavor"], "style_scale": "$guidance", "output_format": "wav", "clip": "$clip"}}]}
+ ]
+}

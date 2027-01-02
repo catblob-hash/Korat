@@ -1,0 +1,266 @@
+{
+ "id": "bria",
+ "name": "Bria",
+ "keys_url": "https://platform.bria.ai/organization-management/api-keys",
+ "base": "https://engine.prod.bria-api.com",
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Token"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "api_token",
+  "value": "{cred.key}"
+ },
+ "as": {
+  "*": "base64",
+  "video": "url",
+  "mask_video": "url",
+  "backdrop": "url"
+ },
+ "upload": {
+  "start": {
+   "method": "POST",
+   "path": "/v2/video/upload",
+   "body": {
+    "media_type": "{file.mime}"
+   }
+  },
+  "send": {
+   "method": "POST",
+   "path": "{up.result.upload_url}",
+   "fields": "up.result.upload_fields",
+   "form": {
+    "file": "$file"
+   },
+   "auth": false
+  },
+  "value": "{up.result.file_url}"
+ },
+ "flows": {
+  "image": {
+   "submit": {
+    "method": "POST"
+   },
+   "task": "request_id",
+   "poll": {
+    "method": "GET",
+    "path": "{submit.status_url}",
+    "every": 2,
+    "status": "status",
+    "done": [
+     "COMPLETED"
+    ],
+    "failed": [
+     "ERROR",
+     "UNKNOWN"
+    ]
+   },
+   "result": [
+    {
+     "path": "result.image_url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error.message",
+    "error.details"
+   ]
+  },
+  "masks": {
+   "submit": {
+    "method": "POST"
+   },
+   "task": "request_id",
+   "poll": {
+    "method": "GET",
+    "path": "{submit.status_url}",
+    "every": 2,
+    "status": "status",
+    "done": [
+     "COMPLETED"
+    ],
+    "failed": [
+     "ERROR",
+     "UNKNOWN"
+    ]
+   },
+   "result": [
+    {
+     "path": "result.masks.*.image_url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error.message",
+    "error.details"
+   ]
+  },
+  "ads": {
+   "submit": {
+    "method": "POST"
+   },
+   "task": "request_id",
+   "poll": {
+    "method": "GET",
+    "path": "{submit.status_url}",
+    "every": 5,
+    "status": "status",
+    "done": [
+     "COMPLETED"
+    ],
+    "failed": [
+     "ERROR",
+     "UNKNOWN"
+    ]
+   },
+   "result": [
+    {
+     "path": "result.results.*.url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error.message",
+    "error.details"
+   ]
+  },
+  "video": {
+   "submit": {
+    "method": "POST"
+   },
+   "task": "request_id",
+   "poll": {
+    "method": "GET",
+    "path": "{submit.status_url}",
+    "every": 5,
+    "status": "status",
+    "done": [
+     "COMPLETED"
+    ],
+    "failed": [
+     "ERROR",
+     "UNKNOWN"
+    ]
+   },
+   "result": [
+    {
+     "path": "result.video_url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error.message",
+    "error.details"
+   ]
+  },
+  "mask": {
+   "submit": {
+    "method": "POST"
+   },
+   "task": "request_id",
+   "poll": {
+    "method": "GET",
+    "path": "{submit.status_url}",
+    "every": 5,
+    "status": "status",
+    "done": [
+     "COMPLETED"
+    ],
+    "failed": [
+     "ERROR",
+     "UNKNOWN"
+    ]
+   },
+   "result": [
+    {
+     "path": "result.mask_url",
+     "as": "url"
+    },
+    {
+     "path": "result.video_url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error.message",
+    "error.details"
+   ]
+  },
+  "now": {
+   "submit": {
+    "method": "POST"
+   },
+   "result": [
+    {
+     "path": "result_url",
+     "as": "url"
+    },
+    {
+     "path": "layer_url",
+     "as": "url"
+    },
+    {
+     "path": "url",
+     "as": "url"
+    },
+    {
+     "path": "result.*.0",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error.message",
+    "error.details"
+   ]
+  }
+ },
+ "routes": [
+  {"model": "fibo-2", "id": "fibo-2", "doc": "https://docs.bria.ai/image-generation", "flow": "image", "variants": [{"if": ["image>1"], "path": "/v2/image/edit", "body": {"images": "$image", "instruction": "$prompt", "aspect_ratio": "$aspect", "seed": "$seed", "output_type": "png"}}, {"if": ["image"], "path": "/v2/image/edit", "body": {"images": "$image", "instruction": "$prompt", "aspect_ratio": "$aspect", "seed": "$seed", "output_type": "png", "mask": "$mask"}}, {"path": "/v2/image/generate", "body": {"prompt": "$prompt", "aspect_ratio": "$aspect", "resolution": "$resolution", "style": "$style", "seed": "$seed", "output_type": "png"}}]},
+  {"model": "fibo-lite", "id": "fibo-lite", "doc": "https://docs.bria.ai/image-generation", "flow": "image", "path": "/v2/image/generate/lite", "body": {"prompt": "$prompt", "images": ["$image"], "aspect_ratio": "$aspect", "seed": "$seed", "output_type": "png"}},
+  {"model": "rmbg-3", "id": "RMBG3", "doc": "https://docs.bria.ai/image-editing", "flow": "image", "path": "/v2/image/edit/remove_background", "body": {"image": "$image", "model": "$model"}},
+  {"model": "rmbg-2", "id": "RMBG2", "doc": "https://docs.bria.ai/image-editing", "flow": "image", "path": "/v2/image/edit/remove_background", "body": {"image": "$image", "model": "$model", "prompt": "$prompt"}},
+  {"model": "bria-eraser", "id": "erase", "doc": "https://docs.bria.ai/image-editing", "flow": "image", "variants": [{"if": ["mask"], "path": "/v2/image/edit/erase", "body": {"image": "$image", "mask": "$mask", "composite": "$pixel_perfect"}}, {"path": "/v2/image/edit/remove_object", "body": {"image": "$image", "prompt": "$prompt", "composite": "$pixel_perfect"}}]},
+  {"model": "bria-gen-fill", "id": "gen_fill", "doc": "https://docs.bria.ai/image-editing", "flow": "image", "path": "/v2/image/edit/gen_fill", "body": {"image": "$image", "mask": "$mask", "prompt": "$prompt", "negative_prompt": "$negative", "refine_prompt": "$enhance", "seed": "$seed"}},
+  {"model": "bria-replace-background", "id": "replace_background", "doc": "https://docs.bria.ai/image-editing", "flow": "image", "path": "/v2/image/edit/replace_background", "body": {"image": "$image", "prompt": {"$if": "!reference", "$value": "$prompt"}, "ref_images": "$reference", "enhance_ref_images": {"$if": "reference", "$value": "$enhance_reference"}, "mode": {"$if": "!reference", "$value": "$mode"}, "refine_prompt": {"$if": "!reference", "$value": "$enhance"}, "negative_prompt": "$negative", "original_quality": "$original_quality", "seed": "$seed"}},
+  {"model": "bria-expand", "id": "expand", "doc": "https://docs.bria.ai/image-editing", "flow": "image", "path": "/v2/image/edit/expand", "variants": [{"if": ["aspect=custom"], "body": {"image": "$image", "prompt": "$prompt", "negative_prompt": "$negative", "seed": "$seed", "canvas_size": ["$width", "$height"], "original_image_size": ["$image_width", "$image_height"], "original_image_location": ["$image_x", "$image_y"]}}, {"body": {"image": "$image", "prompt": "$prompt", "negative_prompt": "$negative", "seed": "$seed", "aspect_ratio": "$aspect"}}]},
+  {"model": "bria-enhance", "id": "enhance", "doc": "https://docs.bria.ai/image-editing", "flow": "image", "path": "/v2/image/edit/enhance", "body": {"image": "$image", "seed": "$seed"}},
+  {"model": "bria-upscale", "id": "exact", "doc": "https://docs.bria.ai/image-editing", "flow": "image", "path": "/v2/image/upscale/exact", "body": {"image": "$image", "upscale_factor": {"$if": ["!width", "!height"], "$value": "$factor"}, "output_width": "$width", "output_height": "$height", "input_sharpness": "$sharpness", "seed": "$seed", "output_type": "png"}},
+  {"model": "bria-blur-background", "id": "blur_background", "doc": "https://docs.bria.ai/image-editing", "flow": "image", "path": "/v2/image/edit/blur_background", "body": {"image": "$image", "scale": "$blur"}},
+  {"model": "bria-erase-foreground", "id": "erase_foreground", "doc": "https://docs.bria.ai/image-editing", "flow": "image", "path": "/v2/image/edit/erase_foreground", "body": {"image": "$image"}},
+  {"model": "bria-crop-foreground", "id": "crop_foreground", "doc": "https://docs.bria.ai/image-editing", "flow": "image", "path": "/v2/image/edit/crop_foreground", "body": {"image": "$image", "padding": "$padding"}},
+  {"model": "bria-restyle", "id": "restyle", "doc": "https://docs.bria.ai/image-editing", "flow": "image", "path": "/v2/image/edit/restyle", "body": {"image": "$image", "style": "$style"}},
+  {"model": "bria-relight", "id": "relight", "doc": "https://docs.bria.ai/image-editing", "flow": "image", "path": "/v2/image/edit/relight", "body": {"image": "$image", "light_type": "$light", "light_direction": "$direction"}},
+  {"model": "bria-reseason", "id": "reseason", "doc": "https://docs.bria.ai/image-editing", "flow": "image", "path": "/v2/image/edit/reseason", "body": {"image": "$image", "season": "$season"}},
+  {"model": "bria-colorize", "id": "colorize", "doc": "https://docs.bria.ai/image-editing", "flow": "image", "path": "/v2/image/edit/colorize", "body": {"image": "$image", "color": "$color"}},
+  {"model": "bria-restore", "id": "restore", "doc": "https://docs.bria.ai/image-editing", "flow": "image", "path": "/v2/image/edit/restore", "body": {"image": "$image"}},
+  {"model": "bria-sketch-to-image", "id": "sketch_to_colored_image", "doc": "https://docs.bria.ai/image-editing", "flow": "image", "path": "/v2/image/edit/sketch_to_colored_image", "body": {"image": "$image"}},
+  {"model": "bria-rewrite-text", "id": "rewrite_text", "doc": "https://docs.bria.ai/image-editing", "flow": "image", "path": "/v2/image/edit/rewrite_text", "body": {"image": "$image", "new_text": "$text"}},
+  {"model": "bria-all-masks", "id": "all_masks", "doc": "https://docs.bria.ai/image-editing", "flow": "masks", "path": "/v2/image/segment/all_masks", "body": {"image": "$image"}},
+  {"model": "bria-product-lifestyle", "id": "lifestyle_shot", "doc": "https://docs.bria.ai/product-shot-editing", "flow": "image", "path": "/v2/image/edit/product/lifestyle_shot", "body": {"image": "$image", "prompt": "$prompt", "preserve_product": "$keep_product", "seed": "$seed", "output_type": "png"}},
+  {"model": "bria-virtual-tryon", "id": "virtual-tryon", "doc": "https://docs.bria.ai/product-shot-editing", "flow": "image", "path": "/v2/image/edit/product/virtual-tryon", "body": {"person_image": "$face", "garment_images": "$garment", "instruction": "$prompt", "aspect_ratio": "$aspect", "seed": "$seed", "output_type": "png"}},
+  {"model": "bria-product-holding", "id": "holding", "doc": "https://docs.bria.ai/product-shot-editing", "flow": "image", "path": "/v2/image/edit/product/holding", "body": {"person_image": "$face", "product_images": "$product", "instruction": "$prompt", "aspect_ratio": "$aspect", "seed": "$seed", "output_type": "png"}},
+  {"model": "bria-product-integrate", "id": "integrate", "doc": "https://docs.bria.ai/product-shot-editing", "flow": "image", "path": "/v2/image/edit/product/integrate", "body": {"scene": "$scene", "products": [{"image": "$product", "coordinates": {"x": "$x", "y": "$y", "width": "$width", "height": "$height"}}], "seed": "$seed"}},
+  {"model": "bria-packshot", "id": "packshot", "doc": "https://docs.bria.ai/product-shot-editing", "flow": "now", "path": "/v1/product/packshot", "body": {"file": "$image", "background_color": "$background"}},
+  {"model": "bria-product-shadow", "id": "shadow", "doc": "https://docs.bria.ai/product-shot-editing", "flow": "now", "path": "/v1/product/shadow", "body": {"file": "$image", "type": "$shadow", "background_color": "$background", "shadow_color": "$shadow_color", "shadow_intensity": "$intensity", "shadow_offset": ["$shadow_x", "$shadow_y"], "shadow_blur": "$blur", "shadow_width": {"$if": "shadow=float", "$value": "$width"}, "shadow_height": {"$if": "shadow=float", "$value": "$height"}}},
+  {"model": "bria-product-by-image", "id": "lifestyle_shot_by_image", "doc": "https://docs.bria.ai/product-shot-editing", "flow": "now", "path": "/v1/product/lifestyle_shot_by_image", "body": {"file": "$image", "num_results": 1, "sync": true, "placement_type": {"$first": [{"$if": "aspect=original", "$value": "original"}, "automatic_aspect_ratio"]}, "aspect_ratio": {"$if": "aspect!=original", "$value": "$aspect"}, "original_quality": {"$if": "aspect=original", "$value": "$original_quality"}, "ref_image_file": "$reference", "enhance_ref_image": "$enhance_reference", "ref_image_influence": "$influence"}},
+  {"model": "bria-vehicle-shot", "id": "shot_by_text", "doc": "https://docs.bria.ai/product-shot-editing", "flow": "now", "path": "/v1/product/vehicle/shot_by_text", "body": {"file": "$image", "num_results": 1, "sync": true, "placement_type": {"$first": [{"$if": "aspect=original", "$value": "original"}, "automatic_aspect_ratio"]}, "aspect_ratio": {"$if": "aspect!=original", "$value": "$aspect"}, "original_quality": {"$if": "aspect=original", "$value": "$original_quality"}, "scene_description": "$prompt", "exclude_elements": "$negative", "mode": "$mode", "optimize_description": "$enhance"}},
+  {"model": "bria-vehicle-effect", "id": "apply_effect", "doc": "https://docs.bria.ai/product-shot-editing", "flow": "now", "path": "/v1/product/vehicle/apply_effect", "body": {"file": "$image", "effect": "$effect", "layers": "$only_layer", "seed": "$seed"}},
+  {"model": "bria-ad-resize", "id": "resize", "doc": "https://docs.bria.ai/ads", "flow": "ads", "path": "/v2/ads/resize", "as": {"image": "data"}, "body": {"attachments": ["$image"], "formats": [{"name": "size", "width": "$width", "height": "$height"}], "prompt": "$prompt"}},
+  {"model": "bria-video-eraser", "id": "erase", "doc": "https://docs.bria.ai/video-editing", "flow": "video", "path": "/v2/video/edit/erase", "body": {"video": "$video", "mask": "$mask_video", "preserve_audio": "$sound", "auto_trim": "$auto_trim"}},
+  {"model": "bria-video-upscale", "id": "increase_resolution", "doc": "https://docs.bria.ai/video-editing", "flow": "video", "path": "/v2/video/edit/increase_resolution", "body": {"video": "$video", "desired_increase": "$factor", "preserve_audio": "$sound"}},
+  {"model": "bria-video-remove-background", "id": "remove_background", "doc": "https://docs.bria.ai/video-editing", "flow": "video", "path": "/v2/video/edit/remove_background", "body": {"video": "$video", "background_color": "$background", "spill_suppression": "$spill", "auto_zoom": "$auto_zoom", "preserve_audio": "$sound", "output_container_and_codec": {"$if": "background=Transparent", "$value": "mov_proresks"}}},
+  {"model": "bria-video-replace-background", "id": "replace_background", "doc": "https://docs.bria.ai/video-editing", "flow": "video", "path": "/v2/video/edit/replace_background", "body": {"video": "$video", "background_url": "$backdrop", "preserve_audio": "$sound", "output_container_and_codec": "mp4_h264"}},
+  {"model": "bria-video-green-screen", "id": "green_screen", "doc": "https://docs.bria.ai/video-editing", "flow": "video", "path": "/v2/video/edit/green_screen", "body": {"video": "$video", "green_shade": "$shade", "spill_suppression": "$spill", "preserve_audio": "$sound", "output_container_and_codec": "mp4_h264"}},
+  {"model": "bria-video-foreground-mask", "id": "foreground_mask", "doc": "https://docs.bria.ai/video-editing", "flow": "mask", "path": "/v2/video/generate/foreground_mask", "body": {"video": "$video"}},
+  {"model": "bria-video-mask-by-prompt", "id": "mask_by_prompt", "doc": "https://docs.bria.ai/video-editing", "flow": "mask", "path": "/v2/video/segment/mask_by_prompt", "body": {"video": "$video", "prompt": "$prompt", "auto_trim": "$auto_trim"}},
+  {"model": "bria-vehicle-reflections", "id": "vehicle_generate_reflections", "doc": "https://docs.bria.ai/product-shot-editing", "flow": "now", "path": "/v1/product/vehicle/generate_reflections", "body": {"file": "$image", "seed": "$seed"}},
+  {"model": "bria-add-object", "id": "add_object_by_text", "doc": "https://docs.bria.ai/image-editing", "flow": "image", "path": "/v2/image/edit/add_object_by_text", "body": {"image": "$image", "instruction": "$prompt"}},
+  {"model": "bria-replace-object", "id": "replace_object_by_text", "doc": "https://docs.bria.ai/image-editing", "flow": "image", "path": "/v2/image/edit/replace_object_by_text", "body": {"image": "$image", "instruction": "$prompt"}},
+  {"model": "bria-blend", "id": "blend", "doc": "https://docs.bria.ai/image-editing", "flow": "image", "path": "/v2/image/edit/blend", "body": {"image": "$image", "instruction": "$prompt"}},
+  {"model": "bria-product-cutout", "id": "product_cutout", "doc": "https://docs.bria.ai/product-shot-editing", "flow": "image", "path": "/v2/image/edit/product/cutout", "body": {"image": "$image", "model": "$matting", "output_type": "png"}},
+  {"model": "bria-vehicle-harmonize", "id": "vehicle_harmonize", "doc": "https://docs.bria.ai/product-shot-editing", "flow": "now", "path": "/v1/product/vehicle/harmonize", "body": {"file": "$image", "preset": "$preset"}}
+ ]
+}

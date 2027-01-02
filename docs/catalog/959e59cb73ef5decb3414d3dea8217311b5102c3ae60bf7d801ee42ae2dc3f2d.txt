@@ -1,0 +1,36 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="preview-dark.png">
+    <img src="preview.png" alt="A cat walks across piano keys, tail keeping time" width="600">
+  </picture>
+</p>
+
+# YuE2 Model Executor
+
+Create songs and instrumentals from lyrics, prompts or a hummed melody. Edit the score or extend a recording.
+
+[Release files](https://github.com/korat-org/korat-plugin-yue2/releases/latest) · [Plugin catalog](https://github.com/korat-org/Korat/blob/main/plugins/catalog.json)
+
+## Nodes
+
+- **YuE2 (Text to Music)** · `yue2.sing`
+- **Edit Score** · `yue2.edit-score`
+
+## Build
+
+The plugin uses the Korat SDK and shared support crates. To build it in its source layout, install Rust and run
+
+```sh
+git clone --branch main https://github.com/korat-org/Korat.git
+cd Korat
+git submodule update --init plugins/official/yue2
+cd plugins/official/yue2
+rustup target add wasm32-unknown-unknown
+cargo build --locked --release --lib --target wasm32-unknown-unknown
+```
+
+## Distribution
+
+Each plugin release contains a single WebAssembly file. All mirrors of this release share the same SHA-256 in the [registry](https://github.com/korat-org/Korat/blob/main/plugins/catalog.json). Korat’s plugin code is licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for attributions. Model weights are provided separately under their own terms.
+
+[Release checks](https://github.com/korat-org/korat-plugin-yue2/actions/workflows/korat-review.yml) verify the published files and the plugin contract against each release tag.

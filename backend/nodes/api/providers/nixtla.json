@@ -1,0 +1,16 @@
+{
+ "id": "nixtla",
+ "name": "Nixtla",
+ "keys_url": "https://dashboard.nixtla.io",
+ "base": "https://api.nixtla.io",
+ "cred": [{"key": "key", "label": "API Key"}],
+ "auth": {"kind": "header", "name": "Authorization", "value": "Bearer {cred.key}"},
+ "as": "table",
+ "flows": {
+  "std": {"submit": {"method": "POST", "path": "/v2/forecast"}, "result": [{"as": "json"}], "error": ["detail.*.msg", "detail"]}
+ },
+ "routes": [
+  {"model": "timegpt-2-1", "id": "timegpt-2.1", "doc": "https://nixtla.io/docs/api-reference/foundational-time-series-model-multi-series", "flow": "std", "body": {"model": "$model", "freq": "$freq", "h": "$horizon", "series": {"y": "$file.numbers", "sizes": ["$file.count"]}, "level": ["$level"]}, "mime": {"file": [".csv", ".tsv", ".json"]}},
+  {"model": "timegpt-2-mini", "id": "timegpt-2-mini", "doc": "https://nixtla.io/docs/api-reference/foundational-time-series-model-multi-series", "flow": "std", "body": {"model": "$model", "freq": "$freq", "h": "$horizon", "series": {"y": "$file.numbers", "sizes": ["$file.count"]}, "level": ["$level"]}, "mime": {"file": [".csv", ".tsv", ".json"]}}
+ ]
+}

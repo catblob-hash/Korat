@@ -1,0 +1,87 @@
+[
+  {
+    "key": "picture-mask", "title": "图像转遮罩", "category": "遮罩", "icon": "ScanSearch",
+    "about": "用图像的亮度、一个通道或一种颜色做遮罩。Alpha 是不透明的地方为白；颜色是和它相差不超过容差的地方为白（色度键、按颜色选取）",
+    "width": 260,
+    "in": [
+      {"key": "image", "name": "图像", "type": "image"}
+    ],
+    "out": [
+      {"key": "mask", "name": "遮罩", "type": "mask"}
+    ],
+    "options": [
+      {"key": "channel", "name": "通道", "kind": "choice", "of": ["亮度", "红", "绿", "蓝", "Alpha", "颜色"], "start": "亮度"},
+      {"key": "color", "name": "颜色", "kind": "color", "start": "#000000", "show": "v.channel == '颜色'"},
+      {"key": "tolerance", "name": "容差", "kind": "int", "min": 0, "max": 255, "step": 1, "start": 32, "show": "v.channel == '颜色'"}
+    ],
+    "run": {"app": "mask.from-image"}
+  },
+  {
+    "key": "mask-adjust", "title": "调整遮罩", "category": "遮罩", "icon": "SlidersHorizontal",
+    "about": "对遮罩依次做阈值（二值化）、扩展、羽化和反转。扩展填负数是收缩；默认值不改变遮罩",
+    "width": 260,
+    "in": [
+      {"key": "mask", "name": "遮罩", "type": "mask"}
+    ],
+    "out": [
+      {"key": "mask", "name": "遮罩", "type": "mask"}
+    ],
+    "options": [
+      {"key": "threshold", "name": "阈值（0 不用）", "kind": "float", "min": 0, "max": 1, "step": 0.01, "start": 0},
+      {"key": "grow", "name": "扩展（像素）", "kind": "int", "min": -512, "max": 512, "step": 1, "start": 0},
+      {"key": "feather", "name": "羽化（像素）", "kind": "float", "min": 0, "max": 256, "step": 0.5, "start": 0},
+      {"key": "invert", "name": "反转", "kind": "toggle", "start": false}
+    ],
+    "run": {"app": "mask.adjust"}
+  },
+  {
+    "key": "mask-combine", "title": "遮罩运算", "category": "遮罩", "icon": "Blocks",
+    "about": "把遮罩2 放到遮罩1 的 (X, Y) 上做运算。交集用相乘，并集用相加，从遮罩1 里挖掉遮罩2 用相减",
+    "width": 260,
+    "in": [
+      {"key": "mask_1", "name": "遮罩1", "type": "mask"},
+      {"key": "mask_2", "name": "遮罩2", "type": "mask"}
+    ],
+    "out": [
+      {"key": "mask", "name": "遮罩", "type": "mask"}
+    ],
+    "options": [
+      {"key": "operation", "name": "运算", "kind": "choice", "of": ["相乘", "相加", "相减", "与", "或", "异或"], "start": "相乘"},
+      {"key": "x", "name": "X", "kind": "int", "min": -16384, "max": 16384, "step": 8, "start": 0},
+      {"key": "y", "name": "Y", "kind": "int", "min": -16384, "max": 16384, "step": 8, "start": 0}
+    ],
+    "run": {"app": "mask.combine"}
+  },
+  {
+    "key": "feather-mask", "title": "边缘羽化", "category": "遮罩", "icon": "Square",
+    "about": "让遮罩靠近画面四边的地方渐变到黑，拼贴时边缘就不生硬。数值是每一边渐变多宽",
+    "width": 260,
+    "in": [
+      {"key": "mask", "name": "遮罩", "type": "mask"}
+    ],
+    "out": [
+      {"key": "mask", "name": "遮罩", "type": "mask"}
+    ],
+    "options": [
+      {"key": "left", "name": "左", "kind": "int", "min": 0, "max": 16384, "step": 8, "start": 0},
+      {"key": "top", "name": "上", "kind": "int", "min": 0, "max": 16384, "step": 8, "start": 0},
+      {"key": "right", "name": "右", "kind": "int", "min": 0, "max": 16384, "step": 8, "start": 0},
+      {"key": "bottom", "name": "下", "kind": "int", "min": 0, "max": 16384, "step": 8, "start": 0}
+    ],
+    "run": {"app": "mask.feather-edges"}
+  },
+  {
+    "key": "solid-mask", "title": "纯色遮罩", "category": "遮罩", "icon": "Square",
+    "about": "一张处处相同的遮罩。值 1 是白（全选），0 是黑",
+    "width": 260,
+    "out": [
+      {"key": "mask", "name": "遮罩", "type": "mask"}
+    ],
+    "options": [
+      {"key": "width", "name": "宽度", "kind": "int", "min": 1, "max": 16384, "step": 8, "start": 1024},
+      {"key": "height", "name": "高度", "kind": "int", "min": 1, "max": 16384, "step": 8, "start": 1024},
+      {"key": "value", "name": "值", "kind": "float", "min": 0, "max": 1, "step": 0.01, "start": 1}
+    ],
+    "run": {"app": "mask.solid"}
+  }
+]

@@ -1,0 +1,462 @@
+{
+ "id": "lightricks",
+ "name": "LTX",
+ "keys_url": "https://console.ltx.io/",
+ "base": "https://api.ltx.io",
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Key"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "Authorization",
+  "value": "Bearer {cred.key}"
+ },
+ "upload": {
+  "start": {
+   "method": "POST",
+   "path": "/v1/upload"
+  },
+  "send": {
+   "method": "PUT",
+   "path": "{up.upload_url}",
+   "headers": {
+    "content-type": "{file.mime}",
+    "x-goog-content-length-range": "{up.required_headers.x-goog-content-length-range}",
+    "x-goog-if-generation-match": "{up.required_headers.x-goog-if-generation-match}"
+   },
+   "auth": false
+  },
+  "value": "{up.storage_uri}"
+ },
+ "as": "url",
+ "flows": {
+  "text-to-video": {
+   "submit": {
+    "method": "POST"
+   },
+   "task": "id",
+   "poll": {
+    "method": "GET",
+    "path": "/v2/text-to-video/{task}",
+    "every": 5,
+    "status": "status",
+    "done": [
+     "completed"
+    ],
+    "failed": [
+     "failed"
+    ]
+   },
+   "result": [
+    {
+     "path": "result.video_url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error.message"
+   ]
+  },
+  "image-to-video": {
+   "submit": {
+    "method": "POST"
+   },
+   "task": "id",
+   "poll": {
+    "method": "GET",
+    "path": "/v2/image-to-video/{task}",
+    "every": 5,
+    "status": "status",
+    "done": [
+     "completed"
+    ],
+    "failed": [
+     "failed"
+    ]
+   },
+   "result": [
+    {
+     "path": "result.video_url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error.message"
+   ]
+  },
+  "audio-to-video": {
+   "submit": {
+    "method": "POST"
+   },
+   "task": "id",
+   "poll": {
+    "method": "GET",
+    "path": "/v2/audio-to-video/{task}",
+    "every": 5,
+    "status": "status",
+    "done": [
+     "completed"
+    ],
+    "failed": [
+     "failed"
+    ]
+   },
+   "result": [
+    {
+     "path": "result.video_url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error.message"
+   ]
+  },
+  "retake": {
+   "submit": {
+    "method": "POST"
+   },
+   "task": "id",
+   "poll": {
+    "method": "GET",
+    "path": "/v2/retake/{task}",
+    "every": 5,
+    "status": "status",
+    "done": [
+     "completed"
+    ],
+    "failed": [
+     "failed"
+    ]
+   },
+   "result": [
+    {
+     "path": "result.video_url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error.message"
+   ]
+  },
+  "extend": {
+   "submit": {
+    "method": "POST"
+   },
+   "task": "id",
+   "poll": {
+    "method": "GET",
+    "path": "/v2/extend/{task}",
+    "every": 5,
+    "status": "status",
+    "done": [
+     "completed"
+    ],
+    "failed": [
+     "failed"
+    ]
+   },
+   "result": [
+    {
+     "path": "result.video_url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error.message"
+   ]
+  },
+  "video-to-video-reframe": {
+   "submit": {
+    "method": "POST"
+   },
+   "task": "id",
+   "poll": {
+    "method": "GET",
+    "path": "/v2/video-to-video-reframe/{task}",
+    "every": 5,
+    "status": "status",
+    "done": [
+     "completed"
+    ],
+    "failed": [
+     "failed"
+    ]
+   },
+   "result": [
+    {
+     "path": "result.video_url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error.message"
+   ]
+  },
+  "video-upscale": {
+   "submit": {
+    "method": "POST"
+   },
+   "task": "id",
+   "poll": {
+    "method": "GET",
+    "path": "/v2/video-upscale/{task}",
+    "every": 5,
+    "status": "status",
+    "done": [
+     "completed"
+    ],
+    "failed": [
+     "failed"
+    ]
+   },
+   "result": [
+    {
+     "path": "result.video_url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error.message"
+   ]
+  },
+  "video-to-video-hdr": {
+   "submit": {
+    "method": "POST"
+   },
+   "task": "id",
+   "poll": {
+    "method": "GET",
+    "path": "/v2/video-to-video-hdr/{task}",
+    "every": 5,
+    "status": "status",
+    "done": [
+     "completed"
+    ],
+    "failed": [
+     "failed"
+    ]
+   },
+   "result": [
+    {
+     "path": "result.video_url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error.message"
+   ]
+  },
+  "video-shot-edit": {
+   "submit": {
+    "method": "POST"
+   },
+   "task": "id",
+   "poll": {
+    "method": "GET",
+    "path": "/v2/video-shot-edit/{task}",
+    "every": 5,
+    "status": "status",
+    "done": [
+     "completed"
+    ],
+    "failed": [
+     "failed"
+    ]
+   },
+   "result": [
+    {
+     "path": "result.video_url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error.message"
+   ]
+  },
+  "video-layout-to-render": {
+   "submit": {
+    "method": "POST"
+   },
+   "task": "id",
+   "poll": {
+    "method": "GET",
+    "path": "/v2/video-layout-to-render/{task}",
+    "every": 5,
+    "status": "status",
+    "done": [
+     "completed"
+    ],
+    "failed": [
+     "failed"
+    ]
+   },
+   "result": [
+    {
+     "path": "result.video_url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error.message"
+   ]
+  },
+  "video-compositing": {
+   "submit": {
+    "method": "POST"
+   },
+   "task": "id",
+   "poll": {
+    "method": "GET",
+    "path": "/v2/video-compositing/{task}",
+    "every": 5,
+    "status": "status",
+    "done": [
+     "completed"
+    ],
+    "failed": [
+     "failed"
+    ]
+   },
+   "result": [
+    {
+     "path": "result.video_url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error.message"
+   ]
+  },
+  "video-alpha-gen": {
+   "submit": {
+    "method": "POST"
+   },
+   "task": "id",
+   "poll": {
+    "method": "GET",
+    "path": "/v2/video-alpha-gen/{task}",
+    "every": 5,
+    "status": "status",
+    "done": [
+     "completed"
+    ],
+    "failed": [
+     "failed"
+    ]
+   },
+   "result": [
+    {
+     "path": "result.cutout_video_url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error.message"
+   ]
+  },
+  "video-alpha-gen-matte": {
+   "submit": {
+    "method": "POST"
+   },
+   "task": "id",
+   "poll": {
+    "method": "GET",
+    "path": "/v2/video-alpha-gen/{task}",
+    "every": 5,
+    "status": "status",
+    "done": [
+     "completed"
+    ],
+    "failed": [
+     "failed"
+    ]
+   },
+   "result": [
+    {
+     "path": "result.matte_video_url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error.message"
+   ]
+  },
+  "video-translation": {
+   "submit": {
+    "method": "POST"
+   },
+   "task": "id",
+   "poll": {
+    "method": "GET",
+    "path": "/v2/video-translation/{task}",
+    "every": 5,
+    "status": "status",
+    "done": [
+     "completed"
+    ],
+    "failed": [
+     "failed"
+    ]
+   },
+   "result": [
+    {
+     "path": "result.en.video_url",
+     "as": "url"
+    },
+    {
+     "path": "result.fr.video_url",
+     "as": "url"
+    },
+    {
+     "path": "result.es.video_url",
+     "as": "url"
+    },
+    {
+     "path": "result.de.video_url",
+     "as": "url"
+    },
+    {
+     "path": "result.it.video_url",
+     "as": "url"
+    },
+    {
+     "path": "result.ko.video_url",
+     "as": "url"
+    },
+    {
+     "path": "result.pt.video_url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error.message",
+    "result.en.error.message",
+    "result.fr.error.message",
+    "result.es.error.message",
+    "result.de.error.message",
+    "result.it.error.message",
+    "result.ko.error.message",
+    "result.pt.error.message"
+   ]
+  }
+ },
+ "routes": [
+  {"model": "ltx-2-5-pro", "id": "ltx-2-5-pro", "doc": "https://docs.ltx.io/api-documentation/api-reference/async-video-generation/submit-text-to-video", "variants": [{"if": ["audio"], "flow": "audio-to-video", "path": "/v2/audio-to-video", "body": {"prompt": "$prompt", "model": "{model}", "resolution": "$size", "fps": "$fps", "camera_motion": "$camera", "audio_uri": "$audio", "image_uri": "$first_frame", "last_frame_uri": {"$if": "first_frame", "$value": "$last_frame"}}}, {"if": ["first_frame"], "flow": "image-to-video", "path": "/v2/image-to-video", "body": {"prompt": "$prompt", "model": "{model}", "resolution": "$size", "fps": "$fps", "camera_motion": "$camera", "duration": "$seconds", "generate_audio": "$sound", "image_uri": "$first_frame", "last_frame_uri": "$last_frame"}}, {"flow": "text-to-video", "path": "/v2/text-to-video", "body": {"prompt": "$prompt", "model": "{model}", "resolution": "$size", "fps": "$fps", "camera_motion": "$camera", "duration": "$seconds", "generate_audio": "$sound"}}]},
+  {"model": "ltx-2-5-fast", "id": "ltx-2-5-fast", "doc": "https://docs.ltx.io/api-documentation/api-reference/async-video-generation/submit-text-to-video", "variants": [{"if": ["audio"], "flow": "audio-to-video", "path": "/v2/audio-to-video", "body": {"prompt": "$prompt", "model": "{model}", "resolution": "$size", "fps": "$fps", "camera_motion": "$camera", "audio_uri": "$audio", "image_uri": "$first_frame", "last_frame_uri": {"$if": "first_frame", "$value": "$last_frame"}}}, {"if": ["first_frame"], "flow": "image-to-video", "path": "/v2/image-to-video", "body": {"prompt": "$prompt", "model": "{model}", "resolution": "$size", "fps": "$fps", "camera_motion": "$camera", "duration": "$seconds", "generate_audio": "$sound", "image_uri": "$first_frame", "last_frame_uri": "$last_frame"}}, {"flow": "text-to-video", "path": "/v2/text-to-video", "body": {"prompt": "$prompt", "model": "{model}", "resolution": "$size", "fps": "$fps", "camera_motion": "$camera", "duration": "$seconds", "generate_audio": "$sound"}}]},
+  {"model": "ltx-2-3-pro", "id": "ltx-2-3-pro", "doc": "https://docs.ltx.io/api-documentation/api-reference/async-video-generation/submit-text-to-video", "variants": [{"if": ["audio"], "flow": "audio-to-video", "path": "/v2/audio-to-video", "body": {"prompt": "$prompt", "model": "{model}", "resolution": "$size", "fps": "$fps", "camera_motion": "$camera", "audio_uri": "$audio", "image_uri": "$first_frame", "last_frame_uri": {"$if": "first_frame", "$value": "$last_frame"}}}, {"if": ["first_frame"], "flow": "image-to-video", "path": "/v2/image-to-video", "body": {"prompt": "$prompt", "model": "{model}", "resolution": "$size", "fps": "$fps", "camera_motion": "$camera", "duration": "$seconds", "generate_audio": "$sound", "image_uri": "$first_frame", "last_frame_uri": "$last_frame"}}, {"flow": "text-to-video", "path": "/v2/text-to-video", "body": {"prompt": "$prompt", "model": "{model}", "resolution": "$size", "fps": "$fps", "camera_motion": "$camera", "duration": "$seconds", "generate_audio": "$sound"}}]},
+  {"model": "ltx-2-3-fast", "id": "ltx-2-3-fast", "doc": "https://docs.ltx.io/api-documentation/api-reference/async-video-generation/submit-text-to-video", "variants": [{"if": ["first_frame"], "flow": "image-to-video", "path": "/v2/image-to-video", "body": {"prompt": "$prompt", "model": "{model}", "resolution": "$size", "fps": "$fps", "camera_motion": "$camera", "duration": "$seconds", "generate_audio": "$sound", "image_uri": "$first_frame", "last_frame_uri": "$last_frame"}}, {"flow": "text-to-video", "path": "/v2/text-to-video", "body": {"prompt": "$prompt", "model": "{model}", "resolution": "$size", "fps": "$fps", "camera_motion": "$camera", "duration": "$seconds", "generate_audio": "$sound"}}]},
+  {"model": "ltx-retake", "id": "retake", "doc": "https://docs.ltx.io/api-documentation/api-reference/async-video-generation/submit-retake", "flow": "retake", "path": "/v2/retake", "body": {"model": "ltx-2-3-pro", "video_uri": "$video", "prompt": "$prompt", "start_time": "$start", "duration": "$seconds", "mode": "$target"}},
+  {"model": "ltx-extend", "id": "extend", "doc": "https://docs.ltx.io/api-documentation/api-reference/async-video-generation/submit-extend", "flow": "extend", "path": "/v2/extend", "body": {"model": "ltx-2-3-pro", "video_uri": "$video", "prompt": "$prompt", "duration": "$seconds", "mode": "$side", "context": "$context"}},
+  {"model": "ltx-reframe", "id": "video-to-video-reframe", "doc": "https://docs.ltx.io/api-documentation/api-reference/async-video-generation/submit-video-to-video-reframe", "flow": "video-to-video-reframe", "path": "/v2/video-to-video-reframe", "body": {"video_uri": "$video", "resolution": "$size", "placement": {"anchor": "$anchor"}}},
+  {"model": "ltx-upscale", "id": "video-upscale", "doc": "https://docs.ltx.io/api-documentation/api-reference/async-video-generation/submit-video-upscale", "flow": "video-upscale", "path": "/v2/video-upscale", "body": {"video_uri": "$video", "resolution": "$resolution"}},
+  {"model": "ltx-hdr", "id": "video-to-video-hdr", "doc": "https://docs.ltx.io/api-documentation/api-reference/async-video-generation/submit-video-to-video-hdr", "flow": "video-to-video-hdr", "path": "/v2/video-to-video-hdr", "body": {"video_uri": "$video"}},
+  {"model": "ltx-alpha-gen", "id": "video-alpha-gen", "doc": "https://docs.ltx.io/api-documentation/api-reference/async-video-generation/submit-video-alpha-gen", "variants": [{"if": ["output=matte"], "flow": "video-alpha-gen-matte", "path": "/v2/video-alpha-gen", "body": {"video_uri": "$video", "keyframes": [{"$if": "mask>0", "image_uri": "$mask.0", "time": "$time_1"}, {"$if": "mask>1", "image_uri": "$mask.1", "time": "$time_2"}, {"$if": "mask>2", "image_uri": "$mask.2", "time": "$time_3"}, {"$if": "mask>3", "image_uri": "$mask.3", "time": "$time_4"}, {"$if": "mask>4", "image_uri": "$mask.4", "time": "$time_5"}]}}, {"flow": "video-alpha-gen", "path": "/v2/video-alpha-gen", "body": {"video_uri": "$video", "keyframes": [{"$if": "mask>0", "image_uri": "$mask.0", "time": "$time_1"}, {"$if": "mask>1", "image_uri": "$mask.1", "time": "$time_2"}, {"$if": "mask>2", "image_uri": "$mask.2", "time": "$time_3"}, {"$if": "mask>3", "image_uri": "$mask.3", "time": "$time_4"}, {"$if": "mask>4", "image_uri": "$mask.4", "time": "$time_5"}]}}]},
+  {"model": "ltx-shot-edit", "id": "video-shot-edit", "doc": "https://docs.ltx.io/api-documentation/api-reference/async-video-generation/submit-video-shot-edit", "flow": "video-shot-edit", "path": "/v2/video-shot-edit", "body": {"video_uri": "$video", "prompt": "$prompt", "edit_strength": "$strength", "keyframes": [{"$if": "image>0", "image_uri": "$image.0", "time": "$time_1"}, {"$if": "image>1", "image_uri": "$image.1", "time": "$time_2"}, {"$if": "image>2", "image_uri": "$image.2", "time": "$time_3"}, {"$if": "image>3", "image_uri": "$image.3", "time": "$time_4"}, {"$if": "image>4", "image_uri": "$image.4", "time": "$time_5"}, {"$if": "image>5", "image_uri": "$image.5", "time": "$time_6"}, {"$if": "image>6", "image_uri": "$image.6", "time": "$time_7"}, {"$if": "image>7", "image_uri": "$image.7", "time": "$time_8"}, {"$if": "image>8", "image_uri": "$image.8", "time": "$time_9"}, {"$if": "image>9", "image_uri": "$image.9", "time": "$time_10"}]}},
+  {"model": "ltx-layout-to-render", "id": "video-layout-to-render", "doc": "https://docs.ltx.io/api-documentation/api-reference/async-video-generation/submit-video-layout-to-render", "flow": "video-layout-to-render", "path": "/v2/video-layout-to-render", "body": {"video_uri": "$video", "look_uri": "$style", "prompt": "$prompt", "keyframes": [{"$if": "image>0", "image_uri": "$image.0", "time": "$time_1", "strength": "$strength"}, {"$if": "image>1", "image_uri": "$image.1", "time": "$time_2", "strength": "$strength"}, {"$if": "image>2", "image_uri": "$image.2", "time": "$time_3", "strength": "$strength"}]}},
+  {"model": "ltx-compositing", "id": "video-compositing", "doc": "https://docs.ltx.io/api-documentation/api-reference/async-video-generation/submit-video-compositing", "flow": "video-compositing", "path": "/v2/video-compositing", "body": {"video_uri": "$video", "prompt": "$prompt"}},
+  {"model": "ltx-video-translation", "id": "video-translation", "doc": "https://docs.ltx.io/api-documentation/api-reference/video-translation/submit-video-translation", "flow": "video-translation", "path": "/v2/video-translation", "body": {"video_uri": "$video", "target_languages": ["$language"], "source_language": "$source_language", "mode": "$change"}}
+ ]
+}

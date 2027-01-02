@@ -1,0 +1,7 @@
+{
+ "id": "nucleus",
+ "maker": "Nucleus AI",
+ "models": [
+  {"key": "nucleus-image", "title": "Nucleus-Image", "out": "image", "zh": "混合专家结构的开放权重模型", "en": "Open weights, a mixture of experts", "inputs": [], "widgets": [{"key": "prompt", "kind": "text", "lines": true, "required": true}, {"key": "negative", "kind": "text", "lines": true}, {"key": "aspect", "kind": "choice", "of": ["1:1", "16:9", "9:16", "4:3", "3:4", "3:2", "2:3"], "def": "1:1"}, {"key": "steps", "kind": "int", "min": 1, "max": 100, "step": 1, "def": 50}, {"key": "guidance", "kind": "float", "min": 0, "max": 20, "step": 0.1, "def": 8}, {"key": "count", "kind": "int", "min": 1, "max": 4, "step": 1, "def": 1}, {"key": "seed", "kind": "seed", "max": 2147483647}]}
+ ]
+}

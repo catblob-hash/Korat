@@ -1,0 +1,353 @@
+[
+  {
+    "key": "text-to-speech", "title": "文本转语音", "category": "语音", "icon": "MessageCircleMore",
+    "about": "把文本念出来（TTS、语音合成）；声音可以选音色或特征、用文字描述，或者克隆一段参考音频（3–10 秒），看模型支持哪些。接上几个音色就能念多人对话：每行开头写名称，像「小明：你好」「小红（小声）：嘘」，[停顿 1.5] 是一段静音",
+    "width": 340, "ends": true, "model": ["in.model"],
+    "in": [
+      {"key": "model", "name": "语音模型", "type": "speech", "takes": "it.role == 'speech'"},
+      {"key": "text", "name": "文本", "type": "text", "optional": true, "option": "text"},
+      {"key": "voice_1", "name": "音色1", "type": "voice", "optional": true, "show": "not in.audio"},
+      {"key": "voice_2", "name": "音色2", "type": "voice", "optional": true, "more": true, "show": "not in.audio"},
+      {"key": "voice_3", "name": "音色3", "type": "voice", "optional": true, "more": true, "show": "not in.audio"},
+      {"key": "voice_4", "name": "音色4", "type": "voice", "optional": true, "more": true, "show": "not in.audio"},
+      {"key": "voice_5", "name": "音色5", "type": "voice", "optional": true, "more": true, "show": "not in.audio"},
+      {"key": "voice_6", "name": "音色6", "type": "voice", "optional": true, "more": true, "show": "not in.audio"},
+      {"key": "voice_7", "name": "音色7", "type": "voice", "optional": true, "more": true, "show": "not in.audio"},
+      {"key": "voice_8", "name": "音色8", "type": "voice", "optional": true, "more": true, "show": "not in.audio"},
+      {"key": "voice_9", "name": "音色9", "type": "voice", "optional": true, "more": true, "show": "not in.audio"},
+      {"key": "voice_10", "name": "音色10", "type": "voice", "optional": true, "more": true, "show": "not in.audio"},
+      {"key": "voice_11", "name": "音色11", "type": "voice", "optional": true, "more": true, "show": "not in.audio"},
+      {"key": "voice_12", "name": "音色12", "type": "voice", "optional": true, "more": true, "show": "not in.audio"},
+      {"key": "voice_13", "name": "音色13", "type": "voice", "optional": true, "more": true, "show": "not in.audio"},
+      {"key": "voice_14", "name": "音色14", "type": "voice", "optional": true, "more": true, "show": "not in.audio"},
+      {"key": "voice_15", "name": "音色15", "type": "voice", "optional": true, "more": true, "show": "not in.audio"},
+      {"key": "voice_16", "name": "音色16", "type": "voice", "optional": true, "more": true, "show": "not in.audio"},
+      {"key": "audio", "name": "参考音频", "type": ["audio", "video"], "optional": true, "show": "(not m or m.can.reference) and not in.voice_1"},
+      {"key": "ref_text", "name": "参考文本", "type": "text", "optional": true, "option": "ref_text"},
+      {"key": "scene", "name": "场景", "type": "text", "optional": true, "option": "scene"},
+      {"key": "described", "name": "音色描述", "type": "text", "optional": true, "option": "described"},
+      {"key": "manner", "name": "说话风格", "type": "text", "optional": true, "option": "manner"}
+    ],
+    "out": [
+      {"key": "audio", "name": "音频", "type": "audio"},
+      {"key": "subtitles", "name": "字幕", "type": "file"}
+    ],
+    "options": [
+      {"key": "text", "name": "文本", "kind": "text", "lines": true},
+      {"key": "scene", "name": "场景", "kind": "text", "lines": true, "show": "'scene' in m.can.takes and not in.audio"},
+      {"key": "ref_text", "name": "参考文本", "kind": "text", "lines": true, "show": "in.audio"},
+      {"key": "named", "name": "音色", "kind": "choice", "from": "if(m.can.voices, m.can.voices, ['自动']) + where(models.voices, it.recording and (not m or m.can.reference) and (not it.saved_by or not m or m.family == 'omnivoice') or not it.recording and (not m or m.can.describe or m.can.told))", "strict": true, "socket": true, "show": "not in.voice_1 and not in.audio and (m.can.voices or len(models.voices))"},
+      {"key": "described", "name": "音色描述", "kind": "text", "lines": true, "show": "not in.voice_1 and not in.audio and (not m or m.can.describe) and not (v.named and v.named != '自动' and (m.can.voices or len(models.voices)))"},
+      {"key": "manner", "name": "说话风格", "kind": "text", "lines": true, "show": "not in.voice_1 and (not m or m.can.told) and (not m.can.describe or in.audio or (v.named and v.named != '自动' and (m.can.voices or len(models.voices))))"},
+      {"key": "sex", "name": "性别", "kind": "choice", "of": ["自动", "男", "女"], "start": "自动", "show": "not in.voice_1 and m.can.traits and not (v.named and v.named != '自动' and (m.can.voices or len(models.voices)))"},
+      {"key": "age", "name": "年龄", "kind": "choice", "of": ["自动", "儿童", "少年", "青年", "中年", "老年"], "start": "自动", "show": "not in.voice_1 and m.can.traits and not (v.named and v.named != '自动' and (m.can.voices or len(models.voices)))"},
+      {"key": "pitch", "name": "音调", "kind": "choice", "of": ["自动", "极低", "低", "适中", "高", "极高"], "start": "自动", "show": "not in.voice_1 and m.can.traits and not (v.named and v.named != '自动' and (m.can.voices or len(models.voices)))"},
+      {"key": "accent", "name": "口音 / 方言", "kind": "choice", "of": ["自动", "美国口音", "英国口音", "澳大利亚口音", "加拿大口音", "印度口音", "中国口音", "日本口音", "韩国口音", "俄罗斯口音", "葡萄牙口音", "东北话", "河南话", "陕西话", "四川话", "贵州话", "云南话", "桂林话", "济南话", "石家庄话", "甘肃话", "宁夏话", "青岛话"], "start": "自动", "show": "not in.voice_1 and m.can.traits and not (v.named and v.named != '自动' and (m.can.voices or len(models.voices)))"},
+      {"key": "whisper", "name": "耳语", "kind": "toggle", "start": false, "show": "not in.voice_1 and m.can.traits and not (v.named and v.named != '自动' and (m.can.voices or len(models.voices)))"},
+      {"key": "language", "name": "语言", "kind": "choice", "from": "m.language_names or sets.languages", "start": "自动", "socket": true, "show": "not m or 'language' in m.can.takes or m.can.languages or m.can.scene or v.normalize or in.normalize"},
+      {"key": "normalize", "name": "文本正则化", "kind": "toggle", "start": false, "advanced": true},
+      {"key": "duration", "name": "时长（秒，0 自动）", "kind": "float", "min": 0, "max": 3600, "step": 0.5, "start": 0},
+      {"key": "speed", "name": "语速", "kind": "float", "min": 0.25, "max": 4, "step": 0.05, "start": 1, "show": "v.duration == 0"},
+      {"key": "pause", "name": "句间停顿（秒）", "kind": "float", "min": 0, "max": 60, "step": 0.05, "start": 0.25, "advanced": true},
+      {"key": "split", "name": "长文本分段", "kind": "choice", "start": "自动", "advanced": true, "from": "['自动', '按时长', '不分段'] + if('look_ahead' in m.can.takes, ['前瞻'], [])", "socket": true, "strict": "m"},
+      {"key": "lines", "name": "逐行输出", "kind": "toggle", "start": false, "show": "'lines' in m.can.takes", "advanced": true},
+      {"key": "sampling", "name": "采样方式", "kind": "choice", "of": ["自动", "omni", "fish", "reference", "reference_ras"], "start": "自动", "show": "'sampling' in m.can.takes", "advanced": true},
+      {"key": "piece", "name": "每段时长（秒）", "kind": "float", "min": 3, "max": 600, "step": 1, "start": 30, "show": "v.split == '按时长'", "advanced": true},
+      {"key": "seed", "name": "种子", "kind": "seed", "show": "m.can.seed != false"},
+      {"key": "steps", "name": "步数（0 自动）", "kind": "int", "min": 0, "max": 200, "step": 1, "start": 0, "show": "not m or 'steps' in m.can.takes"},
+      {"key": "guidance", "name": "CFG", "kind": "float", "min": 0, "max": 20, "step": 0.1, "start": 2, "show": "not m or 'guidance' in m.can.takes", "own": ["m.family == 'chatterbox'", {"start": 0.5}]},
+      {"key": "exaggeration", "name": "情绪强度", "kind": "float", "min": 0.25, "max": 2, "step": 0.05, "start": 0.5, "show": "'exaggeration' in m.can.takes"},
+      {"key": "temperature", "name": "温度（0 自动）", "kind": "float", "min": 0, "max": 2, "step": 0.05, "start": 0, "show": "'temperature' in m.can.takes"},
+      {"key": "top_k", "name": "Top K（0 自动）", "kind": "int", "min": 0, "max": 2048, "step": 1, "start": 0, "show": "'top_k' in m.can.takes", "advanced": true},
+      {"key": "top_p", "name": "Top P（0 自动）", "kind": "float", "min": 0, "max": 1, "step": 0.05, "start": 0, "show": "'top_p' in m.can.takes", "advanced": true},
+      {"key": "min_p", "name": "Min P（0 自动）", "kind": "float", "min": 0, "max": 1, "step": 0.01, "start": 0, "show": "'min_p' in m.can.takes", "advanced": true},
+      {"key": "repetition_penalty", "name": "重复惩罚（0 自动）", "kind": "float", "min": 0, "max": 10, "step": 0.05, "start": 0, "show": "'repetition_penalty' in m.can.takes", "advanced": true},
+      {"key": "sub_temperature", "name": "残差码温度（0 同温度）", "kind": "float", "min": 0, "max": 2, "step": 0.05, "start": 0, "show": "'sub_temperature' in m.can.takes", "advanced": true},
+      {"key": "sub_top_k", "name": "残差码 Top K（0 同 Top K）", "kind": "int", "min": 0, "max": 2048, "step": 1, "start": 0, "show": "'sub_top_k' in m.can.takes", "advanced": true},
+      {"key": "sub_top_p", "name": "残差码 Top P（0 同 Top P）", "kind": "float", "min": 0, "max": 1, "step": 0.05, "start": 0, "show": "'sub_top_p' in m.can.takes", "advanced": true},
+      {"key": "t_shift", "name": "时间步偏移", "kind": "float", "min": 0.01, "max": 10, "step": 0.01, "start": 0.1, "show": "'t_shift' in m.can.takes", "advanced": true},
+      {"key": "layer_penalty", "name": "层惩罚", "kind": "float", "min": 0, "max": 100, "step": 0.5, "start": 5, "show": "'layer_penalty' in m.can.takes", "advanced": true},
+      {"key": "position_temperature", "name": "位置温度", "kind": "float", "min": 0, "max": 100, "step": 0.5, "start": 5, "show": "'position_temperature' in m.can.takes", "advanced": true},
+      {"key": "class_temperature", "name": "类别温度", "kind": "float", "min": 0, "max": 10, "step": 0.05, "start": 0, "show": "'class_temperature' in m.can.takes", "advanced": true},
+      {"key": "text_first", "name": "先读完整文本", "kind": "toggle", "start": true, "own": ["m.kind == 'base'", {"start": false}], "show": "'text_first' in m.can.takes", "advanced": true},
+      {"key": "voice_only", "name": "仅克隆音色", "kind": "toggle", "start": false, "show": "'voice_only' in m.can.takes and (in.audio or in.voice_1)", "advanced": true},
+      {"key": "denoise", "name": "参考音频降噪", "kind": "toggle", "start": false, "own": ["m.family == 'omnivoice'", {"start": true}], "show": "'denoise' in m.can.takes and (in.audio or in.voice_1)", "advanced": true},
+      {"key": "clean", "name": "裁剪参考音频静音", "kind": "toggle", "start": true, "show": "'clean' in m.can.takes and (in.audio or in.voice_1)", "advanced": true},
+      {"key": "trim", "name": "裁剪长静音", "kind": "toggle", "start": true, "show": "'trim' in m.can.takes", "advanced": true},
+      {"key": "fade", "name": "淡入淡出（秒）", "kind": "float", "min": 0, "max": 5, "step": 0.05, "start": 0.1, "show": "'fade' in m.can.takes", "advanced": true},
+      {"key": "pad", "name": "首尾静音（秒）", "kind": "float", "min": 0, "max": 60, "step": 0.05, "start": 0.1, "show": "'pad' in m.can.takes", "advanced": true},
+      {"key": "min_seconds", "name": "最短时长（秒，0 自动）", "kind": "float", "min": 0, "max": 600, "step": 0.5, "start": 0, "show": "'min_seconds' in m.can.takes", "advanced": true},
+      {"key": "max_seconds", "name": "最长时长（秒，0 自动）", "kind": "float", "min": 0, "max": 655, "step": 1, "start": 0, "show": "'max_seconds' in m.can.takes", "advanced": true},
+      {"key": "tries", "name": "重试次数", "kind": "int", "min": 1, "max": 20, "step": 1, "start": 3, "show": "'tries' in m.can.takes", "advanced": true},
+      {"key": "ratio", "name": "重试阈值（倍）", "kind": "float", "min": 1, "max": 100, "step": 0.5, "start": 6, "show": "'ratio' in m.can.takes", "advanced": true},
+      {"key": "sample_rate", "name": "采样率（Hz，0 自动）", "kind": "int", "min": 0, "max": 192000, "step": 1, "start": 0, "advanced": true}
+    ],
+    "refuse": [
+      {"if": "in.voice_1 and in.audio", "say": "音色和参考音频只接一种"},
+      {"if": "(m.can.traits or m.kind == 'first') and in.audio and not (in.ref_text or v.ref_text)", "say": "填写参考文本：参考音频里说的原话"},
+      {"if": "(m.family == 'qwen3_tts' and m.can.reference or m.can.own_voice == false) and not in.audio and not in.voice_1 and not (v.named and v.named != '自动' and len(models.voices)) and not in.named", "say": "这个模型要参考音频：接上一段，或者接一个音色"}
+    ],
+    "run": {"backend": "text-to-speech"}
+  },
+  {
+    "key": "speak-again", "title": "重录", "category": "语音", "icon": "RefreshCw",
+    "about": "换个说法再录一条：接上文本转语音做出来的音频，写清楚哪里要改（「再慢一点，结尾压低」）；文本空着就照原来的念",
+    "width": 320, "ends": true, "model": ["in.model"],
+    "in": [
+      {"key": "model", "name": "语音模型", "type": "speech", "takes": "it.role == 'speech' and 'before' in it.can.takes"},
+      {"key": "before", "name": "上一条", "type": "audio"},
+      {"key": "text", "name": "文本", "type": "text", "optional": true, "option": "text"},
+      {"key": "manner", "name": "说话风格", "type": "text", "optional": true, "option": "manner"}
+    ],
+    "out": [
+      {"key": "audio", "name": "音频", "type": "audio"}
+    ],
+    "options": [
+      {"key": "text", "name": "文本（空：不变）", "kind": "text", "lines": true},
+      {"key": "manner", "name": "说话风格", "kind": "text", "lines": true},
+      {"key": "seed", "name": "种子", "kind": "seed"},
+      {"key": "temperature", "name": "温度（0 自动）", "kind": "float", "min": 0, "max": 2, "step": 0.05, "start": 0, "advanced": true},
+      {"key": "top_p", "name": "Top P（0 自动）", "kind": "float", "min": 0, "max": 1, "step": 0.05, "start": 0, "advanced": true},
+      {"key": "top_k", "name": "Top K（0 自动）", "kind": "int", "min": 0, "max": 2048, "step": 1, "start": 0, "advanced": true}
+    ],
+    "refuse": [
+      {"if": "m and not 'before' in m.can.takes", "say": "这个模型不能照上一条重录"}
+    ],
+    "run": {"backend": "speak-again"}
+  },
+  {
+    "key": "mend-speech", "title": "局部重录", "category": "语音", "icon": "Wrench",
+    "about": "只重录一小段，前后都不动（补录、修补语音、speech inpainting）：文本写整段录音改过之后说的话",
+    "width": 320, "ends": true, "model": ["in.model"],
+    "in": [
+      {"key": "model", "name": "语音模型", "type": "speech", "takes": "it.role == 'speech' and 'mend' in it.can.takes"},
+      {"key": "mend", "name": "音频", "type": "audio"},
+      {"key": "text", "name": "文本", "type": "text", "optional": true, "option": "text"}
+    ],
+    "out": [
+      {"key": "audio", "name": "音频", "type": "audio"}
+    ],
+    "options": [
+      {"key": "text", "name": "文本", "kind": "text", "lines": true},
+      {"key": "from", "name": "开始（秒）", "kind": "float", "min": 0, "max": 3600, "step": 0.1, "start": 0},
+      {"key": "seconds", "name": "时长（秒，0 到结尾）", "kind": "float", "min": 0, "max": 3600, "step": 0.1, "start": 0},
+      {"key": "seed", "name": "种子", "kind": "seed"},
+      {"key": "temperature", "name": "温度（0 自动）", "kind": "float", "min": 0, "max": 2, "step": 0.05, "start": 0, "advanced": true},
+      {"key": "top_p", "name": "Top P（0 自动）", "kind": "float", "min": 0, "max": 1, "step": 0.05, "start": 0, "advanced": true},
+      {"key": "top_k", "name": "Top K（0 自动）", "kind": "int", "min": 0, "max": 2048, "step": 1, "start": 0, "advanced": true}
+    ],
+    "refuse": [
+      {"if": "m and not 'mend' in m.can.takes", "say": "这个模型不能修补录音"},
+      {"if": "not (in.text or v.text)", "say": "写整段录音改过之后说的话"}
+    ],
+    "run": {"backend": "mend-speech"}
+  },
+  {
+    "key": "change-voice", "title": "变声", "category": "语音", "icon": "RefreshCw",
+    "about": "把一段录音换成另一个人的声音说（换声、音色转换、voice conversion）：说的话、语气和停顿不变。声音来自参考音频或音色，不接就用模型自带的。用 Chatterbox",
+    "width": 280, "ends": true, "model": ["in.model"],
+    "in": [
+      {"key": "model", "name": "语音模型", "type": "speech", "takes": "it.can.converts"},
+      {"key": "source", "name": "源音频", "type": ["audio", "video"]},
+      {"key": "voice_1", "name": "音色", "type": "voice", "optional": true, "show": "not in.audio"},
+      {"key": "audio", "name": "参考音频", "type": ["audio", "video"], "optional": true, "show": "not in.voice_1"}
+    ],
+    "out": [
+      {"key": "audio", "name": "音频", "type": "audio"}
+    ],
+    "options": [
+      {"key": "seed", "name": "种子", "kind": "seed"},
+      {"key": "steps", "name": "步数（0 自动）", "kind": "int", "min": 0, "max": 200, "step": 1, "start": 0},
+      {"key": "denoise", "name": "参考音频降噪", "kind": "toggle", "start": false, "show": "in.audio or in.voice_1", "advanced": true}
+    ],
+    "refuse": [
+      {"if": "m and not m.can.converts", "say": "这个模型不能变声：用 Chatterbox"},
+      {"if": "m.can.own_voice == false and not (in.voice_1 or in.audio)", "say": "接上参考音频或音色"}
+    ],
+    "run": {"backend": "change-voice"}
+  },
+  {
+    "key": "create-voice", "title": "创建音色", "category": "语音", "icon": "UserRound",
+    "about": "一个说话人的音色（声音克隆、speaker）：克隆一段参考音频（3–10 秒，同一个人的几段可以做成列表接上），用文字描述，或者选模型自带的。名称是对话里每行开头写的说话人。混合几个音色：把「Vivian(2)+Serena(1)」这样的文本接到「音色」",
+    "width": 320, "model": ["out"],
+    "in": [
+      {"key": "audio", "name": "参考音频", "type": ["audio", "video", "file"], "optional": true, "show": "not m or m.can.reference"},
+      {"key": "prompt_audio", "name": "续接音频", "type": ["audio", "video"], "optional": true, "show": "not m or m.can.ahead"}
+    ],
+    "out": [
+      {"key": "voice", "name": "音色", "type": "voice"}
+    ],
+    "options": [
+      {"key": "name", "name": "名称", "kind": "text"},
+      {"key": "ref_text", "name": "参考文本", "kind": "text", "lines": true, "show": "in.audio and in.audio != 'file'"},
+      {"key": "named", "name": "音色", "kind": "choice", "from": "if(m.can.voices, m.can.voices, ['自动']) + where(models.voices, it.recording and (not m or m.can.reference) and (not it.saved_by or not m or m.family == 'omnivoice') or not it.recording and (not m or m.can.describe or m.can.told))", "strict": true, "socket": true, "show": "not in.audio and (m.can.voices or len(models.voices))"},
+      {"key": "described", "name": "音色描述", "kind": "text", "lines": true, "show": "not in.audio and (not m or m.can.describe) and not (v.named and v.named != '自动' and (m.can.voices or len(models.voices)))"},
+      {"key": "manner", "name": "说话风格", "kind": "text", "lines": true, "show": "(not m or m.can.told) and (not m.can.describe or in.audio or (v.named and v.named != '自动' and (m.can.voices or len(models.voices))))"},
+      {"key": "sex", "name": "性别", "kind": "choice", "of": ["自动", "男", "女"], "start": "自动", "show": "m.can.traits and not (v.named and v.named != '自动' and (m.can.voices or len(models.voices)))"},
+      {"key": "age", "name": "年龄", "kind": "choice", "of": ["自动", "儿童", "少年", "青年", "中年", "老年"], "start": "自动", "show": "m.can.traits and not (v.named and v.named != '自动' and (m.can.voices or len(models.voices)))"},
+      {"key": "pitch", "name": "音调", "kind": "choice", "of": ["自动", "极低", "低", "适中", "高", "极高"], "start": "自动", "show": "m.can.traits and not (v.named and v.named != '自动' and (m.can.voices or len(models.voices)))"},
+      {"key": "accent", "name": "口音 / 方言", "kind": "choice", "of": ["自动", "美国口音", "英国口音", "澳大利亚口音", "加拿大口音", "印度口音", "中国口音", "日本口音", "韩国口音", "俄罗斯口音", "葡萄牙口音", "东北话", "河南话", "陕西话", "四川话", "贵州话", "云南话", "桂林话", "济南话", "石家庄话", "甘肃话", "宁夏话", "青岛话"], "start": "自动", "show": "m.can.traits and not (v.named and v.named != '自动' and (m.can.voices or len(models.voices)))"},
+      {"key": "whisper", "name": "耳语", "kind": "toggle", "start": false, "show": "m.can.traits and not (v.named and v.named != '自动' and (m.can.voices or len(models.voices)))"},
+      {"key": "prompt_text", "name": "续接文本", "kind": "text", "lines": true, "show": "in.prompt_audio"},
+      {"key": "language", "name": "语言", "kind": "choice", "from": "m.language_names or sets.languages", "start": "自动", "socket": true}
+    ],
+    "refuse": [
+      {"if": "(m.can.traits or m.kind == 'first') and in.audio and in.audio != 'file' and not (in.ref_text or v.ref_text)", "say": "填写参考文本：参考音频里说的原话"},
+      {"if": "in.prompt_audio and not (in.prompt_text or v.prompt_text)", "say": "填写续接文本：续接音频里说的原话"},
+      {"if": "in.audio == 'file' and m and m.family != 'omnivoice'", "say": "OmniVoice 存下来的音色（.pt）只有 OmniVoice 能用"}
+    ],
+    "run": {"backend": "create-voice"}
+  },
+  {
+    "key": "load-voice", "title": "加载音色", "category": "语音", "icon": "UserRound",
+    "about": "用「保存音色」存下来的音色（在后端那台机器的 speech_models/voices 里）",
+    "width": 280,
+    "out": [
+      {"key": "voice", "name": "音色", "type": "voice"}
+    ],
+    "options": [
+      {"key": "voice", "name": "音色", "kind": "choice", "from": "models.voices", "fill": true},
+      {"key": "name", "name": "名称（空：原来的）", "kind": "text"}
+    ],
+    "run": {"backend": "load-voice"}
+  },
+  {
+    "key": "save-voice", "title": "保存音色", "category": "语音", "icon": "Download",
+    "about": "把音色存到后端那台机器上（speech_models/voices），以后用「加载音色」，或者在「文本转语音」的音色里直接选；同名的会被替换",
+    "width": 280, "ends": true, "renews": "voices",
+    "in": [
+      {"key": "voice", "name": "音色", "type": "voice"}
+    ],
+    "out": [
+      {"key": "name", "name": "名称", "type": "text"}
+    ],
+    "options": [
+      {"key": "name", "name": "名称（空：原来的）", "kind": "text"}
+    ],
+    "run": {"backend": "save-voice"}
+  },
+  {
+    "key": "make-song", "title": "生成音乐", "category": "音乐", "icon": "Music",
+    "about": "按提示词（曲风、乐器、人声、情绪，逗号隔开）和歌词生成歌曲或纯音乐；歌词里用 [Verse]、[Chorus] 分段。接上乐谱就照着唱；也能续写、翻唱一段音频",
+    "width": 340, "ends": true, "model": ["in.model"],
+    "in": [
+      {"key": "model", "name": "音乐模型", "type": "music_model"},
+      {"key": "text", "name": "提示词", "type": "text", "optional": true, "option": "text"},
+      {"key": "lyrics", "name": "歌词", "type": "text", "optional": true, "option": "lyrics"},
+      {"key": "score", "name": "乐谱", "type": "text", "optional": true, "show": "not m or m.can.scores", "insist": true},
+      {"key": "source", "name": "源音频", "type": "audio", "optional": true, "show": "v.task != '文生音乐'", "insist": true},
+      {"key": "hum", "name": "哼唱", "type": "audio", "optional": true, "show": "some(pick(models.loras, from.loras or []), it.kind == 'hum')", "insist": true},
+      {"key": "reference", "name": "参考音频", "type": "audio", "optional": true, "show": "'reference' in m.can.takes", "insist": true}
+    ],
+    "out": [
+      {"key": "audio", "name": "音频", "type": "audio"},
+      {"key": "score", "name": "乐谱", "type": "text", "show": "m.can.scores"},
+      {"key": "plan", "name": "规划", "type": "text", "show": "'plan' in m.can.takes"}
+    ],
+    "options": [
+      {"key": "text", "name": "提示词", "kind": "text", "lines": true},
+      {"key": "lyrics", "name": "歌词（空：纯音乐）", "kind": "text", "lines": true},
+      {"key": "task", "name": "任务", "kind": "choice", "from": "m.music_tasks or ['文生音乐']", "start": "文生音乐", "strict": true, "socket": true, "show": "len(m.music_tasks) > 1"},
+      {"key": "start", "name": "开始（秒，0 从结尾）", "kind": "float", "min": 0, "max": 600, "step": 1, "start": 0, "show": "v.task == '续写'"},
+      {"key": "mode", "name": "乐谱", "kind": "choice", "from": "m.score_modes or ['有和弦']", "start": "有和弦", "strict": true, "socket": true, "show": "len(m.score_modes) > 1 and not in.score and v.task == '文生音乐'"},
+      {"key": "seconds", "name": "时长（秒，0 自动）", "kind": "float", "min": 0, "max": 600, "step": 5, "start": 0, "own": ["v.task == '续写'", {"name": "总时长（秒，0 自动）"}]},
+      {"key": "bpm", "name": "BPM（0 自动）", "kind": "int", "min": 0, "max": 300, "step": 1, "start": 0, "show": "'bpm' in m.can.takes"},
+      {"key": "key", "name": "调性", "kind": "choice", "of": ["自动", "C 大调", "C 小调", "C♯ 大调", "C♯ 小调", "D 大调", "D 小调", "E♭ 大调", "E♭ 小调", "E 大调", "E 小调", "F 大调", "F 小调", "F♯ 大调", "F♯ 小调", "G 大调", "G 小调", "A♭ 大调", "A♭ 小调", "A 大调", "A 小调", "B♭ 大调", "B♭ 小调", "B 大调", "B 小调"], "start": "自动", "show": "'key' in m.can.takes"},
+      {"key": "meter", "name": "拍号", "kind": "choice", "of": ["自动", "2/4", "3/4", "4/4", "6/8"], "start": "自动", "show": "'meter' in m.can.takes"},
+      {"key": "language", "name": "歌词语言", "kind": "choice", "from": "m.language_names or sets.languages", "start": "自动", "socket": true, "show": "'language' in m.can.takes"},
+      {"key": "takes", "name": "数量", "kind": "int", "min": 1, "max": 16, "step": 1, "start": 1},
+      {"key": "seed", "name": "种子", "kind": "seed"},
+      {"key": "steps", "name": "步数（0 自动）", "kind": "int", "min": 0, "max": 500, "step": 1, "start": 0},
+      {"key": "guidance", "name": "CFG（0 自动）", "kind": "float", "min": 0, "max": 30, "step": 0.1, "start": 0, "show": "m.can.guidance != 0"},
+      {"key": "lyrics_guidance", "name": "歌词 CFG（0 自动）", "kind": "float", "min": 0, "max": 20, "step": 0.1, "start": 0, "show": "m.can.lyrics_guidance", "advanced": true},
+      {"key": "hum_guidance", "name": "哼唱强度", "kind": "float", "min": 0, "max": 20, "step": 0.1, "start": 1, "show": "in.hum"},
+      {"key": "hum_at", "name": "哼唱开始（秒）", "kind": "float", "min": 0, "max": 600, "step": 0.5, "start": 0, "show": "in.hum", "advanced": true},
+      {"key": "rounds", "name": "规划轮数", "kind": "int", "min": 1, "max": 3, "step": 1, "start": 2, "show": "'rounds' in m.can.takes", "advanced": true},
+      {"key": "drafter", "name": "推测解码", "kind": "toggle", "start": false, "show": "'drafter' in m.can.takes", "advanced": true},
+      {"key": "master", "name": "响度标准化", "kind": "toggle", "start": true, "show": "'master' in m.can.takes", "advanced": true},
+      {"key": "solver", "name": "求解器", "kind": "choice", "from": "['自动'] + (m.can.solvers or [])", "start": "自动", "socket": true, "show": "m.can.solvers", "advanced": true},
+      {"key": "temperature", "name": "温度（0 自动）", "kind": "float", "min": 0, "max": 5, "step": 0.05, "start": 0, "advanced": true},
+      {"key": "top_p", "name": "Top P（0 自动）", "kind": "float", "min": 0, "max": 1, "step": 0.05, "start": 0, "advanced": true},
+      {"key": "top_k", "name": "Top K（0 自动）", "kind": "int", "min": 0, "max": 32768, "step": 1, "start": 0, "advanced": true},
+      {"key": "repetition", "name": "重复惩罚（0 自动）", "kind": "float", "min": 0, "max": 5, "step": 0.05, "start": 0, "advanced": true},
+      {"key": "credit", "kind": "button", "opens": "link", "link": "m.can.credit", "show": "m.can.credit"}
+    ],
+    "refuse": [
+      {"if": "v.task != '文生音乐' and not in.source", "say": "接上源音频"},
+      {"if": "v.task == '文生音乐' and in.source", "say": "接了源音频：在「任务」里选怎么用"},
+      {"if": "v.task == '文生音乐' and not (in.text or v.text or in.lyrics or v.lyrics or in.score)", "say": "先写提示词或歌词"},
+      {"if": "m.family == 'ace_flash' and v.task == '文生音乐' and not (in.text or v.text)", "say": "写提示词：曲风、乐器、人声、情绪"}
+    ],
+    "run": {"backend": "make-song"}
+  },
+  {
+    "key": "write-score", "title": "写谱", "category": "音乐", "icon": "NotebookPen",
+    "about": "按提示词和歌词先写出乐谱（ABC 记谱，和弦写在引号里），几秒就好：看过、改过再接到「生成音乐」。接上乐谱就从它往下写（识谱哼唱的旋律 → 一首歌）",
+    "width": 340, "ends": true, "model": ["in.model"],
+    "in": [
+      {"key": "model", "name": "音乐模型", "type": "music_model", "takes": "it.can.scores"},
+      {"key": "text", "name": "提示词", "type": "text", "optional": true, "option": "text"},
+      {"key": "lyrics", "name": "歌词", "type": "text", "optional": true, "option": "lyrics"},
+      {"key": "score", "name": "开头的乐谱", "type": "text", "optional": true}
+    ],
+    "out": [
+      {"key": "score", "name": "乐谱", "type": "text"}
+    ],
+    "options": [
+      {"key": "text", "name": "提示词", "kind": "text", "lines": true},
+      {"key": "lyrics", "name": "歌词（空：纯音乐）", "kind": "text", "lines": true},
+      {"key": "chords", "name": "和弦", "kind": "toggle", "start": true},
+      {"key": "takes", "name": "数量", "kind": "int", "min": 1, "max": 16, "step": 1, "start": 1},
+      {"key": "seed", "name": "种子", "kind": "seed"},
+      {"key": "temperature", "name": "温度（0 自动）", "kind": "float", "min": 0, "max": 5, "step": 0.05, "start": 0, "advanced": true},
+      {"key": "top_p", "name": "Top P（0 自动）", "kind": "float", "min": 0, "max": 1, "step": 0.05, "start": 0, "advanced": true},
+      {"key": "top_k", "name": "Top K（0 自动）", "kind": "int", "min": 0, "max": 32768, "step": 1, "start": 0, "advanced": true},
+      {"key": "repetition", "name": "重复惩罚（0 自动）", "kind": "float", "min": 0, "max": 5, "step": 0.05, "start": 0, "advanced": true}
+    ],
+    "refuse": [
+      {"if": "m and not m.can.scores", "say": "这个模型不写谱"},
+      {"if": "not (in.text or v.text or in.lyrics or v.lyrics or in.score)", "say": "先写提示词或歌词"}
+    ],
+    "run": {"backend": "write-score"}
+  },
+  {
+    "key": "hear-score", "title": "识谱", "category": "音乐", "icon": "FileSearch",
+    "about": "把录音里的旋律和和弦记成乐谱（扒谱、听写、转录）：接到「生成音乐」就是翻唱，也可以先编辑。要 SheetSage2 的模型文件",
+    "width": 280, "ends": true,
+    "in": [
+      {"key": "audio", "name": "音频", "type": ["audio", "video"]}
+    ],
+    "out": [
+      {"key": "score", "name": "乐谱", "type": "text"}
+    ],
+    "options": [
+      {"key": "chords", "name": "和弦", "kind": "toggle", "start": false},
+      {"key": "ear", "name": "识谱模型", "kind": "choice", "from": "where(models.music_models, it.role == 'music_ear' and it.kind == 'score')", "auto": true, "show": "len(where(models.music_models, it.role == 'music_ear' and it.kind == 'score')) > 1"}
+    ],
+    "refuse": [
+      {"if": "models.music_models and not some(models.music_models, it.role == 'music_ear')", "say": "没有识谱模型：把 SheetSage2 放进 music_models 文件夹"}
+    ],
+    "run": {"backend": "hear-score"}
+  },
+  {
+    "key": "edit-score", "title": "编辑乐谱", "category": "音乐", "icon": "FilePenLine",
+    "about": "取乐谱里的几个小节，换声部，去掉和弦，移调，改速度；要改音符就直接改乐谱的文字",
+    "width": 280, "ends": true,
+    "in": [
+      {"key": "score", "name": "乐谱", "type": "text"}
+    ],
+    "out": [
+      {"key": "score", "name": "乐谱", "type": "text"}
+    ],
+    "options": [
+      {"key": "from", "name": "起始小节", "kind": "int", "min": 1, "max": 4096, "step": 1, "start": 1},
+      {"key": "bars", "name": "小节数（0 到结尾）", "kind": "int", "min": 0, "max": 4096, "step": 1, "start": 0},
+      {"key": "cut", "name": "删除这些小节", "kind": "toggle", "start": false, "show": "v.from > 1 or v.bars or in.from or in.bars"},
+      {"key": "melody", "name": "旋律", "kind": "choice", "of": ["全部", "人声", "乐器", "人声改为乐器"], "start": "全部"},
+      {"key": "chords", "name": "和弦", "kind": "toggle", "start": true},
+      {"key": "transpose", "name": "移调（半音）", "kind": "int", "min": -24, "max": 24, "step": 1, "start": 0},
+      {"key": "bpm", "name": "速度（BPM，0 不变）", "kind": "int", "min": 0, "max": 400, "step": 1, "start": 0}
+    ],
+    "run": {"backend": "edit-score"}
+  }
+]

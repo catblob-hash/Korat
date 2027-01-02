@@ -1,0 +1,8 @@
+{
+ "id": "worldlabs",
+ "maker": "World Labs",
+ "models": [
+  {"key": "atlas-splats", "title": "Atlas Splats", "out": "splat", "zh": "同一场景的 2–48 张照片重建成高斯泼溅", "en": "Gaussian splats from 2 to 48 photos of one scene", "inputs": [{"key": "image", "ty": "image", "max": 48, "required": true}], "widgets": [{"key": "prompt", "kind": "text", "lines": true}, {"key": "size", "kind": "choice", "of": ["1280x720", "720x1280", "960x720", "528x704"], "def": "1280x720"}, {"key": "refine", "kind": "toggle", "def": true, "name": "精修（约 20 分钟）", "en": "Refine (about 20 min)"}, {"key": "poses", "kind": "toggle", "def": false, "name": "优化相机位姿", "en": "Refine camera poses"}, {"key": "enhance", "kind": "toggle", "def": true}]},
+  {"key": "atlas-splats-to-mesh", "title": "Atlas Splats to Mesh", "out": "mesh", "zh": "从高斯泼溅取出网格", "en": "Takes a mesh out of Gaussian splats", "inputs": [{"key": "splat", "ty": "splat", "required": true}], "widgets": [{"key": "faces", "kind": "int", "min": 0, "max": 5000000, "step": 1000, "def": 0, "omit": 0, "name": "面数（0 自动）", "en": "Faces (0: auto)"}, {"key": "texture_mode", "kind": "choice", "of": ["image_texture", "vertex_color", "none"], "def": "image_texture", "name": "贴图模式", "en": "Texture mode"}, {"key": "texture_size", "kind": "choice", "of": ["1024", "2048", "4096", "8192"], "def": "4096", "name": "贴图分辨率", "en": "Texture resolution", "show": "texture_mode=image_texture"}]}
+ ]
+}

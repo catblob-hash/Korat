@@ -1,0 +1,17 @@
+[package]
+name = "korat-tokens"
+version = "1.0.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "Tokenizers of model folders (tokenizer.json, or vocab.json with merges.txt) for the official plugins: byte-level BPE, SentencePiece's kind of BPE and its unigram models."
+
+[dependencies]
+anyhow = "1"
+fancy-regex = { version = "0.14", default-features = false, features = ["std", "unicode", "perf"] }
+serde_json = "1"
+unicode-normalization = "0.1"
+unicode-segmentation = "1"
+
+[dev-dependencies]
+
+[workspace]

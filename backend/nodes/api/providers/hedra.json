@@ -1,0 +1,61 @@
+{
+ "id": "hedra",
+ "name": "Hedra",
+ "keys_url": "https://www.hedra.com/develop",
+ "base": "https://api.hedra.com/v3",
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Key"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "Authorization",
+  "value": "Key {cred.key}"
+ },
+ "upload": {
+  "send": {
+   "method": "POST",
+   "path": "/files",
+   "form": {
+    "file": "$file"
+   }
+  },
+  "value": "{sent.url}"
+ },
+ "as": "url",
+ "flows": {
+  "std": {
+   "submit": {
+    "method": "POST"
+   },
+   "task": "job_id",
+   "poll": {
+    "method": "GET",
+    "path": "/jobs/{task}",
+    "every": 5,
+    "status": "status",
+    "done": [
+     "COMPLETED"
+    ],
+    "failed": [
+     "FAILED"
+    ]
+   },
+   "result": [
+    {
+     "path": "outputs.*.url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error.message",
+    "outputs.0.error.message"
+   ]
+  }
+ },
+ "routes": [
+  {"model": "hedra-avatar", "id": "hedra-avatar", "doc": "https://api.hedra.com/v3/openapi.json", "flow": "std", "path": "/models/hedra-avatar", "body": {"input": {"prompt": "$prompt", "aspect_ratio": "$aspect", "resolution": "$resolution", "start_image": {"source": "url", "url": "$first_frame"}, "audio": {"$each": "audio", "$as": {"source": "url", "url": "$item"}}, "bounding_box_target": {"$if": "audio>1", "$value": [["$x_1", "$y_1"], ["$x_2", "$y_2"], {"$if": "audio>2", "$value": ["$x_3", "$y_3"]}, {"$if": "audio>3", "$value": ["$x_4", "$y_4"]}]}}}}
+ ]
+}

@@ -1,0 +1,22 @@
+[package]
+name = "korat-parts"
+version.workspace = true
+edition.workspace = true
+license = "GPL-3.0-or-later"
+description = "What the app and the Agent both have: sounds, fonts, ssh logins, tools."
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+swash.workspace = true
+symphonia = { version = "0.5", default-features = false, features = ["mp3", "wav", "pcm", "flac", "ogg", "vorbis", "aac", "isomp4", "aiff", "caf", "adpcm", "alac", "mkv"] }
+# Symphonia reads the containers Opus comes in but has no decoder for it.
+opus-pure = "0.2"
+miniz_oxide = "0.8"
+# WOFF2's Brotli and its `glyf`, `loca` and `hmtx` transforms. WOFF is `sfnt_bytes`' own, so no zlib backend.
+wuff = { version = "0.2.9", default-features = false, features = ["brotli"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2.workspace = true
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSData", "NSError", "NSString", "NSURL"] }
+objc2-avf-audio = { version = "0.3", features = ["AVAudioPlayer"] }

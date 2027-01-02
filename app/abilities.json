@@ -1,0 +1,1791 @@
+{
+  "audio.concat": {
+    "about": "按输入的顺序把所有音频接成一段，列表里的每一段也都接上；采样率和声道数取最高的",
+    "in": [
+      {"key": "audio_1", "type": "audio"},
+      {"key": "audio_2", "type": "audio", "optional": true},
+      {"key": "audio_3", "type": "audio", "optional": true},
+      {"key": "audio_4", "type": "audio", "optional": true},
+      {"key": "audio_5", "type": "audio", "optional": true},
+      {"key": "audio_6", "type": "audio", "optional": true},
+      {"key": "audio_7", "type": "audio", "optional": true},
+      {"key": "audio_8", "type": "audio", "optional": true}
+    ],
+    "out": [
+      {"key": "audio", "type": "audio"}
+    ]
+  },
+  "audio.denoise": {
+    "about": "减弱一直都在的底噪：嘶声、风扇声、电流声",
+    "in": [
+      {"key": "audio", "type": "audio"}
+    ],
+    "out": [
+      {"key": "audio", "type": "audio"}
+    ],
+    "options": [
+      {"key": "db", "kind": "float", "min": 0, "max": 60, "step": 1, "start": 15}
+    ]
+  },
+  "audio.empty": {
+    "about": "一段静音",
+    "out": [
+      {"key": "audio", "type": "audio"}
+    ],
+    "options": [
+      {"key": "duration", "kind": "float", "min": 0, "max": 36000, "step": 0.1, "start": 60},
+      {"key": "sample_rate", "kind": "int", "min": 1, "max": 192000, "step": 1, "start": 44100},
+      {"key": "channels", "kind": "choice", "of": ["单声道", "立体声"], "start": "立体声"}
+    ]
+  },
+  "audio.equalize": {
+    "about": "三段均衡（EQ）：低频、中频、高频各增强或减弱多少",
+    "in": [
+      {"key": "audio", "type": "audio"}
+    ],
+    "out": [
+      {"key": "audio", "type": "audio"}
+    ],
+    "options": [
+      {"key": "low_gain_dB", "kind": "float", "min": -24, "max": 24, "step": 0.5, "start": 0},
+      {"key": "low_freq", "kind": "int", "min": 20, "max": 500, "step": 1, "start": 100},
+      {"key": "mid_gain_dB", "kind": "float", "min": -24, "max": 24, "step": 0.5, "start": 0},
+      {"key": "mid_freq", "kind": "int", "min": 200, "max": 4000, "step": 1, "start": 1000},
+      {"key": "mid_q", "kind": "float", "min": 0.1, "max": 10, "step": 0.1, "start": 0.707},
+      {"key": "high_gain_dB", "kind": "float", "min": -24, "max": 24, "step": 0.5, "start": 0},
+      {"key": "high_freq", "kind": "int", "min": 1000, "max": 15000, "step": 1, "start": 5000}
+    ]
+  },
+  "audio.fade": {
+    "about": "开头渐强，结尾渐弱",
+    "in": [
+      {"key": "audio", "type": "audio"}
+    ],
+    "out": [
+      {"key": "audio", "type": "audio"}
+    ],
+    "options": [
+      {"key": "fade_in", "kind": "float", "min": 0, "max": 3600, "step": 0.1, "start": 0.5},
+      {"key": "fade_out", "kind": "float", "min": 0, "max": 3600, "step": 0.1, "start": 0.5},
+      {"key": "curve", "kind": "choice", "of": ["等功率", "线性"], "start": "等功率"}
+    ]
+  },
+  "audio.filter": {
+    "about": "低通去掉高频，高通去掉低频，带通只留一段频率，带阻（陷波）去掉一段",
+    "in": [
+      {"key": "audio", "type": "audio"}
+    ],
+    "out": [
+      {"key": "audio", "type": "audio"}
+    ],
+    "options": [
+      {"key": "kind", "kind": "choice", "of": ["低通", "高通", "带通", "带阻"], "start": "低通"},
+      {"key": "freq", "kind": "int", "min": 1, "max": 96000, "step": 1, "start": 1000},
+      {"key": "slope", "kind": "choice", "of": ["12 dB", "24 dB", "48 dB"], "start": "12 dB"},
+      {"key": "q", "kind": "float", "min": 0.1, "max": 100, "step": 0.1, "start": 1}
+    ]
+  },
+  "audio.info": {
+    "about": "时长、采样率、声道数、响度、峰值和节拍速度（BPM）；文本里是全部，一行一项",
+    "in": [
+      {"key": "audio", "type": "audio"}
+    ],
+    "out": [
+      {"key": "seconds", "type": "number"},
+      {"key": "rate", "type": "number"},
+      {"key": "channels", "type": "number"},
+      {"key": "lufs", "type": "number"},
+      {"key": "peak", "type": "number"},
+      {"key": "bpm", "type": "number"},
+      {"key": "text", "type": "text"}
+    ]
+  },
+  "audio.join-channels": {
+    "about": "把两个单声道音频合成一段立体声，时长取短的",
+    "in": [
+      {"key": "left", "type": "audio"},
+      {"key": "right", "type": "audio"}
+    ],
+    "out": [
+      {"key": "audio", "type": "audio"}
+    ]
+  },
+  "audio.mix": {
+    "about": "几段音频叠在一起，各有各的音量（混合、合并音轨、加配乐）；比别的短的后面是静音，也可以循环补齐",
+    "in": [
+      {"key": "audio_1", "type": "audio"},
+      {"key": "audio_2", "type": "audio", "optional": true},
+      {"key": "audio_3", "type": "audio", "optional": true},
+      {"key": "audio_4", "type": "audio", "optional": true},
+      {"key": "audio_5", "type": "audio", "optional": true},
+      {"key": "audio_6", "type": "audio", "optional": true},
+      {"key": "audio_7", "type": "audio", "optional": true},
+      {"key": "audio_8", "type": "audio", "optional": true}
+    ],
+    "out": [
+      {"key": "audio", "type": "audio"}
+    ],
+    "options": [
+      {"key": "db_1", "kind": "float", "min": -100, "max": 100, "step": 1, "start": 0},
+      {"key": "db_2", "kind": "float", "min": -100, "max": 100, "step": 1, "start": 0},
+      {"key": "db_3", "kind": "float", "min": -100, "max": 100, "step": 1, "start": 0},
+      {"key": "db_4", "kind": "float", "min": -100, "max": 100, "step": 1, "start": 0},
+      {"key": "db_5", "kind": "float", "min": -100, "max": 100, "step": 1, "start": 0},
+      {"key": "db_6", "kind": "float", "min": -100, "max": 100, "step": 1, "start": 0},
+      {"key": "db_7", "kind": "float", "min": -100, "max": 100, "step": 1, "start": 0},
+      {"key": "db_8", "kind": "float", "min": -100, "max": 100, "step": 1, "start": 0},
+      {"key": "method", "kind": "choice", "of": ["相加", "平均", "相减", "相乘"], "start": "相加"},
+      {"key": "length", "kind": "choice", "of": ["最长", "最短", "第一段"], "start": "最长"},
+      {"key": "again", "kind": "toggle", "start": false},
+      {"key": "peaks", "kind": "choice", "of": ["限幅", "归一化"], "start": "限幅"}
+    ]
+  },
+  "audio.normalize": {
+    "about": "把整段的响度（LUFS，BS.1770）调到目标值，超过峰值上限的地方用限幅器压住；网络平台多用 -14，广播用 -23",
+    "in": [
+      {"key": "audio", "type": "audio"}
+    ],
+    "out": [
+      {"key": "audio", "type": "audio"}
+    ],
+    "options": [
+      {"key": "lufs", "kind": "float", "min": -60, "max": 0, "step": 1, "start": -14},
+      {"key": "ceiling", "kind": "float", "min": -20, "max": 0, "step": 0.5, "start": -1}
+    ]
+  },
+  "audio.resample": {
+    "about": "转换采样率和声道数",
+    "in": [
+      {"key": "audio", "type": "audio"}
+    ],
+    "out": [
+      {"key": "audio", "type": "audio"}
+    ],
+    "options": [
+      {"key": "sample_rate", "kind": "int", "min": 1000, "max": 192000, "step": 1, "start": 44100},
+      {"key": "channels", "kind": "choice", "of": ["不变", "单声道", "立体声"], "start": "不变"}
+    ]
+  },
+  "audio.spectrogram": {
+    "about": "音频的频谱：横轴是时间，纵轴是频率，越亮越响",
+    "in": [
+      {"key": "audio", "type": "audio"}
+    ],
+    "out": [
+      {"key": "image", "type": "image"}
+    ],
+    "options": [
+      {"key": "width", "kind": "int", "min": 16, "max": 16384, "step": 1, "start": 1024},
+      {"key": "height", "kind": "int", "min": 16, "max": 8192, "step": 1, "start": 256},
+      {"key": "axis", "kind": "choice", "of": ["对数", "线性"], "start": "对数"},
+      {"key": "top", "kind": "int", "min": 0, "max": 96000, "step": 1, "start": 0},
+      {"key": "range", "kind": "int", "min": 20, "max": 160, "step": 1, "start": 80}
+    ]
+  },
+  "audio.speed": {
+    "about": "速度 2 是快一倍，半音是升降调；关掉保持音高时，音高跟着速度变，像快放的磁带",
+    "in": [
+      {"key": "audio", "type": "audio"}
+    ],
+    "out": [
+      {"key": "audio", "type": "audio"}
+    ],
+    "options": [
+      {"key": "speed", "kind": "float", "min": 0.1, "max": 10, "step": 0.05, "start": 1},
+      {"key": "half_tones", "kind": "float", "min": -24, "max": 24, "step": 1, "start": 0},
+      {"key": "keep_pitch", "kind": "toggle", "start": true}
+    ]
+  },
+  "audio.split-channels": {
+    "about": "把立体声分成左、右两个单声道音频",
+    "in": [
+      {"key": "audio", "type": "audio"}
+    ],
+    "out": [
+      {"key": "left", "type": "audio"},
+      {"key": "right", "type": "audio"}
+    ]
+  },
+  "audio.split-silence": {
+    "about": "在停顿的中间切开，得到一个音频列表（长录音切片）",
+    "in": [
+      {"key": "audio", "type": "audio"}
+    ],
+    "out": [
+      {"key": "audio", "type": "audio"}
+    ],
+    "options": [
+      {"key": "threshold", "kind": "float", "min": -100, "max": 0, "step": 1, "start": -45},
+      {"key": "pause", "kind": "float", "min": 0.02, "max": 60, "step": 0.05, "start": 0.5},
+      {"key": "least", "kind": "float", "min": 0, "max": 600, "step": 0.5, "start": 1}
+    ]
+  },
+  "audio.trim": {
+    "about": "截取音频里的一段；开始是负数时从结尾数，-5 是最后 5 秒",
+    "in": [
+      {"key": "audio", "type": "audio"}
+    ],
+    "out": [
+      {"key": "audio", "type": "audio"}
+    ],
+    "options": [
+      {"key": "start_index", "kind": "float", "min": -1000000, "max": 1000000, "step": 0.1, "start": 0},
+      {"key": "duration", "kind": "float", "min": 0, "max": 1000000, "step": 0.1, "start": 0}
+    ]
+  },
+  "audio.trim-silence": {
+    "about": "去掉首尾的静音，中间的停顿也可以缩短",
+    "in": [
+      {"key": "audio", "type": "audio"}
+    ],
+    "out": [
+      {"key": "audio", "type": "audio"}
+    ],
+    "options": [
+      {"key": "threshold", "kind": "float", "min": -100, "max": 0, "step": 1, "start": -45},
+      {"key": "keep", "kind": "float", "min": 0, "max": 60, "step": 0.05, "start": 0.05},
+      {"key": "inside", "kind": "toggle", "start": false},
+      {"key": "longest", "kind": "float", "min": 0, "max": 60, "step": 0.05, "start": 0.4}
+    ]
+  },
+  "audio.volume": {
+    "about": "增大或减小音量（增益）；0 dB 是原来的音量",
+    "in": [
+      {"key": "audio", "type": "audio"}
+    ],
+    "out": [
+      {"key": "audio", "type": "audio"}
+    ],
+    "options": [
+      {"key": "volume", "kind": "float", "min": -100, "max": 100, "step": 1, "start": 0}
+    ]
+  },
+  "audio.waveform": {
+    "about": "音频的波形，一个声道一行",
+    "in": [
+      {"key": "audio", "type": "audio"}
+    ],
+    "out": [
+      {"key": "image", "type": "image"}
+    ],
+    "options": [
+      {"key": "width", "kind": "int", "min": 16, "max": 16384, "step": 1, "start": 1024},
+      {"key": "height", "kind": "int", "min": 16, "max": 8192, "step": 1, "start": 256},
+      {"key": "font_color", "kind": "color", "start": "#ffffff"},
+      {"key": "background", "kind": "color", "start": "#000000"}
+    ]
+  },
+  "file.from-text": {
+    "about": "把文本写成文件，交给要文件的节点；列表里的每一项各一个",
+    "in": [
+      {"key": "text", "type": "text"}
+    ],
+    "out": [
+      {"key": "file", "type": "file"}
+    ],
+    "options": [
+      {"key": "format", "kind": "choice", "of": ["txt", "md", "csv", "json", "html", "svg", "xml", "srt"], "start": "txt"}
+    ]
+  },
+  "file.table-column": {
+    "about": "取出表格（CSV、TSV、Excel）里的一列，每格是列表里的一项，都是数字时也有数值。列写表头里的名字，或者第几列",
+    "in": [
+      {"key": "file", "type": "file"}
+    ],
+    "out": [
+      {"key": "text", "type": "text"},
+      {"key": "number", "type": "number"}
+    ],
+    "options": [
+      {"key": "column", "kind": "text"},
+      {"key": "header", "kind": "toggle", "start": true},
+      {"key": "start", "kind": "int", "min": -1000000000, "max": 1000000000, "step": 1, "start": 0},
+      {"key": "count", "kind": "int", "min": 0, "max": 1000000000, "step": 1, "start": 0}
+    ]
+  },
+  "file.to-text": {
+    "about": "取出文件里的文字：文本、表格、网页、Word、PPT、Excel、字幕",
+    "in": [
+      {"key": "file", "type": "file"}
+    ],
+    "out": [
+      {"key": "text", "type": "text"}
+    ]
+  },
+  "image.adjust": {
+    "about": "调整图像的亮度、对比度和饱和度（0 是黑白），或者反色（负片）。默认值不改变图像。接上遮罩就只处理白色的部分",
+    "in": [
+      {"key": "image", "type": "image"},
+      {"key": "mask", "type": "mask", "optional": true}
+    ],
+    "out": [
+      {"key": "image", "type": "image"}
+    ],
+    "options": [
+      {"key": "exposure", "kind": "float", "min": -20, "max": 20, "step": 0.5, "start": 0},
+      {"key": "brightness", "kind": "float", "min": -1, "max": 1, "step": 0.02, "start": 0},
+      {"key": "contrast", "kind": "float", "min": 0, "max": 3, "step": 0.02, "start": 1},
+      {"key": "saturation", "kind": "float", "min": 0, "max": 3, "step": 0.02, "start": 1},
+      {"key": "invert", "kind": "toggle", "start": false}
+    ]
+  },
+  "image.blur": {
+    "about": "高斯模糊。半径就是高斯函数的 sigma，和 Photoshop 的一样。接上遮罩就只处理白色的部分",
+    "in": [
+      {"key": "image", "type": "image"},
+      {"key": "mask", "type": "mask", "optional": true}
+    ],
+    "out": [
+      {"key": "image", "type": "image"}
+    ],
+    "options": [
+      {"key": "radius", "kind": "float", "min": 0, "max": 256, "step": 0.5, "start": 5}
+    ]
+  },
+  "image.canny": {
+    "about": "找出图像里的边缘，黑底白线。阈值越低，线条越多",
+    "in": [
+      {"key": "image", "type": "image"}
+    ],
+    "out": [
+      {"key": "image", "type": "image"}
+    ],
+    "options": [
+      {"key": "low_threshold", "kind": "float", "min": 0.01, "max": 0.99, "step": 0.01, "start": 0.4},
+      {"key": "high_threshold", "kind": "float", "min": 0.01, "max": 0.99, "step": 0.01, "start": 0.8}
+    ]
+  },
+  "image.color-space": {
+    "about": "在 sRGB、HDR（HLG、PQ）、Log 和线性色彩空间之间转换",
+    "in": [
+      {"key": "image", "type": "image"}
+    ],
+    "out": [
+      {"key": "image", "type": "image"}
+    ],
+    "options": [
+      {"key": "source", "kind": "choice", "of": ["sRGB", "Rec.2020 HLG", "Rec.2020 PQ", "ACEScct", "LogC3", "线性 sRGB", "ACEScg"], "start": "sRGB"},
+      {"key": "destination", "kind": "choice", "of": ["sRGB", "Rec.2020 HLG", "Rec.2020 PQ", "ACEScct", "LogC3", "线性 sRGB", "ACEScg"], "start": "线性 sRGB"}
+    ]
+  },
+  "image.color-transfer": {
+    "about": "把图像的色调调成参考图像的（追色、颜色匹配）。统计范围是图像自己的颜色怎么算：每张各算、整批一起算，或者都按其中一张。接上遮罩就只处理白色的部分",
+    "in": [
+      {"key": "image", "type": "image"},
+      {"key": "reference", "type": "image"},
+      {"key": "mask", "type": "mask", "optional": true}
+    ],
+    "out": [
+      {"key": "image", "type": "image"}
+    ],
+    "options": [
+      {"key": "method", "kind": "choice", "of": ["Reinhard", "MKL", "直方图匹配", "小波"], "start": "Reinhard"},
+      {"key": "source_stats", "kind": "choice", "of": ["逐张", "整批", "指定一张"], "start": "逐张"},
+      {"key": "target_index", "kind": "int", "min": 0, "max": 10000, "step": 1, "start": 0},
+      {"key": "strength", "kind": "float", "min": 0, "max": 10, "step": 0.01, "start": 1}
+    ]
+  },
+  "image.composite": {
+    "about": "把上层叠加到底图的 (X, Y)：贴图、水印、图层混合。上层的透明度和遮罩（白色处显示上层）都算；SRC_IN 到 XOR 是 Porter-Duff 的 Alpha 合成",
+    "in": [
+      {"key": "base", "type": "image"},
+      {"key": "layer", "type": "image"},
+      {"key": "mask", "type": "mask", "optional": true}
+    ],
+    "out": [
+      {"key": "image", "type": "image"}
+    ],
+    "options": [
+      {"key": "x", "kind": "int", "min": -16384, "max": 16384, "step": 8, "start": 0},
+      {"key": "y", "kind": "int", "min": -16384, "max": 16384, "step": 8, "start": 0},
+      {"key": "blend_mode", "kind": "choice", "of": ["正常", "变暗", "正片叠底", "颜色加深", "线性加深", "变亮", "滤色", "颜色减淡", "线性减淡（添加）", "叠加", "柔光", "强光", "线性光", "差值", "排除", "减去", "划分", "色相", "饱和度", "颜色", "明度", "SRC_IN", "SRC_OUT", "SRC_ATOP", "DST_OVER", "DST_IN", "DST_OUT", "DST_ATOP", "XOR"], "start": "正常"},
+      {"key": "opacity", "kind": "float", "min": 0, "max": 1, "step": 0.01, "start": 1},
+      {"key": "resize_source", "kind": "toggle", "start": false}
+    ]
+  },
+  "image.crop": {
+    "about": "按坐标、居中、随机或遮罩的范围裁剪图像、遮罩或视频，接上的遮罩一起裁剪。遮罩范围不接遮罩时，裁掉图像透明的边。输出的 X、Y 是裁剪位置，接到「合成」就能贴回原图",
+    "in": [
+      {"key": "image", "type": ["image", "mask", "video"]},
+      {"key": "mask", "type": "mask", "optional": true}
+    ],
+    "out": [
+      {"key": "image", "type": "image", "as": ["image"]},
+      {"key": "mask", "type": "mask"},
+      {"key": "x", "type": "number"},
+      {"key": "y", "type": "number"}
+    ],
+    "options": [
+      {"key": "mode", "kind": "choice", "of": ["坐标", "居中", "随机", "遮罩范围"], "start": "坐标"},
+      {"key": "x", "kind": "int", "min": 0, "max": 16384, "step": 8, "start": 0},
+      {"key": "y", "kind": "int", "min": 0, "max": 16384, "step": 8, "start": 0},
+      {"key": "width", "kind": "int", "min": 0, "max": 16384, "step": 8, "start": 512},
+      {"key": "height", "kind": "int", "min": 0, "max": 16384, "step": 8, "start": 512},
+      {"key": "padding", "kind": "int", "min": 0, "max": 4096, "step": 8, "start": 0},
+      {"key": "seed", "kind": "seed"}
+    ]
+  },
+  "image.dedup": {
+    "about": "一串图像里看起来相同或相近的，只保留第一张。接上的遮罩跟着留下的图",
+    "in": [
+      {"key": "image", "type": "image"},
+      {"key": "mask", "type": "mask", "optional": true}
+    ],
+    "out": [
+      {"key": "image", "type": "image"},
+      {"key": "mask", "type": "mask"}
+    ],
+    "options": [
+      {"key": "similarity_threshold", "kind": "float", "min": 0, "max": 1, "step": 0.01, "start": 0.95}
+    ]
+  },
+  "image.expand": {
+    "about": "在图像四周加边（扩边、补边）。遮罩里新增的部分是白色，可以直接用来扩图（outpainting）；羽化只改变遮罩",
+    "in": [
+      {"key": "image", "type": "image"},
+      {"key": "mask", "type": "mask", "optional": true}
+    ],
+    "out": [
+      {"key": "image", "type": "image"},
+      {"key": "mask", "type": "mask"}
+    ],
+    "options": [
+      {"key": "mode", "kind": "choice", "of": ["像素", "倍数", "取整到倍数"], "start": "像素"},
+      {"key": "left", "kind": "int", "min": 0, "max": 16384, "step": 8, "start": 0},
+      {"key": "top", "kind": "int", "min": 0, "max": 16384, "step": 8, "start": 0},
+      {"key": "right", "kind": "int", "min": 0, "max": 16384, "step": 8, "start": 0},
+      {"key": "bottom", "kind": "int", "min": 0, "max": 16384, "step": 8, "start": 0},
+      {"key": "factor", "kind": "float", "min": 1, "max": 8, "step": 0.05, "start": 1.5},
+      {"key": "multiple", "kind": "int", "min": 1, "max": 16384, "step": 1, "start": 32},
+      {"key": "fill", "kind": "choice", "of": ["颜色", "镜像", "边缘延伸"], "start": "颜色"},
+      {"key": "color", "kind": "color", "start": "#ffffff"},
+      {"key": "feather", "kind": "int", "min": 0, "max": 4096, "step": 1, "start": 0}
+    ]
+  },
+  "image.join-alpha": {
+    "about": "按遮罩让图像变透明，输出带透明度的图像（抠图、透明 PNG）。分割、抠图给出的遮罩里白色是主体，选「不透明」",
+    "in": [
+      {"key": "image", "type": "image"},
+      {"key": "mask", "type": "mask"}
+    ],
+    "out": [
+      {"key": "image", "type": "image"}
+    ],
+    "options": [
+      {"key": "white", "kind": "choice", "of": ["透明", "不透明"], "start": "透明"}
+    ]
+  },
+  "image.merge-channels": {
+    "about": "把 R、G、B 或 Y、U、V 三张灰度图合成一张彩色图，和「分离通道」相反。大小不同时缩放到第一张的大小",
+    "in": [
+      {"key": "r", "type": "image"},
+      {"key": "g", "type": "image"},
+      {"key": "b", "type": "image"},
+      {"key": "alpha", "type": "mask", "optional": true}
+    ],
+    "out": [
+      {"key": "image", "type": "image"}
+    ],
+    "options": [
+      {"key": "space", "kind": "choice", "of": ["RGB", "YUV"], "start": "RGB"}
+    ]
+  },
+  "image.merge-tiles": {
+    "about": "把「切分图块」切出来的图块拼回一张，重叠的地方平滑过渡。宽度、高度是拼好的整张的，重叠是图块之间的：图块放大了几倍，都要乘上几倍。接上图块的遮罩就一起拼",
+    "in": [
+      {"key": "image", "type": "image"},
+      {"key": "mask", "type": "mask", "optional": true}
+    ],
+    "out": [
+      {"key": "image", "type": "image"},
+      {"key": "mask", "type": "mask"}
+    ],
+    "options": [
+      {"key": "final_width", "kind": "int", "min": 64, "max": 32768, "step": 8, "start": 1024},
+      {"key": "final_height", "kind": "int", "min": 64, "max": 32768, "step": 8, "start": 1024},
+      {"key": "overlap", "kind": "int", "min": 0, "max": 4096, "step": 8, "start": 128}
+    ]
+  },
+  "image.morphology": {
+    "about": "图像或遮罩的腐蚀、膨胀、开运算、闭运算等。开运算去掉小白点，闭运算填上小黑洞",
+    "in": [
+      {"key": "image", "type": ["image", "mask"]}
+    ],
+    "out": [
+      {"key": "image", "type": "image", "as": ["image"]}
+    ],
+    "options": [
+      {"key": "operation", "kind": "choice", "of": ["腐蚀", "膨胀", "开运算", "闭运算", "形态学梯度", "黑帽", "顶帽"], "start": "腐蚀"},
+      {"key": "kernel_size", "kind": "int", "min": 3, "max": 999, "step": 1, "start": 3}
+    ]
+  },
+  "image.noise": {
+    "about": "给图像加上高斯噪点（胶片颗粒、杂色）。接上遮罩就只处理白色的部分",
+    "in": [
+      {"key": "image", "type": "image"},
+      {"key": "mask", "type": "mask", "optional": true}
+    ],
+    "out": [
+      {"key": "image", "type": "image"}
+    ],
+    "options": [
+      {"key": "strength", "kind": "float", "min": 0, "max": 1, "step": 0.01, "start": 0.5},
+      {"key": "seed", "kind": "seed"}
+    ]
+  },
+  "image.panorama-join": {
+    "about": "把透视图或六面图按它们的方向放进全景图（等距柱状投影），可以放在一张底图上；遮罩里白色是没有放到的地方",
+    "in": [
+      {"key": "image", "type": "image"},
+      {"key": "mask", "type": "mask", "optional": true},
+      {"key": "base", "type": "image", "optional": true}
+    ],
+    "out": [
+      {"key": "image", "type": "image"},
+      {"key": "mask", "type": "mask"}
+    ],
+    "options": [
+      {"key": "views", "kind": "choice", "of": ["自定义", "六面图"], "start": "自定义"},
+      {"key": "yaw", "kind": "float", "min": -360, "max": 360, "step": 5, "start": 0},
+      {"key": "pitch", "kind": "float", "min": -90, "max": 90, "step": 5, "start": 0},
+      {"key": "roll", "kind": "float", "min": -180, "max": 180, "step": 5, "start": 0},
+      {"key": "fov", "kind": "float", "min": 1, "max": 170, "step": 5, "start": 90},
+      {"key": "width", "kind": "int", "min": 0, "max": 16384, "step": 8, "start": 0},
+      {"key": "feather", "kind": "int", "min": 0, "max": 4096, "step": 1, "start": 0}
+    ]
+  },
+  "image.panorama-rotate": {
+    "about": "转动全景图的朝向，接上的遮罩一起转：转到的方向在正中间",
+    "in": [
+      {"key": "image", "type": "image"},
+      {"key": "mask", "type": "mask", "optional": true}
+    ],
+    "out": [
+      {"key": "image", "type": "image"},
+      {"key": "mask", "type": "mask"}
+    ],
+    "options": [
+      {"key": "yaw", "kind": "float", "min": -360, "max": 360, "step": 5, "start": 0},
+      {"key": "pitch", "kind": "float", "min": -90, "max": 90, "step": 5, "start": 0},
+      {"key": "roll", "kind": "float", "min": -180, "max": 180, "step": 5, "start": 0},
+      {"key": "inverse", "kind": "toggle", "start": false}
+    ]
+  },
+  "image.panorama-view": {
+    "about": "全景图（等距柱状投影）里一个方向的透视图，或者立方体贴图的六个面：前、左、后、右、上、下",
+    "in": [
+      {"key": "image", "type": "image"},
+      {"key": "mask", "type": "mask", "optional": true}
+    ],
+    "out": [
+      {"key": "image", "type": "image"},
+      {"key": "mask", "type": "mask"}
+    ],
+    "options": [
+      {"key": "views", "kind": "choice", "of": ["自定义", "六面图"], "start": "自定义"},
+      {"key": "yaw", "kind": "float", "min": -360, "max": 360, "step": 5, "start": 0},
+      {"key": "pitch", "kind": "float", "min": -90, "max": 90, "step": 5, "start": 0},
+      {"key": "roll", "kind": "float", "min": -180, "max": 180, "step": 5, "start": 0},
+      {"key": "fov", "kind": "float", "min": 1, "max": 170, "step": 5, "start": 90},
+      {"key": "width", "kind": "int", "min": 1, "max": 16384, "step": 8, "start": 1024},
+      {"key": "height", "kind": "int", "min": 1, "max": 16384, "step": 8, "start": 1024},
+      {"key": "side", "kind": "int", "min": 1, "max": 16384, "step": 8, "start": 1024}
+    ]
+  },
+  "image.quantize": {
+    "about": "把颜色减少到这么多种（中位切分），做海报效果、像素画。抖动用噪点补上中间的颜色。接上遮罩就只处理白色的部分",
+    "in": [
+      {"key": "image", "type": "image"},
+      {"key": "mask", "type": "mask", "optional": true}
+    ],
+    "out": [
+      {"key": "image", "type": "image"}
+    ],
+    "options": [
+      {"key": "colors", "kind": "int", "min": 1, "max": 256, "step": 1, "start": 256},
+      {"key": "dither", "kind": "choice", "of": ["不抖动", "Floyd-Steinberg", "Bayer 2", "Bayer 4", "Bayer 8", "Bayer 16"], "start": "不抖动"}
+    ]
+  },
+  "image.resize": {
+    "about": "调整图像、遮罩或视频的大小（放大、缩小），接上的遮罩一起缩放。比例不同时可以裁剪、填充（加黑边、白边）或拉伸",
+    "in": [
+      {"key": "image", "type": ["image", "mask", "video"]},
+      {"key": "mask", "type": "mask", "optional": true}
+    ],
+    "out": [
+      {"key": "image", "type": "image", "as": ["image"]},
+      {"key": "mask", "type": "mask"}
+    ],
+    "options": [
+      {"key": "mode", "kind": "choice", "of": ["宽高", "倍数", "最长边", "最短边", "总像素"], "start": "宽高"},
+      {"key": "width", "kind": "int", "min": 0, "max": 16384, "step": 8, "start": 1024},
+      {"key": "height", "kind": "int", "min": 0, "max": 16384, "step": 8, "start": 1024},
+      {"key": "fit", "kind": "choice", "of": ["拉伸", "裁剪", "填充"], "start": "裁剪"},
+      {"key": "color", "kind": "color", "start": "#ffffff"},
+      {"key": "factor", "kind": "float", "min": 0.01, "max": 16, "step": 0.05, "start": 2},
+      {"key": "side", "kind": "int", "min": 1, "max": 16384, "step": 8, "start": 1024},
+      {"key": "megapixels", "kind": "float", "min": 0.01, "max": 256, "step": 0.05, "start": 1},
+      {"key": "multiple", "kind": "int", "min": 1, "max": 256, "step": 1, "start": 1},
+      {"key": "method", "kind": "choice", "of": ["nearest-exact", "bilinear", "area", "bicubic", "lanczos"], "start": "lanczos"}
+    ]
+  },
+  "image.rotate": {
+    "about": "先旋转，再翻转（水平镜像、垂直镜像）图像、遮罩或视频，接上的遮罩一起转",
+    "in": [
+      {"key": "image", "type": ["image", "mask", "video"]},
+      {"key": "mask", "type": "mask", "optional": true}
+    ],
+    "out": [
+      {"key": "image", "type": "image", "as": ["image"]},
+      {"key": "mask", "type": "mask"}
+    ],
+    "options": [
+      {"key": "rotate", "kind": "choice", "of": ["不旋转", "顺时针 90°", "180°", "逆时针 90°"], "start": "不旋转"},
+      {"key": "flip", "kind": "choice", "of": ["不翻转", "水平", "垂直"], "start": "不翻转"}
+    ]
+  },
+  "image.sharpen": {
+    "about": "USM 锐化（Unsharp Mask）。半径是要锐化的细节的大小，强度 1 是 100%。接上遮罩就只处理白色的部分",
+    "in": [
+      {"key": "image", "type": "image"},
+      {"key": "mask", "type": "mask", "optional": true}
+    ],
+    "out": [
+      {"key": "image", "type": "image"}
+    ],
+    "options": [
+      {"key": "radius", "kind": "float", "min": 0, "max": 256, "step": 0.1, "start": 1},
+      {"key": "strength", "kind": "float", "min": 0, "max": 50, "step": 0.05, "start": 1}
+    ]
+  },
+  "image.size": {
+    "about": "图像、遮罩或视频的宽度和高度（一张一个）。数量是一共几张；视频是每个有几帧",
+    "in": [
+      {"key": "image", "type": ["image", "mask", "video"]}
+    ],
+    "out": [
+      {"key": "width", "type": "number"},
+      {"key": "height", "type": "number"},
+      {"key": "count", "type": "number"}
+    ]
+  },
+  "image.solid": {
+    "about": "一张只有一种颜色的图像，可以当底图",
+    "out": [
+      {"key": "image", "type": "image"}
+    ],
+    "options": [
+      {"key": "width", "kind": "int", "min": 1, "max": 16384, "step": 8, "start": 1024},
+      {"key": "height", "kind": "int", "min": 1, "max": 16384, "step": 8, "start": 1024},
+      {"key": "color", "kind": "color", "start": "#000000"}
+    ]
+  },
+  "image.split-alpha": {
+    "about": "把带透明度的图像分成不透明的图像和遮罩。遮罩里白色是透明的地方",
+    "in": [
+      {"key": "image", "type": "image"}
+    ],
+    "out": [
+      {"key": "image", "type": "image"},
+      {"key": "mask", "type": "mask"}
+    ]
+  },
+  "image.split-channels": {
+    "about": "把图像的 R、G、B 或 Y、U、V 三个通道各变成一张灰度图。遮罩「透明度」里白色是透明的地方",
+    "in": [
+      {"key": "image", "type": "image"}
+    ],
+    "out": [
+      {"key": "r", "type": "image"},
+      {"key": "g", "type": "image"},
+      {"key": "b", "type": "image"},
+      {"key": "alpha", "type": "mask"}
+    ],
+    "options": [
+      {"key": "space", "kind": "choice", "of": ["RGB", "YUV"], "start": "RGB"}
+    ]
+  },
+  "image.split-tiles": {
+    "about": "把大图切成有重叠的图块，一块一张，用来分块放大、重绘。处理完用「合并图块」拼回来。接上的遮罩一起切",
+    "in": [
+      {"key": "image", "type": "image"},
+      {"key": "mask", "type": "mask", "optional": true}
+    ],
+    "out": [
+      {"key": "image", "type": "image"},
+      {"key": "mask", "type": "mask"}
+    ],
+    "options": [
+      {"key": "tile_width", "kind": "int", "min": 64, "max": 16384, "step": 8, "start": 1024},
+      {"key": "tile_height", "kind": "int", "min": 64, "max": 16384, "step": 8, "start": 1024},
+      {"key": "overlap", "kind": "int", "min": 0, "max": 4096, "step": 8, "start": 128}
+    ]
+  },
+  "image.stitch": {
+    "about": "把图像横向、纵向或按网格拼成一张（拼图、对比图）。对齐尺寸是都缩放到和第一张一样高或一样宽；关掉「整批拼成一张」，就每次从各个输入各取一张来拼，得到一串。接上的遮罩一起拼，没接的地方是黑色",
+    "in": [
+      {"key": "image_1", "type": "image"},
+      {"key": "image_2", "type": "image", "optional": true},
+      {"key": "image_3", "type": "image", "optional": true},
+      {"key": "image_4", "type": "image", "optional": true},
+      {"key": "image_5", "type": "image", "optional": true},
+      {"key": "image_6", "type": "image", "optional": true},
+      {"key": "image_7", "type": "image", "optional": true},
+      {"key": "image_8", "type": "image", "optional": true},
+      {"key": "mask_1", "type": "mask", "optional": true},
+      {"key": "mask_2", "type": "mask", "optional": true},
+      {"key": "mask_3", "type": "mask", "optional": true},
+      {"key": "mask_4", "type": "mask", "optional": true},
+      {"key": "mask_5", "type": "mask", "optional": true},
+      {"key": "mask_6", "type": "mask", "optional": true},
+      {"key": "mask_7", "type": "mask", "optional": true},
+      {"key": "mask_8", "type": "mask", "optional": true}
+    ],
+    "out": [
+      {"key": "image", "type": "image"},
+      {"key": "mask", "type": "mask"}
+    ],
+    "options": [
+      {"key": "layout", "kind": "choice", "of": ["横向", "纵向", "网格"], "start": "横向"},
+      {"key": "match", "kind": "toggle", "start": true},
+      {"key": "columns", "kind": "int", "min": 1, "max": 100, "step": 1, "start": 4},
+      {"key": "cell_width", "kind": "int", "min": 0, "max": 16384, "step": 8, "start": 0},
+      {"key": "cell_height", "kind": "int", "min": 0, "max": 16384, "step": 8, "start": 0},
+      {"key": "spacing", "kind": "int", "min": 0, "max": 1024, "step": 1, "start": 0},
+      {"key": "color", "kind": "color", "start": "#ffffff"},
+      {"key": "whole", "kind": "toggle", "start": true}
+    ]
+  },
+  "image.to-hdr": {
+    "about": "把普通图像的高光扩展成 HDR，也叫逆色调映射：编成 Rec.2020 HLG，或者就是线性的光（32 位浮点）",
+    "in": [
+      {"key": "image", "type": "image"}
+    ],
+    "out": [
+      {"key": "image", "type": "image"}
+    ],
+    "options": [
+      {"key": "target_luminance", "kind": "float", "min": 0, "max": 10000, "step": 10, "start": 650},
+      {"key": "encoding", "kind": "choice", "of": ["Rec.2020 HLG", "线性（32 位浮点）"], "start": "Rec.2020 HLG"}
+    ]
+  },
+  "image.to-sdr": {
+    "about": "把 HDR 图像变成普通图像（色调映射）。自动是按图像本身的亮度曝光，也就是预览里看到的样子；别的按文件里的数值，1 是白色",
+    "in": [
+      {"key": "image", "type": "image"}
+    ],
+    "out": [
+      {"key": "image", "type": "image"}
+    ],
+    "options": [
+      {"key": "tone", "kind": "choice", "of": ["自动", "Reinhard", "ACES", "截断"], "start": "自动"},
+      {"key": "exposure", "kind": "float", "min": -20, "max": 20, "step": 0.5, "start": 0}
+    ]
+  },
+  "image.write": {
+    "about": "在图像上写字（水印、标题）。放不下时换行，再放不下就缩小字号",
+    "in": [
+      {"key": "image", "type": "image"}
+    ],
+    "out": [
+      {"key": "image", "type": "image"}
+    ],
+    "options": [
+      {"key": "text", "kind": "text", "lines": true},
+      {"key": "font_size", "kind": "float", "min": 0.5, "max": 50, "step": 0.5, "start": 5},
+      {"key": "font_color", "kind": "color", "start": "#ffffff"},
+      {"key": "position", "kind": "choice", "of": ["上", "中间", "下"], "start": "上"},
+      {"key": "align", "kind": "choice", "of": ["左", "居中", "右"], "start": "左"},
+      {"key": "outline", "kind": "toggle", "start": true}
+    ]
+  },
+  "io.load-3d": {
+    "about": "输入文件夹里的一个 3D 模型，分成网格、贴图、法线贴图和骨骼动画",
+    "out": [
+      {"key": "mesh", "type": "mesh"},
+      {"key": "texture", "type": "image"},
+      {"key": "normal", "type": "image"},
+      {"key": "rig", "type": "rig"}
+    ],
+    "options": [
+      {"key": "mesh", "kind": "choice", "from": "files.mesh"}
+    ]
+  },
+  "io.load-audio": {
+    "about": "输入文件夹里的一段音频；拖进来或上传就换成它",
+    "out": [
+      {"key": "audio", "type": "audio"}
+    ],
+    "options": [
+      {"key": "audio", "kind": "choice", "from": "files.audio"}
+    ]
+  },
+  "io.load-file": {
+    "about": "输入文件夹里的一个文件：文档、表格、字幕、MIDI、动作、高斯泼溅……；拖进来或上传就换成它",
+    "out": [
+      {"key": "file", "type": "any"}
+    ],
+    "options": [
+      {"key": "file", "kind": "choice", "from": "files.file"}
+    ]
+  },
+  "io.load-folder": {
+    "about": "输入文件夹里一个子文件夹的全部图像，同名 .txt 是它的文本（训练集、批量处理用）。名字像 10_cat 的子文件夹里的图重复 10 遍",
+    "out": [
+      {"key": "image", "type": "image"},
+      {"key": "text", "type": "text"}
+    ],
+    "options": [
+      {"key": "folder", "kind": "choice", "from": "folders"}
+    ]
+  },
+  "io.load-image": {
+    "about": "输入文件夹里的一张图，或一个 PDF 的几页（页码写成 1-3, 8）；拖进来、⌘V 或上传就换成它。双击图可以涂遮罩，没涂时遮罩是图的透明处",
+    "out": [
+      {"key": "image", "type": "image"},
+      {"key": "mask", "type": "mask"}
+    ],
+    "options": [
+      {"key": "image", "kind": "choice", "from": "files.image"},
+      {"key": "pdf_pages", "kind": "text"}
+    ]
+  },
+  "io.load-mesh": {
+    "about": "输入文件夹里的一个 3D 模型；拖进来或上传就换成它",
+    "out": [
+      {"key": "mesh", "type": "mesh"}
+    ],
+    "options": [
+      {"key": "mesh", "kind": "choice", "from": "files.mesh"}
+    ]
+  },
+  "io.load-video": {
+    "about": "输入文件夹里的一个视频；拖进来或上传就换成它",
+    "out": [
+      {"key": "video", "type": "video"}
+    ],
+    "options": [
+      {"key": "video", "kind": "choice", "from": "files.video"}
+    ]
+  },
+  "io.preview": {
+    "about": "显示接进来的东西，什么都行：图像、视频、音频、3D 模型、动作、文档、文本，和模型、Latent 的信息",
+    "in": [
+      {"key": "input", "type": "any", "every": true}
+    ]
+  },
+  "io.save": {
+    "about": "存进输出文件夹（导出）：图像（也可以合成 GIF、WebP、APNG 动图）、视频、音频、文本、3D 模型和别的文件。文件名前缀里可以写子文件夹，如 人像/Korat；说明文本是给每个文件配的同名 .txt，做训练集用",
+    "in": [
+      {"key": "input", "type": ["image", "video", "audio", "text", "mesh", "splat", "motion", "midi", "file"]},
+      {"key": "caption", "type": "text", "optional": true}
+    ],
+    "options": [
+      {"key": "prefix", "kind": "text", "start": "Korat"},
+      {"key": "image_format", "kind": "choice", "of": ["png", "jpg", "webp", "exr", "hdr", "gif", "apng", "webp 动图"], "start": "png"},
+      {"key": "exr_depth", "kind": "choice", "of": ["16 位浮点", "32 位浮点"], "start": "16 位浮点"},
+      {"key": "video_format", "kind": "choice", "of": ["原格式", "mp4", "webm", "mkv", "mov"], "start": "原格式"},
+      {"key": "audio_format", "kind": "choice", "of": ["原格式", "flac", "wav", "mp3", "opus"], "start": "原格式"},
+      {"key": "text_format", "kind": "choice", "of": ["txt", "md", "csv", "json"], "start": "txt"},
+      {"key": "mesh_format", "kind": "choice", "of": ["原格式", "glb", "obj", "stl", "ply", "3mf"], "start": "原格式"},
+      {"key": "mp4_codec", "kind": "choice", "of": ["自动", "h264", "av1"], "start": "自动"},
+      {"key": "webm_codec", "kind": "choice", "of": ["自动", "vp9", "av1"], "start": "自动"},
+      {"key": "mkv_codec", "kind": "choice", "of": ["自动", "h264", "av1", "vp9", "prores"], "start": "自动"},
+      {"key": "mov_codec", "kind": "choice", "of": ["自动", "h264", "prores"], "start": "自动"},
+      {"key": "crf", "kind": "int", "min": 0, "max": 63, "step": 1, "start": 18},
+      {"key": "jpg_quality", "kind": "int", "min": 1, "max": 100, "step": 1, "start": 90},
+      {"key": "webp_quality", "kind": "int", "min": 0, "max": 100, "step": 1, "start": 90},
+      {"key": "mp3_quality", "kind": "choice", "of": ["V0", "128k", "320k"], "start": "V0"},
+      {"key": "opus_quality", "kind": "choice", "of": ["64k", "96k", "128k", "192k", "320k"], "start": "128k"},
+      {"key": "fps", "kind": "float", "min": 0.01, "max": 1000, "step": 1, "start": 30},
+      {"key": "exists", "kind": "choice", "of": ["自动编号", "覆盖"], "start": "自动编号"}
+    ]
+  },
+  "list.make": {
+    "about": "按输入的顺序合成一个列表，接进来的是列表就首尾相接。用于合并图像、合并遮罩、图像批次",
+    "in": [
+      {"key": "input_1", "type": "any"},
+      {"key": "input_2", "type": "any", "optional": true},
+      {"key": "input_3", "type": "any", "optional": true},
+      {"key": "input_4", "type": "any", "optional": true},
+      {"key": "input_5", "type": "any", "optional": true},
+      {"key": "input_6", "type": "any", "optional": true},
+      {"key": "input_7", "type": "any", "optional": true},
+      {"key": "input_8", "type": "any", "optional": true}
+    ],
+    "out": [
+      {"key": "list", "type": "any", "as": ["input_1", "input_2", "input_3", "input_4", "input_5", "input_6", "input_7", "input_8"]}
+    ]
+  },
+  "list.repeat": {
+    "about": "把整个列表重复几次",
+    "in": [
+      {"key": "list", "type": "any"}
+    ],
+    "out": [
+      {"key": "list", "type": "any", "as": ["list"]}
+    ],
+    "options": [
+      {"key": "amount", "kind": "int", "min": 1, "max": 4096, "step": 1, "start": 2}
+    ]
+  },
+  "list.shuffle": {
+    "about": "随机打乱列表的顺序；配对列表按同样的顺序打乱，比如图像和它们的提示词",
+    "in": [
+      {"key": "list", "type": "any"},
+      {"key": "pair", "type": "any", "optional": true}
+    ],
+    "out": [
+      {"key": "list", "type": "any", "as": ["list"]},
+      {"key": "pair", "type": "any", "as": ["pair"]}
+    ],
+    "options": [
+      {"key": "seed", "kind": "seed"}
+    ]
+  },
+  "list.slice": {
+    "about": "取出列表里的一项或几项：第一项是 0，起始负数从结尾数",
+    "in": [
+      {"key": "list", "type": "any"}
+    ],
+    "out": [
+      {"key": "list", "type": "any", "as": ["list"]}
+    ],
+    "options": [
+      {"key": "start", "kind": "int", "min": -1000000, "max": 1000000, "step": 1, "start": 0},
+      {"key": "count", "kind": "int", "min": 0, "max": 1000000, "step": 1, "start": 1}
+    ]
+  },
+  "logic.boolean": {
+    "about": "真或假，接到开关上",
+    "out": [
+      {"key": "bool", "type": "bool"}
+    ],
+    "options": [
+      {"key": "value", "kind": "toggle", "start": false}
+    ]
+  },
+  "logic.combine": {
+    "about": "与：全部为真；或：任意一个为真；异或：为真的有奇数个；非：取反。0 和空文本算假",
+    "in": [
+      {"key": "input_1", "type": "any"},
+      {"key": "input_2", "type": "any", "optional": true},
+      {"key": "input_3", "type": "any", "optional": true},
+      {"key": "input_4", "type": "any", "optional": true},
+      {"key": "input_5", "type": "any", "optional": true},
+      {"key": "input_6", "type": "any", "optional": true},
+      {"key": "input_7", "type": "any", "optional": true},
+      {"key": "input_8", "type": "any", "optional": true}
+    ],
+    "out": [
+      {"key": "bool", "type": "bool"}
+    ],
+    "options": [
+      {"key": "op", "kind": "choice", "of": ["与", "或", "异或", "非"], "start": "与"}
+    ]
+  },
+  "logic.if": {
+    "about": "判断条件为真时输出一路，为假时输出另一路，没选中的不运行。用作如果 / 否则、开关",
+    "in": [
+      {"key": "on_true", "type": "any", "optional": true},
+      {"key": "on_false", "type": "any", "optional": true}
+    ],
+    "out": [
+      {"key": "value", "type": "any", "as": ["on_true", "on_false"]}
+    ],
+    "options": [
+      {"key": "condition", "kind": "toggle", "start": false}
+    ],
+    "lazy": ["on_true", "on_false"]
+  },
+  "logic.switch": {
+    "about": "输出选中的那一路，其余的不运行。用于分支选择",
+    "in": [
+      {"key": "input_1", "type": "any", "optional": true},
+      {"key": "input_2", "type": "any", "optional": true},
+      {"key": "input_3", "type": "any", "optional": true},
+      {"key": "input_4", "type": "any", "optional": true},
+      {"key": "input_5", "type": "any", "optional": true},
+      {"key": "input_6", "type": "any", "optional": true},
+      {"key": "input_7", "type": "any", "optional": true},
+      {"key": "input_8", "type": "any", "optional": true}
+    ],
+    "out": [
+      {"key": "value", "type": "any", "as": ["input_1", "input_2", "input_3", "input_4", "input_5", "input_6", "input_7", "input_8"]}
+    ],
+    "options": [
+      {"key": "index", "kind": "int", "min": 1, "max": 8, "step": 1, "start": 1}
+    ],
+    "lazy": ["input_1", "input_2", "input_3", "input_4", "input_5", "input_6", "input_7", "input_8"]
+  },
+  "mask.adjust": {
+    "about": "对遮罩依次做阈值（二值化）、扩展、羽化和反转。扩展填负数是收缩；默认值不改变遮罩",
+    "in": [
+      {"key": "mask", "type": "mask"}
+    ],
+    "out": [
+      {"key": "mask", "type": "mask"}
+    ],
+    "options": [
+      {"key": "threshold", "kind": "float", "min": 0, "max": 1, "step": 0.01, "start": 0},
+      {"key": "grow", "kind": "int", "min": -512, "max": 512, "step": 1, "start": 0},
+      {"key": "feather", "kind": "float", "min": 0, "max": 256, "step": 0.5, "start": 0},
+      {"key": "invert", "kind": "toggle", "start": false}
+    ]
+  },
+  "mask.combine": {
+    "about": "把遮罩2 放到遮罩1 的 (X, Y) 上做运算。交集用相乘，并集用相加，从遮罩1 里挖掉遮罩2 用相减",
+    "in": [
+      {"key": "mask_1", "type": "mask"},
+      {"key": "mask_2", "type": "mask"}
+    ],
+    "out": [
+      {"key": "mask", "type": "mask"}
+    ],
+    "options": [
+      {"key": "operation", "kind": "choice", "of": ["相乘", "相加", "相减", "与", "或", "异或"], "start": "相乘"},
+      {"key": "x", "kind": "int", "min": -16384, "max": 16384, "step": 8, "start": 0},
+      {"key": "y", "kind": "int", "min": -16384, "max": 16384, "step": 8, "start": 0}
+    ]
+  },
+  "mask.feather-edges": {
+    "about": "让遮罩靠近画面四边的地方渐变到黑，拼贴时边缘就不生硬。数值是每一边渐变多宽",
+    "in": [
+      {"key": "mask", "type": "mask"}
+    ],
+    "out": [
+      {"key": "mask", "type": "mask"}
+    ],
+    "options": [
+      {"key": "left", "kind": "int", "min": 0, "max": 16384, "step": 8, "start": 0},
+      {"key": "top", "kind": "int", "min": 0, "max": 16384, "step": 8, "start": 0},
+      {"key": "right", "kind": "int", "min": 0, "max": 16384, "step": 8, "start": 0},
+      {"key": "bottom", "kind": "int", "min": 0, "max": 16384, "step": 8, "start": 0}
+    ]
+  },
+  "mask.from-image": {
+    "about": "用图像的亮度、一个通道或一种颜色做遮罩。Alpha 是不透明的地方为白；颜色是和它相差不超过容差的地方为白（色度键、按颜色选取）",
+    "in": [
+      {"key": "image", "type": "image"}
+    ],
+    "out": [
+      {"key": "mask", "type": "mask"}
+    ],
+    "options": [
+      {"key": "channel", "kind": "choice", "of": ["亮度", "红", "绿", "蓝", "Alpha", "颜色"], "start": "亮度"},
+      {"key": "color", "kind": "color", "start": "#000000"},
+      {"key": "tolerance", "kind": "int", "min": 0, "max": 255, "step": 1, "start": 32}
+    ]
+  },
+  "mask.solid": {
+    "about": "一张处处相同的遮罩。值 1 是白（全选），0 是黑",
+    "out": [
+      {"key": "mask", "type": "mask"}
+    ],
+    "options": [
+      {"key": "width", "kind": "int", "min": 1, "max": 16384, "step": 8, "start": 1024},
+      {"key": "height", "kind": "int", "min": 1, "max": 16384, "step": 8, "start": 1024},
+      {"key": "value", "kind": "float", "min": 0, "max": 1, "step": 0.01, "start": 1}
+    ]
+  },
+  "mesh.extrude": {
+    "about": "把遮罩的白色部分挤出成有厚度的 3D 模型；颜色贴图贴在正反两面（图标、文字转 3D）",
+    "in": [
+      {"key": "mask", "type": "mask"},
+      {"key": "color", "type": "image", "optional": true}
+    ],
+    "out": [
+      {"key": "mesh", "type": "mesh"}
+    ],
+    "options": [
+      {"key": "size", "kind": "float", "min": 0.0001, "max": 10000, "step": 0.1, "start": 1},
+      {"key": "depth", "kind": "float", "min": 1e-05, "max": 10000, "step": 0.01, "start": 0.1},
+      {"key": "plain", "kind": "float", "min": 0, "max": 50, "step": 0.25, "start": 0.5}
+    ]
+  },
+  "mesh.from-height": {
+    "about": "按图像的亮度生成起伏的 3D 模型，越亮越高（浮雕、地形）",
+    "in": [
+      {"key": "height", "type": "image"},
+      {"key": "color", "type": "image", "optional": true}
+    ],
+    "out": [
+      {"key": "mesh", "type": "mesh"}
+    ],
+    "options": [
+      {"key": "size", "kind": "float", "min": 0.0001, "max": 10000, "step": 0.1, "start": 1},
+      {"key": "high", "kind": "float", "min": 0, "max": 10000, "step": 0.01, "start": 0.1},
+      {"key": "slab", "kind": "float", "min": 0, "max": 10000, "step": 0.01, "start": 0.02},
+      {"key": "points", "kind": "int", "min": 2, "max": 2048, "step": 64, "start": 512},
+      {"key": "invert", "kind": "toggle", "start": false}
+    ]
+  },
+  "mesh.info": {
+    "about": "面数、尺寸（米）、体积（立方米）、是否封闭（水密）",
+    "in": [
+      {"key": "mesh", "type": "mesh"}
+    ],
+    "out": [
+      {"key": "faces", "type": "number"},
+      {"key": "width", "type": "number"},
+      {"key": "height", "type": "number"},
+      {"key": "depth", "type": "number"},
+      {"key": "volume", "type": "number"},
+      {"key": "closed", "type": "bool"},
+      {"key": "text", "type": "text"}
+    ]
+  },
+  "mesh.merge": {
+    "about": "把几个 3D 模型合并成一个",
+    "in": [
+      {"key": "mesh_1", "type": "mesh"},
+      {"key": "mesh_2", "type": "mesh", "optional": true},
+      {"key": "mesh_3", "type": "mesh", "optional": true},
+      {"key": "mesh_4", "type": "mesh", "optional": true},
+      {"key": "mesh_5", "type": "mesh", "optional": true},
+      {"key": "mesh_6", "type": "mesh", "optional": true},
+      {"key": "mesh_7", "type": "mesh", "optional": true},
+      {"key": "mesh_8", "type": "mesh", "optional": true}
+    ],
+    "out": [
+      {"key": "mesh", "type": "mesh"}
+    ],
+    "options": [
+      {"key": "row", "kind": "toggle", "start": false},
+      {"key": "gap", "kind": "float", "min": 0, "max": 10000, "step": 0.1, "start": 0.1}
+    ]
+  },
+  "mesh.normalize": {
+    "about": "缩放到指定尺寸，移到原点",
+    "in": [
+      {"key": "mesh", "type": "mesh"}
+    ],
+    "out": [
+      {"key": "mesh", "type": "mesh"}
+    ],
+    "options": [
+      {"key": "measure", "kind": "choice", "of": ["最长边", "宽度", "高度", "深度"], "start": "最长边"},
+      {"key": "size", "kind": "float", "min": 0.0001, "max": 100000, "step": 0.1, "start": 1},
+      {"key": "origin", "kind": "choice", "of": ["底面中心", "几何中心"], "start": "底面中心"}
+    ]
+  },
+  "mesh.normals": {
+    "about": "重新计算法线：平滑着色、平直着色，或者按面的夹角区分软硬边",
+    "in": [
+      {"key": "mesh", "type": "mesh"}
+    ],
+    "out": [
+      {"key": "mesh", "type": "mesh"}
+    ],
+    "options": [
+      {"key": "mode", "kind": "choice", "of": ["按角度", "平滑", "平直"], "start": "按角度"},
+      {"key": "angle", "kind": "float", "min": 0, "max": 180, "step": 5, "start": 40},
+      {"key": "flip", "kind": "toggle", "start": false}
+    ]
+  },
+  "mesh.place": {
+    "about": "3D 模型连着它的骨骼动画依次转正向上轴、镜像、缩放、旋转（先 X，再 Y、Z）、平移",
+    "in": [
+      {"key": "mesh", "type": "mesh"},
+      {"key": "texture", "type": "image", "optional": true},
+      {"key": "normal", "type": "image", "optional": true},
+      {"key": "rig", "type": "rig", "optional": true}
+    ],
+    "out": [
+      {"key": "mesh", "type": "mesh"},
+      {"key": "texture", "type": "image"},
+      {"key": "normal", "type": "image"},
+      {"key": "rig", "type": "rig"}
+    ],
+    "options": [
+      {"key": "up", "kind": "choice", "of": ["Y", "Z", "X"], "start": "Y"},
+      {"key": "mirror", "kind": "choice", "of": ["无", "X", "Y", "Z"], "start": "无"},
+      {"key": "scale", "kind": "float", "min": 0.0001, "max": 10000, "step": 0.1, "start": 1},
+      {"key": "rx", "kind": "float", "min": -360, "max": 360, "step": 5, "start": 0},
+      {"key": "ry", "kind": "float", "min": -360, "max": 360, "step": 5, "start": 0},
+      {"key": "rz", "kind": "float", "min": -360, "max": 360, "step": 5, "start": 0},
+      {"key": "x", "kind": "float", "min": -100000, "max": 100000, "step": 0.1, "start": 0},
+      {"key": "y", "kind": "float", "min": -100000, "max": 100000, "step": 0.1, "start": 0},
+      {"key": "z", "kind": "float", "min": -100000, "max": 100000, "step": 0.1, "start": 0}
+    ]
+  },
+  "mesh.preview": {
+    "about": "显示一个 3D 模型，转着看；有动画的在动",
+    "in": [
+      {"key": "mesh", "type": "mesh"},
+      {"key": "texture", "type": "image", "optional": true},
+      {"key": "normal", "type": "image", "optional": true},
+      {"key": "rig", "type": "rig", "optional": true}
+    ]
+  },
+  "mesh.primitive": {
+    "about": "生成一个立在地面上的立方体、球体、圆柱体、圆锥体、圆环体或平面",
+    "out": [
+      {"key": "mesh", "type": "mesh"}
+    ],
+    "options": [
+      {"key": "shape", "kind": "choice", "of": ["立方体", "球体", "圆柱体", "圆锥体", "圆环体", "平面"], "start": "立方体"},
+      {"key": "w", "kind": "float", "min": 0.0001, "max": 10000, "step": 0.1, "start": 1},
+      {"key": "h", "kind": "float", "min": 0.0001, "max": 10000, "step": 0.1, "start": 1},
+      {"key": "d", "kind": "float", "min": 0.0001, "max": 10000, "step": 0.1, "start": 1},
+      {"key": "sides", "kind": "int", "min": 3, "max": 512, "step": 8, "start": 64}
+    ]
+  },
+  "mesh.render": {
+    "about": "3D 模型或高斯泼溅在一个角度、它动画里一刻的图像，带深度图和法线图；六视图是前、左、后、右、上、下六张（截图、多视图）",
+    "in": [
+      {"key": "model", "type": ["mesh", "splat"]},
+      {"key": "texture", "type": "image", "optional": true},
+      {"key": "normal", "type": "image", "optional": true},
+      {"key": "rig", "type": "rig", "optional": true}
+    ],
+    "out": [
+      {"key": "image", "type": "image"},
+      {"key": "mask", "type": "mask"},
+      {"key": "depth", "type": "image"},
+      {"key": "normal", "type": "image"}
+    ],
+    "options": [
+      {"key": "views", "kind": "choice", "of": ["自定义", "六视图"], "start": "自定义"},
+      {"key": "yaw", "kind": "float", "min": -360, "max": 360, "step": 5, "start": 35},
+      {"key": "pitch", "kind": "float", "min": -90, "max": 90, "step": 5, "start": 18},
+      {"key": "zoom", "kind": "float", "min": 0.05, "max": 50, "step": 0.05, "start": 1},
+      {"key": "flat", "kind": "toggle", "start": false},
+      {"key": "width", "kind": "int", "min": 16, "max": 8192, "step": 8, "start": 1024},
+      {"key": "height", "kind": "int", "min": 16, "max": 8192, "step": 8, "start": 1024},
+      {"key": "shade", "kind": "choice", "of": ["贴图", "白模", "线框"], "start": "贴图"},
+      {"key": "up", "kind": "choice", "of": ["Y", "-Y", "Z"], "start": "Y"},
+      {"key": "clip", "kind": "int", "min": 0, "max": 100000, "step": 1, "start": 0},
+      {"key": "time", "kind": "float", "min": 0, "max": 100000, "step": 0.1, "start": 0},
+      {"key": "background", "kind": "color", "start": ""}
+    ]
+  },
+  "mesh.render-video": {
+    "about": "3D 模型或高斯泼溅旋转一周的视频（转盘）、播放它动画的视频，或者动作的骨骼动画，左蓝右橙；要 ffmpeg",
+    "in": [
+      {"key": "model", "type": ["mesh", "splat", "motion"]},
+      {"key": "texture", "type": "image", "optional": true},
+      {"key": "normal", "type": "image", "optional": true},
+      {"key": "rig", "type": "rig", "optional": true}
+    ],
+    "out": [
+      {"key": "video", "type": "video"}
+    ],
+    "options": [
+      {"key": "yaw", "kind": "float", "min": -360, "max": 360, "step": 5, "start": 35},
+      {"key": "pitch", "kind": "float", "min": -90, "max": 90, "step": 5, "start": 18},
+      {"key": "zoom", "kind": "float", "min": 0.05, "max": 50, "step": 0.05, "start": 1},
+      {"key": "flat", "kind": "toggle", "start": false},
+      {"key": "width", "kind": "int", "min": 16, "max": 4096, "step": 8, "start": 768},
+      {"key": "height", "kind": "int", "min": 16, "max": 4096, "step": 8, "start": 768},
+      {"key": "seconds", "kind": "float", "min": 0.1, "max": 600, "step": 0.5, "start": 6},
+      {"key": "fps", "kind": "float", "min": 1, "max": 120, "step": 1, "start": 30},
+      {"key": "shade", "kind": "choice", "of": ["贴图", "白模", "线框"], "start": "贴图"},
+      {"key": "up", "kind": "choice", "of": ["Y", "-Y", "Z"], "start": "Y"},
+      {"key": "clip", "kind": "int", "min": 1, "max": 100000, "step": 1, "start": 1},
+      {"key": "motion", "kind": "choice", "of": ["旋转一周", "播放动画"], "start": "旋转一周"},
+      {"key": "background", "kind": "color", "start": "#000000"}
+    ]
+  },
+  "mesh.repair": {
+    "about": "合并重合的顶点，删除退化面和重复面，统一法线朝向，移除碎片，补洞（修补破面）",
+    "in": [
+      {"key": "mesh", "type": "mesh"}
+    ],
+    "out": [
+      {"key": "mesh", "type": "mesh"}
+    ],
+    "options": [
+      {"key": "least", "kind": "float", "min": 0, "max": 50, "step": 0.1, "start": 0.5},
+      {"key": "hole", "kind": "int", "min": 0, "max": 100000, "step": 10, "start": 200}
+    ]
+  },
+  "mesh.save": {
+    "about": "把 3D 模型存进输出文件夹；什么都没改过的原样复制，改过的合成一个文件。GLB 带贴图和骨骼动画",
+    "in": [
+      {"key": "mesh", "type": "mesh"},
+      {"key": "texture", "type": "image", "optional": true},
+      {"key": "normal", "type": "image", "optional": true},
+      {"key": "rig", "type": "rig", "optional": true}
+    ],
+    "out": [
+      {"key": "file", "type": "file"}
+    ],
+    "options": [
+      {"key": "prefix", "kind": "text", "start": "Korat"},
+      {"key": "mesh_format", "kind": "choice", "of": ["原格式", "glb", "obj", "stl", "ply", "3mf"], "start": "原格式"},
+      {"key": "exists", "kind": "choice", "of": ["自动编号", "覆盖"], "start": "自动编号"}
+    ]
+  },
+  "mesh.set-textures": {
+    "about": "给 3D 模型换上接进来的贴图（PBR 材质、纹理），没接的保持原样",
+    "in": [
+      {"key": "mesh", "type": "mesh"},
+      {"key": "color", "type": "image", "optional": true},
+      {"key": "normal", "type": "image", "optional": true},
+      {"key": "rough", "type": "mask", "optional": true},
+      {"key": "metal", "type": "mask", "optional": true}
+    ],
+    "out": [
+      {"key": "mesh", "type": "mesh"}
+    ],
+    "options": [
+      {"key": "wrap", "kind": "choice", "of": ["原有 UV", "正面投影", "立方体投影"], "start": "原有 UV"}
+    ]
+  },
+  "mesh.simplify": {
+    "about": "减少面数（简化网格、低模）；保留贴图接缝时，结果可能比目标面数多",
+    "in": [
+      {"key": "mesh", "type": "mesh"}
+    ],
+    "out": [
+      {"key": "mesh", "type": "mesh"}
+    ],
+    "options": [
+      {"key": "faces", "kind": "int", "min": 4, "max": 100000000, "step": 1000, "start": 10000},
+      {"key": "seams", "kind": "toggle", "start": true}
+    ]
+  },
+  "mesh.smooth": {
+    "about": "平滑表面的起伏；整体尺寸和开放边不变",
+    "in": [
+      {"key": "mesh", "type": "mesh"}
+    ],
+    "out": [
+      {"key": "mesh", "type": "mesh"}
+    ],
+    "options": [
+      {"key": "strength", "kind": "float", "min": 0, "max": 1, "step": 0.05, "start": 0.5},
+      {"key": "rounds", "kind": "int", "min": 1, "max": 200, "step": 1, "start": 10}
+    ]
+  },
+  "mesh.split": {
+    "about": "按部件或互不相连的松散块拆分成列表；松散块从大到小排列",
+    "in": [
+      {"key": "mesh", "type": "mesh"}
+    ],
+    "out": [
+      {"key": "mesh", "type": "mesh"}
+    ],
+    "options": [
+      {"key": "by", "kind": "choice", "of": ["部件", "松散块"], "start": "部件"},
+      {"key": "least", "kind": "float", "min": 0, "max": 50, "step": 0.1, "start": 0.5}
+    ]
+  },
+  "mesh.textures": {
+    "about": "3D 模型里每个材质的贴图（纹理）",
+    "in": [
+      {"key": "mesh", "type": "mesh"}
+    ],
+    "out": [
+      {"key": "color", "type": "image"},
+      {"key": "normal", "type": "image"},
+      {"key": "rough", "type": "mask"},
+      {"key": "metal", "type": "mask"},
+      {"key": "glow", "type": "image"}
+    ]
+  },
+  "mesh.to-blender": {
+    "about": "把 3D 模型放进这台电脑上开着的 Blender（装了 Korat 插件的，开了几个就是最后开的那个），带材质、骨骼和动画",
+    "in": [
+      {"key": "mesh", "type": "mesh"},
+      {"key": "texture", "type": "image", "optional": true},
+      {"key": "normal", "type": "image", "optional": true},
+      {"key": "rig", "type": "rig", "optional": true}
+    ],
+    "out": [
+      {"key": "text", "type": "text"}
+    ],
+    "options": [
+      {"key": "name", "kind": "text", "start": "Korat"}
+    ]
+  },
+  "mesh.transform": {
+    "about": "依次转正向上轴、镜像、缩放、旋转（先 X，再 Y、Z）、平移",
+    "in": [
+      {"key": "mesh", "type": "mesh"}
+    ],
+    "out": [
+      {"key": "mesh", "type": "mesh"}
+    ],
+    "options": [
+      {"key": "up", "kind": "choice", "of": ["Y", "Z", "X"], "start": "Y"},
+      {"key": "mirror", "kind": "choice", "of": ["无", "X", "Y", "Z"], "start": "无"},
+      {"key": "scale", "kind": "float", "min": 0.0001, "max": 10000, "step": 0.1, "start": 1},
+      {"key": "rx", "kind": "float", "min": -360, "max": 360, "step": 5, "start": 0},
+      {"key": "ry", "kind": "float", "min": -360, "max": 360, "step": 5, "start": 0},
+      {"key": "rz", "kind": "float", "min": -360, "max": 360, "step": 5, "start": 0},
+      {"key": "x", "kind": "float", "min": -100000, "max": 100000, "step": 0.1, "start": 0},
+      {"key": "y", "kind": "float", "min": -100000, "max": 100000, "step": 0.1, "start": 0},
+      {"key": "z", "kind": "float", "min": -100000, "max": 100000, "step": 0.1, "start": 0}
+    ]
+  },
+  "midi.info": {
+    "about": "MIDI 的钢琴卷帘图、时长、节拍速度（BPM）和音符数；文本里还有音域和音色",
+    "in": [
+      {"key": "midi", "type": "midi"}
+    ],
+    "out": [
+      {"key": "roll", "type": "image"},
+      {"key": "seconds", "type": "number"},
+      {"key": "bpm", "type": "number"},
+      {"key": "notes", "type": "number"},
+      {"key": "text", "type": "text"}
+    ],
+    "options": [
+      {"key": "width", "kind": "int", "min": 16, "max": 16384, "step": 1, "start": 1024},
+      {"key": "height", "kind": "int", "min": 16, "max": 8192, "step": 1, "start": 384}
+    ]
+  },
+  "midi.synth": {
+    "about": "用内置的合成音色弹奏 MIDI，得到音频",
+    "in": [
+      {"key": "midi", "type": "midi"}
+    ],
+    "out": [
+      {"key": "audio", "type": "audio"}
+    ],
+    "options": [
+      {"key": "room", "kind": "float", "min": 0, "max": 1, "step": 0.05, "start": 0.25},
+      {"key": "sample_rate", "kind": "int", "min": 8000, "max": 192000, "step": 1, "start": 44100}
+    ]
+  },
+  "midi.transpose": {
+    "about": "速度 2 是快一倍，半音是移调；鼓不移调",
+    "in": [
+      {"key": "midi", "type": "midi"}
+    ],
+    "out": [
+      {"key": "midi", "type": "midi"}
+    ],
+    "options": [
+      {"key": "speed", "kind": "float", "min": 0.1, "max": 10, "step": 0.05, "start": 1},
+      {"key": "half_tones", "kind": "int", "min": -24, "max": 24, "step": 1, "start": 0}
+    ]
+  },
+  "number.color": {
+    "about": "一个颜色，可以接到多个节点",
+    "out": [
+      {"key": "rgb", "type": "number"},
+      {"key": "hex", "type": "text"},
+      {"key": "alpha", "type": "number"}
+    ],
+    "options": [
+      {"key": "color", "kind": "color", "start": "#000000"}
+    ]
+  },
+  "number.expression": {
+    "about": "按表达式计算，写到的变量名就是输入，如 round(width / 16) * 16。能用 + - * / // % **、比较、and or not、x if a else b，和 round floor ceil int abs min max sum pow sqrt log log2 log10 sin cos tan",
+    "out": [
+      {"key": "number", "type": "number"},
+      {"key": "bool", "type": "bool"}
+    ],
+    "options": [
+      {"key": "expression", "kind": "text", "lines": true, "start": "a + b"}
+    ],
+    "written": {"option": "expression", "as": "expression", "type": "number"}
+  },
+  "number.parse": {
+    "about": "把文本或布尔变成数值：真是 1，假是 0",
+    "in": [
+      {"key": "value", "type": "any"}
+    ],
+    "out": [
+      {"key": "number", "type": "number"}
+    ]
+  },
+  "number.resolution": {
+    "about": "由宽高比和百万像素算出宽度和高度",
+    "out": [
+      {"key": "width", "type": "number"},
+      {"key": "height", "type": "number"}
+    ],
+    "options": [
+      {"key": "aspect_ratio", "kind": "choice", "of": ["1:1", "2:3", "3:2", "3:4", "4:3", "4:5", "5:4", "9:16", "16:9", "9:21", "21:9"], "start": "1:1"},
+      {"key": "megapixels", "kind": "float", "min": 0.1, "max": 16, "step": 0.01, "start": 1},
+      {"key": "multiple", "kind": "int", "min": 1, "max": 256, "step": 1, "start": 8}
+    ]
+  },
+  "number.seed": {
+    "about": "一个种子，可以接到多个采样器；骰子亮着时每次运行后换一个",
+    "out": [
+      {"key": "seed", "type": "number"}
+    ],
+    "options": [
+      {"key": "seed", "kind": "seed"}
+    ]
+  },
+  "number.value": {
+    "about": "整数或小数，可以接到多个节点",
+    "out": [
+      {"key": "number", "type": "number"}
+    ],
+    "options": [
+      {"key": "value", "kind": "float", "min": -1000000000000, "max": 1000000000000, "step": 0, "start": 0}
+    ]
+  },
+  "splat.convert": {
+    "about": "转换文件格式，或者转正向上轴（压缩、导出）；splat 格式不保存随视角变化的颜色（球谐系数）",
+    "in": [
+      {"key": "splat", "type": "splat"}
+    ],
+    "out": [
+      {"key": "splat", "type": "splat"}
+    ],
+    "options": [
+      {"key": "format", "kind": "choice", "of": ["ply", "splat", "spz"], "start": "ply"},
+      {"key": "up", "kind": "choice", "of": ["Y", "-Y", "Z"], "start": "Y"}
+    ]
+  },
+  "subtitle.make": {
+    "about": "把一个文本列表做成字幕文件，一项一条；时长自动时按字数算阅读时间",
+    "in": [
+      {"key": "text", "type": "text"}
+    ],
+    "out": [
+      {"key": "subtitles", "type": "file"}
+    ],
+    "options": [
+      {"key": "start", "kind": "float", "min": -1, "max": 1000000, "step": 0.1, "start": -1},
+      {"key": "seconds", "kind": "float", "min": 0, "max": 1000000, "step": 0.1, "start": 0},
+      {"key": "format", "kind": "choice", "of": ["srt", "vtt", "ass", "lrc"], "start": "srt"}
+    ]
+  },
+  "subtitle.parse": {
+    "about": "读出字幕里每一条的文本、开始时间和时长（SRT、VTT、ASS、LRC 歌词）",
+    "in": [
+      {"key": "subtitles", "type": "file"}
+    ],
+    "out": [
+      {"key": "text", "type": "text"},
+      {"key": "start", "type": "number"},
+      {"key": "seconds", "type": "number"}
+    ]
+  },
+  "subtitle.shift": {
+    "about": "先按时间缩放拉长或缩短整条时间轴（帧率不对时用），再整体平移：正数推迟，负数提前",
+    "in": [
+      {"key": "subtitles", "type": "file"}
+    ],
+    "out": [
+      {"key": "subtitles", "type": "file"}
+    ],
+    "options": [
+      {"key": "shift", "kind": "float", "min": -1000000, "max": 1000000, "step": 0.1, "start": 0},
+      {"key": "scale", "kind": "float", "min": 0.01, "max": 100, "step": 0.01, "start": 1},
+      {"key": "format", "kind": "choice", "of": ["原格式", "srt", "vtt", "ass", "lrc"], "start": "原格式"}
+    ]
+  },
+  "text.case": {
+    "about": "转换字母的大小写",
+    "out": [
+      {"key": "text", "type": "text"}
+    ],
+    "options": [
+      {"key": "string", "kind": "text", "lines": true},
+      {"key": "mode", "kind": "choice", "of": ["全大写", "全小写", "句首大写", "单词首字母大写"], "start": "全大写"}
+    ]
+  },
+  "text.choice": {
+    "about": "自己写选项，一行一个，再从中选一个",
+    "out": [
+      {"key": "text", "type": "text"},
+      {"key": "index", "type": "number"}
+    ],
+    "options": [
+      {"key": "options", "kind": "text", "lines": true},
+      {"key": "choice", "kind": "choice", "from": "lines(v.options)"}
+    ]
+  },
+  "text.compare": {
+    "about": "判断文本是否相同、包含某段文字，或匹配正则表达式",
+    "out": [
+      {"key": "bool", "type": "bool"}
+    ],
+    "options": [
+      {"key": "string", "kind": "text", "lines": true},
+      {"key": "mode", "kind": "choice", "of": ["相同", "包含", "开头是", "结尾是", "匹配正则"], "start": "相同"},
+      {"key": "value", "kind": "text", "lines": true},
+      {"key": "case_sensitive", "kind": "toggle", "start": true}
+    ]
+  },
+  "text.join": {
+    "about": "把接进来的文本和文本列表拼接成一段；分隔符里 \\n 是换行，\\t 是制表符",
+    "in": [
+      {"key": "text_1", "type": "text"},
+      {"key": "text_2", "type": "text", "optional": true},
+      {"key": "text_3", "type": "text", "optional": true},
+      {"key": "text_4", "type": "text", "optional": true},
+      {"key": "text_5", "type": "text", "optional": true},
+      {"key": "text_6", "type": "text", "optional": true},
+      {"key": "text_7", "type": "text", "optional": true},
+      {"key": "text_8", "type": "text", "optional": true}
+    ],
+    "out": [
+      {"key": "text", "type": "text"}
+    ],
+    "options": [
+      {"key": "separator", "kind": "text", "start": "\\n"}
+    ]
+  },
+  "text.json": {
+    "about": "取出文本里第一段 JSON 的一个值，路径写成 a.b[0]；没有就是空",
+    "out": [
+      {"key": "text", "type": "text"}
+    ],
+    "options": [
+      {"key": "json_string", "kind": "text", "lines": true},
+      {"key": "key", "kind": "text"}
+    ]
+  },
+  "text.length": {
+    "about": "字符数",
+    "out": [
+      {"key": "length", "type": "number"}
+    ],
+    "options": [
+      {"key": "string", "kind": "text", "lines": true}
+    ]
+  },
+  "text.regex": {
+    "about": "取出匹配正则表达式的部分；全部匹配是一个列表",
+    "out": [
+      {"key": "text", "type": "text"}
+    ],
+    "options": [
+      {"key": "string", "kind": "text", "lines": true},
+      {"key": "regex_pattern", "kind": "text", "lines": true},
+      {"key": "mode", "kind": "choice", "of": ["第一个匹配", "全部匹配"], "start": "第一个匹配"},
+      {"key": "group_index", "kind": "int", "min": 0, "max": 100, "step": 1, "start": 0},
+      {"key": "case_sensitive", "kind": "toggle", "start": true}
+    ]
+  },
+  "text.replace": {
+    "about": "查找并替换；用正则表达式时，替换为里 \\1、\\g<name> 是分组",
+    "out": [
+      {"key": "text", "type": "text"}
+    ],
+    "options": [
+      {"key": "string", "kind": "text", "lines": true},
+      {"key": "find", "kind": "text", "lines": true},
+      {"key": "replace", "kind": "text", "lines": true},
+      {"key": "regex", "kind": "toggle", "start": false},
+      {"key": "case_sensitive", "kind": "toggle", "start": true},
+      {"key": "count", "kind": "int", "min": 0, "max": 1000000, "step": 1, "start": 0}
+    ]
+  },
+  "text.slice": {
+    "about": "取出一段字符；起始负数从结尾数，长度负数去掉结尾的几个。用于截断文本、子字符串",
+    "out": [
+      {"key": "text", "type": "text"}
+    ],
+    "options": [
+      {"key": "string", "kind": "text", "lines": true},
+      {"key": "start", "kind": "int", "min": -1000000000, "max": 1000000000, "step": 1, "start": 0},
+      {"key": "length", "kind": "int", "min": -1000000000, "max": 1000000000, "step": 1, "start": 0}
+    ]
+  },
+  "text.template": {
+    "about": "一段文本，写上 {name} 就多一个输入，接进来的内容填在那里；{name:.2f} 保留两位小数。用于提示词模板、格式化文本、连接文本",
+    "out": [
+      {"key": "text", "type": "text"}
+    ],
+    "options": [
+      {"key": "text", "kind": "text", "lines": true},
+      {"key": "split", "kind": "toggle", "start": false}
+    ],
+    "written": {"option": "text", "as": "template", "type": "any", "optional": true}
+  },
+  "text.trim": {
+    "about": "去除开头、结尾的空格和换行",
+    "out": [
+      {"key": "text", "type": "text"}
+    ],
+    "options": [
+      {"key": "string", "kind": "text", "lines": true},
+      {"key": "mode", "kind": "choice", "of": ["两端", "开头", "结尾"], "start": "两端"}
+    ]
+  },
+  "video.burn-subtitles": {
+    "about": "把字幕画进视频画面里（硬字幕、内嵌字幕、压制字幕）；要带 libass 的 ffmpeg",
+    "in": [
+      {"key": "video", "type": "video"},
+      {"key": "subtitles", "type": "file"}
+    ],
+    "out": [
+      {"key": "video", "type": "video"}
+    ],
+    "options": [
+      {"key": "size", "kind": "float", "min": 0.5, "max": 50, "step": 0.5, "start": 6},
+      {"key": "font_color", "kind": "color", "start": "#ffffff"},
+      {"key": "place", "kind": "choice", "of": ["上", "中间", "下"], "start": "下"},
+      {"key": "edge", "kind": "float", "min": 0, "max": 10, "step": 0.5, "start": 1.5},
+      {"key": "font", "kind": "text"}
+    ]
+  },
+  "video.concat": {
+    "about": "按输入的顺序把所有视频接成一个，列表里的每一个也都接上；尺寸和帧率跟第一个，比例不同的加黑边",
+    "in": [
+      {"key": "video_1", "type": "video"},
+      {"key": "video_2", "type": "video", "optional": true},
+      {"key": "video_3", "type": "video", "optional": true},
+      {"key": "video_4", "type": "video", "optional": true},
+      {"key": "video_5", "type": "video", "optional": true},
+      {"key": "video_6", "type": "video", "optional": true},
+      {"key": "video_7", "type": "video", "optional": true},
+      {"key": "video_8", "type": "video", "optional": true}
+    ],
+    "out": [
+      {"key": "video", "type": "video"}
+    ]
+  },
+  "video.create": {
+    "about": "把一组图像按帧率合成视频，可以配上音频；尺寸跟第一张图",
+    "in": [
+      {"key": "image", "type": "image"},
+      {"key": "audio", "type": "audio", "optional": true}
+    ],
+    "out": [
+      {"key": "video", "type": "video"}
+    ],
+    "options": [
+      {"key": "fps", "kind": "float", "min": 0.01, "max": 1000, "step": 1, "start": 30},
+      {"key": "codec", "kind": "choice", "of": ["h264", "av1", "vp9", "prores"], "start": "h264"}
+    ]
+  },
+  "video.split": {
+    "about": "把视频拆成图像、音频和帧率。图像是全部的帧，也可以抽帧（取帧）：每隔几帧一张，或者均匀、随机取几张。起始帧 0 是首帧，-1 是尾帧",
+    "in": [
+      {"key": "video", "type": "video"}
+    ],
+    "out": [
+      {"key": "image", "type": "image"},
+      {"key": "audio", "type": "audio"},
+      {"key": "fps", "type": "number"}
+    ],
+    "options": [
+      {"key": "pick", "kind": "choice", "of": ["按间隔", "均匀", "随机"], "start": "按间隔"},
+      {"key": "start", "kind": "int", "min": -1000000, "max": 1000000, "step": 1, "start": 0},
+      {"key": "every", "kind": "int", "min": 1, "max": 100000, "step": 1, "start": 1},
+      {"key": "most", "kind": "int", "min": 0, "max": 100000, "step": 1, "start": 0},
+      {"key": "count", "kind": "int", "min": 1, "max": 100000, "step": 1, "start": 16},
+      {"key": "seed", "kind": "seed"}
+    ]
+  },
+  "video.trim": {
+    "about": "截取视频里的一段（剪切），声音也跟着截；开始是负数时从结尾数",
+    "in": [
+      {"key": "video", "type": "video"}
+    ],
+    "out": [
+      {"key": "video", "type": "video"}
+    ],
+    "options": [
+      {"key": "unit", "kind": "choice", "of": ["秒", "帧"], "start": "秒"},
+      {"key": "start", "kind": "float", "min": -1000000, "max": 1000000, "step": 0.1, "start": 0},
+      {"key": "duration", "kind": "float", "min": 0, "max": 1000000, "step": 0.1, "start": 0},
+      {"key": "start_frame", "kind": "int", "min": -1000000, "max": 1000000, "step": 1, "start": 0},
+      {"key": "frames", "kind": "int", "min": 0, "max": 1000000, "step": 1, "start": 0}
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+ "id": "auphonic",
+ "maker": "Auphonic",
+ "models": [
+  {"key": "auphonic", "title": "Auphonic", "out": "audio", "zh": "录音后期：响度、降噪，移除静音和语气词", "en": "Post-production for recordings: loudness, noise, silences and filler words", "inputs": [{"key": "audio", "ty": "audio", "required": true}], "widgets": [{"key": "filtering", "kind": "toggle", "def": true, "name": "自适应滤波", "en": "Adaptive filtering"}, {"key": "level", "kind": "toggle", "def": true, "name": "自适应音量平衡", "en": "Adaptive leveler"}, {"key": "loudness", "kind": "int", "min": -31, "max": -13, "step": 1, "def": -16, "name": "目标响度（LUFS）", "en": "Target loudness (LUFS)"}, {"key": "noise", "kind": "toggle", "def": true, "name": "降噪", "en": "Denoise"}, {"key": "silences", "kind": "toggle", "def": false, "name": "移除静音", "en": "Remove silence"}, {"key": "fillers", "kind": "toggle", "def": false, "name": "去除语气词", "en": "Remove filler words"}, {"key": "coughs", "kind": "toggle", "def": false, "name": "去除咳嗽声", "en": "Remove coughs"}]}
+ ]
+}

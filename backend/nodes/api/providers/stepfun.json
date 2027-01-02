@@ -1,0 +1,114 @@
+{
+ "id": "stepfun",
+ "name": "阶跃星辰 StepFun",
+ "keys_url": "https://platform.stepfun.com/interface-key",
+ "base": "https://api.stepfun.com",
+ "regions": [
+  {
+   "name": "中国（stepfun.com）",
+   "en": "China (stepfun.com)",
+   "base": "https://api.stepfun.com"
+  },
+  {
+   "name": "国际（stepfun.ai）",
+   "en": "International (stepfun.ai)",
+   "base": "https://api.stepfun.ai"
+  }
+ ],
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Key"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "Authorization",
+  "value": "Bearer {cred.key}"
+ },
+ "upload": {
+  "send": {
+   "method": "POST",
+   "path": "/v1/files",
+   "form": {
+    "purpose": "storage",
+    "file": "$file"
+   }
+  },
+  "value": "{sent.id}"
+ },
+ "flows": {
+  "asr": {"submit": {"method": "POST", "form": true}, "result": [{"path": "text", "as": "text"}]},
+  "speech": {
+   "submit": {
+    "method": "POST",
+    "path": "/v1/audio/speech"
+   },
+   "result": [
+    {
+     "as": "binary"
+    }
+   ]
+  },
+  "preview": {
+   "submit": {
+    "method": "POST",
+    "path": "/v1/audio/voices/preview"
+   },
+   "result": [
+    {
+     "path": "sample_audio",
+     "as": "base64"
+    }
+   ]
+  },
+  "generate": {
+   "submit": {
+    "method": "POST",
+    "path": "/v1/audio/generate"
+   },
+   "result": [
+    {
+     "as": "binary"
+    }
+   ]
+  },
+  "music": {
+   "submit": {
+    "method": "POST",
+    "path": "/v1/audio/music/submit"
+   },
+   "task": "task_id",
+   "poll": {
+    "method": "POST",
+    "path": "/v1/audio/music/query",
+    "body": {
+     "task_id": "{task}"
+    },
+    "every": 5,
+    "status": "status",
+    "done": [
+     "SUCCESS"
+    ],
+    "failed": [
+     "FAILED"
+    ]
+   },
+   "result": [
+    {
+     "path": "audio",
+     "as": "base64"
+    }
+   ]
+  }
+ },
+ "as": "base64",
+ "routes": [
+  {"model": "stepaudio-3-tts", "id": "stepaudio-3-tts", "doc": "https://platform.stepfun.com/docs/zh/api-reference/audio/create-audio.md", "mime": {"audio": "audio/mpeg"}, "as": {"audio": "url"}, "variants": [{"if": ["audio"], "flow": "preview", "body": {"model": "{model}", "file_id": "$audio", "text": "$transcript", "sample_text": "$text", "response_format": "wav", "speed": "$speed", "volume": "$volume", "sample_rate": "$sample_rate", "instruction": "$instructions"}}, {"flow": "speech", "body": {"model": "{model}", "input": "$text", "voice": "$voice", "language": "$language", "text_normalization": {"$if": "normalization=enhanced", "$value": "enhanced"}, "response_format": "wav", "speed": "$speed", "volume": "$volume", "sample_rate": "$sample_rate", "instruction": "$instructions"}}]},
+  {"model": "stepaudio-2-5-tts", "id": "stepaudio-2.5-tts", "doc": "https://platform.stepfun.com/docs/zh/api-reference/audio/create-audio.md", "mime": {"audio": "audio/mpeg"}, "as": {"audio": "url"}, "variants": [{"if": ["audio"], "flow": "preview", "body": {"model": "{model}", "file_id": "$audio", "text": "$transcript", "sample_text": "$text", "response_format": "wav", "speed": "$speed", "volume": "$volume", "sample_rate": "$sample_rate", "instruction": "$instructions"}}, {"flow": "speech", "body": {"model": "{model}", "input": "$text", "voice": "$voice", "language": "$language", "text_normalization": {"$if": "normalization=enhanced", "$value": "enhanced"}, "response_format": "wav", "speed": "$speed", "volume": "$volume", "sample_rate": "$sample_rate", "instruction": "$instructions"}}]},
+  {"model": "step-tts-mini", "id": "step-tts-mini", "doc": "https://platform.stepfun.com/docs/zh/api-reference/audio/create-audio.md", "mime": {"audio": "audio/mpeg"}, "as": {"audio": "url"}, "variants": [{"if": ["audio"], "flow": "preview", "body": {"model": "{model}", "file_id": "$audio", "text": "$transcript", "sample_text": "$text", "response_format": "wav", "speed": "$speed", "volume": "$volume", "sample_rate": "$sample_rate", "voice_label": {"$first": [{"language": "$language"}, {"emotion": "$emotion"}, {"style": "$style"}]}}}, {"flow": "speech", "body": {"model": "{model}", "input": "$text", "voice": "$voice", "response_format": "wav", "speed": "$speed", "volume": "$volume", "sample_rate": "$sample_rate", "voice_label": {"$first": [{"language": "$language"}, {"emotion": "$emotion"}, {"style": "$style"}]}}}]},
+  {"model": "stepaudio-3-gen", "id": "stepaudio-3-gen", "doc": "https://platform.stepfun.com/docs/zh/api-reference/audio/generate.md", "flow": "generate", "body": {"model": "{model}", "task": "text_to_audio", "roles": {"$if": ["character", "text"], "$value": [{"name": "speaker", "description": "$character"}]}, "scripts": [{"$if": "text", "speaker": {"$if": "character", "$value": "speaker"}, "text": "$text"}], "instruction": "$prompt", "response_format": "wav", "speed": "$speed", "volume": "$volume", "sample_rate": "$sample_rate"}},
+  {"model": "stepaudio-3-music", "id": "stepaudio-3-music", "doc": "https://platform.stepfun.com/docs/zh/api-reference/audio/music.md", "flow": "music", "as": {"*": "base64"}, "variants": [{"if": ["vocal"], "body": {"model_id": "{model}", "caption": "$prompt", "response_format": "wav", "lyrics_rewrite": "$rewrite", "disable_caption_rewrite": {"$if": "!enhance", "$value": true}, "task": "vocal_to_music", "vocal_audio": "$vocal", "lyrics": "$lyrics"}}, {"if": ["audio"], "body": {"model_id": "{model}", "caption": "$prompt", "response_format": "wav", "lyrics_rewrite": "$rewrite", "disable_caption_rewrite": {"$if": "!enhance", "$value": true}, "task": "music_cover", "song_audio": "$audio", "lyrics": "$lyrics"}}, {"body": {"model_id": "{model}", "caption": "$prompt", "response_format": "wav", "lyrics_rewrite": "$rewrite", "disable_caption_rewrite": {"$if": "!enhance", "$value": true}, "task": "text_to_music", "instrumental": "$instrumental", "lyrics": {"$if": "!instrumental", "$value": "$lyrics"}}}]},
+  {"model": "stepaudio-2-5-asr", "id": "stepaudio-2.5-asr", "doc": "https://platform.stepfun.com/docs/zh/api-reference/audio/transcriptions.md", "flow": "asr", "path": "/v1/audio/transcriptions", "body": {"model": "$model", "response_format": "json", "file": "$audio"}, "as": "file", "mime": {"audio": ["audio/mpeg", "audio/wav", "audio/ogg"]}}
+ ]
+}

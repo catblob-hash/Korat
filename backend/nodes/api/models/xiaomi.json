@@ -1,0 +1,10 @@
+{
+ "id": "xiaomi",
+ "maker": "小米",
+ "en": "Xiaomi",
+ "models": [
+  {"key": "mimo-v2-5-tts", "title": "MiMo-V2.5-TTS", "out": "audio", "zh": "用一段描述指定说话风格，还会唱歌", "en": "Directed by a description of the delivery, sings too", "widgets": [{"key": "text", "kind": "text", "lines": true, "required": true}, {"key": "voice", "kind": "choice", "of": ["mimo_default", "冰糖", "茉莉", "苏打", "白桦", "Mia", "Chloe", "Milo", "Dean"], "def": "mimo_default"}, {"key": "instructions", "kind": "text", "lines": true, "name": "说话风格", "en": "Speaking style"}]},
+  {"key": "mimo-v2-5-tts-voicedesign", "title": "MiMo-V2.5-TTS VoiceDesign", "out": "audio", "zh": "按描述设计一个音色来朗读", "en": "Reads in a voice designed from a description", "widgets": [{"key": "prompt", "kind": "text", "lines": true, "required": true, "name": "音色描述", "en": "Voice description"}, {"key": "text", "kind": "text", "lines": true}, {"key": "enhance", "kind": "toggle", "def": false, "name": "润色文本", "en": "Polish text"}]},
+  {"key": "mimo-v2-5-tts-voiceclone", "title": "MiMo-V2.5-TTS VoiceClone", "out": "audio", "zh": "声音克隆：用一段录音的音色朗读", "en": "Voice cloning: reads in the voice of a recording", "inputs": [{"key": "audio", "ty": "audio", "required": true, "name": "参考音频", "en": "reference audio"}], "widgets": [{"key": "text", "kind": "text", "lines": true, "required": true}, {"key": "instructions", "kind": "text", "lines": true, "name": "说话风格", "en": "Speaking style"}]}
+ ]
+}

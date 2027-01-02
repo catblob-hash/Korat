@@ -1,0 +1,8 @@
+{
+ "id": "async",
+ "maker": "Async",
+ "en": "Async",
+ "models": [
+  {"key": "async-tts-pro", "title": "Async TTS Pro", "out": "audio", "zh": "六种语言的语音，音色可选", "en": "Speech in six languages with stock voices", "widgets": [{"key": "text", "kind": "text", "lines": true, "required": true}, {"key": "voice", "kind": "choice", "of": ["Jennie", "Stella", "Max", "Hayes", "Elara", "Cleo", "Fisher", "Corin", "Thaddeus", "Lucina", "Acadia", "Huxley", "Winslet", "Jethro", "Elio", "Rupert", "Eira", "Nyra", "Arian", "Lily", "Pierce", "Kaela", "Elowen", "Freya", "Lenny", "Alessa", "Pandora", "Fia", "Abbott", "Kael", "Orla", "Sable", "Marnie", "Sera", "Virel", "Liora", "Riven", "Elys", "Dreena", "Rhea", "Vela", "Nymera", "Isolde", "Lirien", "Zella", "Avenna", "Mirelle", "Calia", "Lunea", "Lucan", "Tarian", "Arlo", "Jovan", "Neron", "Ziven", "Dax", "Orien", "Lior", "Eryx", "Tyren", "Nox", "Elric", "Varian", "Zoran", "Miro", "Dalen", "Ronix", "Jarek", "Nyxie", "Soren", "Viona", "Selene", "Rachiel", "Corbin", "Abigail", "Faith", "Kimberly", "Dave", "Grace", "Alden", "Renly", "Violet", "Joel", "Xavier", "Esmeralda", "Robert", "Lila", "Brooks", "Lennox", "Vanessa", "Simon", "Nyomi", "Jack", "Penelope", "Brayden", "Abel", "Nellie", "Connie", "Andrew", "Lincoln"], "def": "Jennie"}, {"key": "language", "kind": "choice", "of": [null, "en", "fr", "es", "de", "it", "pt"], "def": null}]}
+ ]
+}

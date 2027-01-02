@@ -1,0 +1,35 @@
+[package]
+name = "fluent"
+version.workspace = true
+edition.workspace = true
+
+[features]
+# The renderer of a web page: its shaders translated as this is built (build.rs)
+web = ["dep:naga"]
+
+[dependencies]
+swash.workspace = true
+etagere.workspace = true
+bytemuck.workspace = true
+taffy = "0.9"
+accesskit.workspace = true
+resvg = { version = "0.45", default-features = false }
+
+[build-dependencies]
+naga = { version = "30", default-features = false, features = ["wgsl-in", "glsl-out"], optional = true }
+
+[target.'cfg(not(target_family = "wasm"))'.dependencies]
+wgpu.workspace = true
+winit.workspace = true
+fontdb.workspace = true
+pollster.workspace = true
+memmap2.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2.workspace = true
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSArray", "NSEnumerator", "NSRange", "NSString"] }
+objc2-io-surface = { version = "0.3", default-features = false, features = ["std", "objc2", "IOSurfaceRef"] }
+objc2-metal = { version = "0.3", default-features = false, features = ["std", "objc2-io-surface", "MTLAllocation", "MTLDevice", "MTLPixelFormat", "MTLResource", "MTLTexture"] }
+
+[dev-dependencies]
+accesskit_consumer = "0.39"

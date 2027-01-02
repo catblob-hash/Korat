@@ -1,0 +1,21 @@
+[package]
+name = "film-grain"
+version = "1.0.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# (outside this repository: { git = "https://github.com/korat-org/Korat", tag = "v1.0.0" })
+korat-plugin = { path = "../../sdk" }
+png = "0.18"
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
+
+[workspace]

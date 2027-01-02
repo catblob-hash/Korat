@@ -1,0 +1,173 @@
+[
+  {
+    "key": "load-image", "title": "加载图像", "category": "输入输出", "icon": "ImagePlus",
+    "about": "输入文件夹里的一张图，或一个 PDF 的几页（页码写成 1-3, 8）；EXR、HDR 的浮点数据会一直保留。拖进来、⌘V 或上传就换成它。双击图可以涂遮罩，没涂时遮罩是图的透明处",
+    "width": 300, "preview": true,
+    "out": [
+      {"key": "image", "name": "图像", "type": "image"},
+      {"key": "mask", "name": "遮罩", "type": "mask"}
+    ],
+    "options": [
+      {"key": "image", "name": "图像", "kind": "choice", "from": "files.image"},
+      {"key": "pdf_pages", "name": "页码（空：全部）", "kind": "text", "socket": false, "show": "'.pdf' in lower(v.image)"},
+      {"key": "upload", "name": "上传…", "kind": "button", "opens": "upload"}
+    ],
+    "run": {"app": "io.load-image"}
+  },
+  {
+    "key": "load-video", "title": "加载视频", "category": "输入输出", "icon": "MonitorPlay",
+    "about": "输入文件夹里的一个视频；拖进来或上传就换成它",
+    "width": 300, "preview": true,
+    "out": [
+      {"key": "video", "name": "视频", "type": "video"}
+    ],
+    "options": [
+      {"key": "video", "name": "视频", "kind": "choice", "from": "files.video"},
+      {"key": "upload", "name": "上传…", "kind": "button", "opens": "upload"}
+    ],
+    "run": {"app": "io.load-video"}
+  },
+  {
+    "key": "load-audio", "title": "加载音频", "category": "输入输出", "icon": "Volume2",
+    "about": "输入文件夹里的一段音频；拖进来或上传就换成它",
+    "width": 300, "preview": true,
+    "out": [
+      {"key": "audio", "name": "音频", "type": "audio"}
+    ],
+    "options": [
+      {"key": "audio", "name": "音频", "kind": "choice", "from": "files.audio"},
+      {"key": "upload", "name": "上传…", "kind": "button", "opens": "upload"}
+    ],
+    "run": {"app": "io.load-audio"}
+  },
+  {
+    "key": "load-mesh", "title": "加载 3D 模型", "category": "输入输出", "icon": "Box",
+    "about": "输入文件夹里的一个 3D 模型，分成网格、贴图（一种材质一张）、法线贴图和骨骼动画；拖进来或上传就换成它",
+    "width": 300, "preview": true,
+    "out": [
+      {"key": "mesh", "name": "3D 网格", "type": "mesh"},
+      {"key": "texture", "name": "贴图", "type": "image"},
+      {"key": "normal", "name": "法线贴图", "type": "image"},
+      {"key": "rig", "name": "骨骼动画", "type": "rig"}
+    ],
+    "options": [
+      {"key": "mesh", "name": "3D 模型", "kind": "choice", "from": "files.mesh"},
+      {"key": "upload", "name": "上传…", "kind": "button", "opens": "upload"}
+    ],
+    "run": {"app": "io.load-3d"}
+  },
+  {
+    "key": "load-file", "title": "加载文件", "category": "输入输出", "icon": "File",
+    "about": "输入文件夹里的一个文件：文档、表格、字幕、MIDI、动作、高斯泼溅……；拖进来或上传就换成它",
+    "width": 300, "preview": true,
+    "out": [
+      {"key": "file", "name": "文件", "type": "any"}
+    ],
+    "options": [
+      {"key": "file", "name": "文件", "kind": "choice", "from": "files.file"},
+      {"key": "upload", "name": "上传…", "kind": "button", "opens": "upload"}
+    ],
+    "run": {"app": "io.load-file"}
+  },
+  {
+    "key": "load-folder", "title": "加载文件夹", "category": "输入输出", "icon": "FolderOpen",
+    "about": "输入文件夹里一个子文件夹的全部图像，同名 .txt 是它的文本（训练集、批量处理用）。名字像 10_cat 的子文件夹里的图重复 10 遍",
+    "width": 260,
+    "out": [
+      {"key": "image", "name": "图像", "type": "image"},
+      {"key": "text", "name": "文本", "type": "text"}
+    ],
+    "options": [
+      {"key": "folder", "name": "文件夹", "kind": "choice", "from": "folders"}
+    ],
+    "run": {"app": "io.load-folder"}
+  },
+  {
+    "key": "preview", "title": "预览", "category": "输入输出", "icon": "Monitor",
+    "about": "显示接进来的东西，什么都行：图像、视频、音频、3D 模型、动作、文档、文本，和模型、Latent 的信息",
+    "width": 300, "preview": true, "ends": true,
+    "in": [
+      {"key": "input", "name": "输入", "type": "any", "every": true}
+    ],
+    "run": {"app": "io.preview"}
+  },
+  {
+    "key": "preview-3d", "title": "预览 3D 模型", "category": "输入输出", "icon": "Monitor",
+    "about": "显示一个 3D 模型，可以转着看，有动画的会动",
+    "width": 300, "preview": true, "ends": true,
+    "in": [
+      {"key": "mesh", "name": "3D 网格", "type": "mesh"},
+      {"key": "texture", "name": "贴图", "type": "image", "optional": true},
+      {"key": "normal", "name": "法线贴图", "type": "image", "optional": true},
+      {"key": "rig", "name": "骨骼动画", "type": "rig", "optional": true}
+    ],
+    "run": {"app": "mesh.preview"}
+  },
+  {
+    "key": "save-any", "title": "保存", "category": "输入输出", "icon": "Download",
+    "about": "存进输出文件夹（导出）：图像（EXR、HDR 存浮点数据，也可以合成 GIF、WebP、APNG 动图）、视频、音频、文本和别的文件。文件名前缀里可以写子文件夹，如 人像/Korat；说明文本是给每个文件配的同名 .txt，做训练集用",
+    "width": 300, "preview": true, "ends": true,
+    "in": [
+      {"key": "input", "name": "输入", "type": ["image", "video", "audio", "text", "splat", "motion", "midi", "file"]},
+      {"key": "caption", "name": "说明文本", "type": "text", "optional": true, "more": true, "show": "in.input in ['image', 'mask', 'video', 'audio']"}
+    ],
+    "options": [
+      {"key": "prefix", "name": "文件名前缀", "kind": "text", "start": "Korat"},
+      {"key": "image_format", "name": "格式", "kind": "choice", "of": ["png", "jpg", "webp", "exr", "hdr", "gif", "apng", "webp 动图"], "start": "png", "show": "in.input in ['image', 'mask']"},
+      {"key": "exr_depth", "name": "位深", "kind": "choice", "of": ["16 位浮点", "32 位浮点"], "start": "16 位浮点", "show": "in.input in ['image', 'mask'] and v.image_format == 'exr'"},
+      {"key": "video_format", "name": "格式", "kind": "choice", "of": ["原格式", "mp4", "webm", "mkv", "mov"], "start": "原格式", "show": "in.input == 'video'"},
+      {"key": "audio_format", "name": "格式", "kind": "choice", "of": ["原格式", "flac", "wav", "mp3", "opus"], "start": "原格式", "show": "in.input == 'audio'"},
+      {"key": "text_format", "name": "格式", "kind": "choice", "of": ["txt", "md", "csv", "json"], "start": "txt", "show": "in.input in ['text', 'number', 'bool']"},
+      {"key": "mp4_codec", "name": "编码", "kind": "choice", "of": ["自动", "h264", "av1"], "start": "自动", "show": "in.input == 'video' and v.video_format == 'mp4'"},
+      {"key": "webm_codec", "name": "编码", "kind": "choice", "of": ["自动", "vp9", "av1"], "start": "自动", "show": "in.input == 'video' and v.video_format == 'webm'"},
+      {"key": "mkv_codec", "name": "编码", "kind": "choice", "of": ["自动", "h264", "av1", "vp9", "prores"], "start": "自动", "show": "in.input == 'video' and v.video_format == 'mkv'"},
+      {"key": "mov_codec", "name": "编码", "kind": "choice", "of": ["自动", "h264", "prores"], "start": "自动", "show": "in.input == 'video' and v.video_format == 'mov'"},
+      {"key": "crf", "name": "CRF", "kind": "int", "min": 0, "max": 63, "step": 1, "start": 18, "show": "in.input == 'video' and (v.video_format == 'mp4' and v.mp4_codec in ['h264', 'av1'] or v.video_format == 'webm' and v.webm_codec in ['vp9', 'av1'] or v.video_format == 'mkv' and v.mkv_codec in ['h264', 'av1', 'vp9'] or v.video_format == 'mov' and v.mov_codec == 'h264')"},
+      {"key": "jpg_quality", "name": "质量", "kind": "int", "min": 1, "max": 100, "step": 1, "start": 90, "show": "in.input in ['image', 'mask'] and v.image_format == 'jpg'"},
+      {"key": "webp_quality", "name": "质量（100 无损）", "kind": "int", "min": 0, "max": 100, "step": 1, "start": 90, "show": "in.input in ['image', 'mask'] and v.image_format in ['webp', 'webp 动图']"},
+      {"key": "mp3_quality", "name": "质量", "kind": "choice", "of": ["V0", "128k", "320k"], "start": "V0", "show": "in.input == 'audio' and v.audio_format == 'mp3'"},
+      {"key": "opus_quality", "name": "质量", "kind": "choice", "of": ["64k", "96k", "128k", "192k", "320k"], "start": "128k", "show": "in.input == 'audio' and v.audio_format == 'opus'"},
+      {"key": "fps", "name": "帧率", "kind": "float", "min": 0.01, "max": 1000, "step": 1, "start": 30, "show": "in.input in ['image', 'mask'] and v.image_format in ['gif', 'apng', 'webp 动图']"},
+      {"key": "exists", "name": "同名文件", "kind": "choice", "of": ["自动编号", "覆盖"], "start": "自动编号", "show": "in.input"}
+    ],
+    "run": {"app": "io.save"}
+  },
+  {
+    "key": "save-3d", "title": "保存 3D 模型", "category": "输入输出", "icon": "Download",
+    "about": "把网格、贴图、法线贴图和骨骼动画合成一个文件，存进输出文件夹（导出）。什么都没改过时，原格式就是原来那个文件；改过的存成 GLB。只有 GLB 能带骨骼动画",
+    "width": 300, "preview": true, "ends": true,
+    "in": [
+      {"key": "mesh", "name": "3D 网格", "type": "mesh"},
+      {"key": "texture", "name": "贴图", "type": "image", "optional": true},
+      {"key": "normal", "name": "法线贴图", "type": "image", "optional": true},
+      {"key": "rig", "name": "骨骼动画", "type": "rig", "optional": true}
+    ],
+    "out": [
+      {"key": "file", "name": "文件", "type": "file"}
+    ],
+    "options": [
+      {"key": "prefix", "name": "文件名前缀", "kind": "text", "start": "Korat"},
+      {"key": "mesh_format", "name": "格式", "kind": "choice", "of": ["原格式", "glb", "obj", "stl", "ply", "3mf"], "start": "原格式"},
+      {"key": "exists", "name": "同名文件", "kind": "choice", "of": ["自动编号", "覆盖"], "start": "自动编号"}
+    ],
+    "run": {"app": "mesh.save"}
+  },
+  {
+    "key": "send-to-blender", "title": "发送到 Blender", "category": "输入输出", "icon": "Box",
+    "about": "把网格、贴图、法线贴图和骨骼动画放进这台电脑上开着的 Blender 场景里，在 3D 游标处。Blender 要装 Korat 插件；开了几个就放进最后开的那个",
+    "width": 260, "ends": true, "anew": true,
+    "in": [
+      {"key": "mesh", "name": "3D 网格", "type": "mesh"},
+      {"key": "texture", "name": "贴图", "type": "image", "optional": true},
+      {"key": "normal", "name": "法线贴图", "type": "image", "optional": true},
+      {"key": "rig", "name": "骨骼动画", "type": "rig", "optional": true}
+    ],
+    "out": [
+      {"key": "text", "name": "结果", "type": "text"}
+    ],
+    "options": [
+      {"key": "name", "name": "名称", "kind": "text", "start": "Korat"}
+    ],
+    "run": {"app": "mesh.to-blender"}
+  }
+]

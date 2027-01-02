@@ -1,0 +1,7 @@
+{
+ "id": "marigold",
+ "maker": "Marigold",
+ "models": [
+  {"key": "marigold-v2", "title": "Marigold V2", "out": "image", "zh": "深度、法线、固有色（Albedo）", "en": "Depth, normals or albedo of an image", "inputs": [{"key": "image", "ty": "image", "required": true}], "widgets": [{"key": "output", "kind": "choice", "of": ["depth", "see-through-depth", "normals", "albedo"], "def": "depth", "name": "输出", "en": "Output"}, {"key": "seed", "kind": "seed", "max": 2147483647}]}
+ ]
+}

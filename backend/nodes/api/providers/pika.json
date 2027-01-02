@@ -1,0 +1,107 @@
+{
+ "id": "pika",
+ "name": "Pika",
+ "keys_url": "https://dev.pika.art/keys",
+ "base": "https://api.dev.pika.art",
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Key"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "X-API-Key",
+  "value": "{cred.key}"
+ },
+ "upload": {
+  "start": {
+   "method": "POST",
+   "path": "/v1/media/uploads",
+   "body": {
+    "content_type": "{file.mime}",
+    "size_bytes": "$file.size"
+   }
+  },
+  "send": {
+   "method": "PUT",
+   "path": "{up.upload_url}",
+   "headers": {
+    "content-type": "{file.mime}"
+   },
+   "auth": false
+  },
+  "value": "{up.url}"
+ },
+ "as": "url",
+ "flows": {
+  "job": {
+   "submit": {
+    "method": "POST"
+   },
+   "task": "id",
+   "poll": {
+    "method": "GET",
+    "path": "/v1/media/jobs/{task}",
+    "every": 5,
+    "status": "status",
+    "done": [
+     "completed"
+    ],
+    "failed": [
+     "failed",
+     "cancelled"
+    ]
+   },
+   "cancel": {
+    "method": "POST",
+    "path": "/v1/media/jobs/{task}/cancel"
+   },
+   "result": [
+    {
+     "path": "output.video.url",
+     "as": "url"
+    },
+    {
+     "path": "output.audio.url",
+     "as": "url"
+    },
+    {
+     "path": "output.videos.*.url",
+     "as": "url"
+    },
+    {
+     "path": "output.images.*.url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error.message"
+   ]
+  }
+ },
+ "routes": [
+  {"model": "pika-2-5", "id": "pika-2.5", "doc": "https://dev.pika.art/llms/pika/pika-2.5/text-to-video", "flow": "job", "variants": [{"if": ["first_frame"], "path": "/v1/media/pika/pika-2.5/image-to-video", "body": {"prompt": "$prompt", "resolution": "$resolution", "duration_s": "$seconds", "negative_prompt": "$negative", "seed": "$seed", "image": "$first_frame"}}, {"path": "/v1/media/pika/pika-2.5/text-to-video", "body": {"prompt": "$prompt", "resolution": "$resolution", "duration_s": "$seconds", "negative_prompt": "$negative", "seed": "$seed", "aspect_ratio": "$aspect"}}]},
+  {"model": "pikaframes", "id": "pikaframes/image-to-video", "doc": "https://dev.pika.art/llms/pika/pikaframes/image-to-video", "flow": "job", "path": "/v1/media/pika/pikaframes/image-to-video", "body": {"images": "$image", "prompt": "$prompt", "resolution": "$resolution", "transition_duration_s": "$seconds", "loop": "$loop", "negative_prompt": "$negative", "seed": "$seed"}},
+  {"model": "pika-h3-flex", "id": "pika-h3-flex", "doc": "https://dev.pika.art/llms/pika/pika-h3-flex/text-to-video", "flow": "job", "variants": [{"if": ["first_frame"], "path": "/v1/media/pika/pika-h3-flex/image-to-video", "body": {"prompt": "$prompt", "duration": "$seconds", "aspect_ratio": "$aspect", "resolution": "$resolution", "seed": "$seed", "rewrite": "$enhance", "image": "$first_frame", "last_frame_image": "$last_frame"}}, {"if": ["last_frame"], "path": "/v1/media/pika/pika-h3-flex/image-to-video", "body": {"prompt": "$prompt", "duration": "$seconds", "aspect_ratio": "$aspect", "resolution": "$resolution", "seed": "$seed", "rewrite": "$enhance", "image": "$first_frame", "last_frame_image": "$last_frame"}}, {"if": ["reference"], "path": "/v1/media/pika/pika-h3-flex/reference-to-video", "body": {"prompt": "$prompt", "duration": "$seconds", "aspect_ratio": "$aspect", "resolution": "$resolution", "seed": "$seed", "rewrite": "$enhance", "references": [{"$each": "reference", "$as": {"type": "image", "url": "$item"}}, {"$each": "video", "$as": {"type": "video", "url": "$item"}}, {"$each": "audio", "$as": {"type": "audio", "url": "$item"}}], "voice_consent_attested": "$consent"}}, {"if": ["video"], "path": "/v1/media/pika/pika-h3-flex/reference-to-video", "body": {"prompt": "$prompt", "duration": "$seconds", "aspect_ratio": "$aspect", "resolution": "$resolution", "seed": "$seed", "rewrite": "$enhance", "references": [{"$each": "reference", "$as": {"type": "image", "url": "$item"}}, {"$each": "video", "$as": {"type": "video", "url": "$item"}}, {"$each": "audio", "$as": {"type": "audio", "url": "$item"}}], "voice_consent_attested": "$consent"}}, {"path": "/v1/media/pika/pika-h3-flex/text-to-video", "body": {"prompt": "$prompt", "duration": "$seconds", "aspect_ratio": "$aspect", "resolution": "$resolution", "seed": "$seed", "rewrite": "$enhance"}}]},
+  {"model": "pika-h3-flex-upscale", "id": "pika-h3-flex/draft-to-video", "doc": "https://dev.pika.art/llms/pika/pika-h3-flex/draft-to-video", "flow": "job", "path": "/v1/media/pika/pika-h3-flex/draft-to-video", "body": {"video": "$video", "resolution": "$resolution"}},
+  {"model": "pikadditions", "id": "pikadditions/video-to-video", "doc": "https://dev.pika.art/llms/pika/pikadditions/video-to-video", "flow": "job", "path": "/v1/media/pika/pikadditions/video-to-video", "body": {"video": "$video", "prompt": "$prompt", "image": "$image", "resolution": "$resolution", "duration_s": "$seconds", "negative_prompt": "$negative", "seed": "$seed"}},
+  {"model": "pikaswaps", "id": "pikaswaps/video-to-video", "doc": "https://dev.pika.art/llms/pika/pikaswaps/video-to-video", "flow": "job", "path": "/v1/media/pika/pikaswaps/video-to-video", "body": {"video": "$video", "prompt": "$prompt", "image": "$image", "resolution": "$resolution", "duration_s": "$seconds", "negative_prompt": "$negative", "seed": "$seed", "modify_region_mask": "$mask", "modify_region_roi": {"$if": "!mask", "$value": "$region"}}},
+  {"model": "pikaffects", "id": "pikaffects/image-to-video", "doc": "https://dev.pika.art/llms/pika/pikaffects/image-to-video", "flow": "job", "path": "/v1/media/pika/pikaffects/image-to-video", "body": {"pikaffect": "$effect", "image": "$image", "prompt_override": "$prompt", "seed": "$seed"}},
+  {"model": "pikaffects-video", "id": "pikaffects/video-to-video", "doc": "https://dev.pika.art/llms/pika/pikaffects/video-to-video", "flow": "job", "path": "/v1/media/pika/pikaffects/video-to-video", "body": {"pikaffect": "$effect", "video": "$video", "seed": "$seed"}},
+  {"model": "pika-video-merge", "id": "video-merge/merge-videos", "doc": "https://dev.pika.art/llms/pika/video-merge/merge-videos", "flow": "job", "path": "/v1/media/pika/video-merge/merge-videos", "body": {"videos": "$video", "resolution": "$size", "target_fps": "$fps"}},
+  {"model": "pika-speech", "id": "pika-audio/pika-speech", "doc": "https://dev.pika.art/llms/pika/pika-audio/pika-speech", "flow": "job", "path": "/v1/media/pika/pika-audio/pika-speech", "body": {"script": "$text", "voice_preset": {"$if": "!audio", "$value": "$voice"}, "reference_audio": "$audio", "voice_consent_attested": "$consent", "seed": "$seed"}},
+  {"model": "pika-music", "id": "pika-audio/pika-music", "doc": "https://dev.pika.art/llms/pika/pika-audio/pika-music", "flow": "job", "path": "/v1/media/pika/pika-audio/pika-music", "variants": [{"if": ["song"], "body": {"prompt": "$prompt", "lyrics": "$lyrics", "duration": "$seconds", "rewrite_prompt": "$enhance", "seed": "$seed", "mode": "music_cover", "source_audio": "$song"}}, {"if": ["audio"], "body": {"prompt": "$prompt", "lyrics": "$lyrics", "duration": "$seconds", "rewrite_prompt": "$enhance", "seed": "$seed", "mode": "voice_conditioned_text_to_music", "reference_audio": "$audio", "voice_consent_attested": "$consent", "clean_reference_audio": "$clean"}}, {"body": {"prompt": "$prompt", "lyrics": "$lyrics", "duration": "$seconds", "rewrite_prompt": "$enhance", "seed": "$seed", "mode": "text_to_music"}}]},
+  {"model": "pika-sfx", "id": "pika-audio/pika-sfx", "doc": "https://dev.pika.art/llms/pika/pika-audio/pika-sfx", "flow": "job", "path": "/v1/media/pika/pika-audio/pika-sfx", "body": {"prompt": "$prompt", "duration": "$seconds", "seed": "$seed"}},
+  {"model": "pika-soundtrack", "id": "pika-audio/pika-soundtrack", "doc": "https://dev.pika.art/llms/pika/pika-audio/pika-soundtrack", "flow": "job", "path": "/v1/media/pika/pika-audio/pika-soundtrack", "body": {"video": "$video", "instruction": "$prompt", "seed": "$seed"}},
+  {"model": "kling-3-0-motion-control", "id": "kling-3.0", "doc": "https://dev.pika.art/llms/kling/kling-3.0/motion-control", "flow": "job", "path": "/v1/media/kling/kling-3.0/motion-control", "body": {"image_url": "$image", "video_url": "$video", "prompt": "$prompt", "character_orientation": "$orientation", "resolution": "$quality", "audio": "$keep_sound"}, "map": {"quality": {"std": "720p", "pro": "1080p"}, "keep_sound": {"true": "original", "false": "off"}}},
+  {"model": "veo-3-1", "id": "veo-3.1", "doc": "https://dev.pika.art/llms/google/veo-3.1/text-to-video", "flow": "job", "path": "/v1/media/google/veo-3.1/text-to-video", "body": {"prompt": "$prompt", "negative_prompt": "$negative", "aspect_ratio": "$aspect", "resolution": "$resolution", "duration": "$seconds", "generate_audio": "$sound", "seed": "$seed", "reference_image_urls": "$reference"}, "lacks": ["first_frame", "last_frame", "video"]},
+  {"model": "veo-3-1-fast", "id": "veo-3.1-fast", "doc": "https://dev.pika.art/llms/google/veo-3.1-fast/text-to-video", "flow": "job", "path": "/v1/media/google/veo-3.1-fast/text-to-video", "body": {"prompt": "$prompt", "negative_prompt": "$negative", "aspect_ratio": "$aspect", "resolution": "$resolution", "duration": "$seconds", "generate_audio": "$sound", "seed": "$seed", "reference_image_urls": "$reference"}, "lacks": ["first_frame", "last_frame", "video"]},
+  {"model": "happyhorse-1-0", "id": "happyhorse-1.0", "doc": "https://dev.pika.art/llms/alibaba/happyhorse-1.0/text-to-video", "flow": "job", "variants": [{"if": ["video"], "path": "/v1/media/alibaba/happyhorse-1.0/video-to-video", "body": {"prompt": "$prompt", "resolution": "$resolution", "seed": "$seed", "video_url": "$video", "reference_image_urls": "$reference", "audio_setting": "$audio_setting"}}, {"if": ["reference"], "path": "/v1/media/alibaba/happyhorse-1.0/reference-to-video", "body": {"prompt": "$prompt", "resolution": "$resolution", "seed": "$seed", "duration": "$seconds", "reference_image_urls": "$reference", "ratio": "$aspect"}}, {"if": ["first_frame"], "path": "/v1/media/alibaba/happyhorse-1.0/image-to-video", "body": {"prompt": "$prompt", "resolution": "$resolution", "seed": "$seed", "duration": "$seconds", "image_url": "$first_frame"}}, {"path": "/v1/media/alibaba/happyhorse-1.0/text-to-video", "body": {"prompt": "$prompt", "resolution": "$resolution", "seed": "$seed", "duration": "$seconds", "ratio": "$aspect"}}]},
+  {"model": "wan2-7-t2v", "id": "wan2.7", "doc": "https://dev.pika.art/llms/alibaba/wan2.7/text-to-video", "flow": "job", "path": "/v1/media/alibaba/wan2.7/text-to-video", "body": {"prompt": "$prompt", "negative_prompt": "$negative", "resolution": "$resolution", "duration": "$seconds", "seed": "$seed", "ratio": "$aspect", "audio_url": "$audio"}, "lacks": ["enhance"], "map": {"resolution": {"720P": "720p", "1080P": "1080p"}}},
+  {"model": "wan2-7-r2v", "id": "wan2.7", "doc": "https://dev.pika.art/llms/alibaba/wan2.7/reference-to-video", "flow": "job", "path": "/v1/media/alibaba/wan2.7/reference-to-video", "body": {"prompt": "$prompt", "negative_prompt": "$negative", "resolution": "$resolution", "duration": "$seconds", "seed": "$seed", "ratio": "$aspect", "first_frame_url": "$first_frame", "reference_image_urls": "$reference", "reference_video_urls": "$video"}, "lacks": ["enhance"], "map": {"resolution": {"720P": "720p", "1080P": "1080p"}}},
+  {"model": "wan2-7-videoedit", "id": "wan2.7", "doc": "https://dev.pika.art/llms/alibaba/wan2.7/video-to-video", "flow": "job", "path": "/v1/media/alibaba/wan2.7/video-to-video", "body": {"prompt": "$prompt", "negative_prompt": "$negative", "resolution": "$resolution", "duration": "$seconds", "seed": "$seed", "ratio": "$aspect", "video_url": "$video", "reference_image_urls": "$reference", "audio_setting": "$audio_setting"}, "lacks": ["enhance"], "map": {"resolution": {"720P": "720p", "1080P": "1080p"}}},
+  {"model": "muse-video-2", "id": "muse-video-2.0", "doc": "https://dev.pika.art/llms/meta/muse-video-2.0/text-to-video", "flow": "job", "variants": [{"if": ["reference"], "path": "/v1/media/meta/muse-video-2.0/reference-to-video", "body": {"prompt": "$prompt", "duration": "$seconds", "aspect_ratio": "$aspect", "image_urls": "$reference", "audio_urls": "$audio"}}, {"if": ["audio"], "path": "/v1/media/meta/muse-video-2.0/reference-to-video", "body": {"prompt": "$prompt", "duration": "$seconds", "aspect_ratio": "$aspect", "audio_urls": "$audio"}}, {"path": "/v1/media/meta/muse-video-2.0/text-to-video", "body": {"prompt": "$prompt", "duration": "$seconds", "aspect_ratio": "$aspect"}}], "lacks": ["first_frame", "video", "extend"]},
+  {"model": "lyria-3-pro", "id": "lyria-3-pro", "doc": "https://dev.pika.art/llms/google/lyria-3-pro/text-to-audio", "flow": "job", "path": "/v1/media/google/lyria-3-pro/text-to-audio", "body": {"prompt": "$prompt"}, "lacks": ["image"]}
+ ]
+}

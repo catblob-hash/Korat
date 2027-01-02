@@ -1,0 +1,15 @@
+{
+ "id": "quiver",
+ "name": "QuiverAI",
+ "keys_url": "https://platform.quiver.ai/api-keys",
+ "base": "https://api.quiver.ai",
+ "cred": [{"key": "key", "label": "API Key"}],
+ "auth": {"kind": "header", "name": "Authorization", "value": "Bearer {cred.key}"},
+ "flows": {
+  "std": {"submit": {"method": "POST"}, "result": [{"path": "data.*.svg", "as": "text", "ext": "svg"}], "error": ["message"]}
+ },
+ "routes": [
+  {"model": "arrow-2-5", "id": "arrow-2.5", "doc": "https://docs.quiver.ai/developers/models/arrow-2-5", "flow": "std", "as": "base64", "mime": {"svg": [".svg"]}, "rules": [{"needs": ["prompt", "trace", "animate"]}, {"if": ["svg", "!animate"], "needs": "prompt"}], "variants": [{"if": ["svg", "animate"], "path": "/v1/svgs/animations", "body": {"model": "$model", "prompt": "$prompt", "svg_source": {"base64": "$svg"}}}, {"if": ["svg"], "path": "/v1/svgs/edits", "body": {"model": "$model", "prompt": "$prompt", "svg_source": {"base64": "$svg"}, "reference_images": [{"$each": "image", "$as": {"base64": "$item"}}]}}, {"if": ["trace", "image"], "path": "/v1/svgs/vectorizations", "body": {"model": "$model", "image": {"base64": "{image.0}"}, "auto_crop": "$crop"}}, {"path": "/v1/svgs/generations", "body": {"model": "$model", "prompt": "$prompt", "instructions": "$instructions", "n": "$count", "references": [{"$each": "image", "$as": {"base64": "$item"}}]}}]},
+  {"model": "arrow-2-5-telos", "id": "arrow-2.5-telos", "doc": "https://docs.quiver.ai/developers/models/arrow-2-5", "flow": "std", "as": "base64", "mime": {"svg": [".svg"]}, "rules": [{"needs": ["prompt", "trace", "animate"]}, {"if": ["svg", "!animate"], "needs": "prompt"}], "variants": [{"if": ["svg", "animate"], "path": "/v1/svgs/animations", "body": {"model": "$model", "prompt": "$prompt", "svg_source": {"base64": "$svg"}}}, {"if": ["svg"], "path": "/v1/svgs/edits", "body": {"model": "$model", "prompt": "$prompt", "svg_source": {"base64": "$svg"}, "reference_images": [{"$each": "image", "$as": {"base64": "$item"}}]}}, {"if": ["trace", "image"], "path": "/v1/svgs/vectorizations", "body": {"model": "$model", "image": {"base64": "{image.0}"}, "auto_crop": "$crop"}}, {"path": "/v1/svgs/generations", "body": {"model": "$model", "prompt": "$prompt", "instructions": "$instructions", "n": "$count", "references": [{"$each": "image", "$as": {"base64": "$item"}}]}}]}
+ ]
+}

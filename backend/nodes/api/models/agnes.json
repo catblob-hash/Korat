@@ -1,0 +1,7 @@
+{
+ "id": "agnes",
+ "maker": "Agnes AI",
+ "models": [
+  {"key": "agnes-image-2-1-flash", "title": "Agnes Image 2.1 Flash", "out": "image", "zh": "便宜的快速模型，能照图改", "en": "A cheap fast model, edits from an image", "inputs": [{"key": "image", "ty": "image"}], "widgets": [{"key": "prompt", "kind": "text", "lines": true, "required": true}, {"key": "aspect", "kind": "choice", "of": ["1:1", "16:9", "9:16", "4:3", "3:4", "3:2", "2:3", "21:9"], "def": "1:1"}, {"key": "resolution", "kind": "choice", "of": [null, "1K", "2K", "3K", "4K"], "def": null}]}
+ ]
+}

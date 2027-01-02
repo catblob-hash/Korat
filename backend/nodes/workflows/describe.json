@@ -1,0 +1,18 @@
+{
+  "title": "图像描述",
+  "about": "Qwen3.8 27B",
+  "workflow": {
+    "version": 13, "pan": [40, 60], "zoom": 0.8,
+    "nodes": [
+      {"id": 1, "op": "load-llm", "x": 0, "y": 0, "params": {"model": "Qwen3.8-27B-UD-Q3_K_XL.gguf"}, "outs": ["llm"], "models": [{"name": "mmproj-Qwen3.8-27B-Q8_0.gguf", "folder": "llm", "with": "Qwen3.8-27B-UD-Q3_K_XL.gguf"}]},
+      {"id": 2, "op": "load-image", "x": 0, "y": 250, "outs": ["image"]},
+      {"id": 3, "op": "text-gen", "x": 384, "y": 0, "ins": ["llm", "image_1"], "outs": ["reply"]},
+      {"id": 4, "op": "preview", "x": 788, "y": 0, "ins": ["input"]}
+    ],
+    "wires": [
+      {"from": 1, "out": 0, "to": 3, "port": 0},
+      {"from": 2, "out": 0, "to": 3, "port": 1},
+      {"from": 3, "out": 0, "to": 4, "port": 0}
+    ]
+  }
+}

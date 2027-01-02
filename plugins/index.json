@@ -1,0 +1,1311 @@
+{
+  "schema": 2,
+  "plugins": [
+    {
+      "name": "picture-and-video-model-executor",
+      "title": "Picture and Video Model Executor",
+      "author": "Korat",
+      "about": "Generate images and video with diffusion models. Guide a shot with references, inpaint a region or upscale the result.",
+      "licence": "Apache-2.0",
+      "official": true,
+      "tags": [
+        "diffusion",
+        "image",
+        "inpainting",
+        "upscale",
+        "vae",
+        "video"
+      ],
+      "home": "https://github.com/korat-org/korat-plugin-picture-and-video",
+      "versions": [
+        {
+          "file": "picture-and-video-model-executor.wasm",
+          "bytes": 534858,
+          "sha256": "ada228aa60aafc6b0bd35169934635b4c5814f22e9fb2db81545ff571cfc7087",
+          "version": "1.0.0",
+          "files": [
+            {
+              "file": "picture-and-video-model-executor.wasm",
+              "bytes": 534858,
+              "sha256": "ada228aa60aafc6b0bd35169934635b4c5814f22e9fb2db81545ff571cfc7087"
+            }
+          ],
+          "api": 7,
+          "sites": [],
+          "nodes": [
+            {
+              "key": "load-model",
+              "title": "Load Model",
+              "en": "Load Model"
+            },
+            {
+              "key": "load-te",
+              "title": "Load Text Encoder",
+              "en": "Load Text Encoder"
+            },
+            {
+              "key": "load-vae",
+              "title": "Load VAE",
+              "en": "Load VAE"
+            },
+            {
+              "key": "text-encode",
+              "title": "Text Encode (Image)",
+              "en": "Text Encode (Image)"
+            },
+            {
+              "key": "text-encode-h3",
+              "title": "Text Encode (MiniMax H3)",
+              "en": "Text Encode (MiniMax H3)"
+            },
+            {
+              "key": "text-encode-ltx",
+              "title": "Text Encode (LTX-2.5)",
+              "en": "Text Encode (LTX-2.5)"
+            },
+            {
+              "key": "text-encode-audio",
+              "title": "Text Encode (Audio)",
+              "en": "Text Encode (Audio)"
+            },
+            {
+              "key": "map-control",
+              "title": "Color and Depth Control",
+              "en": "Color and Depth Control"
+            },
+            {
+              "key": "reference-mask",
+              "title": "Reference Mask",
+              "en": "Reference Mask"
+            },
+            {
+              "key": "control-net",
+              "title": "Apply ControlNet",
+              "en": "Apply ControlNet"
+            },
+            {
+              "key": "region-prompt",
+              "title": "Regional Prompt",
+              "en": "Regional Prompt"
+            },
+            {
+              "key": "empty-latent",
+              "title": "Empty Latent",
+              "en": "Empty Latent"
+            },
+            {
+              "key": "vae-encode",
+              "title": "VAE Encode (Image)",
+              "en": "VAE Encode (Image)"
+            },
+            {
+              "key": "vae-encode-video",
+              "title": "VAE Encode (Video)",
+              "en": "VAE Encode (Video)"
+            },
+            {
+              "key": "vae-encode-audio",
+              "title": "VAE Encode (Audio)",
+              "en": "VAE Encode (Audio)"
+            },
+            {
+              "key": "latent-mask",
+              "title": "Latent Mask",
+              "en": "Latent Mask"
+            },
+            {
+              "key": "sample",
+              "title": "Sampler",
+              "en": "Sampler"
+            },
+            {
+              "key": "vae-decode",
+              "title": "VAE Decode (Image)",
+              "en": "VAE Decode (Image)"
+            },
+            {
+              "key": "vae-decode-video",
+              "title": "VAE Decode (Video)",
+              "en": "VAE Decode (Video)"
+            },
+            {
+              "key": "vae-decode-audio",
+              "title": "VAE Decode (Audio)",
+              "en": "VAE Decode (Audio)"
+            },
+            {
+              "key": "keep-unedited",
+              "title": "Keep Unedited Areas",
+              "en": "Keep Unedited Areas"
+            },
+            {
+              "key": "upscale",
+              "title": "Upscale",
+              "en": "Upscale"
+            },
+            {
+              "key": "latent-upscale",
+              "title": "Upscale Latent",
+              "en": "Upscale Latent"
+            },
+            {
+              "key": "move-figure",
+              "title": "Animate Character",
+              "en": "Animate Character"
+            },
+            {
+              "key": "key-frame",
+              "title": "Add Key Frame",
+              "en": "Add Key Frame"
+            },
+            {
+              "key": "add-reference",
+              "title": "Add Reference",
+              "en": "Add Reference"
+            }
+          ],
+          "channel": "stable",
+          "date": "2027-01-02",
+          "sources": [
+            {
+              "platform": "github",
+              "repo": "korat-org/korat-plugin-picture-and-video",
+              "tag": "v1.0.0",
+              "downloads": 0
+            }
+          ],
+          "licence": "Apache-2.0",
+          "downloads": 0,
+          "downloads_partial": false
+        }
+      ],
+      "project": {
+        "platform": "github",
+        "repo": "korat-org/korat-plugin-picture-and-video",
+        "repo_id": 1520659719,
+        "owner_id": 376560853
+      },
+      "readme_url": "https://github.com/korat-org/korat-plugin-picture-and-video/blob/main/README.md",
+      "repositories": [
+        {
+          "platform": "github",
+          "repo": "korat-org/korat-plugin-picture-and-video",
+          "tags": [
+            "diffusion",
+            "image",
+            "inpainting",
+            "upscale",
+            "vae",
+            "video"
+          ],
+          "downloads": 0,
+          "downloads_partial": false
+        }
+      ],
+      "downloads": 0,
+      "downloads_partial": false,
+      "stats_updated": "2027-01-02T10:17:50Z",
+      "readme_sha256": "07901847974bd63ea3adb216c3df15e102ec0d1a66eb73ccb35c2769355fb077",
+      "readme_bytes": 2611,
+      "preview": {
+        "platform": "github",
+        "repo": "korat-org/korat-plugin-picture-and-video",
+        "version": "1.0.0",
+        "source": "readme",
+        "sha256": "4501c360caa7bbcbf58ac866c67dd8c8a68f52d1f2cea5c8320ed380c752e087",
+        "bytes": 16508,
+        "dark_sha256": "e2ae3e46047c8fda30bfe258d5f33e6fcc59c86399c48bc24236a5931b4d7304",
+        "dark_bytes": 15742
+      }
+    },
+    {
+      "name": "language-model-executor",
+      "title": "Language Model Executor",
+      "author": "Korat",
+      "about": "Load a local language or vision model for text generation, chat or an API service. Supports GGUF and safetensors.",
+      "licence": "Apache-2.0",
+      "official": true,
+      "tags": [
+        "agent",
+        "gguf",
+        "language",
+        "llm",
+        "qwen",
+        "vlm"
+      ],
+      "home": "https://github.com/korat-org/korat-plugin-language-models",
+      "versions": [
+        {
+          "file": "language-model-executor.wasm",
+          "bytes": 885635,
+          "sha256": "1ee51686943ae0cf1eb84ecddd6d89bad75a768477f86c1b574363548a92e986",
+          "version": "1.0.0",
+          "files": [
+            {
+              "file": "language-model-executor.wasm",
+              "bytes": 885635,
+              "sha256": "1ee51686943ae0cf1eb84ecddd6d89bad75a768477f86c1b574363548a92e986"
+            }
+          ],
+          "api": 7,
+          "sites": [
+            "https://getkorat.com/docs/llm-options"
+          ],
+          "nodes": [
+            {
+              "key": "load-llm",
+              "title": "Load LLM",
+              "en": "Load LLM"
+            },
+            {
+              "key": "text-gen",
+              "title": "Text Generation",
+              "en": "Text Generation"
+            },
+            {
+              "key": "llm-serve",
+              "title": "LLM Service",
+              "en": "LLM Service"
+            }
+          ],
+          "channel": "stable",
+          "date": "2027-01-02",
+          "sources": [
+            {
+              "platform": "github",
+              "repo": "korat-org/korat-plugin-language-models",
+              "tag": "v1.0.0",
+              "downloads": 0
+            }
+          ],
+          "licence": "Apache-2.0",
+          "needs": {
+            "network": 1
+          },
+          "downloads": 0,
+          "downloads_partial": false
+        }
+      ],
+      "project": {
+        "platform": "github",
+        "repo": "korat-org/korat-plugin-language-models",
+        "repo_id": 1520659709,
+        "owner_id": 376560853
+      },
+      "readme_url": "https://github.com/korat-org/korat-plugin-language-models/blob/main/README.md",
+      "repositories": [
+        {
+          "platform": "github",
+          "repo": "korat-org/korat-plugin-language-models",
+          "tags": [
+            "agent",
+            "gguf",
+            "language",
+            "llm",
+            "qwen",
+            "vlm"
+          ],
+          "downloads": 0,
+          "downloads_partial": false
+        }
+      ],
+      "downloads": 0,
+      "downloads_partial": false,
+      "stats_updated": "2027-01-02T10:17:50Z",
+      "readme_sha256": "fc9ad31d0412859cdb95ef31cb3d007681f45098d8ee2d0e2cae93c5b5a5d6f2",
+      "readme_bytes": 1638,
+      "preview": {
+        "platform": "github",
+        "repo": "korat-org/korat-plugin-language-models",
+        "version": "1.0.0",
+        "source": "readme",
+        "sha256": "6da1084c7edc3418826936fa4136935df1cb355d318d961ce2b2abb7a4b141d0",
+        "bytes": 15326,
+        "dark_sha256": "1f50d0d5b7a64617b276bf1280618b331f96cf2f17de86cf2db1070017d0e0cb",
+        "dark_bytes": 14964
+      }
+    },
+    {
+      "name": "ace-music-model-executor",
+      "title": "ACE-Music Model Executor",
+      "author": "Korat",
+      "about": "Turn a prompt or a score into music with ACE-Music V1 Flash. Extend a track or create a new arrangement.",
+      "licence": "Apache-2.0",
+      "official": true,
+      "tags": [
+        "ace",
+        "audio",
+        "music",
+        "song"
+      ],
+      "home": "https://github.com/korat-org/korat-plugin-ace-music",
+      "versions": [
+        {
+          "file": "ace-music-model-executor.wasm",
+          "bytes": 2575493,
+          "sha256": "d3c72b0fb5babcb3d7df5e88399c0ea6b5a65b01ddcc5f111b89c9228125d5ff",
+          "version": "1.0.0",
+          "files": [
+            {
+              "file": "ace-music-model-executor.wasm",
+              "bytes": 2575493,
+              "sha256": "d3c72b0fb5babcb3d7df5e88399c0ea6b5a65b01ddcc5f111b89c9228125d5ff"
+            }
+          ],
+          "api": 7,
+          "sites": [
+            "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash"
+          ],
+          "nodes": [
+            {
+              "key": "ace-music.sing",
+              "title": "ACE-Music (Text to Music)",
+              "en": "ACE-Music (Text to Music)"
+            },
+            {
+              "key": "ace-music.write",
+              "title": "ACE-Music (Write Score)",
+              "en": "ACE-Music (Write Score)"
+            }
+          ],
+          "channel": "stable",
+          "date": "2027-01-02",
+          "sources": [
+            {
+              "platform": "github",
+              "repo": "korat-org/korat-plugin-ace-music",
+              "tag": "v1.0.0",
+              "downloads": 0
+            }
+          ],
+          "licence": "Apache-2.0",
+          "needs": {
+            "kernels": 1,
+            "ops": {
+              "host_rows": 1,
+              "group_norm": 1,
+              "conv_full": 1,
+              "add": 1,
+              "attend": 1,
+              "attend_gated": 1,
+              "attend_whole": 1,
+              "best_rows": 1,
+              "copy": 1,
+              "dense": 1,
+              "draw_words": 1,
+              "gdn": 1,
+              "gdn_rows": 1,
+              "keep_gated": 1,
+              "keep_rows": 1,
+              "knee_sound": 1,
+              "linear": 1,
+              "linear_full": 1,
+              "linear_half": 1,
+              "loop_enter": 1,
+              "mix": 1,
+              "mlp": 1,
+              "norm_rows": 1,
+              "overlap_add": 1,
+              "product": 1,
+              "refine_rows": 1,
+              "snake_rows": 1,
+              "spec_conv": 1,
+              "spec_conv_transpose": 1,
+              "spec_fold": 1,
+              "spec_ifft": 1,
+              "take_rows": 1,
+              "wide_rows": 1,
+              "word_rows": 1,
+              "zeros": 1
+            }
+          },
+          "downloads": 0,
+          "downloads_partial": false
+        }
+      ],
+      "project": {
+        "platform": "github",
+        "repo": "korat-org/korat-plugin-ace-music",
+        "repo_id": 1520659922,
+        "owner_id": 376560853
+      },
+      "readme_url": "https://github.com/korat-org/korat-plugin-ace-music/blob/main/README.md",
+      "repositories": [
+        {
+          "platform": "github",
+          "repo": "korat-org/korat-plugin-ace-music",
+          "tags": [
+            "ace",
+            "audio",
+            "music",
+            "song"
+          ],
+          "downloads": 0,
+          "downloads_partial": false
+        }
+      ],
+      "downloads": 0,
+      "downloads_partial": false,
+      "stats_updated": "2027-01-02T10:17:50Z",
+      "readme_sha256": "f2dea0a6504af7fc1334da4edc348886c8f48fa8e2fbf3e42ababef67ae58b90",
+      "readme_bytes": 1601,
+      "preview": {
+        "platform": "github",
+        "repo": "korat-org/korat-plugin-ace-music",
+        "version": "1.0.0",
+        "source": "readme",
+        "sha256": "e700390f983742e71a05a5aaf5ecc7020107604914fa9dfdaf6e7e20b9cd19b2",
+        "bytes": 14604,
+        "dark_sha256": "2e3e16fdd6a686e7fdfc126ba70f5ef1f2aa1293d2e24a2855c6f5829494ae72",
+        "dark_bytes": 14698
+      }
+    },
+    {
+      "name": "chatterbox-model-executor",
+      "title": "Chatterbox Model Executor",
+      "author": "Korat",
+      "about": "Generate multilingual speech from a reference recording or convert an existing clip to a different voice.",
+      "licence": "Apache-2.0",
+      "official": true,
+      "tags": [
+        "audio",
+        "multilingual",
+        "speech",
+        "tts",
+        "voice-conversion"
+      ],
+      "home": "https://github.com/korat-org/korat-plugin-chatterbox",
+      "versions": [
+        {
+          "file": "chatterbox-model-executor.wasm",
+          "bytes": 5097123,
+          "sha256": "b0234a9153d6a0c83f719f36127d65c71ca6cb6cd92666019535f2813be4cda5",
+          "version": "1.0.0",
+          "files": [
+            {
+              "file": "chatterbox-model-executor.wasm",
+              "bytes": 5097123,
+              "sha256": "b0234a9153d6a0c83f719f36127d65c71ca6cb6cd92666019535f2813be4cda5"
+            }
+          ],
+          "api": 7,
+          "sites": [],
+          "nodes": [
+            {
+              "key": "chatterbox.speak",
+              "title": "Chatterbox (Text to Speech)",
+              "en": "Chatterbox (Text to Speech)"
+            },
+            {
+              "key": "chatterbox.change",
+              "title": "Chatterbox (Change Voice)",
+              "en": "Chatterbox (Change Voice)"
+            }
+          ],
+          "channel": "stable",
+          "date": "2027-01-02",
+          "sources": [
+            {
+              "platform": "github",
+              "repo": "korat-org/korat-plugin-chatterbox",
+              "tag": "v1.0.0",
+              "downloads": 0
+            }
+          ],
+          "licence": "Apache-2.0",
+          "needs": {
+            "kernels": 1,
+            "ops": {
+              "conv1d": 1,
+              "conv_transpose1d": 1,
+              "add": 1,
+              "leaky_relu": 1,
+              "elu": 1,
+              "gelu": 1,
+              "silu": 1,
+              "snake": 1,
+              "depthwise1d": 1,
+              "rope1d": 1,
+              "gather1d": 1,
+              "lstm1d": 1,
+              "mirror_add1d": 1,
+              "code_sum1d": 1,
+              "channel_stats1d": 1,
+              "copy": 1,
+              "layer_norm_act1d": 1,
+              "head_attention1d": 1,
+              "self_attention1d": 1,
+              "flow_step1d": 1,
+              "hift_source1d": 1,
+              "hift_istft1d": 1,
+              "segment_context1d": 1,
+              "segment_gate1d": 1,
+              "draw_tokens": 1,
+              "table_rows": 1,
+              "dot_rows": 1,
+              "linear": 1,
+              "mlp": 1,
+              "keep_rows": 1,
+              "attend": 1,
+              "ln_rows": 1,
+              "act_rows": 1
+            }
+          },
+          "downloads": 0,
+          "downloads_partial": false
+        }
+      ],
+      "project": {
+        "platform": "github",
+        "repo": "korat-org/korat-plugin-chatterbox",
+        "repo_id": 1520659963,
+        "owner_id": 376560853
+      },
+      "readme_url": "https://github.com/korat-org/korat-plugin-chatterbox/blob/main/README.md",
+      "repositories": [
+        {
+          "platform": "github",
+          "repo": "korat-org/korat-plugin-chatterbox",
+          "tags": [
+            "audio",
+            "multilingual",
+            "speech",
+            "tts",
+            "voice-conversion"
+          ],
+          "downloads": 0,
+          "downloads_partial": false
+        }
+      ],
+      "downloads": 0,
+      "downloads_partial": false,
+      "stats_updated": "2027-01-02T10:17:50Z",
+      "readme_sha256": "06330c98bf66b4b9fed228bbc0164e55a3f469327d2e8ae8706d095f2bce5a81",
+      "readme_bytes": 1611,
+      "preview": {
+        "platform": "github",
+        "repo": "korat-org/korat-plugin-chatterbox",
+        "version": "1.0.0",
+        "source": "readme",
+        "sha256": "e61a6421598b5b06b899104290a4ae65a6584a1d178615cc6214246b2811c731",
+        "bytes": 16158,
+        "dark_sha256": "88c244ac510c85243f79a64e810115232dffd93f3c2ccfc633a8e9a43a73dc49",
+        "dark_bytes": 16110
+      }
+    },
+    {
+      "name": "drama-3-model-executor",
+      "title": "Drama 3 Model Executor",
+      "author": "Korat",
+      "about": "Write dialogue for multiple speakers, continue a recording or repair a passage without replacing the rest.",
+      "licence": "Apache-2.0",
+      "official": true,
+      "tags": [
+        "audio",
+        "dialogue",
+        "speech",
+        "tts"
+      ],
+      "home": "https://github.com/korat-org/korat-plugin-drama-3",
+      "versions": [
+        {
+          "file": "drama-3-model-executor.wasm",
+          "bytes": 352185,
+          "sha256": "9c60a0ed1f17d42a9230829124096331686c58dee85d6e75ab031d58ce5854bd",
+          "version": "1.0.0",
+          "files": [
+            {
+              "file": "drama-3-model-executor.wasm",
+              "bytes": 352185,
+              "sha256": "9c60a0ed1f17d42a9230829124096331686c58dee85d6e75ab031d58ce5854bd"
+            }
+          ],
+          "api": 7,
+          "sites": [],
+          "nodes": [
+            {
+              "key": "drama3.speak",
+              "title": "Drama 3 (Multi-Speaker Dialogue)",
+              "en": "Drama 3 (Multi-Speaker Dialogue)"
+            }
+          ],
+          "channel": "stable",
+          "date": "2027-01-02",
+          "sources": [
+            {
+              "platform": "github",
+              "repo": "korat-org/korat-plugin-drama-3",
+              "tag": "v1.0.0",
+              "downloads": 0
+            }
+          ],
+          "licence": "Apache-2.0",
+          "needs": {
+            "dialogue": 1
+          },
+          "downloads": 0,
+          "downloads_partial": false
+        }
+      ],
+      "project": {
+        "platform": "github",
+        "repo": "korat-org/korat-plugin-drama-3",
+        "repo_id": 1520660129,
+        "owner_id": 376560853
+      },
+      "readme_url": "https://github.com/korat-org/korat-plugin-drama-3/blob/main/README.md",
+      "repositories": [
+        {
+          "platform": "github",
+          "repo": "korat-org/korat-plugin-drama-3",
+          "tags": [
+            "audio",
+            "dialogue",
+            "speech",
+            "tts"
+          ],
+          "downloads": 0,
+          "downloads_partial": false
+        }
+      ],
+      "downloads": 0,
+      "downloads_partial": false,
+      "stats_updated": "2027-01-02T10:17:50Z",
+      "readme_sha256": "4777cead6c705005326b4479ef8570a9553a4ed26816669fd63c547e6d107b79",
+      "readme_bytes": 1557,
+      "preview": {
+        "platform": "github",
+        "repo": "korat-org/korat-plugin-drama-3",
+        "version": "1.0.0",
+        "source": "readme",
+        "sha256": "dbc2ee1af6e2ff6f5ced9b3aa678d76e7ca19280a65b8cb46445b620e9f087fe",
+        "bytes": 17410,
+        "dark_sha256": "150c2819cf76a914764eb3906a61cc7ed306e4dab07ac22a98dca35d09e30eec",
+        "dark_bytes": 17414
+      }
+    },
+    {
+      "name": "kokoro-model-executor",
+      "title": "Kokoro Model Executor",
+      "author": "Korat",
+      "about": "Read text aloud with Kokoro-82M. Choose from dozens of voices across nine languages.",
+      "licence": "Apache-2.0",
+      "official": true,
+      "tags": [
+        "audio",
+        "multilingual",
+        "speech",
+        "tts"
+      ],
+      "home": "https://github.com/korat-org/korat-plugin-kokoro",
+      "versions": [
+        {
+          "file": "kokoro-model-executor.wasm",
+          "bytes": 7059347,
+          "sha256": "0d0e68af3a07b53a5a055fe1e34cdbaac69ca39cac426eab911866f29a3b10a0",
+          "version": "1.0.0",
+          "files": [
+            {
+              "file": "kokoro-model-executor.wasm",
+              "bytes": 7059347,
+              "sha256": "0d0e68af3a07b53a5a055fe1e34cdbaac69ca39cac426eab911866f29a3b10a0"
+            }
+          ],
+          "api": 7,
+          "sites": [],
+          "nodes": [
+            {
+              "key": "kokoro.speak",
+              "title": "Kokoro (Text to Speech)",
+              "en": "Kokoro (Text to Speech)"
+            }
+          ],
+          "channel": "stable",
+          "date": "2027-01-02",
+          "sources": [
+            {
+              "platform": "github",
+              "repo": "korat-org/korat-plugin-kokoro",
+              "tag": "v1.0.0",
+              "downloads": 0
+            }
+          ],
+          "licence": "Apache-2.0",
+          "needs": {
+            "kernels": 1,
+            "ops": {
+              "conv1d": 1,
+              "conv_transpose1d": 1,
+              "add": 1,
+              "leaky_relu": 1,
+              "gelu_tanh": 1,
+              "snake": 1,
+              "layer_norm1d": 1,
+              "instance_norm1d": 1,
+              "attention1d": 1,
+              "lstm1d": 1,
+              "gather1d": 1,
+              "upsample2_depthwise1d": 1,
+              "mirror_add1d": 1,
+              "harmonic_source": 1,
+              "sine_istft": 1,
+              "copy": 1,
+              "dots1d": 1
+            }
+          },
+          "downloads": 0,
+          "downloads_partial": false
+        }
+      ],
+      "project": {
+        "platform": "github",
+        "repo": "korat-org/korat-plugin-kokoro",
+        "repo_id": 1520660265,
+        "owner_id": 376560853
+      },
+      "readme_url": "https://github.com/korat-org/korat-plugin-kokoro/blob/main/README.md",
+      "repositories": [
+        {
+          "platform": "github",
+          "repo": "korat-org/korat-plugin-kokoro",
+          "tags": [
+            "audio",
+            "multilingual",
+            "speech",
+            "tts"
+          ],
+          "downloads": 0,
+          "downloads_partial": false
+        }
+      ],
+      "downloads": 0,
+      "downloads_partial": false,
+      "stats_updated": "2027-01-02T10:17:50Z",
+      "readme_sha256": "86b291a44af2c6342390cdf287d363776d9eec92fcb3af3f0ae32c248e2bee92",
+      "readme_bytes": 1515,
+      "preview": {
+        "platform": "github",
+        "repo": "korat-org/korat-plugin-kokoro",
+        "version": "1.0.0",
+        "source": "readme",
+        "sha256": "48b63aa2f9577af7db59c776faa3230a56fd9ee1a01b4d8df802faf7e0c594fe",
+        "bytes": 14394,
+        "dark_sha256": "9a360c90dfc4d87215f12f34cfa9189eeb07e00f298339c37e585d0eb68fed27",
+        "dark_bytes": 13986
+      }
+    },
+    {
+      "name": "omnivoice-model-executor",
+      "title": "OmniVoice Model Executor",
+      "author": "Korat",
+      "about": "Create speech in around 600 languages. Use a reference recording or describe a voice by its pitch, accent and age.",
+      "licence": "Apache-2.0",
+      "official": true,
+      "tags": [
+        "audio",
+        "multilingual",
+        "speech",
+        "tts",
+        "voice-design"
+      ],
+      "home": "https://github.com/korat-org/korat-plugin-omnivoice",
+      "versions": [
+        {
+          "file": "omnivoice-model-executor.wasm",
+          "bytes": 2503196,
+          "sha256": "953ddfe1a05725982312bd01ac7667f4d27525897000e2b8bce70a984e0c6062",
+          "version": "1.0.0",
+          "files": [
+            {
+              "file": "omnivoice-model-executor.wasm",
+              "bytes": 2503196,
+              "sha256": "953ddfe1a05725982312bd01ac7667f4d27525897000e2b8bce70a984e0c6062"
+            }
+          ],
+          "api": 7,
+          "sites": [],
+          "nodes": [
+            {
+              "key": "omnivoice.speak",
+              "title": "OmniVoice (Text to Speech)",
+              "en": "OmniVoice (Text to Speech)"
+            }
+          ],
+          "channel": "stable",
+          "date": "2027-01-02",
+          "sources": [
+            {
+              "platform": "github",
+              "repo": "korat-org/korat-plugin-omnivoice",
+              "tag": "v1.0.0",
+              "downloads": 0
+            }
+          ],
+          "licence": "Apache-2.0",
+          "needs": {
+            "kernels": 1,
+            "ops": {
+              "conv1d": 1,
+              "conv_transpose1d": 1,
+              "add": 1,
+              "elu": 1,
+              "gelu": 1,
+              "snake": 1,
+              "layer_norm1d": 1,
+              "channel_norm1d": 1,
+              "attention1d": 1,
+              "code_sum1d": 1,
+              "code_search1d": 1,
+              "copy": 1,
+              "places": 1,
+              "code_rows": 1,
+              "mask_score": 1,
+              "mask_pick": 1,
+              "mask_few": 1,
+              "add_scaled": 1,
+              "whole_qkv": 1,
+              "whole_attention": 1,
+              "whole_linear": 1,
+              "whole_mlp": 1
+            }
+          },
+          "downloads": 0,
+          "downloads_partial": false
+        }
+      ],
+      "project": {
+        "platform": "github",
+        "repo": "korat-org/korat-plugin-omnivoice",
+        "repo_id": 1520660308,
+        "owner_id": 376560853
+      },
+      "readme_url": "https://github.com/korat-org/korat-plugin-omnivoice/blob/main/README.md",
+      "repositories": [
+        {
+          "platform": "github",
+          "repo": "korat-org/korat-plugin-omnivoice",
+          "tags": [
+            "audio",
+            "multilingual",
+            "speech",
+            "tts",
+            "voice-design"
+          ],
+          "downloads": 0,
+          "downloads_partial": false
+        }
+      ],
+      "downloads": 0,
+      "downloads_partial": false,
+      "stats_updated": "2027-01-02T10:17:50Z",
+      "readme_sha256": "1b6e62371fe19c324d99deab5565d039b470b8dc6f8ed575b19d4cc3f58d423c",
+      "readme_bytes": 1560,
+      "preview": {
+        "platform": "github",
+        "repo": "korat-org/korat-plugin-omnivoice",
+        "version": "1.0.0",
+        "source": "readme",
+        "sha256": "9d2a024e209d5257da74a2164aab5c167f5019f58c8df48ffb09e79012e90266",
+        "bytes": 17584,
+        "dark_sha256": "72e912303fa67271605aab08f8b1d6a7f3bf4070a6025dc5e9346b8a21902768",
+        "dark_bytes": 17830
+      }
+    },
+    {
+      "name": "qwen3-tts-model-executor",
+      "title": "Qwen3-TTS Model Executor",
+      "author": "Korat",
+      "about": "Synthesize speech from a reference, select a preset voice or describe the voice you want in words.",
+      "licence": "Apache-2.0",
+      "official": true,
+      "tags": [
+        "audio",
+        "qwen",
+        "speech",
+        "tts",
+        "voice-design"
+      ],
+      "home": "https://github.com/korat-org/korat-plugin-qwen3-tts",
+      "versions": [
+        {
+          "file": "qwen3-tts-model-executor.wasm",
+          "bytes": 2664648,
+          "sha256": "c1d7eb5c65106e3cb2df6e67585affaf45641f91a96d95ba7ddb729ab7fbef30",
+          "version": "1.0.0",
+          "files": [
+            {
+              "file": "qwen3-tts-model-executor.wasm",
+              "bytes": 2664648,
+              "sha256": "c1d7eb5c65106e3cb2df6e67585affaf45641f91a96d95ba7ddb729ab7fbef30"
+            }
+          ],
+          "api": 7,
+          "sites": [],
+          "nodes": [
+            {
+              "key": "qwen-tts.speak",
+              "title": "Qwen3-TTS (Text to Speech)",
+              "en": "Qwen3-TTS (Text to Speech)"
+            }
+          ],
+          "channel": "stable",
+          "date": "2027-01-02",
+          "sources": [
+            {
+              "platform": "github",
+              "repo": "korat-org/korat-plugin-qwen3-tts",
+              "tag": "v1.0.0",
+              "downloads": 0
+            }
+          ],
+          "licence": "Apache-2.0",
+          "needs": {
+            "kernels": 1,
+            "ops": {
+              "conv1d": 1,
+              "conv_transpose1d": 1,
+              "add": 1,
+              "leaky_relu": 1,
+              "elu": 1,
+              "tanh": 1,
+              "gelu": 1,
+              "snake": 1,
+              "layer_norm1d": 1,
+              "rms_norm1d": 1,
+              "depthwise1d": 1,
+              "scale_add1d": 1,
+              "rope1d": 1,
+              "swiglu1d": 1,
+              "attention1d": 1,
+              "code_sum1d": 1,
+              "code_search1d": 1,
+              "pad1d": 1,
+              "channel_stats1d": 1,
+              "copy": 1,
+              "linear": 1,
+              "dense": 1,
+              "mlp": 1,
+              "keep_rows": 1,
+              "attend": 1,
+              "norm_rows": 1,
+              "wide_rows": 1,
+              "sum_rows": 1,
+              "draw_rows": 1
+            }
+          },
+          "downloads": 0,
+          "downloads_partial": false
+        }
+      ],
+      "project": {
+        "platform": "github",
+        "repo": "korat-org/korat-plugin-qwen3-tts",
+        "repo_id": 1520660495,
+        "owner_id": 376560853
+      },
+      "readme_url": "https://github.com/korat-org/korat-plugin-qwen3-tts/blob/main/README.md",
+      "repositories": [
+        {
+          "platform": "github",
+          "repo": "korat-org/korat-plugin-qwen3-tts",
+          "tags": [
+            "audio",
+            "qwen",
+            "speech",
+            "tts",
+            "voice-design"
+          ],
+          "downloads": 0,
+          "downloads_partial": false
+        }
+      ],
+      "downloads": 0,
+      "downloads_partial": false,
+      "stats_updated": "2027-01-02T10:17:50Z",
+      "readme_sha256": "2e806cf5e8fcc8dac868ba78c35c4bdd02b02ac6bbeed790af2611b23233ca7c",
+      "readme_bytes": 1558,
+      "preview": {
+        "platform": "github",
+        "repo": "korat-org/korat-plugin-qwen3-tts",
+        "version": "1.0.0",
+        "source": "readme",
+        "sha256": "d146110590d0739cde8fd76feffc34a300209e1a340df524c8a6157ab9e7a66b",
+        "bytes": 15046,
+        "dark_sha256": "8ae09ca008a235f15eefaff48e8703952425f4292dd5c9ee9bbc11e5a9daff60",
+        "dark_bytes": 14954
+      }
+    },
+    {
+      "name": "voxcpm-model-executor",
+      "title": "VoxCPM Model Executor",
+      "author": "Korat",
+      "about": "Generate speech, continue a recording or remove background noise. Use a reference clip or describe a voice.",
+      "licence": "Apache-2.0",
+      "official": true,
+      "tags": [
+        "audio",
+        "denoise",
+        "speech",
+        "tts"
+      ],
+      "home": "https://github.com/korat-org/korat-plugin-voxcpm",
+      "versions": [
+        {
+          "file": "voxcpm-model-executor.wasm",
+          "bytes": 2512689,
+          "sha256": "42f158095fc4854bd5cce28ac0c94b234f73d33267ce7d2eac536dca31ee9902",
+          "version": "1.0.0",
+          "files": [
+            {
+              "file": "voxcpm-model-executor.wasm",
+              "bytes": 2512689,
+              "sha256": "42f158095fc4854bd5cce28ac0c94b234f73d33267ce7d2eac536dca31ee9902"
+            }
+          ],
+          "api": 7,
+          "sites": [],
+          "nodes": [
+            {
+              "key": "voxcpm.speak",
+              "title": "VoxCPM (Text to Speech)",
+              "en": "VoxCPM (Text to Speech)"
+            },
+            {
+              "key": "voxcpm.clean",
+              "title": "Denoise Recording (ZipEnhancer)",
+              "en": "Denoise Recording (ZipEnhancer)"
+            }
+          ],
+          "channel": "stable",
+          "date": "2027-01-02",
+          "sources": [
+            {
+              "platform": "github",
+              "repo": "korat-org/korat-plugin-voxcpm",
+              "tag": "v1.0.0",
+              "downloads": 0
+            }
+          ],
+          "licence": "Apache-2.0",
+          "needs": {
+            "kernels": 1,
+            "ops": {
+              "conv1d": 1,
+              "conv_transpose1d": 1,
+              "add": 1,
+              "tanh": 1,
+              "snake": 1,
+              "channel_step1d": 1,
+              "copy": 1,
+              "zeros": 1,
+              "linear": 1,
+              "mlp": 1,
+              "keep_rows": 1,
+              "attend": 1,
+              "norm_rows": 1,
+              "act_rows": 1,
+              "sum_rows": 1,
+              "flow_step": 1,
+              "gemm_f32": 1,
+              "copy_rows": 1,
+              "picture_norm": 1,
+              "swoosh": 1,
+              "zip_weights": 1,
+              "zip_apply": 1,
+              "tanh_gate": 1,
+              "gate_onto": 1,
+              "zip_conv": 1,
+              "bypass": 1,
+              "zip_down": 1,
+              "zip_up": 1
+            }
+          },
+          "downloads": 0,
+          "downloads_partial": false
+        }
+      ],
+      "project": {
+        "platform": "github",
+        "repo": "korat-org/korat-plugin-voxcpm",
+        "repo_id": 1520660630,
+        "owner_id": 376560853
+      },
+      "readme_url": "https://github.com/korat-org/korat-plugin-voxcpm/blob/main/README.md",
+      "repositories": [
+        {
+          "platform": "github",
+          "repo": "korat-org/korat-plugin-voxcpm",
+          "tags": [
+            "audio",
+            "denoise",
+            "speech",
+            "tts"
+          ],
+          "downloads": 0,
+          "downloads_partial": false
+        }
+      ],
+      "downloads": 0,
+      "downloads_partial": false,
+      "stats_updated": "2027-01-02T10:17:50Z",
+      "readme_sha256": "5f4542710b646bc10fcb52fff2a4934efabe4626f47fa7cee267ebdcf9d8d09b",
+      "readme_bytes": 1593,
+      "preview": {
+        "platform": "github",
+        "repo": "korat-org/korat-plugin-voxcpm",
+        "version": "1.0.0",
+        "source": "readme",
+        "sha256": "3562fa7b6f6a8cdd00f40088ae91a51f6216252f1bdf3e10dfdeff9951825b35",
+        "bytes": 17486,
+        "dark_sha256": "a35d75bc40f1b1b686dbc12856a25f225ff164e5323575a32920e408d64ba3b3",
+        "dark_bytes": 17348
+      }
+    },
+    {
+      "name": "yue2-model-executor",
+      "title": "YuE2 Model Executor",
+      "author": "Korat",
+      "about": "Create songs and instrumentals from lyrics, prompts or a hummed melody. Edit the score or extend a recording.",
+      "licence": "Apache-2.0",
+      "official": true,
+      "tags": [
+        "audio",
+        "music",
+        "song",
+        "yue"
+      ],
+      "home": "https://github.com/korat-org/korat-plugin-yue2",
+      "versions": [
+        {
+          "file": "yue2-model-executor.wasm",
+          "bytes": 3352439,
+          "sha256": "a193b4a9c0ced55ae293802b9f91d5efc1c584342e97e995a2359c5336230435",
+          "version": "1.0.0",
+          "files": [
+            {
+              "file": "yue2-model-executor.wasm",
+              "bytes": 3352439,
+              "sha256": "a193b4a9c0ced55ae293802b9f91d5efc1c584342e97e995a2359c5336230435"
+            }
+          ],
+          "api": 7,
+          "sites": [],
+          "nodes": [
+            {
+              "key": "yue2.sing",
+              "title": "YuE2 (Text to Music)",
+              "en": "YuE2 (Text to Music)"
+            },
+            {
+              "key": "yue2.edit-score",
+              "title": "Edit Score",
+              "en": "Edit Score"
+            }
+          ],
+          "channel": "stable",
+          "date": "2027-01-02",
+          "sources": [
+            {
+              "platform": "github",
+              "repo": "korat-org/korat-plugin-yue2",
+              "tag": "v1.0.0",
+              "downloads": 0
+            }
+          ],
+          "licence": "Apache-2.0",
+          "needs": {
+            "kernels": 1,
+            "ops": {
+              "act_rows": 1,
+              "add": 1,
+              "add_row": 1,
+              "argmax_rows": 1,
+              "attend": 1,
+              "attend_behind": 1,
+              "attend_self": 1,
+              "axpby": 1,
+              "best_rows": 1,
+              "conformer_mid": 1,
+              "conv1d": 1,
+              "conv_transpose1d": 1,
+              "copy": 1,
+              "dense": 1,
+              "depthwise1d": 1,
+              "scaled_dot_rows": 1,
+              "draw_best": 1,
+              "even_rows": 1,
+              "feed_forward": 1,
+              "gather1d": 1,
+              "gelu": 1,
+              "group_silu1d": 1,
+              "guide_rows": 1,
+              "half_rows": 1,
+              "hand_keys": 1,
+              "keep_rows": 1,
+              "keep_still": 1,
+              "layer_norm1d": 1,
+              "layer_norm_rows": 1,
+              "linear": 1,
+              "ln_full": 1,
+              "log_mel": 1,
+              "mix_onto": 1,
+              "mlp": 1,
+              "norm_rows": 1,
+              "norm_twice": 1,
+              "pick_on": 1,
+              "planes_rows": 1,
+              "project_rows": 1,
+              "response_norm1d": 1,
+              "scale_add1d": 1,
+              "snake": 1,
+              "sum_rows": 1,
+              "swiglu_onto": 1,
+              "take_half_rows": 1,
+              "weave": 1,
+              "wide_rows": 1
+            }
+          },
+          "downloads": 0,
+          "downloads_partial": false
+        }
+      ],
+      "project": {
+        "platform": "github",
+        "repo": "korat-org/korat-plugin-yue2",
+        "repo_id": 1520660754,
+        "owner_id": 376560853
+      },
+      "readme_url": "https://github.com/korat-org/korat-plugin-yue2/blob/main/README.md",
+      "repositories": [
+        {
+          "platform": "github",
+          "repo": "korat-org/korat-plugin-yue2",
+          "tags": [
+            "audio",
+            "music",
+            "song",
+            "yue"
+          ],
+          "downloads": 0,
+          "downloads_partial": false
+        }
+      ],
+      "downloads": 0,
+      "downloads_partial": false,
+      "stats_updated": "2027-01-02T10:17:50Z",
+      "readme_sha256": "959e59cb73ef5decb3414d3dea8217311b5102c3ae60bf7d801ee42ae2dc3f2d",
+      "readme_bytes": 1567,
+      "preview": {
+        "platform": "github",
+        "repo": "korat-org/korat-plugin-yue2",
+        "version": "1.0.0",
+        "source": "readme",
+        "sha256": "acf19652ceb6812fc2a950d8b70b80b1fbb87ecd70f285e755374d019d63a0c0",
+        "bytes": 14454,
+        "dark_sha256": "d8141967720f85d38e62afe57ac55010409f9a67683c73cc35489d94c273651e",
+        "dark_bytes": 14358
+      }
+    }
+  ],
+  "updated": "2027-01-02T10:17:50Z"
+}

@@ -1,0 +1,7 @@
+{
+ "id": "rev",
+ "maker": "Rev AI",
+ "models": [
+  {"key": "rev-reverb", "title": "Rev Reverb", "out": "text", "more": [{"key": "srt", "ty": "file", "name": "字幕", "en": "subtitles"}, {"key": "json", "ty": "file", "name": "时间戳", "en": "timestamps"}], "zh": "录音转文字", "en": "Recordings to text", "inputs": [{"key": "audio", "ty": "audio", "required": true}], "widgets": [{"key": "language", "kind": "text", "name": "语言代码（空：自动）", "en": "Language code (empty: auto)"}, {"key": "verbatim", "kind": "toggle", "def": false, "name": "逐字转写", "en": "Verbatim transcription"}]}
+ ]
+}

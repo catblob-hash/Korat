@@ -1,0 +1,14 @@
+{
+ "id": "blockade",
+ "name": "Blockade Labs",
+ "keys_url": "https://api.blockadelabs.com",
+ "base": "https://backend.blockadelabs.com",
+ "cred": [{"key": "key", "label": "API Key"}],
+ "auth": {"kind": "header", "name": "x-api-key", "value": "{cred.key}"},
+ "flows": {
+  "std": {"submit": {"method": "POST"}, "task": "id", "poll": {"method": "GET", "path": "/api/v1/imagine/requests/{task}", "every": 4, "status": "request.status", "done": ["complete"], "failed": ["abort", "error"]}, "result": [{"path": "request.file_url", "as": "url"}, {"path": "request.depth_map_url", "as": "url", "to": "depth"}], "error": ["request.error_message", "error"]}
+ },
+ "routes": [
+  {"model": "skybox-ai", "id": "skybox", "doc": "https://api-documentation.blockadelabs.com/api/skybox.html", "flow": "std", "path": "/api/v1/skybox", "body": {"skybox_style_id": "$style", "prompt": "$prompt", "negative_text": "$negative", "enhance_prompt": "$enhance", "seed": "$seed", "image_to_pano_init_image": "$image"}, "as": "base64"}
+ ]
+}

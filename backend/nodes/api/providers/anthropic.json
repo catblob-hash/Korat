@@ -1,0 +1,13 @@
+{
+ "id": "anthropic",
+ "name": "Anthropic",
+ "builtin": true,
+ "keys_url": "https://platform.claude.com/keys/api-keys",
+ "base": "https://api.anthropic.com/v1",
+ "llm": {"format": "anthropic", "path": ""},
+ "cred": [{"key": "key", "label": "API Key"}],
+ "auth": {"kind": "header", "name": "x-api-key", "value": "{cred.key}"},
+ "headers": {"anthropic-version": "2023-06-01"},
+ "flows": {},
+ "routes": []
+}

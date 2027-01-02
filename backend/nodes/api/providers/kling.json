@@ -1,0 +1,394 @@
+{
+ "id": "kling",
+ "name": "Kling AI",
+ "keys_url": "https://kling.ai/dev/api-key",
+ "base": "https://api-singapore.klingai.com",
+ "regions": [
+  {
+   "name": "国际",
+   "en": "International",
+   "base": "https://api-singapore.klingai.com"
+  },
+  {
+   "name": "中国",
+   "en": "China",
+   "base": "https://api-beijing.klingai.com"
+  }
+ ],
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Key"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "Authorization",
+  "value": "Bearer {cred.key}"
+ },
+ "flows": {
+  "task": {
+   "submit": {
+    "method": "POST",
+    "ok": {
+     "path": "code",
+     "is": [
+      0
+     ]
+    }
+   },
+   "task": "data.id",
+   "poll": {
+    "method": "GET",
+    "path": "/tasks?task_ids={task}",
+    "every": 5,
+    "status": "data.0.status",
+    "done": [
+     "succeeded",
+     "succeed"
+    ],
+    "failed": [
+     "failed"
+    ]
+   },
+   "result": [
+    {
+     "path": "data.0.outputs.*.url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "data.0.message",
+    "message"
+   ]
+  },
+  "solution": {
+   "submit": {
+    "method": "POST",
+    "ok": {
+     "path": "code",
+     "is": [
+      0
+     ]
+    }
+   },
+   "task": "data.task_id",
+   "poll": {
+    "method": "GET",
+    "path": "/solutions?task_ids={task}",
+    "every": 10,
+    "status": "data.0.status",
+    "done": [
+     "succeed",
+     "succeeded"
+    ],
+    "failed": [
+     "failed"
+    ]
+   },
+   "result": [
+    {
+     "path": "data.0.outputs.*.url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "data.0.message",
+    "message"
+   ]
+  },
+  "image": {
+   "submit": {
+    "method": "POST",
+    "path": "/v1/images/generations",
+    "ok": {
+     "path": "code",
+     "is": [
+      0
+     ]
+    }
+   },
+   "task": "data.task_id",
+   "poll": {
+    "method": "GET",
+    "path": "/v1/images/generations/{task}",
+    "every": 5,
+    "status": "data.task_status",
+    "done": [
+     "succeed"
+    ],
+    "failed": [
+     "failed"
+    ]
+   },
+   "result": [
+    {
+     "path": "data.task_result.images.*.url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "data.task_status_msg",
+    "message"
+   ]
+  },
+  "multi_image": {
+   "submit": {
+    "method": "POST",
+    "path": "/v1/images/multi-image2image",
+    "ok": {
+     "path": "code",
+     "is": [
+      0
+     ]
+    }
+   },
+   "task": "data.task_id",
+   "poll": {
+    "method": "GET",
+    "path": "/v1/images/multi-image2image/{task}",
+    "every": 5,
+    "status": "data.task_status",
+    "done": [
+     "succeed"
+    ],
+    "failed": [
+     "failed"
+    ]
+   },
+   "result": [
+    {
+     "path": "data.task_result.images.*.url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "data.task_status_msg",
+    "message"
+   ]
+  },
+  "expand": {
+   "submit": {
+    "method": "POST",
+    "path": "/v1/images/editing/expand",
+    "ok": {
+     "path": "code",
+     "is": [
+      0
+     ]
+    }
+   },
+   "task": "data.task_id",
+   "poll": {
+    "method": "GET",
+    "path": "/v1/images/editing/expand/{task}",
+    "every": 5,
+    "status": "data.task_status",
+    "done": [
+     "succeed"
+    ],
+    "failed": [
+     "failed"
+    ]
+   },
+   "result": [
+    {
+     "path": "data.task_result.images.*.url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "data.task_status_msg",
+    "message"
+   ]
+  },
+  "angles": {
+   "submit": {
+    "method": "POST",
+    "path": "/v1/general/ai-multi-shot",
+    "ok": {
+     "path": "code",
+     "is": [
+      0
+     ]
+    }
+   },
+   "task": "data.task_id",
+   "poll": {
+    "method": "GET",
+    "path": "/v1/general/ai-multi-shot/{task}",
+    "every": 5,
+    "status": "data.task_status",
+    "done": [
+     "succeed"
+    ],
+    "failed": [
+     "failed"
+    ]
+   },
+   "result": [
+    {
+     "path": "data.task_result.images.*.*",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "data.task_status_msg",
+    "message"
+   ]
+  },
+  "effects": {
+   "submit": {
+    "method": "POST",
+    "path": "/v1/videos/effects",
+    "ok": {
+     "path": "code",
+     "is": [
+      0
+     ]
+    }
+   },
+   "task": "data.task_id",
+   "poll": {
+    "method": "GET",
+    "path": "/v1/videos/effects/{task}",
+    "every": 5,
+    "status": "data.task_status",
+    "done": [
+     "succeed"
+    ],
+    "failed": [
+     "failed"
+    ]
+   },
+   "result": [
+    {
+     "path": "data.task_result.videos.*.url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "data.task_status_msg",
+    "message"
+   ]
+  },
+  "avatar": {
+   "submit": {
+    "method": "POST",
+    "path": "/v1/videos/avatar/image2video",
+    "ok": {
+     "path": "code",
+     "is": [
+      0
+     ]
+    }
+   },
+   "task": "data.task_id",
+   "poll": {
+    "method": "GET",
+    "path": "/v1/videos/avatar/image2video/{task}",
+    "every": 5,
+    "status": "data.task_status",
+    "done": [
+     "succeed"
+    ],
+    "failed": [
+     "failed"
+    ]
+   },
+   "result": [
+    {
+     "path": "data.task_result.videos.*.url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "data.task_status_msg",
+    "message"
+   ]
+  },
+  "audio": {
+   "submit": {
+    "method": "POST",
+    "path": "/v1/audio/text-to-audio",
+    "ok": {
+     "path": "code",
+     "is": [
+      0
+     ]
+    }
+   },
+   "task": "data.task_id",
+   "poll": {
+    "method": "GET",
+    "path": "/v1/audio/text-to-audio/{task}",
+    "every": 5,
+    "status": "data.task_status",
+    "done": [
+     "succeed"
+    ],
+    "failed": [
+     "failed"
+    ]
+   },
+   "result": [
+    {
+     "path": "data.task_result.audios.*.url_wav",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "data.task_status_msg",
+    "message"
+   ]
+  },
+  "tts": {
+   "submit": {
+    "method": "POST",
+    "path": "/v1/audio/tts",
+    "ok": {
+     "path": "code",
+     "is": [
+      0
+     ]
+    }
+   },
+   "result": [
+    {
+     "path": "data.task_result.audios.*.url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "data.task_status_msg",
+    "message"
+   ]
+  }
+ },
+ "as": "base64",
+ "routes": [
+  {"model": "kling-4-5-preview", "id": "kling-4.5-preview", "doc": "https://kling.ai/document-api/api/video/4-5-preview/text-to-video", "flow": "task", "variants": [{"if": ["!first_frame", "!last_frame"], "path": "/text-to-video/kling-4.5-preview", "body": {"prompt": "$prompt", "settings": {"resolution": "$resolution", "aspect_ratio": "$aspect", "duration": "$seconds"}}}, {"path": "/image-to-video/kling-4.5-preview", "body": {"contents": [{"type": "prompt", "text": "$prompt"}, {"$if": "first_frame", "type": "first_frame", "url": "$first_frame", "id": "first_frame"}, {"$if": "last_frame", "type": "last_frame", "url": "$last_frame", "id": "last_frame"}], "settings": {"resolution": "$resolution", "duration": "$seconds"}}}]},
+  {"model": "kling-4-0", "id": "kling-4.0", "doc": "https://kling.ai/document-api/api/video/4-0/video-omni", "flow": "task", "lacks": ["video", "reference_video"], "map": {"hdr": {"true": "hdr", "false": "sdr"}}, "variants": [{"if": ["!first_frame", "!middle_frame", "!last_frame", "!reference", "!element", "!voice"], "path": "/text-to-video/kling-4.0", "body": {"prompt": "$prompt", "settings": {"resolution": "$resolution", "dynamic_range": "$hdr", "aspect_ratio": {"$if": "aspect!=adaptive", "$value": "$aspect"}, "duration": "$seconds"}}}, {"path": "/omni-video/kling-4.0", "body": {"contents": [{"type": "prompt", "text": "$prompt"}, {"$if": "first_frame", "type": "first_frame", "url": "$first_frame", "id": "first_frame"}, {"$if": "middle_frame>0", "type": "middle_frame", "url": "$middle_frame.0", "id": "frame_1"}, {"$if": "middle_frame>1", "type": "middle_frame", "url": "$middle_frame.1", "id": "frame_2"}, {"$if": "middle_frame>2", "type": "middle_frame", "url": "$middle_frame.2", "id": "frame_3"}, {"$if": "middle_frame>3", "type": "middle_frame", "url": "$middle_frame.3", "id": "frame_4"}, {"$if": "middle_frame>4", "type": "middle_frame", "url": "$middle_frame.4", "id": "frame_5"}, {"$if": "middle_frame>5", "type": "middle_frame", "url": "$middle_frame.5", "id": "frame_6"}, {"$if": "middle_frame>6", "type": "middle_frame", "url": "$middle_frame.6", "id": "frame_7"}, {"$if": "middle_frame>7", "type": "middle_frame", "url": "$middle_frame.7", "id": "frame_8"}, {"$if": "reference>0", "type": "refer_image", "url": "$reference.0", "id": "image_1"}, {"$if": "reference>1", "type": "refer_image", "url": "$reference.1", "id": "image_2"}, {"$if": "reference>2", "type": "refer_image", "url": "$reference.2", "id": "image_3"}, {"$if": "reference>3", "type": "refer_image", "url": "$reference.3", "id": "image_4"}, {"$if": "reference>4", "type": "refer_image", "url": "$reference.4", "id": "image_5"}, {"$if": "reference>5", "type": "refer_image", "url": "$reference.5", "id": "image_6"}, {"$if": "reference>6", "type": "refer_image", "url": "$reference.6", "id": "image_7"}, {"$if": "reference>7", "type": "refer_image", "url": "$reference.7", "id": "image_8"}, {"$if": "reference>8", "type": "refer_image", "url": "$reference.8", "id": "image_9"}, {"$if": "reference>9", "type": "refer_image", "url": "$reference.9", "id": "image_10"}, {"$if": "last_frame", "type": "last_frame", "url": "$last_frame", "id": "last_frame"}, {"$if": "element", "type": "element", "element_id": "$element", "id": "element_1"}, {"$if": "voice", "type": "voice", "voice_id": "$voice", "id": "voice_1"}], "settings": {"resolution": "$resolution", "dynamic_range": "$hdr", "aspect_ratio": "$aspect", "duration": "$seconds", "audio": "native"}}}]},
+  {"model": "kling-4-0-flash", "id": "kling-4.0-flash", "doc": "https://kling.ai/document-api/api/video/4-0-flash/video-omni", "flow": "task", "lacks": ["video", "reference_video"], "variants": [{"if": ["!first_frame", "!reference", "!element"], "path": "/text-to-video/kling-4.0-flash", "body": {"prompt": "$prompt", "settings": {"resolution": "720p", "aspect_ratio": {"$if": "aspect!=adaptive", "$value": "$aspect"}, "duration": "$seconds"}}}, {"path": "/omni-video/kling-4.0-flash", "body": {"contents": [{"type": "prompt", "text": "$prompt"}, {"$if": "first_frame", "type": "first_frame", "url": "$first_frame", "id": "first_frame"}, {"$if": "reference>0", "type": "refer_image", "url": "$reference.0", "id": "image_1"}, {"$if": "reference>1", "type": "refer_image", "url": "$reference.1", "id": "image_2"}, {"$if": "reference>2", "type": "refer_image", "url": "$reference.2", "id": "image_3"}, {"$if": "reference>3", "type": "refer_image", "url": "$reference.3", "id": "image_4"}, {"$if": "reference>4", "type": "refer_image", "url": "$reference.4", "id": "image_5"}, {"$if": "reference>5", "type": "refer_image", "url": "$reference.5", "id": "image_6"}, {"$if": "reference>6", "type": "refer_image", "url": "$reference.6", "id": "image_7"}, {"$if": "reference>7", "type": "refer_image", "url": "$reference.7", "id": "image_8"}, {"$if": "reference>8", "type": "refer_image", "url": "$reference.8", "id": "image_9"}, {"$if": "reference>9", "type": "refer_image", "url": "$reference.9", "id": "image_10"}, {"$if": "element", "type": "element", "element_id": "$element", "id": "element_1"}], "settings": {"aspect_ratio": "$aspect", "duration": "$seconds", "audio": "native", "resolution": "720p"}}}]},
+  {"model": "kling-3-0-turbo", "id": "kling-3.0-turbo", "doc": "https://kling.ai/document-api/api/video/3-0-turbo/text-to-video", "flow": "task", "variants": [{"if": ["!first_frame"], "path": "/text-to-video/kling-3.0-turbo", "body": {"prompt": "$prompt", "settings": {"resolution": "$resolution", "aspect_ratio": "$aspect", "duration": "$seconds"}}}, {"path": "/image-to-video/kling-3.0-turbo", "body": {"contents": [{"type": "prompt", "text": "$prompt"}, {"$if": "first_frame", "type": "first_frame", "url": "$first_frame"}], "settings": {"resolution": "$resolution", "duration": "$seconds"}}}]},
+  {"model": "kling-3-0", "id": "kling-3.0", "doc": "https://kling.ai/document-api/api/video/3-0-omni/image-to-video", "flow": "task", "map": {"sound": {"true": "native", "false": "off"}}, "variants": [{"if": ["!first_frame", "!last_frame", "!element"], "path": "/text-to-video/kling-3.0", "body": {"prompt": "$prompt", "settings": {"multi_shot": "$shots", "audio": "$sound", "resolution": "$resolution", "aspect_ratio": "$aspect", "duration": "$seconds"}}}, {"path": "/image-to-video/kling-3.0", "body": {"contents": [{"type": "prompt", "text": "$prompt"}, {"$if": "first_frame", "type": "first_frame", "url": "$first_frame"}, {"$if": "last_frame", "type": "last_frame", "url": "$last_frame"}, {"$if": "element", "type": "element", "element_id": "$element", "id": "element_1"}], "settings": {"multi_shot": "$shots", "audio": "$sound", "resolution": "$resolution", "duration": "$seconds"}}}]},
+  {"model": "kling-3-0-omni", "id": "kling-3.0-omni", "doc": "https://kling.ai/document-api/api/video/3-0-omni/video-omni", "flow": "task", "lacks": ["video", "reference_video"], "map": {"sound": {"true": "native", "false": "off"}}, "path": "/omni-video/kling-3.0-omni", "body": {"contents": [{"type": "prompt", "text": "$prompt"}, {"$if": "first_frame", "type": "first_frame", "url": "$first_frame"}, {"$if": "reference>0", "type": "refer_image", "url": "$reference.0", "id": "image_1"}, {"$if": "reference>1", "type": "refer_image", "url": "$reference.1", "id": "image_2"}, {"$if": "reference>2", "type": "refer_image", "url": "$reference.2", "id": "image_3"}, {"$if": "reference>3", "type": "refer_image", "url": "$reference.3", "id": "image_4"}, {"$if": "reference>4", "type": "refer_image", "url": "$reference.4", "id": "image_5"}, {"$if": "reference>5", "type": "refer_image", "url": "$reference.5", "id": "image_6"}, {"$if": "reference>6", "type": "refer_image", "url": "$reference.6", "id": "image_7"}, {"$if": "last_frame", "type": "last_frame", "url": "$last_frame"}, {"$if": "element", "type": "element", "element_id": "$element", "id": "element_1"}], "settings": {"multi_shot": "$shots", "audio": "$sound", "resolution": "$resolution", "aspect_ratio": "$aspect", "duration": "$seconds"}}},
+  {"model": "kling-o1", "id": "kling-o1", "doc": "https://kling.ai/document-api/api/video/o1/video-omni", "flow": "task", "lacks": ["video", "reference_video"], "path": "/omni-video/kling-o1", "body": {"contents": [{"type": "prompt", "text": "$prompt"}, {"$if": "first_frame", "type": "first_frame", "url": "$first_frame"}, {"$if": "reference>0", "type": "refer_image", "url": "$reference.0", "id": "image_1"}, {"$if": "reference>1", "type": "refer_image", "url": "$reference.1", "id": "image_2"}, {"$if": "reference>2", "type": "refer_image", "url": "$reference.2", "id": "image_3"}, {"$if": "reference>3", "type": "refer_image", "url": "$reference.3", "id": "image_4"}, {"$if": "reference>4", "type": "refer_image", "url": "$reference.4", "id": "image_5"}, {"$if": "reference>5", "type": "refer_image", "url": "$reference.5", "id": "image_6"}, {"$if": "reference>6", "type": "refer_image", "url": "$reference.6", "id": "image_7"}, {"$if": "last_frame", "type": "last_frame", "url": "$last_frame"}, {"$if": "element", "type": "element", "element_id": "$element", "id": "element_1"}], "settings": {"resolution": "$resolution", "aspect_ratio": "$aspect", "duration": "$seconds", "audio": "off"}}},
+  {"model": "kling-2-6", "id": "kling-2.6", "doc": "https://kling.ai/document-api/api/video/2-6/image-to-video", "flow": "task", "map": {"sound": {"true": "native", "false": "off"}}, "variants": [{"if": ["!first_frame", "!last_frame"], "path": "/text-to-video/kling-2.6", "body": {"prompt": "$prompt", "settings": {"audio": "$sound", "resolution": "$resolution", "aspect_ratio": "$aspect", "duration": "$seconds"}}}, {"path": "/image-to-video/kling-2.6", "body": {"contents": [{"type": "prompt", "text": "$prompt"}, {"$if": "first_frame", "type": "first_frame", "url": "$first_frame"}, {"$if": "last_frame", "type": "last_frame", "url": "$last_frame"}, {"$if": ["voice", "sound=true"], "type": "voice", "voice_id": "$voice", "id": "voice_1"}], "settings": {"audio": "$sound", "resolution": "$resolution", "duration": "$seconds"}}}], "rules": [{"if": "last_frame", "of": {"resolution": ["1080p"]}}, {"if": "last_frame", "of": {"sound": [false]}}]},
+  {"model": "kling-2-5-turbo", "id": "kling-2.5-turbo", "doc": "https://kling.ai/document-api/api/video/2-5-turbo/image-to-video", "flow": "task", "variants": [{"if": ["!first_frame", "!last_frame"], "path": "/text-to-video/kling-2.5-turbo", "body": {"prompt": "$prompt", "settings": {"resolution": "$resolution", "aspect_ratio": "$aspect", "duration": "$seconds"}}}, {"path": "/image-to-video/kling-2.5-turbo", "body": {"contents": [{"type": "prompt", "text": "$prompt"}, {"$if": "first_frame", "type": "first_frame", "url": "$first_frame"}, {"$if": "last_frame", "type": "last_frame", "url": "$last_frame"}], "settings": {"resolution": "$resolution", "duration": "$seconds"}}}], "rules": [{"if": "last_frame", "of": {"resolution": ["1080p"]}}]},
+  {"model": "kling-image-4-0", "id": "kling-4.0", "doc": "https://kling.ai/document-api/api/image/4-0/image-generation", "flow": "task", "path": "/image-generation/kling-4.0", "body": {"contents": [{"type": "prompt", "text": "$prompt"}, {"$if": "image>0", "type": "refer_image", "url": "$image.0", "id": "image_1"}, {"$if": "image>1", "type": "refer_image", "url": "$image.1", "id": "image_2"}, {"$if": "image>2", "type": "refer_image", "url": "$image.2", "id": "image_3"}, {"$if": "image>3", "type": "refer_image", "url": "$image.3", "id": "image_4"}, {"$if": "image>4", "type": "refer_image", "url": "$image.4", "id": "image_5"}, {"$if": "image>5", "type": "refer_image", "url": "$image.5", "id": "image_6"}, {"$if": "image>6", "type": "refer_image", "url": "$image.6", "id": "image_7"}, {"$if": "image>7", "type": "refer_image", "url": "$image.7", "id": "image_8"}, {"$if": "image>8", "type": "refer_image", "url": "$image.8", "id": "image_9"}, {"$if": "image>9", "type": "refer_image", "url": "$image.9", "id": "image_10"}, {"$if": "element", "type": "element", "element_id": "$element", "id": "element_1"}], "settings": {"result_type": {"$first": [{"$if": "series", "$value": "series"}, "single"]}, "n": {"$if": "!series", "$value": "$count"}, "series_amount": {"$if": "series", "$value": "$series_count"}, "resolution": "$resolution", "aspect_ratio": "$aspect"}}},
+  {"model": "kling-image-4-0-long", "id": "kling-4.0", "doc": "https://kling.ai/document-api/api/image/4-0/long-image-generation", "flow": "task", "path": "/long-image-generation/kling-4.0", "body": {"contents": [{"type": "prompt", "text": "$prompt"}, {"$if": ["image>0", "skill=ecommerce"], "type": "refer_image", "url": "$image.0", "id": "image_1"}, {"$if": ["image>1", "skill=ecommerce"], "type": "refer_image", "url": "$image.1", "id": "image_2"}, {"$if": ["image>2", "skill=ecommerce"], "type": "refer_image", "url": "$image.2", "id": "image_3"}, {"$if": ["style", "skill=webpage"], "type": "style_refer_image", "url": "$style", "id": "style"}, {"$if": ["subject", "skill=webpage"], "type": "subject_refer_image", "url": "$subject", "id": "subject"}], "settings": {"skill": "$skill", "length": {"$if": "skill=ecommerce", "$value": "$length"}, "resolution": "$resolution"}}},
+  {"model": "kling-image-3-0", "id": "kling-3.0", "doc": "https://kling.ai/document-api/api/image/3-0-omni/image-generation", "flow": "task", "path": "/image-generation/kling-3.0", "body": {"contents": [{"type": "prompt", "text": "$prompt"}, {"$if": "image", "type": "refer_image", "url": "$image", "id": "image_1"}, {"$if": "element", "type": "element", "element_id": "$element", "id": "element_1"}], "settings": {"result_type": "single", "n": "$count", "resolution": "$resolution", "aspect_ratio": "$aspect"}}},
+  {"model": "kling-image-3-0-omni", "id": "kling-3.0-omni", "doc": "https://kling.ai/document-api/api/image/3-0-omni/image-omni", "flow": "task", "path": "/image-generation/kling-3.0-omni", "body": {"contents": [{"type": "prompt", "text": "$prompt"}, {"$if": "image>0", "type": "refer_image", "url": "$image.0", "id": "image_1"}, {"$if": "image>1", "type": "refer_image", "url": "$image.1", "id": "image_2"}, {"$if": "image>2", "type": "refer_image", "url": "$image.2", "id": "image_3"}, {"$if": "image>3", "type": "refer_image", "url": "$image.3", "id": "image_4"}, {"$if": "image>4", "type": "refer_image", "url": "$image.4", "id": "image_5"}, {"$if": "image>5", "type": "refer_image", "url": "$image.5", "id": "image_6"}, {"$if": "image>6", "type": "refer_image", "url": "$image.6", "id": "image_7"}, {"$if": "image>7", "type": "refer_image", "url": "$image.7", "id": "image_8"}, {"$if": "image>8", "type": "refer_image", "url": "$image.8", "id": "image_9"}, {"$if": "image>9", "type": "refer_image", "url": "$image.9", "id": "image_10"}, {"$if": "element", "type": "element", "element_id": "$element", "id": "element_1"}], "settings": {"result_type": {"$first": [{"$if": "series", "$value": "series"}, "single"]}, "n": {"$if": "!series", "$value": "$count"}, "series_amount": {"$if": "series", "$value": "$series_count"}, "resolution": "$resolution", "aspect_ratio": "$aspect"}}},
+  {"model": "kling-image-o1", "id": "kling-image-o1", "doc": "https://kling.ai/document-api/api/image/o1/image-generation", "flow": "task", "path": "/image-generation/kling-image-o1", "body": {"contents": [{"type": "prompt", "text": "$prompt"}, {"$if": "image>0", "type": "refer_image", "url": "$image.0", "id": "image_1"}, {"$if": "image>1", "type": "refer_image", "url": "$image.1", "id": "image_2"}, {"$if": "image>2", "type": "refer_image", "url": "$image.2", "id": "image_3"}, {"$if": "image>3", "type": "refer_image", "url": "$image.3", "id": "image_4"}, {"$if": "image>4", "type": "refer_image", "url": "$image.4", "id": "image_5"}, {"$if": "image>5", "type": "refer_image", "url": "$image.5", "id": "image_6"}, {"$if": "image>6", "type": "refer_image", "url": "$image.6", "id": "image_7"}, {"$if": "image>7", "type": "refer_image", "url": "$image.7", "id": "image_8"}, {"$if": "image>8", "type": "refer_image", "url": "$image.8", "id": "image_9"}, {"$if": "image>9", "type": "refer_image", "url": "$image.9", "id": "image_10"}, {"$if": "element", "type": "element", "element_id": "$element", "id": "element_1"}], "settings": {"n": "$count", "resolution": "$resolution", "aspect_ratio": {"$first": [{"$if": "image", "$value": "$aspect"}, {"$if": "aspect!=auto", "$value": "$aspect"}]}}}},
+  {"model": "kling-image-2-1", "id": "kling-v2-1", "doc": "https://kling.ai/document-api/api/image/2-1/image-generation", "variants": [{"if": ["!reference", "!scene", "!style"], "flow": "image", "body": {"model_name": "$model", "prompt": "$prompt", "negative_prompt": {"$if": "!image", "$value": "$negative"}, "image": "$image", "image_reference": {"$if": "image", "$value": "$keep"}, "image_fidelity": {"$if": "image", "$value": "$image_fidelity"}, "human_fidelity": {"$if": ["image", "keep=subject"], "$value": "$human_fidelity"}, "resolution": "$resolution", "n": "$count", "aspect_ratio": "$aspect"}}, {"flow": "multi_image", "body": {"model_name": "$model", "prompt": "$prompt", "subject_image_list": {"$each": "reference", "$as": {"subject_image": "$item"}}, "scene_image": "$scene", "style_image": "$style", "n": "$count", "aspect_ratio": "$aspect"}}]},
+  {"model": "kling-outpainting", "id": "expand", "doc": "https://kling.ai/document-api/api/image/common/outpainting", "flow": "expand", "body": {"image": "$image", "up_expansion_ratio": "$top", "down_expansion_ratio": "$bottom", "left_expansion_ratio": "$left", "right_expansion_ratio": "$right", "prompt": "$prompt", "n": "$count"}},
+  {"model": "kling-ai-multi-shot", "id": "ai-multi-shot", "doc": "https://kling.ai/document-api/api/image/common/subject-completion", "flow": "angles", "body": {"element_frontal_image": "$image"}},
+  {"model": "kling-effects", "id": "effects", "doc": "https://kling.ai/document-api/api/effects/video-effects", "flow": "effects", "body": {"effect_scene": "$effect", "input": {"image": {"$if": "image<2", "$value": "$image.0"}, "images": {"$if": "image>1", "$value": "$image"}}}},
+  {"model": "kling-avatar", "id": "avatar", "doc": "https://kling.ai/document-api/api/video/avatar", "mime": {"audio": "audio/mpeg"}, "flow": "avatar", "body": {"image": "$face", "sound_file": "$audio", "prompt": "$prompt", "mode": "$quality"}},
+  {"model": "kling-video-commerce", "id": "talking_agent", "doc": "https://kling.ai/document-api/api/ecommerce-replication/video-commerce", "flow": "solution", "path": "/solutions/talking_agent", "body": {"contents": [{"$if": "face", "type": "avatar_image", "url": "$face"}, {"$if": "!face", "type": "avatar_id", "text": "$avatar"}, {"$if": "reference>0", "type": "ref_image", "url": "$reference.0"}, {"$if": "reference>1", "type": "ref_image", "url": "$reference.1"}, {"$if": "reference>2", "type": "ref_image", "url": "$reference.2"}, {"$if": "reference>3", "type": "ref_image", "url": "$reference.3"}, {"$if": "reference>4", "type": "ref_image", "url": "$reference.4"}, {"$if": ["reference", "goods_title"], "type": "goods_title", "text": "$goods_title"}, {"$if": ["reference", "goods_price"], "type": "goods_price", "text": "$goods_price"}, {"$if": ["reference", "goods_audience"], "type": "goods_target_audience", "text": "$goods_audience"}, {"$if": ["reference", "goods_point"], "type": "goods_selling_point", "text": "$goods_point"}, {"type": "speech_script", "text": "$text"}], "settings": {"resolution": "$resolution", "aspect_ratio": "$aspect", "allow_polish": "$enhance", "voice_id": {"$if": "face", "$value": "$voice"}, "speech_rate": {"$if": "!reference", "$value": "$speed"}, "action_prompt": "$prompt", "bgm_enabled": "$bgm"}}},
+  {"model": "kling-goods-studio", "id": "goods_studio", "doc": "https://kling.ai/document-api/api/ecommerce-replication/goods-studio", "flow": "solution", "path": "/solutions/e-commerce/goods_studio", "body": {"contents": [{"$if": "reference>0", "type": "ref_image", "url": "$reference.0"}, {"$if": "reference>1", "type": "ref_image", "url": "$reference.1"}, {"$if": "reference>2", "type": "ref_image", "url": "$reference.2"}, {"$if": "reference>3", "type": "ref_image", "url": "$reference.3"}, {"$if": "reference>4", "type": "ref_image", "url": "$reference.4"}, {"type": "goods_title", "text": "$goods_title"}, {"$if": "goods_description", "type": "goods_description", "text": "$goods_description"}], "settings": {"resolution": "$resolution", "aspect_ratio": "$aspect", "duration": "$seconds"}}},
+  {"model": "kling-text-to-audio", "id": "text-to-audio", "doc": "https://kling.ai/document-api/api/video/audio-generation/text-to-audio", "flow": "audio", "body": {"prompt": "$prompt", "duration": "$seconds"}},
+  {"model": "kling-tts", "id": "tts", "doc": "https://kling.ai/document-api/api/video/avatar/text-to-speech", "flow": "tts", "body": {"text": "$text", "voice_id": "$voice", "voice_language": "$language", "voice_speed": "$speed"}}
+ ]
+}

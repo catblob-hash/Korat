@@ -1,0 +1,42 @@
+{
+ "id": "neuphonic",
+ "name": "Neuphonic",
+ "keys_url": "https://app.neuphonic.com/",
+ "base": "https://api.neuphonic.com",
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Key"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "X-API-KEY",
+  "value": "{cred.key}"
+ },
+ "headers": {
+  "Accept": "text/event-stream"
+ },
+ "as": "file",
+ "flows": {
+  "sse": {
+   "submit": {
+    "method": "POST",
+    "stream": "sse"
+   },
+   "result": [
+    {
+     "path": "events.*.data.audio",
+     "as": "base64",
+     "pcm": 24000
+    }
+   ],
+   "error": [
+    "events.*.errors"
+   ]
+  }
+ },
+ "routes": [
+  {"model": "neutts-max", "id": "neutts-max", "doc": "https://docs.neuphonic.com/build-group/text-to-speech", "flow": "sse", "path": "/sse/speak/{language}", "body": {"text": "$text", "voice_id": "$voice", "sampling_rate": 24000, "encoding": "pcm_linear"}}
+ ]
+}

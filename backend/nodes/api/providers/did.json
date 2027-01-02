@@ -1,0 +1,140 @@
+{
+ "id": "did",
+ "name": "D-ID",
+ "keys_url": "https://studio.d-id.com/account-settings",
+ "base": "https://api.d-id.com",
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Key"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "Authorization",
+  "value": "Basic {cred.key}"
+ },
+ "upload": {
+  "send": {
+   "method": "POST",
+   "path": "/images",
+   "form": {
+    "image": "$file"
+   }
+  },
+  "value": "{sent.url}"
+ },
+ "uploads": {
+  "audio": {
+   "send": {
+    "method": "POST",
+    "path": "/audios",
+    "form": {
+     "audio": "$file"
+    }
+   },
+   "value": "{sent.url}"
+  }
+ },
+ "as": "url",
+ "mime": {
+  "audio": "audio/mpeg"
+ },
+ "flows": {
+  "talks": {
+   "submit": {
+    "method": "POST",
+    "path": "/talks"
+   },
+   "task": "id",
+   "poll": {
+    "method": "GET",
+    "path": "/talks/{task}",
+    "every": 5,
+    "status": "status",
+    "done": [
+     "done"
+    ],
+    "failed": [
+     "error",
+     "rejected"
+    ]
+   },
+   "result": [
+    {
+     "path": "result_url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error.description",
+    "description"
+   ]
+  },
+  "clips": {
+   "submit": {
+    "method": "POST",
+    "path": "/clips"
+   },
+   "task": "id",
+   "poll": {
+    "method": "GET",
+    "path": "/clips/{task}",
+    "every": 5,
+    "status": "status",
+    "done": [
+     "done"
+    ],
+    "failed": [
+     "error",
+     "rejected"
+    ]
+   },
+   "result": [
+    {
+     "path": "result_url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error.description",
+    "description"
+   ]
+  },
+  "expressives": {
+   "submit": {
+    "method": "POST",
+    "path": "/expressives"
+   },
+   "task": "id",
+   "poll": {
+    "method": "GET",
+    "path": "/expressives/{task}",
+    "every": 5,
+    "status": "status",
+    "done": [
+     "done"
+    ],
+    "failed": [
+     "error",
+     "rejected"
+    ]
+   },
+   "result": [
+    {
+     "path": "result_url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error.description",
+    "description"
+   ]
+  }
+ },
+ "routes": [
+  {"model": "did-v2-photo-avatar", "id": "talks", "doc": "https://docs.d-id.com/reference/createtalk", "flow": "talks", "body": {"source_url": "$face", "script": {"$first": [{"$if": "audio", "type": "audio", "audio_url": "$audio"}, {"type": "text", "input": "$text", "subtitles": "$subtitles", "provider": {"$if": "voice", "type": "$engine", "voice_id": "$voice"}}]}, "config": {"stitch": "$stitch", "pad_audio": "$padding"}}},
+  {"model": "did-v3-pro-avatar", "id": "clips", "doc": "https://docs.d-id.com/reference/createclip", "flow": "clips", "body": {"presenter_id": "$avatar", "script": {"$first": [{"$if": "audio", "type": "audio", "audio_url": "$audio"}, {"type": "text", "input": "$text", "subtitles": "$subtitles", "provider": {"$if": "voice", "type": "$engine", "voice_id": "$voice"}}]}, "background": {"$if": ["background_color", "!background_image"], "color": "$background_color"}}, "variants": [{"if": ["background_image"], "body": {"presenter_id": "$avatar", "script": {"$first": [{"$if": "audio", "type": "audio", "audio_url": "$audio"}, {"type": "text", "input": "$text", "subtitles": "$subtitles", "provider": {"$if": "voice", "type": "$engine", "voice_id": "$voice"}}]}, "background": {"source_url": "$background_image"}}}, {}]},
+  {"model": "did-v4-expressive-avatar", "id": "expressives", "doc": "https://docs.d-id.com/reference/createv4video", "flow": "expressives", "body": {"avatar_id": "$avatar", "sentiment_id": "$sentiment", "script": {"$first": [{"$if": "audio", "type": "audio", "audio_url": "$audio"}, {"type": "text", "input": "$text", "subtitles": "$subtitles", "provider": {"$if": "voice", "type": "$engine", "voice_id": "$voice"}}]}, "config": {"output_resolution": "$resolution", "result_format": {"$if": ["transparent", "!background_image"], "$value": "webm"}}, "background": {"$first": [{"$if": "background_image", "type": "image_url", "value": "$background_image"}, {"$if": "transparent", "type": "transparent", "value": true}, {"$if": "background_color", "type": "color", "value": "$background_color"}]}}}
+ ]
+}

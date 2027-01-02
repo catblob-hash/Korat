@@ -1,0 +1,8 @@
+{
+ "id": "zoo",
+ "maker": "Zoo",
+ "models": [
+  {"key": "zoo-convert", "title": "Zoo CAD Convert", "out": "mesh", "zh": "STEP、IGES、SolidWorks 等 CAD 文件转成网格", "en": "STEP, IGES, SolidWorks and other CAD files made meshes", "inputs": [{"key": "file", "ty": "file", "required": true, "name": "CAD 文件", "en": "CAD file"}], "widgets": [{"key": "format", "kind": "choice", "of": ["glb", "gltf", "fbx", "obj", "stl", "ply"], "def": "glb"}]},
+  {"key": "zoo-to-step", "title": "Zoo to STEP", "out": "file", "zh": "转成 STEP 或 IGES，给 CAD 软件用", "en": "Made STEP or IGES for CAD programs", "inputs": [{"key": "file", "ty": "file", "required": true, "name": "模型文件", "en": "model file"}], "widgets": [{"key": "format", "kind": "choice", "of": ["step", "iges"], "def": "step"}]}
+ ]
+}

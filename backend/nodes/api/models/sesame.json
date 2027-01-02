@@ -1,0 +1,7 @@
+{
+ "id": "sesame",
+ "maker": "Sesame",
+ "models": [
+  {"key": "csm-1b", "title": "CSM 1B", "out": "audio", "zh": "聊天语气的英文语音", "en": "English in a chatting tone", "inputs": [{"key": "audio", "ty": "audio", "name": "参考音频", "en": "reference audio"}], "widgets": [{"key": "text", "kind": "text", "lines": true, "required": true}, {"key": "voice", "kind": "choice", "of": ["none", "conversational_a", "conversational_b", "read_speech_a", "read_speech_b", "read_speech_c", "read_speech_d"], "def": "none"}, {"key": "transcript", "kind": "text", "lines": true, "name": "参考文本", "en": "Reference text", "show": "audio"}, {"key": "temperature", "kind": "float", "min": 0, "max": 2, "step": 0.05, "def": 0.9, "name": "温度", "en": "Temperature"}, {"key": "seconds", "kind": "int", "min": 1, "max": 90, "step": 1, "def": 10}]}
+ ]
+}

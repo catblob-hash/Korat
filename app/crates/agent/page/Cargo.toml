@@ -1,0 +1,35 @@
+[package]
+name = "agent-page"
+version.workspace = true
+edition.workspace = true
+license = "GPL-3.0-or-later"
+description = "The Agent's page: the conversations, the one open, its side panel, and their dialogs."
+
+[lib]
+test = false
+doctest = false
+
+# One test binary, on purpose: each links the whole host.
+[[test]]
+name = "suite"
+path = "tests/suite/main.rs"
+
+[dependencies]
+agent-client = { path = "../client" }
+agent-pane-tasks = { path = "../panes/tasks" }
+agent-pane-files = { path = "../panes/files" }
+agent-pane-terminal = { path = "../panes/terminal" }
+agent-pane-git = { path = "../panes/git" }
+agent-pane-browser = { path = "../panes/browser" }
+agent-settings-global = { path = "../ui/settings-global" }
+agent-settings-conv = { path = "../ui/settings-conv" }
+agent-ui-common = { path = "../ui/common" }
+agent-ui-chat = { path = "../ui/chat" }
+agent-ui-composer = { path = "../ui/composer" }
+fluent.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+rfd.workspace = true
+
+[dev-dependencies]
+accesskit.workspace = true

@@ -1,0 +1,16 @@
+{
+ "id": "move-ai",
+ "name": "Move AI",
+ "keys_url": "https://app.move.ai",
+ "base": "https://api.move.ai",
+ "cred": [{"key": "key", "label": "API Key"}],
+ "auth": {"kind": "header", "name": "Authorization", "value": "{cred.key}"},
+ "upload": {"start": {"method": "POST", "path": "/ugc/graphql", "body": {"query": "$$mutation { file: createFile(type: \"mp4\") { id presignedUrl } }"}}, "send": {"method": "PUT", "path": "{up.data.file.presignedUrl}", "headers": {"content-type": ""}, "auth": false}, "value": "{up.data.file.id}"},
+ "as": "url",
+ "flows": {
+  "std": {"submit": {"method": "POST", "path": "/ugc/graphql"}, "fetch": [{"method": "POST", "path": "/ugc/graphql", "body": {"query": "$$mutation($t: String!) { job: createJob(takeId: $t) { id state } }", "variables": {"t": "{submit.data.take.id}"}}, "task": "data.job.id", "poll": {"method": "POST", "path": "/ugc/graphql", "body": {"query": "$$query($j: String!) { job: getJob(jobId: $j) { id state outputs { key file { id presignedUrl } } } }", "variables": {"j": "{task}"}}, "every": 10, "status": "data.job.state", "done": ["FINISHED"], "failed": ["FAILED"]}}], "result": [{"path": "data.job.outputs.*.file.presignedUrl", "as": "url"}, {"path": "data.job.outputs.*.file.presignedUrl", "as": "url", "to": "render"}], "error": ["errors.*.message"]}
+ },
+ "routes": [
+  {"model": "move-singlecam", "id": "singlecam", "doc": "https://developers.move.ai/docs/usage/jobs", "flow": "std", "body": {"query": "$$mutation($f: String!) { take: createSingleCamTake(sources: [{deviceLabel: \"korat\", fileId: $f, format: MP4}]) { id } }", "variables": {"f": "$video"}}, "mime": {"video": "video/mp4"}}
+ ]
+}

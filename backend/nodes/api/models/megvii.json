@@ -1,0 +1,8 @@
+{
+ "id": "megvii",
+ "maker": "旷视",
+ "en": "Megvii",
+ "models": [
+  {"key": "nafnet", "title": "NAFNet", "out": "image", "zh": "图像去模糊或降噪", "en": "Deblurs or denoises an image", "inputs": [{"key": "image", "ty": "image", "required": true}], "widgets": [{"key": "version", "kind": "choice", "of": ["deblur", "denoise"], "def": "deblur", "name": "处理类型", "en": "Processing type"}, {"key": "seed", "kind": "seed", "max": 2147483647}]}
+ ]
+}

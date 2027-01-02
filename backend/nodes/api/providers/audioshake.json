@@ -1,0 +1,24 @@
+{
+ "id": "audioshake",
+ "name": "AudioShake",
+ "keys_url": "https://dashboard.audioshake.ai",
+ "base": "https://api.audioshake.ai",
+ "cred": [{"key": "key", "label": "API Key"}],
+ "auth": {"kind": "header", "name": "x-api-key", "value": "{cred.key}"},
+ "upload": {"send": {"method": "POST", "path": "/assets", "form": {"file": "$file"}}, "value": "{sent.id}"},
+ "as": "url",
+ "flows": {
+  "part": {"submit": {"method": "POST", "path": "/tasks"}, "task": "id", "poll": {"method": "GET", "path": "/tasks/{task}", "every": 5, "status": "targets.*.status", "done": ["completed"], "failed": ["error"]}, "result": [{"path": "targets.?model={part}.output.*.link", "as": "url"}, {"path": "targets.?model=residual.output.*.link", "as": "url", "to": "rest"}], "error": ["targets.*.error", "error", "message"]},
+  "clean": {"submit": {"method": "POST", "path": "/tasks"}, "task": "id", "poll": {"method": "GET", "path": "/tasks/{task}", "every": 5, "status": "targets.*.status", "done": ["completed"], "failed": ["error"]}, "result": [{"path": "targets.?model={clean}.output.*.link", "as": "url"}, {"path": "targets.?model=residual.output.*.link", "as": "url", "to": "rest"}], "error": ["targets.*.error", "error", "message"]},
+  "voices": {"submit": {"method": "POST", "path": "/tasks"}, "task": "id", "poll": {"method": "GET", "path": "/tasks/{task}", "every": 5, "status": "targets.*.status", "done": ["completed"], "failed": ["error"]}, "result": [{"path": "targets.?model=multi_voice.output.*.link", "as": "url"}, {"path": "targets.?model=residual.output.*.link", "as": "url", "to": "rest"}], "error": ["targets.*.error", "error", "message"]},
+  "dialogue": {"submit": {"method": "POST", "path": "/tasks"}, "task": "id", "poll": {"method": "GET", "path": "/tasks/{task}", "every": 5, "status": "targets.*.status", "done": ["completed"], "failed": ["error"]}, "result": [{"path": "targets.?model=dialogue.output.*.link", "as": "url"}, {"path": "targets.?model=music_fx.output.*.link", "as": "url", "to": "music_fx"}, {"path": "targets.?model=effects.output.*.link", "as": "url", "to": "effects"}], "error": ["targets.*.error", "error", "message"]},
+  "lyrics": {"submit": {"method": "POST", "path": "/tasks"}, "task": "id", "poll": {"method": "GET", "path": "/tasks/{task}", "every": 5, "status": "targets.*.status", "done": ["completed"], "failed": ["error"]}, "result": [{"path": "targets.?model=alignment.output.?format=txt.link", "as": "url"}, {"path": "targets.?model=alignment.output.?format=srt.link", "as": "url", "to": "srt"}, {"path": "targets.?model=alignment.output.?format=json.link", "as": "url", "to": "json"}], "error": ["targets.*.error", "error", "message"]}
+ },
+ "routes": [
+  {"model": "audioshake-stems", "id": "stems", "doc": "https://developer.audioshake.ai/models", "flow": "part", "body": {"assetId": "$audio", "targets": [{"model": "$part", "formats": ["wav"]}, {"model": "residual", "formats": ["wav"]}]}},
+  {"model": "audioshake-dialogue", "id": "dialogue", "doc": "https://developer.audioshake.ai/models", "flow": "dialogue", "body": {"assetId": "$audio", "targets": [{"model": "dialogue", "formats": ["wav"]}, {"model": "music_fx", "formats": ["wav"]}, {"model": "effects", "formats": ["wav"]}]}},
+  {"model": "audioshake-multi-voice", "id": "multi_voice", "doc": "https://developer.audioshake.ai/models", "flow": "voices", "body": {"assetId": "$audio", "targets": [{"model": "multi_voice", "formats": ["wav"]}, {"model": "residual", "formats": ["wav"]}]}},
+  {"model": "audioshake-speech-recovery", "id": "speech", "doc": "https://developer.audioshake.ai/models", "flow": "clean", "body": {"assetId": "$audio", "targets": [{"model": "$clean", "formats": ["wav"]}, {"model": "residual", "formats": ["wav"]}]}},
+  {"model": "audioshake-lyrics", "id": "alignment", "doc": "https://developer.audioshake.ai/models", "flow": "lyrics", "body": {"assetId": "$audio", "targets": [{"model": "alignment", "formats": ["txt", "srt", "json"], "language": "$language"}]}}
+ ]
+}

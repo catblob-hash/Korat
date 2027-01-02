@@ -1,0 +1,35 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="preview-dark.png">
+    <img src="preview.png" alt="A cat checks three phrases through studio headphones" width="600">
+  </picture>
+</p>
+
+# Qwen3-TTS Model Executor
+
+Synthesize speech from a reference, select a preset voice or describe the voice you want in words.
+
+[Release files](https://github.com/korat-org/korat-plugin-qwen3-tts/releases/latest) · [Plugin catalog](https://github.com/korat-org/Korat/blob/main/plugins/catalog.json)
+
+## Nodes
+
+- **Qwen3-TTS (Text to Speech)** · `qwen-tts.speak`
+
+## Build
+
+The plugin uses the Korat SDK and shared support crates. To build it in its source layout, install Rust and run
+
+```sh
+git clone --branch main https://github.com/korat-org/Korat.git
+cd Korat
+git submodule update --init plugins/official/qwen3-tts
+cd plugins/official/qwen3-tts
+rustup target add wasm32-unknown-unknown
+cargo build --locked --release --lib --target wasm32-unknown-unknown
+```
+
+## Distribution
+
+Each plugin release contains a single WebAssembly file. All mirrors of this release share the same SHA-256 in the [registry](https://github.com/korat-org/Korat/blob/main/plugins/catalog.json). Korat’s plugin code is licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for attributions. Model weights are provided separately under their own terms.
+
+[Release checks](https://github.com/korat-org/korat-plugin-qwen3-tts/actions/workflows/korat-review.yml) verify the published files and the plugin contract against each release tag.

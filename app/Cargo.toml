@@ -1,0 +1,251 @@
+[package]
+name = "korat-app"
+version.workspace = true
+edition.workspace = true
+license = "GPL-3.0-or-later"
+description = "Korat's desktop app: a native front end for korat-serve on this machine, over SSH, or as a remote API."
+
+[[bin]]
+name = "korat"
+path = "src/main.rs"
+required-features = ["desktop"]
+
+# Korat in a browser (docs/web.md): built for wasm it is the page, for the machine the program that serves it.
+[[bin]]
+name = "korat-web"
+path = "src/korat_web.rs"
+required-features = ["web"]
+
+# Korat on a phone (docs/ios.md): the library its native interface is built on (`ios/`). An example, as that is the one kind of target that
+# can be a static library beside the programs and is built only when it is asked for.
+[[example]]
+name = "korat_phone"
+path = "src/korat_phone.rs"
+crate-type = ["staticlib"]
+required-features = ["phone"]
+
+[features]
+default = ["desktop"]
+# The window, and the Agent in it.
+desktop = ["dep:agent-page", "dep:agent-client", "dep:winit", "dep:wgpu", "dep:rfd", "dep:arboard"]
+# `korat-web`, with neither (`--no-default-features --features web`).
+web = ["fluent/web"]
+# The library for a phone, with neither (`--no-default-features --features phone`).
+phone = ["korat-plugin-host/interpreter", "dep:russh", "dep:pkcs8", "dep:tokio", "dep:wgpu"]
+
+# Its own workspace: the root one (the backend) builds on the GPU box without the UI toolkit.
+[workspace]
+members = [
+    "crates/fluent",
+    "crates/lang",
+    "crates/parts",
+    "crates/agent/page",
+    "crates/agent/client",
+    "crates/agent/host",
+    "crates/agent/host/agent-kernel",
+    "crates/agent/host/git-core",
+    "crates/agent/host/local-model",
+    "crates/agent/host/remote-agent",
+    "crates/agent/host/workflow-core",
+    "crates/agent/host/workflow-script",
+    "crates/agent/aisdk-rs",
+    "crates/agent/tauri-shim",
+    "crates/agent/tauri-shim/macros",
+    "crates/agent/tauri-dialog-shim",
+    "crates/agent/pane-kit",
+    "crates/agent/term",
+    "crates/agent/panes/browser",
+    "crates/agent/panes/files",
+    "crates/agent/panes/git",
+    "crates/agent/panes/tasks",
+    "crates/agent/panes/terminal",
+    "crates/agent/ui/common",
+    "crates/agent/ui/chat",
+    "crates/agent/ui/composer",
+    "crates/agent/ui/settings-conv",
+    "crates/agent/ui/settings-global",
+]
+
+# The app's version, which its parts say to others as theirs.
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+
+[workspace.dependencies]
+fluent = { path = "crates/fluent" }
+korat-lang = { path = "crates/lang" }
+korat-parts = { path = "crates/parts" }
+agent-term = { path = "crates/agent/term" }
+agent-pane-kit = { path = "crates/agent/pane-kit" }
+git-core = { path = "crates/agent/host/git-core", package = "agent-git-core" }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+fastrand = "2"
+base64-simd = "0.8"
+libc = "0.2"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif", "bmp"] }
+wgpu = { version = "30", default-features = false, features = ["metal", "dx12", "vulkan", "wgsl"] }
+winit = { version = "0.30", default-features = false, features = ["rwh_06", "x11"] }
+swash = "0.2"
+fontdb = { version = "0.24", default-features = false, features = ["std", "fs", "memmap", "fontconfig"] }
+etagere = "0.3"
+bytemuck = { version = "1", features = ["derive"] }
+pollster = "0.4"
+memmap2 = "0.9"
+rfd = { version = "0.17", default-features = false, features = ["xdg-portal"] }
+arboard = { version = "3", default-features = false }
+regex = "1"
+ignore = "0.4"
+parking_lot = "0.12"
+objc2 = "0.6"
+objc2-foundation = "0.3"
+objc2-app-kit = "0.3"
+objc2-web-kit = { version = "0.3", default-features = false, features = ["std", "objc2-app-kit", "objc2-core-foundation", "WKWebView", "WKWebViewConfiguration", "WKNavigation"] }
+alacritty_terminal = "0.25"
+accesskit = "0.25"
+# The model layer's own HTTP client (crates/agent/aisdk-rs)
+tokio = { version = "1", features = ["rt-multi-thread", "net", "time", "sync", "macros", "io-util", "fs", "signal", "process"] }
+hyper = { version = "1", features = ["client", "server", "http1", "http2"] }
+hyper-util = { version = "0.1", features = ["tokio", "server-auto", "http1", "http2"] }
+http = "1"
+http-body = "1"
+http-body-util = "0.1"
+bytes = "1"
+rustls = { version = "0.23", default-features = false, features = ["std", "tls12"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["tls12"] }
+rustls-graviola = "0.4"
+graviola = "0.4"
+webpki-roots = "1"
+memchr = "2"
+
+[build-dependencies]
+serde_json = "1"
+
+[dependencies]
+# The UI toolkit.
+fluent = { path = "crates/fluent" }
+korat-lang = { path = "crates/lang" }
+korat-parts = { path = "crates/parts" }
+# (what a plugin may say, in the page too)
+korat-plugin-host = { path = "../plugins/host", default-features = false }
+wgpu = { version = "30", default-features = false, features = ["metal", "dx12", "vulkan", "wgsl"], optional = true }
+bytemuck = "1"
+winit = { version = "0.30", default-features = false, features = ["rwh_06", "x11"], optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif", "bmp", "ico", "tiff", "tga", "hdr", "pnm"] }
+rfd = { version = "0.17", default-features = false, features = ["xdg-portal"], optional = true }
+arboard = { version = "3", default-features = false, features = ["image-data"], optional = true }
+base64-simd = "0.8"
+fastrand = "2"
+# The Agent: its page, and the state and the host behind it, run by this app's event loop (agent.rs)
+agent-page = { path = "crates/agent/page", optional = true }
+agent-client = { path = "crates/agent/client", optional = true }
+# The key of the gateway for the Agent (services.rs)
+getrandom = "0.4"
+# HTTP and HTTPS (remote APIs) with a pure-Rust TLS provider.
+ureq = { version = "3.2", default-features = false, features = ["json"] }
+libc = "0.2"
+sha2 = "0.10"
+# Regex nodes (Python's re: look-around and back references too)
+fancy-regex = { version = "0.14", default-features = false, features = ["std", "unicode"] }
+# Pictures that move, as Save writes them: APNG, GIF
+png = "0.17"
+gif = "0.14"
+# Pictures of light: OpenEXR (light.rs)
+exr = { version = "1.74", default-features = false }
+# Windows: the backend packages are zips (local.rs)
+zip = { version = "9.9", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+
+# 3MF and SPZ (packed files among the 3D ones: mesh/zip.rs)
+flate2 = "1"
+# SPZ from its fourth version on
+ruzstd = { version = "0.9", default-features = false, features = ["std"] }
+# COLLADA (what the SVG reader reads its XML with)
+roxmltree = "0.20"
+
+# (a web page has its TLS from the browser: what it asks goes by way of `korat-web`)
+[target.'cfg(not(target_family = "wasm"))'.dependencies]
+# Plugins, run in this process (plugins.rs)
+korat-plugin-manager = { path = "../plugins/manager" }
+korat-plugin-host = { path = "../plugins/host", features = ["run"] }
+exr = { version = "1.74", default-features = false, features = ["rayon"] }
+ureq = { version = "3.2", default-features = false, features = ["json", "rustls-no-provider", "rustls-webpki-roots"] }
+rustls-graviola = "0.4"
+rustls = { version = "0.23", default-features = false, features = ["std", "tls12"] }
+# A phone starts no `ssh`: it speaks it itself (far.rs)
+russh = { version = "0.67", default-features = false, features = ["ring", "cipher-aes-gcm", "cipher-aes-ctr", "kex-mlkem", "key-ecdsa", "key-rsa", "key-encryption"], optional = true }
+# (russh's reader of PEM keys: with a passphrase as LibreSSL, a Mac's `ssh-keygen`, hashes it)
+pkcs8 = { version = "0.11", features = ["sha1-insecure"], optional = true }
+tokio = { version = "1", features = ["rt-multi-thread", "net", "time", "sync", "macros", "io-util"], optional = true }
+
+# iOS: the keys ssh logs in with, in its keychain (far.rs)
+[target.'cfg(target_os = "ios")'.dependencies]
+security-framework = "3"
+# the pictures the screen hands over to be drawn into (phone/turn.rs): the versions wgpu has
+objc2-now = { package = "objc2", version = "0.6" }
+objc2-metal = "0.3"
+objc2-quartz-core = "0.3"
+
+# macOS: winit's view, wrapped for what an input method inserts without composing (mac.rs); winit's own version of it
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.5"
+# What the system's eyedropper calls when a colour is picked (mac.rs)
+block2 = "0.5"
+# API keys in the login keychain (api/keys.rs)
+security-framework = "3"
+
+# Windows: what this computer is (registry, memory, display adapters), processes, local time, the
+# Recycle Bin, the console of a command line, the Credential Manager (win.rs)
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Security_Credentials",
+    "Win32_Globalization",
+    "Win32_Graphics_Gdi",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Console",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Registry",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_Devices_DeviceAndDriverInstallation",
+] }
+
+[profile.dev]
+debug = false
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = "symbols"
+
+# Measuring (instructions, memory, frame times): release's code without its link time.
+[profile.dev-opt]
+inherits = "release"
+lto = "off"
+codegen-units = 16
+incremental = true
+strip = "none"
+
+# What runs once, or waits for the network: small rather than fast.
+[profile.release.package]
+fancy-regex.opt-level = "s"
+gif.opt-level = "s"
+naga.opt-level = "s"
+regex-automata.opt-level = "s"
+regex-syntax.opt-level = "s"
+roxmltree.opt-level = "s"
+rustls.opt-level = "s"
+rustls-webpki.opt-level = "s"
+tiff.opt-level = "s"
+ureq.opt-level = "s"
+usvg.opt-level = "s"
+winit.opt-level = "s"

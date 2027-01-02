@@ -1,0 +1,7 @@
+{
+ "id": "zyphra",
+ "maker": "Zyphra",
+ "models": [
+  {"key": "zonos2", "title": "Zonos2", "out": "audio", "zh": "用很短的参考音频克隆音色，多种语言", "en": "Clones a voice from a short sample, many languages", "inputs": [{"key": "audio", "ty": "audio", "required": true, "name": "参考音频", "en": "reference audio"}], "widgets": [{"key": "text", "kind": "text", "lines": true, "required": true}, {"key": "language", "kind": "choice", "of": ["en_us", "en_gb", "cmn", "ja", "ko", "fr_fr", "de", "es", "it", "pt_br"], "def": "en_us"}, {"key": "accurate", "kind": "toggle", "def": true, "name": "精准模式", "en": "Accurate mode"}, {"key": "temperature", "kind": "float", "min": 0, "max": 2, "step": 0.05, "def": 1.15, "name": "温度", "en": "Temperature"}, {"key": "top_p", "kind": "float", "min": 0, "max": 1, "step": 0.01, "def": 0, "name": "Top P", "en": "Top P"}, {"key": "top_k", "kind": "int", "min": 0, "max": 2048, "step": 1, "def": 106, "name": "Top K", "en": "Top K"}, {"key": "seed", "kind": "seed", "max": 2147483647}]}
+ ]
+}

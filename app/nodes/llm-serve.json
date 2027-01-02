@@ -1,0 +1,63 @@
+{
+  "node": {
+    "key": "llm-serve",
+    "title": "LLM 服务",
+    "category": "服务",
+    "icon": "Waypoints",
+    "about": "让别的程序用这个语言模型：接到网关上，按选的 API 协议应答。Korat 自己的 Agent 不接网关也能用",
+    "width": 300,
+    "model": [
+      "in.llm"
+    ],
+    "in": [
+      {
+        "key": "gateway",
+        "name": "网关",
+        "type": "gateway",
+        "optional": true
+      },
+      {
+        "key": "llm",
+        "name": "LLM",
+        "type": "llm"
+      }
+    ],
+    "options": [
+      {
+        "key": "enabled",
+        "name": "启用",
+        "kind": "toggle",
+        "start": true,
+        "socket": false
+      },
+      {
+        "key": "name",
+        "name": "名称",
+        "kind": "text",
+        "socket": false
+      },
+      {
+        "key": "protocol",
+        "name": "API 协议",
+        "kind": "choice",
+        "of": [
+          "全部",
+          "OpenAI Chat Completions",
+          "OpenAI Responses",
+          "Anthropic Messages"
+        ],
+        "start": "全部",
+        "socket": false
+      }
+    ],
+    "run": {
+      "service": "llm"
+    }
+  },
+  "en": {
+    "LLM 服务": "LLM Service",
+    "让别的程序用这个语言模型：接到网关上，按选的 API 协议应答。Korat 自己的 Agent 不接网关也能用": "Lets other programs use this language model: wired to a gateway, it answers in the API protocol picked here. Korat's own Agent has it without a gateway",
+    "API 协议": "API protocol",
+    "全部": "All"
+  }
+}

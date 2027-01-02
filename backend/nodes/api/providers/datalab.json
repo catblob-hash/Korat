@@ -1,0 +1,15 @@
+{
+ "id": "datalab",
+ "name": "Datalab",
+ "keys_url": "https://www.datalab.to/app/keys",
+ "base": "https://www.datalab.to",
+ "cred": [{"key": "key", "label": "API Key"}],
+ "auth": {"kind": "header", "name": "X-API-Key", "value": "{cred.key}"},
+ "as": "file",
+ "flows": {
+  "std": {"submit": {"method": "POST", "path": "/api/v1/convert", "form": true}, "task": "request_id", "poll": {"method": "GET", "path": "/api/v1/convert/{task}", "every": 3, "status": "status", "done": ["complete"], "failed": ["failed", "error"], "progress": "progress_percent"}, "result": [{"path": "markdown", "as": "text"}, {"path": "chunks", "as": "json", "to": "json"}], "error": ["error"]}
+ },
+ "routes": [
+  {"model": "datalab-convert", "id": "convert", "doc": "https://documentation.datalab.to/api-reference/convert-document", "flow": "std", "body": {"mode": "$level", "page_range": "$pages", "exact_transcription": "$exact", "output_format": "markdown,chunks", "file": {"$first": ["$file", "$image"]}}, "rules": [{"needs": ["file", "image"]}], "mime": {"file": [".pdf", ".docx", ".pptx", ".xlsx"]}}
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "id": "doubao-speech",
+ "name": "豆包语音",
+ "en": "Doubao Speech",
+ "keys_url": "https://console.volcengine.com/speech/new/setting/apikeys",
+ "base": "https://openspeech.bytedance.com",
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Key"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "X-Api-Key",
+  "value": "{cred.key}"
+ },
+ "as": "base64",
+ "flows": {
+  "stream": {
+   "submit": {
+    "method": "POST",
+    "headers": {
+     "X-Request-Id": "{uuid}"
+    },
+    "stream": "ndjson"
+   },
+   "result": [
+    {
+     "path": "events.*.audio",
+     "as": "base64",
+     "pcm": 48000
+    }
+   ],
+   "error": [
+    "events.*.error.message"
+   ]
+  },
+  "task": {
+   "submit": {
+    "method": "POST",
+    "path": "/api/v3/tts/submit",
+    "headers": {
+     "X-Api-Resource-Id": "{model}",
+     "X-Api-Request-Id": "{uuid}"
+    },
+    "ok": {
+     "path": "code",
+     "is": [
+      20000000
+     ]
+    }
+   },
+   "task": "data.task_id",
+   "poll": {
+    "method": "POST",
+    "path": "/api/v3/tts/query",
+    "headers": {
+     "X-Api-Resource-Id": "{model}",
+     "X-Api-Request-Id": "{uuid}"
+    },
+    "body": {
+     "task_id": "$task"
+    },
+    "ok": {
+     "path": "code",
+     "is": [
+      20000000
+     ]
+    },
+    "every": 2,
+    "status": "data.task_status",
+    "done": [
+     2
+    ],
+    "failed": [
+     3
+    ]
+   },
+   "result": [
+    {
+     "path": "data.audio_url",
+     "as": "url",
+     "pcm": 48000
+    }
+   ]
+  },
+  "create": {
+   "submit": {
+    "method": "POST",
+    "path": "/api/v3/tts/create",
+    "headers": {
+     "X-Api-Request-Id": "{uuid}"
+    }
+   },
+   "result": [
+    {
+     "path": "audio",
+     "as": "base64"
+    },
+    {
+     "path": "url",
+     "as": "url"
+    }
+   ]
+  }
+ },
+ "routes": [
+  {"model": "doubao-tts-3-0", "id": "doubao-seed-tts-3.0", "doc": "https://www.volcengine.com/docs/6561/2850788", "flow": "stream", "path": "https://voice.cn-beijing.volces.com/api/v3/text-to-speech/{voice}/streaming", "body": {"text": "$text", "model_id": "$model", "language_code": "$language", "output_format": {"format": "pcm", "sample_rate": 48000}, "voice_settings": {"speed": "$speed", "volume": "$volume", "pitch": "$pitch", "instructions": ["$instructions"]}}},
+  {"model": "doubao-tts-2-0", "id": "seed-tts-2.0", "doc": "https://www.volcengine.com/docs/6561/2670603", "flow": "task", "body": {"req_params": {"text": "$text", "speaker": "$voice", "audio_params": {"format": "pcm", "sample_rate": 48000, "speech_rate": "$speed", "loudness_rate": "$volume"}, "additions": {"$first": ["{\"explicit_language\":\"{language}\",\"post_process\":{\"pitch\":{pitch}}}", "{\"explicit_language\":\"{language}\"}", "{\"post_process\":{\"pitch\":{pitch}}}"]}}}},
+  {"model": "seed-audio-1-0", "id": "seed-audio-1.0", "doc": "https://www.volcengine.com/docs/6561/2550782", "mime": {"audio": "audio/mpeg"}, "flow": "create", "body": {"model": "$model", "text_prompt": "$prompt", "references": [{"$each": "audio", "$as": {"audio_data": "$item"}}, {"$if": "voice", "speaker": "$voice"}, {"$if": ["image", "!audio", "!voice"], "image_data": "$image"}], "audio_config": {"format": "wav", "sample_rate": 48000, "speech_rate": "$speed", "loudness_rate": "$volume", "pitch_rate": "$pitch"}}}
+ ]
+}

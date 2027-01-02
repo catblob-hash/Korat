@@ -1,0 +1,31 @@
+{
+ "id": "pixelcut",
+ "name": "Pixelcut",
+ "keys_url": "https://www.pixelcut.ai/developer-settings",
+ "base": "https://api.developer.pixelcut.ai",
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Key"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "X-API-KEY",
+  "value": "{cred.key}"
+ },
+ "as": "data",
+ "flows": {
+  "image": {"submit": {"method": "POST"}, "result": [{"path": "data", "as": "data"}, {"path": "result_url", "as": "url"}]},
+  "try_on": {"submit": {"method": "POST", "path": "/v1/try-on"}, "task": "job_id", "poll": {"method": "GET", "path": "/v1/try-on/job/{task}", "every": 3, "status": "status", "done": ["completed"], "failed": ["failed"]}, "result": [{"path": "result_url", "as": "url"}]}
+ },
+ "routes": [
+  {"model": "pixelcut-remove-background", "id": "remove-background", "doc": "https://www.pixelcut.ai/docs/api-reference/remove-background", "flow": "image", "path": "/v1/remove-background", "body": {"image": "$image", "format": "png", "shadow": {"$if": "shadow", "enabled": true, "opacity": "$shadow_opacity"}, "crop": "$crop"}},
+  {"model": "pixelcut-try-on", "id": "try-on", "doc": "https://www.pixelcut.ai/docs/api-reference/try-on", "flow": "try_on", "body": {"person_image": "$face", "garment_image": "$garment", "preprocess_garment": "{preprocess}", "remove_background": "{cutout}", "wait_for_result": "false"}},
+  {"model": "pixelcut-upscale", "id": "upscale", "doc": "https://www.pixelcut.ai/docs/api-reference/upscale", "flow": "image", "path": "/v1/upscale", "body": {"image": "$image", "scale": "$scale"}},
+  {"model": "pixelcut-generate-background", "id": "generate-background", "doc": "https://www.pixelcut.ai/docs/api-reference/generate-background", "flow": "image", "path": "/v1/generate-background", "body": {"image": "$image", "scene": "$scene", "prompt": {"$if": "!scene", "$value": "$prompt"}, "negative_prompt": {"$if": "!scene", "$value": "$negative"}}},
+  {"model": "pixelcut-outpaint", "id": "outpaint", "doc": "https://www.pixelcut.ai/docs/api-reference/outpaint", "flow": "image", "path": "/v1/outpaint", "body": {"image": "$image", "left": "$left", "top": "$top", "right": "$right", "bottom": "$bottom", "creativity": "$creativity", "output_format": "png"}},
+  {"model": "pixelcut-inpaint", "id": "inpaint", "doc": "https://www.pixelcut.ai/docs/api-reference/inpaint", "flow": "image", "path": "/v1/inpaint", "body": {"image": "$image", "mask": "$mask", "mode": "$mode"}},
+  {"model": "pixelcut-product-photo", "id": "product-photo", "doc": "https://www.pixelcut.ai/docs/api-reference/product-photo", "flow": "image", "path": "/v1/product-photo", "body": {"image": "$image", "background": {"$if": "background=transparent", "mode": "Transparent"}, "margin": {"all": "{margin}%"}, "shadow": {"$if": "shadow!=none", "type": "$shadow"}, "output_format": "png", "image_size": {"$first": [{"$if": ["width", "height"], "width": "$width", "height": "$height"}, "$aspect"]}}, "lacks": ["backdrop"], "map": {"aspect": {"1:1": {"width": 1024, "height": 1024}, "16:9": {"width": 1344, "height": 768}, "9:16": {"width": 768, "height": 1344}, "4:3": {"width": 1152, "height": 864}, "3:4": {"width": 864, "height": 1152}, "3:2": {"width": 1248, "height": 832}, "2:3": {"width": 832, "height": 1248}}}}
+ ]
+}

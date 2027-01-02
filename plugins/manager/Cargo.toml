@@ -1,0 +1,24 @@
+[package]
+name = "korat-plugin-manager"
+version = "1.0.0"
+edition = "2021"
+publish = false
+license = "Elastic-2.0 OR GPL-3.0-or-later"
+
+[workspace]
+
+# Shared with korat-serve. Its tests cover the parser and file operations,
+# and the native app tests exercise the in-process adapter end to end.
+[lib]
+test = false
+doctest = false
+
+[dependencies]
+korat-plugin-host = { path = "../host", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+ureq = { version = "3.2", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots"] }
+rustls = { version = "0.23", default-features = false, features = ["std", "tls12"] }
+rustls-graviola = "0.4"
+tokio = { version = "1", features = ["rt", "sync"] }

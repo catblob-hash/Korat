@@ -1,0 +1,96 @@
+{
+ "id": "xai",
+ "name": "xAI",
+ "builtin": true,
+ "keys_url": "https://console.x.ai/team/default/api-keys",
+ "base": "https://api.grok.com",
+ "llm": {"format": "xai", "path": "/v1"},
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Key"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "Authorization",
+  "value": "Bearer {cred.key}"
+ },
+ "as": "data",
+ "flows": {
+  "stt": {"submit": {"method": "POST", "form": true}, "result": [{"path": "text", "as": "text"}, {"path": "words.*", "as": "srt", "to": "srt", "cue": {"text": "text", "start": "start", "end": "end", "words": true}}, {"path": "words", "as": "json", "to": "json"}]},
+  "image": {
+   "submit": {
+    "method": "POST"
+   },
+   "result": [
+    {
+     "path": "data.*.b64_json",
+     "as": "base64"
+    },
+    {
+     "path": "data.*.url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error.message",
+    "error"
+   ]
+  },
+  "video": {
+   "submit": {
+    "method": "POST"
+   },
+   "task": "request_id",
+   "poll": {
+    "method": "GET",
+    "path": "/v1/videos/{task}",
+    "every": 5,
+    "status": "status",
+    "done": [
+     "done"
+    ],
+    "failed": [
+     "failed",
+     "expired"
+    ],
+    "progress": "progress"
+   },
+   "result": [
+    {
+     "path": "video.url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error.message",
+    "error"
+   ]
+  },
+  "speech": {
+   "submit": {
+    "method": "POST"
+   },
+   "result": [
+    {
+     "as": "binary"
+    }
+   ],
+   "error": [
+    "error.message",
+    "error"
+   ]
+  }
+ },
+ "mime": {"video": "video/mp4"},
+ "routes": [
+  {"model": "grok-imagine-image-2-0", "id": "grok-imagine-image-2.0", "doc": "https://docs.grok.com/developers/model-capabilities/images/generation", "flow": "image", "variants": [{"if": ["image>1"], "path": "/v1/images/edits", "body": {"model": "$model", "prompt": "$prompt", "n": "$count", "aspect_ratio": "$aspect", "resolution": "$resolution", "quality": "$quality", "response_format": "b64_json", "images": [{"$each": "image", "$as": {"url": "$item"}}]}}, {"if": ["image"], "path": "/v1/images/edits", "body": {"model": "$model", "prompt": "$prompt", "n": "$count", "aspect_ratio": "$aspect", "resolution": "$resolution", "quality": "$quality", "response_format": "b64_json", "image": {"url": "$image.0", "type": "image_url"}}}, {"path": "/v1/images/generations", "body": {"model": "$model", "prompt": "$prompt", "n": "$count", "aspect_ratio": "$aspect", "resolution": "$resolution", "quality": "$quality", "response_format": "b64_json"}}]},
+  {"model": "grok-imagine-image", "id": "grok-imagine-image", "doc": "https://docs.grok.com/developers/model-capabilities/images/generation", "flow": "image", "variants": [{"if": ["image>1"], "path": "/v1/images/edits", "body": {"model": "$model", "prompt": "$prompt", "n": "$count", "aspect_ratio": "$aspect", "resolution": "$resolution", "response_format": "b64_json", "images": [{"$each": "image", "$as": {"url": "$item"}}]}}, {"if": ["image"], "path": "/v1/images/edits", "body": {"model": "$model", "prompt": "$prompt", "n": "$count", "aspect_ratio": "$aspect", "resolution": "$resolution", "response_format": "b64_json", "image": {"url": "$image.0", "type": "image_url"}}}, {"path": "/v1/images/generations", "body": {"model": "$model", "prompt": "$prompt", "n": "$count", "aspect_ratio": "$aspect", "resolution": "$resolution", "response_format": "b64_json"}}]},
+  {"model": "grok-imagine-video-1-5", "id": "grok-imagine-video-1.5", "doc": "https://docs.grok.com/developers/model-capabilities/video/overview", "flow": "video", "path": "/v1/videos/generations", "body": {"model": "$model", "prompt": "$prompt", "image": {"url": "$first_frame"}, "duration": "$seconds", "aspect_ratio": "$aspect", "resolution": "$resolution", "generate_audio": "$sound", "last_frame": {"url": "$last_frame"}, "keyframes": [{"$if": "keyframe_1", "image": {"url": "$keyframe_1"}, "timestamp_s": "$keyframe_1_at"}, {"$if": "keyframe_2", "image": {"url": "$keyframe_2"}, "timestamp_s": "$keyframe_2_at"}, {"$if": "keyframe_3", "image": {"url": "$keyframe_3"}, "timestamp_s": "$keyframe_3_at"}, {"$if": "keyframe_4", "image": {"url": "$keyframe_4"}, "timestamp_s": "$keyframe_4_at"}], "reference_images": [{"$each": "reference", "$as": {"url": "$item"}}], "reference_audios": [{"voice_id": "$voice_1"}, {"voice_id": "$voice_2"}, {"voice_id": "$voice_3"}]}},
+  {"model": "grok-imagine-video-1-5-lite", "id": "grok-imagine-video-1.5-lite", "doc": "https://docs.grok.com/developers/model-capabilities/video/overview", "flow": "video", "path": "/v1/videos/generations", "body": {"model": "$model", "prompt": "$prompt", "image": {"url": "$first_frame"}, "duration": "$seconds", "aspect_ratio": "$aspect", "resolution": "$resolution", "generate_audio": "$sound"}},
+  {"model": "grok-imagine-video", "id": "grok-imagine-video", "doc": "https://docs.grok.com/developers/model-capabilities/video/overview", "flow": "video", "variants": [{"if": ["video"], "path": "/v1/videos/edits", "body": {"model": "$model", "prompt": "$prompt", "video": {"url": "$video"}}}, {"if": ["extend"], "path": "/v1/videos/extensions", "body": {"model": "$model", "prompt": "$prompt", "video": {"url": "$extend"}, "duration": "$extend_seconds"}}, {"path": "/v1/videos/generations", "body": {"model": "$model", "prompt": "$prompt", "image": {"url": "$first_frame"}, "duration": "$seconds", "aspect_ratio": "$aspect", "resolution": "$resolution", "generate_audio": "$sound", "reference_images": [{"$each": "reference", "$as": {"url": "$item"}}]}}]},
+  {"model": "grok-tts", "id": "tts", "doc": "https://docs.grok.com/developers/model-capabilities/audio/text-to-speech", "flow": "speech", "path": "/v1/tts", "body": {"text": "$text", "voice_id": {"$first": ["$voice_id", "$voice"]}, "language": "$language", "speed": "$speed", "output_format": {"codec": "wav", "sample_rate": "$sample_rate"}, "text_normalization": "$normalize"}},
+  {"model": "grok-voice-transcribe-2", "id": "grok-voice-transcribe-2.0", "doc": "https://docs.grok.com/developers/model-capabilities/audio/speech-to-text", "flow": "stt", "path": "/v1/stt", "body": {"model": "$model", "format": {"$if": "language", "$value": true}, "language": "$language", "diarize": "$speakers", "keyterm": [{"$each": "keywords"}], "file": "$audio"}, "as": "file"}
+ ]
+}

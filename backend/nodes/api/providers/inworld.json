@@ -1,0 +1,36 @@
+{
+ "id": "inworld",
+ "name": "Inworld",
+ "keys_url": "https://platform.inworld.ai/api-keys",
+ "base": "https://api.inworld.ai",
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Key (Base64)"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "Authorization",
+  "value": "Basic {cred.key}"
+ },
+ "as": "file",
+ "flows": {
+  "std": {
+   "submit": {
+    "method": "POST",
+    "path": "/tts/v1/voice"
+   },
+   "result": [
+    {
+     "path": "audioContent",
+     "as": "base64"
+    }
+   ]
+  }
+ },
+ "routes": [
+  {"model": "inworld-tts-2", "id": "inworld-tts-2", "doc": "https://docs.inworld.ai/api-reference/ttsAPI/texttospeech/synthesize-speech", "flow": "std", "variants": [{"if": ["text_2"], "body": {"modelId": "{model}", "language": "$language", "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": 48000, "speakingRate": "$speed"}, "deliveryMode": "$delivery", "enhanceGeneration": "$denoise", "script": {"utterances": [{"text": "$text", "voiceConfig": {"voiceId": "$voice"}}, {"$if": "text_2", "text": "$text_2", "voiceConfig": {"voiceId": "$voice_2"}}, {"$if": "text_3", "text": "$text_3", "voiceConfig": {"voiceId": {"$first": ["$voice_3", "$voice"]}}}, {"$if": "text_4", "text": "$text_4", "voiceConfig": {"voiceId": {"$first": ["$voice_4", "$voice_2"]}}}, {"$if": "text_5", "text": "$text_5", "voiceConfig": {"voiceId": {"$first": ["$voice_5", "$voice"]}}}, {"$if": "text_6", "text": "$text_6", "voiceConfig": {"voiceId": {"$first": ["$voice_6", "$voice_2"]}}}]}, "synthesisContext": {"$if": "thinking", "reasoning": "REASONING_ON", "reasoningContext": "$context"}}}, {"body": {"modelId": "{model}", "language": "$language", "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": 48000, "speakingRate": "$speed"}, "deliveryMode": "$delivery", "enhanceGeneration": "$denoise", "text": "$text", "voiceId": "$voice", "synthesisContext": {"$if": "thinking", "reasoning": "REASONING_ON", "reasoningContext": "$context"}}}]},
+  {"model": "inworld-tts-2-flash", "id": "inworld-tts-2-flash", "doc": "https://docs.inworld.ai/api-reference/ttsAPI/texttospeech/synthesize-speech", "flow": "std", "body": {"text": "$text", "voiceId": "$voice", "modelId": "{model}", "language": "$language", "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": 48000, "speakingRate": "$speed"}, "enhanceGeneration": "$denoise"}}
+ ]
+}

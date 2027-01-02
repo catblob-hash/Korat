@@ -1,0 +1,22 @@
+[package]
+name = "open-pictures"
+version = "1.0.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+description = "An example of a plugin for Korat that has the network: pictures of The Metropolitan Museum of Art."
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+korat-plugin = { path = "../../sdk" }
+zune-jpeg = "0.5"
+
+[profile.release]
+
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
+
+[workspace]

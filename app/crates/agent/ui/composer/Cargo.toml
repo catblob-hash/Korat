@@ -1,0 +1,24 @@
+[package]
+name = "agent-ui-composer"
+version.workspace = true
+edition.workspace = true
+license = "GPL-3.0-or-later"
+description = "The composer and the cards docked on it."
+
+[dependencies]
+agent-client = { path = "../../client" }
+agent-pane-git = { path = "../../panes/git" }
+agent-pane-files = { path = "../../panes/files" }
+fluent.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+agent-ui-common = { path = "../common" }
+rfd.workspace = true
+arboard = { workspace = true, features = ["image-data"] }
+image.workspace = true
+base64-simd.workspace = true
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+
+[dev-dependencies]
+accesskit.workspace = true
+wgpu.workspace = true

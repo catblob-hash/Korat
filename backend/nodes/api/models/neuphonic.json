@@ -1,0 +1,7 @@
+{
+ "id": "neuphonic",
+ "maker": "Neuphonic",
+ "models": [
+  {"key": "neutts-max", "title": "NeuTTS-Max", "out": "audio", "zh": "44 种语言，文字里写 <pause:500ms> 停顿", "en": "44 languages, <pause:500ms> in the text pauses", "widgets": [{"key": "text", "kind": "text", "lines": true, "required": true}, {"key": "language", "kind": "choice", "of": ["en", "ar", "ar_maghrebi", "ar_sa", "eu", "bg", "ca", "zh", "hr", "cs", "da", "nl", "et", "fi", "fr", "gl", "de", "el", "hi", "hu", "id", "it", "ja", "ko", "lv", "lt", "mk", "mt", "no", "fa", "pl", "pt", "ro", "ru", "sr", "sk", "sl", "es", "sv", "th", "tr", "uk", "ur", "vi"], "def": "en"}, {"key": "voice", "kind": "text"}]}
+ ]
+}

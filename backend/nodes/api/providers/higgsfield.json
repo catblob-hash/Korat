@@ -1,0 +1,94 @@
+{
+ "id": "higgsfield",
+ "name": "Higgsfield",
+ "keys_url": "https://console.higgsfield.ai",
+ "base": "https://api.higgsfield.ai",
+ "cred": [
+  {
+   "key": "id",
+   "label": "Key ID"
+  },
+  {
+   "key": "secret",
+   "label": "Key Secret"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "Authorization",
+  "value": "Key {cred.id}:{cred.secret}"
+ },
+ "upload": {
+  "start": {
+   "method": "POST",
+   "path": "/files/generate-upload-url",
+   "body": {
+    "content_type": "{file.mime}"
+   }
+  },
+  "send": {
+   "method": "PUT",
+   "path": "{up.upload_url}",
+   "headers": {
+    "content-type": "{file.mime}",
+    "x-amz-tagging": "{up.upload_headers.x-amz-tagging}"
+   },
+   "auth": false
+  },
+  "value": "{up.public_url}"
+ },
+ "as": "url",
+ "flows": {
+  "std": {
+   "submit": {
+    "method": "POST"
+   },
+   "task": "request_id",
+   "poll": {
+    "method": "GET",
+    "path": "/requests/{task}/status",
+    "every": 4,
+    "status": "status",
+    "done": [
+     "completed"
+    ],
+    "failed": [
+     "failed",
+     "nsfw",
+     "canceled"
+    ]
+   },
+   "cancel": {
+    "method": "POST",
+    "path": "/requests/{task}/cancel"
+   },
+   "result": [
+    {
+     "path": "images.*.url",
+     "as": "url"
+    },
+    {
+     "path": "video.url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error"
+   ]
+  }
+ },
+ "mime": {"audio": "audio/wav", "video": "video/mp4"},
+ "routes": [
+  {"model": "soul-2", "id": "higgsfield-ai/soul/v2/standard", "doc": "https://docs.higgsfield.ai/docs/models/soul-2/generate", "flow": "std", "path": "/higgsfield-ai/soul/v2/standard", "body": {"prompt": "$prompt", "aspect_ratio": "$aspect", "resolution": "$resolution", "enhance_prompt": "$enhance", "seed": "$seed", "batch_size": "$count", "custom_reference_id": "$character", "custom_reference_strength": {"$if": "character", "$value": "$character_strength"}, "style_id": "$style_id"}},
+  {"model": "soul-cinema", "id": "higgsfield-ai/soul/cinema", "doc": "https://docs.higgsfield.ai/docs/models/soul-cinema/generate", "flow": "std", "path": "/higgsfield-ai/soul/cinema", "body": {"prompt": "$prompt", "aspect_ratio": "$aspect", "resolution": "$resolution", "enhance_prompt": "$enhance", "seed": "$seed", "batch_size": "$count", "custom_reference_id": "$character", "custom_reference_strength": {"$if": "character", "$value": "$character_strength"}}},
+  {"model": "soul", "id": "higgsfield-ai/soul/standard", "doc": "https://docs.higgsfield.ai/docs/models/soul-standard/generate", "flow": "std", "path": "/higgsfield-ai/soul/standard", "body": {"prompt": "$prompt", "aspect_ratio": "$aspect", "resolution": "$resolution", "enhance_prompt": "$enhance", "seed": "$seed", "batch_size": "$count", "custom_reference_id": "$character", "custom_reference_strength": {"$if": "character", "$value": "$character_strength"}, "style_id": "$style_id", "style_strength": "$style_strength", "image_reference_url": "$reference"}},
+  {"model": "marketing-studio-image-flare", "id": "marketing-studio/image/flare", "doc": "https://docs.higgsfield.ai/docs/models/marketing-studio-image/flare", "flow": "std", "path": "/marketing-studio/image/flare", "body": {"prompt": "$prompt", "aspect_ratio": "$aspect", "resolution": "$resolution", "quality": "$quality", "image_urls": "$image", "enhance_prompt": "$enhance", "preset_id": {"$if": "enhance", "$value": "$preset"}, "moderation": "$safety"}},
+  {"model": "marketing-studio-image-sunburst", "id": "marketing-studio/image/sunburst", "doc": "https://docs.higgsfield.ai/docs/models/marketing-studio-image/sunburst", "flow": "std", "path": "/marketing-studio/image/sunburst", "body": {"prompt": "$prompt", "aspect_ratio": "$aspect", "resolution": "$resolution", "quality": "$quality", "image_urls": "$image", "enhance_prompt": "$enhance", "preset_id": {"$if": "enhance", "$value": "$preset"}, "moderation": "$safety"}},
+  {"model": "marketing-studio-image-2", "id": "marketing-studio/image", "doc": "https://docs.higgsfield.ai/docs/models/marketing-studio-image/generate-and-edit", "flow": "std", "path": "/marketing-studio/image", "body": {"prompt": "$prompt", "aspect_ratio": "$aspect", "resolution": "$resolution", "quality": "$quality", "image_urls": "$image", "enhance_prompt": "$enhance", "preset_id": {"$if": "enhance", "$value": "$preset"}, "moderation": "$safety"}},
+  {"model": "ads-studio", "id": "higgsfield/ads-studio/v1.0", "doc": "https://docs.higgsfield.ai/docs/models/ads-studio/generate", "flow": "std", "path": "/higgsfield/ads-studio/v1.0", "body": {"prompt": "$prompt", "aspect_ratio": "$aspect", "batch_size": "$count", "image_urls": "$image", "target_audience": "$audience", "niche": "$niche", "language": "$language"}},
+  {"model": "cinema-studio-4", "id": "higgsfield/cinema-studio/4.0", "doc": "https://docs.higgsfield.ai/docs/models/cinema-studio-4/generate", "flow": "std", "path": "/higgsfield/cinema-studio/4.0", "body": {"prompt": "$prompt", "aspect_ratio": "$aspect", "resolution": "$resolution", "duration": "$seconds", "generate_audio": "$sound", "image_urls": "$reference", "video_urls": "$video", "audio_urls": "$audio", "era": "$era", "genre": "$genre", "light": "$light", "pacing": "$pacing", "camera_movement": "$camera", "camera_model": "$camera_body", "camera_lens": "$lens", "camera_aperture": "$aperture", "color_palette": "$palette"}},
+  {"model": "genjutsu-motion-transfer", "id": "higgsfield/genjutsu/motion-transfer/v1.0", "doc": "https://docs.higgsfield.ai/docs/models/genjutsu/motion-transfer", "flow": "std", "path": "/higgsfield/genjutsu/motion-transfer/v1.0", "body": {"prompt": "$prompt", "video_url": "$video", "image_urls": "$reference", "resolution": "$resolution"}},
+  {"model": "genjutsu-object-swap", "id": "higgsfield/genjutsu/object-swap/v1.0", "doc": "https://docs.higgsfield.ai/docs/models/genjutsu/object-swap", "flow": "std", "path": "/higgsfield/genjutsu/object-swap/v1.0", "body": {"prompt": "$prompt", "video_url": "$video", "image_urls": "$reference", "resolution": "$resolution"}},
+  {"model": "genjutsu-restyle", "id": "higgsfield/genjutsu/restyle/v1.0", "doc": "https://docs.higgsfield.ai/docs/models/genjutsu/restyle", "flow": "std", "path": "/higgsfield/genjutsu/restyle/v1.0", "body": {"prompt": "$prompt", "preset_id": "$style_id", "video_url": "$video", "image_urls": "$reference", "resolution": "$resolution"}}
+ ]
+}

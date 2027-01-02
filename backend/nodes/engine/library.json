@@ -1,0 +1,57 @@
+{
+  "types": {
+    "model": {"name": "模型", "color": ["#B7A4EE", "#7A5FCB"]},
+    "text_encoder": {"name": "文本编码器", "color": ["#E6C05F", "#A87608"]},
+    "llm": {"name": "LLM", "color": ["#4FD8D2", "#08807B"]},
+    "vae": {"name": "VAE", "color": ["#EE8FA3", "#C9405F"]},
+    "conditioning": {"name": "条件", "color": ["#F09A68", "#CC5E22"]},
+    "latent": {"name": "Latent", "color": ["#D5DDE5", "#55616E"]},
+    "vision": {"name": "视觉模型", "color": ["#9FA8F5", "#4A55C9"]},
+    "speech": {"name": "语音模型", "color": ["#6FD6C4", "#127A68"]},
+    "voice": {"name": "音色", "color": ["#D99A5B", "#92561A"]},
+    "music_model": {"name": "音乐模型", "color": ["#E58FC4", "#A63E80"]}
+  },
+  "sets": {
+    "languages": ["自动", "普通话", "粤语", "英语", "日语", "韩语", "法语", "德语", "西班牙语", "葡萄牙语", "意大利语", "俄语", "乌克兰语", "波兰语", "荷兰语", "瑞典语", "丹麦语", "挪威语", "芬兰语", "冰岛语", "希腊语", "捷克语", "斯洛伐克语", "匈牙利语", "罗马尼亚语", "保加利亚语", "塞尔维亚语", "克罗地亚语", "斯洛文尼亚语", "立陶宛语", "拉脱维亚语", "爱沙尼亚语", "加泰罗尼亚语", "土耳其语", "阿拉伯语", "希伯来语", "波斯语", "乌尔都语", "印地语", "孟加拉语", "泰米尔语", "泰语", "越南语", "印尼语", "马来语", "菲律宾语", "哈萨克语", "维吾尔语", "蒙古语", "藏语", "斯瓦希里语", "世界语"]
+  },
+  "files": [
+    {"list": "diffusion_models", "name": "扩散模型", "node": "load-model"},
+    {"list": "loras", "name": "LoRA", "node": "load-model", "of": "not it.family in ['lm'] + ['omnivoice', 'qwen3_tts', 'voxcpm2', 'drama3', 'chatterbox'] + ['yue2', 'ace_flash']"},
+    {"list": "text_encoders", "name": "文本编码器", "node": "load-te"},
+    {"list": "llm", "name": "语言模型", "node": "load-llm"},
+    {"list": "vae", "name": "VAE", "node": "load-vae"},
+    {"list": "vision_models", "name": "视觉模型", "node": "load-vision", "of": "it.role == 'vision'"},
+    {"list": "speech_models", "name": "语音模型", "node": "load-speech", "of": "it.role == 'speech'"},
+    {"list": "controlnet", "name": "ControlNet", "node": "control-net"},
+    {"list": "music_models", "name": "音乐模型", "node": "load-music-model", "of": "it.role == 'music'"},
+    {"list": "loras", "name": "语言模型 LoRA", "node": "load-llm", "of": "it.family == 'lm'"},
+    {"list": "loras", "name": "语音 LoRA", "node": "load-speech", "of": "it.family in ['omnivoice', 'qwen3_tts', 'voxcpm2', 'drama3', 'chatterbox']"},
+    {"list": "loras", "name": "音乐 LoRA", "node": "load-music-model", "of": "it.family in ['yue2', 'ace_flash']"},
+    {"list": "latent_upscale_models", "name": "Latent 放大模型", "node": "latent-upscale", "of": "it.family != 'ltx'"}
+  ],
+  "workflows": ["image", "edit", "inpaint", "upscale", "video", "video-from-image", "figure", "describe"],
+  "starter": {
+    "version": 13, "pan": [40, 60], "zoom": 1, "batch": 1,
+    "nodes": [
+      {"id": 1, "op": "load-model", "x": 0, "y": 0},
+      {"id": 2, "op": "load-te", "x": 0, "y": 210},
+      {"id": 3, "op": "load-vae", "x": 0, "y": 340},
+      {"id": 4, "op": "text-encode", "x": 340, "y": 0, "params": {"_fam": "qwen"}, "ins": ["te", "vae"], "outs": ["positive", "negative"]},
+      {"id": 5, "op": "empty-latent", "x": 340, "y": 420, "outs": ["latent"]},
+      {"id": 6, "op": "sample", "x": 720, "y": 0, "ins": ["model", "positive", "negative", "latent"], "outs": ["latent"]},
+      {"id": 7, "op": "vae-decode", "x": 1060, "y": 0, "ins": ["latent", "vae"], "outs": ["image"]},
+      {"id": 8, "op": "save-any", "x": 1440, "y": 0, "ins": ["input"]}
+    ],
+    "wires": [
+      {"from": 1, "out": 0, "to": 6, "port": 0},
+      {"from": 2, "out": 0, "to": 4, "port": 0},
+      {"from": 3, "out": 0, "to": 4, "port": 1},
+      {"from": 4, "out": 0, "to": 6, "port": 1},
+      {"from": 4, "out": 1, "to": 6, "port": 2},
+      {"from": 5, "out": 0, "to": 6, "port": 3},
+      {"from": 6, "out": 0, "to": 7, "port": 0},
+      {"from": 3, "out": 0, "to": 7, "port": 1},
+      {"from": 7, "out": 0, "to": 8, "port": 0}
+    ]
+  }
+}

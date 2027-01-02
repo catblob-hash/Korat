@@ -1,0 +1,37 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="preview-dark.png">
+    <img src="preview.png" alt="A cat reads the open pages with a blinking cursor" width="600">
+  </picture>
+</p>
+
+# Language Model Executor
+
+Load a local language or vision model for text generation, chat or an API service. Supports GGUF and safetensors.
+
+[Release files](https://github.com/korat-org/korat-plugin-language-models/releases/latest) · [Plugin catalog](https://github.com/korat-org/Korat/blob/main/plugins/catalog.json)
+
+## Nodes
+
+- **Load LLM** · `load-llm`
+- **Text Generation** · `text-gen`
+- **LLM Service** · `llm-serve`
+
+## Build
+
+The plugin uses the Korat SDK and shared support crates. To build it in its source layout, install Rust and run
+
+```sh
+git clone --branch main https://github.com/korat-org/Korat.git
+cd Korat
+git submodule update --init plugins/official/language-models
+cd plugins/official/language-models
+rustup target add wasm32-unknown-unknown
+cargo build --locked --release --lib --target wasm32-unknown-unknown
+```
+
+## Distribution
+
+Each plugin release contains a single WebAssembly file. All mirrors of this release share the same SHA-256 in the [registry](https://github.com/korat-org/Korat/blob/main/plugins/catalog.json). Korat’s plugin code is licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for attributions. Model weights are provided separately under their own terms.
+
+[Release checks](https://github.com/korat-org/korat-plugin-language-models/actions/workflows/korat-review.yml) verify the published files and the plugin contract against each release tag.

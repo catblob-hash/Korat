@@ -1,0 +1,57 @@
+{
+ "id": "fish-audio",
+ "name": "Fish Audio",
+ "keys_url": "https://fish.audio/app/api-keys/",
+ "base": "https://api.fish.audio",
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Key"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "Authorization",
+  "value": "Bearer {cred.key}"
+ },
+ "headers": {
+  "model": "{model}"
+ },
+ "as": "file",
+ "flows": {
+  "design": {"submit": {"method": "POST", "path": "/v1/voice-design"}, "result": [{"path": "candidates.*.audio_base64", "as": "base64"}]},
+  "asr": {"submit": {"method": "POST", "path": "/v1/asr", "form": true}, "result": [{"path": "text", "as": "text"}, {"path": "speaker_turns.*", "as": "srt", "to": "srt", "cue": {"text": "text", "start": "start", "end": "end"}}, {"path": "segments.*", "as": "srt", "to": "srt", "cue": {"text": "text", "start": "start", "end": "end", "words": true}}, {"path": "segments", "as": "json", "to": "json"}]},
+  "json": {
+   "submit": {
+    "method": "POST",
+    "path": "/v1/tts"
+   },
+   "result": [
+    {
+     "as": "binary"
+    }
+   ]
+  },
+  "form": {
+   "submit": {
+    "method": "POST",
+    "path": "/v1/audio/infill",
+    "form": true
+   },
+   "result": [
+    {
+     "as": "binary"
+    }
+   ]
+  }
+ },
+ "routes": [
+  {"model": "fish-s3-pro", "id": "s3-pro", "doc": "https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech", "flow": "json", "variants": [{"if": ["voice_2"], "body": {"text": "$text", "prosody": {"speed": "$speed"}, "temperature": "$temperature", "top_p": "$top_p", "format": "wav", "latency": "normal", "reference_id": ["$voice", "$voice_2", "$voice_3"]}}, {"body": {"text": "$text", "prosody": {"speed": "$speed"}, "temperature": "$temperature", "top_p": "$top_p", "format": "wav", "latency": "normal", "reference_id": "$voice"}}]},
+  {"model": "fish-drama-3", "id": "drama-3", "doc": "https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech", "flow": "json", "variants": [{"if": ["voice_2"], "body": {"text": "$text", "prosody": {"speed": "$speed"}, "temperature": "$temperature", "top_p": "$top_p", "format": "wav", "latency": "normal", "reference_id": ["$voice", "$voice_2", "$voice_3"]}}, {"body": {"text": "$text", "prosody": {"speed": "$speed"}, "temperature": "$temperature", "top_p": "$top_p", "format": "wav", "latency": "normal", "reference_id": "$voice"}}]},
+  {"model": "fish-s2-1-pro", "id": "s2.1-pro", "doc": "https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech", "flow": "json", "variants": [{"if": ["voice_2"], "body": {"text": "$text", "prosody": {"speed": "$speed"}, "temperature": "$temperature", "top_p": "$top_p", "format": "wav", "latency": "normal", "reference_id": ["$voice", "$voice_2", "$voice_3"]}}, {"body": {"text": "$text", "prosody": {"speed": "$speed"}, "temperature": "$temperature", "top_p": "$top_p", "format": "wav", "latency": "normal", "reference_id": "$voice"}}]},
+  {"model": "fish-s2-pro", "id": "s2-pro", "doc": "https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech", "flow": "json", "variants": [{"if": ["voice_2"], "body": {"text": "$text", "prosody": {"speed": "$speed"}, "temperature": "$temperature", "top_p": "$top_p", "format": "wav", "latency": "normal", "reference_id": ["$voice", "$voice_2", "$voice_3"]}}, {"body": {"text": "$text", "prosody": {"speed": "$speed"}, "temperature": "$temperature", "top_p": "$top_p", "format": "wav", "latency": "normal", "reference_id": "$voice"}}]},
+  {"model": "fish-drama-3-infill", "id": "drama-3", "doc": "https://docs.fish.audio/api-reference/endpoint/openapi-v1/audio-infill", "flow": "form", "variants": [{"if": ["audio"], "body": {"audio": "$audio", "transcript": "$text", "prefix_seconds": "$start", "suffix_seconds": "$end", "format": "wav"}}, {"body": {"prefix_audio": "$before", "suffix_audio": "$after", "transcript": "$text", "format": "wav"}}]},
+  {"model": "fish-transcribe-2-pro", "id": "transcribe-2-pro", "doc": "https://docs.fish.audio/api-reference/endpoint/openapi-v1/speech-to-text", "flow": "asr", "body": {"audio": "$audio", "language": "$language", "ignore_timestamps": false, "diarize": "$speakers", "tag_audio_events": "$events", "verbatim": "$verbatim", "keyterms": [{"$each": "keywords"}]}},
+  {"model": "fish-voice-design-1", "id": "voice-design-1", "doc": "https://docs.fish.audio/api-reference/endpoint/openapi-v1/voice-design", "flow": "design", "body": {"instruction": "$prompt", "reference_text": "$sample_text", "language": "$language", "n": "$count", "seed": "$seed"}}
+ ]
+}

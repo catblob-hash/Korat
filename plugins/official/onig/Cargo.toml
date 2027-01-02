@@ -1,0 +1,9 @@
+[package]
+name = "onig"
+version = "1.0.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "What Korat's shared text rules ask of the crate `onig` (a C library, which a plugin cannot have), over fancy-regex."
+
+[dependencies]
+fancy-regex = { version = "0.14", default-features = false, features = ["std", "unicode", "perf"] }

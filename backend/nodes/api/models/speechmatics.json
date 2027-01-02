@@ -1,0 +1,9 @@
+{
+ "id": "speechmatics",
+ "maker": "Speechmatics",
+ "models": [
+  {"key": "speechmatics-melia-1", "title": "Melia 1", "out": "text", "more": [{"key": "srt", "ty": "file", "name": "字幕", "en": "subtitles"}, {"key": "json", "ty": "file", "name": "时间戳", "en": "timestamps"}], "zh": "录音转文字，多语言混说", "en": "Recordings to text, several languages mixed", "inputs": [{"key": "audio", "ty": "audio", "required": true}], "widgets": [{"key": "speakers", "kind": "toggle", "def": false, "name": "说话人分离", "en": "Speaker diarization"}]},
+  {"key": "speechmatics-oak-1", "title": "Oak 1", "out": "text", "more": [{"key": "srt", "ty": "file", "name": "字幕", "en": "subtitles"}, {"key": "json", "ty": "file", "name": "时间戳", "en": "timestamps"}], "zh": "录音转文字，多语言混说", "en": "Recordings to text, several languages mixed", "inputs": [{"key": "audio", "ty": "audio", "required": true}], "widgets": [{"key": "speakers", "kind": "toggle", "def": false, "name": "说话人分离", "en": "Speaker diarization"}]},
+  {"key": "speechmatics-enhanced", "title": "Speechmatics Enhanced", "out": "text", "more": [{"key": "srt", "ty": "file", "name": "字幕", "en": "subtitles"}, {"key": "json", "ty": "file", "name": "时间戳", "en": "timestamps"}], "zh": "录音转文字，一种语言", "en": "Recordings to text, one language", "inputs": [{"key": "audio", "ty": "audio", "required": true}], "widgets": [{"key": "language", "kind": "text", "required": true, "def": "en", "name": "语言代码", "en": "Language code"}, {"key": "speakers", "kind": "toggle", "def": false, "name": "说话人分离", "en": "Speaker diarization"}]}
+ ]
+}

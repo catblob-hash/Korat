@@ -1,0 +1,38 @@
+{
+ "id": "krea",
+ "name": "Krea",
+ "keys_url": "https://www.krea.ai/app/api/keys",
+ "base": "https://api.krea.ai",
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Key"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "Authorization",
+  "value": "Bearer {cred.key}"
+ },
+ "as": "url",
+ "upload": {
+  "send": {
+   "method": "POST",
+   "path": "/assets",
+   "form": {
+    "file": "$file"
+   }
+  },
+  "value": "{sent.image_url}"
+ },
+ "flows": {
+  "job": {"submit": {"method": "POST"}, "task": "job_id", "poll": {"method": "GET", "path": "/jobs/{task}", "every": 3, "status": "status", "done": ["completed"], "failed": ["failed", "cancelled"]}, "result": [{"path": "result.urls.*", "as": "url", "auth": true}]}
+ },
+ "routes": [
+  {"model": "krea-3", "id": "krea-3", "doc": "https://www.krea.ai/docs/developers/krea-3/overview", "flow": "job", "path": "/generate/image/krea/krea-3", "body": {"prompt": "$prompt", "negative_prompt": {"$if": "thinking!=ultra", "$value": "$negative"}, "image_urls": "$image", "thinking_mode": "$thinking", "resolution": {"$first": [{"$if": "thinking=ultra", "$value": "2K"}, {"$if": "!width", "$value": "$resolution"}, {"$if": "!height", "$value": "$resolution"}]}, "aspect_ratio": {"$first": [{"$if": "thinking=ultra", "$value": "$aspect"}, {"$if": "!width", "$value": "$aspect"}, {"$if": "!height", "$value": "$aspect"}]}, "width": {"$if": ["width", "height", "thinking!=ultra"], "$value": "$width"}, "height": {"$if": ["width", "height", "thinking!=ultra"], "$value": "$height"}, "seed": "$seed", "regional_edit": {"$if": ["image", "regional"], "$value": true}}},
+  {"model": "krea-enhance", "id": "krea-enhance", "doc": "https://www.krea.ai/docs/api-reference/image-enhance/krea-enhance", "flow": "job", "path": "/generate/enhance/krea/enhance", "body": {"image_url": "$image", "prompt": "$prompt", "image_scaling_factor": "$scale", "ai_strength": "$creativity", "resemblance_strength": "$resemblance", "clarity_strength": "$guidance", "sharpness": "$sharpness", "rescale_color": "$keep_color", "seed": "$seed"}},
+  {"model": "krea-2-large", "id": "krea-2-large", "doc": "https://www.krea.ai/docs/developers/krea-2/overview", "flow": "job", "path": "/generate/image/krea/krea-2/large", "body": {"prompt": "$prompt", "aspect_ratio": "$aspect", "resolution": "1K", "creativity": "$creativity", "image_style_references": {"$each": "style", "$as": {"url": "$item", "strength": "$style_strength"}}, "intensity": "$intensity", "complexity": "$complexity", "movement": "$movement", "image_url": "$image", "strength": {"$if": "image", "$value": "$strength"}, "seed": "$seed"}},
+  {"model": "krea-2-medium", "id": "krea-2-medium", "doc": "https://www.krea.ai/docs/developers/krea-2/overview", "flow": "job", "path": "/generate/image/krea/krea-2/medium", "body": {"prompt": "$prompt", "aspect_ratio": "$aspect", "resolution": "1K", "creativity": "$creativity", "image_style_references": {"$each": "style", "$as": {"url": "$item", "strength": "$style_strength"}}, "intensity": "$intensity", "complexity": "$complexity", "movement": "$movement", "image_url": "$image", "strength": {"$if": "image", "$value": "$strength"}, "seed": "$seed"}},
+  {"model": "krea-2-medium-turbo", "id": "krea-2-medium-turbo", "doc": "https://www.krea.ai/docs/developers/krea-2/overview", "flow": "job", "path": "/generate/image/krea/krea-2/medium-turbo", "body": {"prompt": "$prompt", "aspect_ratio": "$aspect", "resolution": "1K", "creativity": "$creativity", "image_style_references": {"$each": "style", "$as": {"url": "$item", "strength": "$style_strength"}}, "intensity": "$intensity", "complexity": "$complexity", "movement": "$movement", "image_url": "$image", "strength": {"$if": "image", "$value": "$strength"}, "seed": "$seed"}}
+ ]
+}

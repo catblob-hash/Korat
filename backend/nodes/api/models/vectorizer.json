@@ -1,0 +1,7 @@
+{
+ "id": "vectorizer",
+ "maker": "Vectorizer.AI",
+ "models": [
+  {"key": "vectorizer-ai", "title": "Vectorizer.AI", "out": "file", "zh": "图像描摹成矢量图，可输出 SVG、PDF、EPS、DXF", "en": "An image traced into SVG, PDF, EPS or DXF", "inputs": [{"key": "image", "ty": "image", "required": true}], "widgets": [{"key": "format", "kind": "choice", "of": ["svg", "pdf", "eps", "dxf"], "def": "svg"}, {"key": "colors", "kind": "int", "min": 0, "max": 256, "step": 1, "def": 0, "name": "最多颜色数（0 不限）", "en": "Max colors (0: no limit)"}]}
+ ]
+}

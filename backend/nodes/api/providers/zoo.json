@@ -1,0 +1,15 @@
+{
+ "id": "zoo",
+ "name": "Zoo",
+ "keys_url": "https://zoo.dev/account/api-tokens",
+ "base": "https://api.zoo.dev",
+ "cred": [{"key": "key", "label": "API Key"}],
+ "auth": {"kind": "header", "name": "Authorization", "value": "Bearer {cred.key}"},
+ "flows": {
+  "std": {"submit": {"method": "POST", "raw": true}, "task": "id", "poll": {"method": "GET", "path": "/async/operations/{task}", "every": 2, "status": "status", "done": ["completed"], "failed": ["failed"]}, "result": [{"path": "outputs.*", "as": "base64"}], "error": ["error", "message"]}
+ },
+ "routes": [
+  {"model": "zoo-convert", "id": "conversion", "doc": "https://zoo.dev/docs/developer-tools/api/file/convert-cad-file-with-defaults", "flow": "std", "as": "file", "mime": {"file": [".step", ".stp", ".iges", ".igs", ".stl", ".obj", ".ply", ".fbx", ".gltf", ".sldprt", ".x_t", ".3dm"]}, "variants": [{"if": ["file.ext=stp"], "path": "/file/conversion/step/{format}", "body": "$file"}, {"if": ["file.ext=igs"], "path": "/file/conversion/iges/{format}", "body": "$file"}, {"if": ["file.ext=x_t"], "path": "/file/conversion/parasolid/{format}", "body": "$file"}, {"if": ["file.ext=3dm"], "path": "/file/conversion/rhino/{format}", "body": "$file"}, {"path": "/file/conversion/{file.ext}/{format}", "body": "$file"}]},
+  {"model": "zoo-to-step", "id": "conversion", "doc": "https://zoo.dev/docs/developer-tools/api/file/convert-cad-file-with-defaults", "flow": "std", "as": "file", "mime": {"file": [".step", ".stp", ".iges", ".igs", ".stl", ".obj", ".ply", ".fbx", ".gltf", ".sldprt", ".x_t", ".3dm"]}, "variants": [{"if": ["file.ext=stp"], "path": "/file/conversion/step/{format}", "body": "$file"}, {"if": ["file.ext=igs"], "path": "/file/conversion/iges/{format}", "body": "$file"}, {"if": ["file.ext=x_t"], "path": "/file/conversion/parasolid/{format}", "body": "$file"}, {"if": ["file.ext=3dm"], "path": "/file/conversion/rhino/{format}", "body": "$file"}, {"path": "/file/conversion/{file.ext}/{format}", "body": "$file"}]}
+ ]
+}

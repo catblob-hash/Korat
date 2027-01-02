@@ -1,0 +1,7 @@
+{
+ "id": "uthana",
+ "maker": "Uthana",
+ "models": [
+  {"key": "uthana-text-to-motion", "title": "Uthana Text to Motion", "out": "mesh", "zh": "文字生成动作，带默认角色", "en": "Motion from text, on a stock character", "widgets": [{"key": "prompt", "kind": "text", "lines": true, "required": true}, {"key": "format", "kind": "choice", "of": ["glb", "fbx"], "def": "glb"}, {"key": "fps", "kind": "choice", "of": [30, 24, 60], "def": 30}]}
+ ]
+}

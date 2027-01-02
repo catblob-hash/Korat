@@ -1,0 +1,16 @@
+[
+  {
+    "key": "compress-image",
+    "title": "压缩图像",
+    "category": "图像",
+    "icon": "Film",
+    "about": "让图像带上视频压缩的痕迹（H.264，LTXVPreprocess）。图生视频的首帧太干净时画面容易不动，LTX 的首帧接它。质量（CRF）越大压得越狠，0 是无损",
+    "width": 260, "ends": true,
+    "in": [{"key": "image", "name": "图像", "type": "image"}],
+    "out": [{"key": "image", "name": "图像", "type": "image"}],
+    "options": [
+      {"key": "crf", "name": "质量（CRF）", "kind": "int", "min": 0, "max": 51, "step": 1, "start": 18}
+    ],
+    "run": {"backend": "compress-image"}
+  }
+]

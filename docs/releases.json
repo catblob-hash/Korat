@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "origin": "https://github.com/korat-org/Korat/releases/download/v1.0.0",
+  "updated": "2027-01-02T11:13:41Z",
+  "app": [
+    {
+      "version": "1.0.0",
+      "files": [
+        {
+          "os": "macos",
+          "arch": "aarch64",
+          "name": "Korat-1.0.0-macos-aarch64.dmg",
+          "bytes": 35030377,
+          "sha256": "70634eaaf86e2c4b29bd0b836ace2564f10de8eff3e7520acff7545465942f6b",
+          "path": "https://github.com/korat-org/Korat/releases/download/v1.0.0/Korat-1.0.0-macos-aarch64.dmg"
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "name": "Korat-1.0.0-windows-x86_64-setup.exe",
+          "bytes": 34071479,
+          "sha256": "1a61f987b017748254f205666b2291d86fc4d44b74a351e3b32478f0736c1b3f",
+          "path": "https://github.com/korat-org/Korat/releases/download/v1.0.0/Korat-1.0.0-windows-x86_64-setup.exe"
+        }
+      ],
+      "date": "2027-01-02",
+      "notes": "Korat 1.0.0 · Local workflows · Plugin Store · RDNA 4 · Blackwell preview",
+      "channel": "stable"
+    }
+  ],
+  "service": [
+    {
+      "version": "1.0.0",
+      "files": [
+        {
+          "kind": "library",
+          "os": "linux",
+          "arch": "x86_64",
+          "library": {
+            "id": "blackwell",
+            "gfx": [
+              "sm_120"
+            ],
+            "label": "korat-blackwell 1.0.0",
+            "korat": "1.0.0",
+            "vendor": "nvidia",
+            "kernels": "korat",
+            "device": "Blackwell"
+          },
+          "name": "korat-blackwell-1.0.0-linux-x86_64.tar.gz",
+          "bytes": 52150652,
+          "sha256": "3db49dda85c2769c3db262addecaf6581c9ad7a09a78b097212439a22cef0e86",
+          "path": "https://github.com/korat-org/Korat/releases/download/v1.0.0/korat-blackwell-1.0.0-linux-x86_64.tar.gz"
+        },
+        {
+          "kind": "library",
+          "os": "linux",
+          "arch": "x86_64",
+          "library": {
+            "id": "rdna4",
+            "gfx": [
+              "gfx1200",
+              "gfx1201"
+            ],
+            "label": "korat-rdna4 1.0.0",
+            "korat": "1.0.0",
+            "vendor": "amd",
+            "kernels": "korat",
+            "device": "RDNA 4"
+          },
+          "name": "korat-rdna4-1.0.0-linux-x86_64.tar.gz",
+          "bytes": 130511300,
+          "sha256": "1870299835e730d8caca2cc240a2487afd243c27814f5481cbe5ca7a1926353b",
+          "path": "https://github.com/korat-org/Korat/releases/download/v1.0.0/korat-rdna4-1.0.0-linux-x86_64.tar.gz"
+        },
+        {
+          "kind": "library",
+          "os": "windows",
+          "arch": "x86_64",
+          "library": {
+            "id": "rdna4",
+            "gfx": [
+              "gfx1200",
+              "gfx1201"
+            ],
+            "label": "korat-rdna4 1.0.0",
+            "korat": "1.0.0",
+            "vendor": "amd",
+            "kernels": "korat",
+            "device": "RDNA 4"
+          },
+          "name": "korat-rdna4-1.0.0-windows-x86_64.zip",
+          "bytes": 98453484,
+          "sha256": "4a0f5983325b89f6de902d29d76b87278021ebbc3b495f061f2401b77ba80474",
+          "path": "https://github.com/korat-org/Korat/releases/download/v1.0.0/korat-rdna4-1.0.0-windows-x86_64.zip"
+        },
+        {
+          "kind": "service",
+          "os": "linux",
+          "arch": "x86_64",
+          "name": "korat-service-1.0.0-linux-x86_64.tar.gz",
+          "bytes": 62545272,
+          "sha256": "5f07180689e8571a21d6b1bbb22cb20235335a837135b206c6b63b1f962bf0fb",
+          "path": "https://github.com/korat-org/Korat/releases/download/v1.0.0/korat-service-1.0.0-linux-x86_64.tar.gz"
+        },
+        {
+          "kind": "service",
+          "os": "windows",
+          "arch": "x86_64",
+          "name": "korat-service-1.0.0-windows-x86_64.zip",
+          "bytes": 61238951,
+          "sha256": "4d06f8a07ec1d9a64882d19b588572f7a3cb89cde35072e1c873a287c1a288a2",
+          "path": "https://github.com/korat-org/Korat/releases/download/v1.0.0/korat-service-1.0.0-windows-x86_64.zip"
+        }
+      ],
+      "api": 7,
+      "date": "2027-01-02",
+      "notes": "Korat 1.0.0 · Local workflows · Plugin Store · RDNA 4 · Blackwell preview",
+      "channel": "stable"
+    }
+  ]
+}

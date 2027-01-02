@@ -1,0 +1,7 @@
+{
+ "id": "character-ai",
+ "maker": "Character.AI",
+ "models": [
+  {"key": "ovi", "title": "Ovi", "out": "video", "zh": "五秒短片，画面和说话一起生成", "en": "Five seconds, video and speech generated together", "inputs": [{"key": "first_frame", "ty": "image"}], "widgets": [{"key": "prompt", "kind": "text", "lines": true, "required": true}, {"key": "negative", "kind": "text", "lines": true}, {"key": "sound_negative", "kind": "text", "lines": true, "name": "音频负面提示词", "en": "Audio negative prompt"}, {"key": "size", "kind": "choice", "of": ["992x512", "512x992", "960x512", "512x960", "720x720", "1120x448", "448x1120"], "def": "992x512"}, {"key": "steps", "kind": "int", "min": 1, "max": 50, "step": 1, "def": 30}, {"key": "seed", "kind": "seed", "max": 2147483647}], "names": ["character-ai/ovi-i2v"]}
+ ]
+}

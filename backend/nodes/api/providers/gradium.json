@@ -1,0 +1,51 @@
+{
+ "id": "gradium",
+ "name": "Gradium",
+ "keys_url": "https://studio.gradium.ai",
+ "base": "https://api.gradium.ai/api",
+ "regions": [
+  {
+   "name": "就近",
+   "en": "Nearest",
+   "base": "https://api.gradium.ai/api"
+  },
+  {
+   "name": "欧盟（要先开通数据驻留）",
+   "en": "EU (data residency opted in)",
+   "base": "https://eu.api.gradium.ai/api"
+  },
+  {
+   "name": "美国（要先开通数据驻留）",
+   "en": "US (data residency opted in)",
+   "base": "https://us.api.gradium.ai/api"
+  }
+ ],
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Key"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "x-api-key",
+  "value": "{cred.key}"
+ },
+ "as": "file",
+ "flows": {
+  "std": {
+   "submit": {
+    "method": "POST",
+    "path": "/speech/tts"
+   },
+   "result": [
+    {
+     "as": "binary"
+    }
+   ]
+  }
+ },
+ "routes": [
+  {"model": "gradium-tts", "id": "default", "doc": "https://docs.gradium.ai/api-reference/endpoint/tts-post", "flow": "std", "body": {"text": "$text", "voice_id": "$voice", "model_name": "{model}", "output_format": "wav", "only_audio": true, "json_config": {"temp": "$temperature", "padding_bonus": "$padding"}}}
+ ]
+}

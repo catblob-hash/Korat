@@ -1,0 +1,9 @@
+{
+ "id": "gladia",
+ "maker": "Gladia",
+ "models": [
+  {"key": "solaria-3", "title": "Solaria-3", "out": "text", "more": [{"key": "srt", "ty": "file", "name": "字幕", "en": "subtitles"}, {"key": "json", "ty": "file", "name": "时间戳", "en": "timestamps"}], "zh": "录音转文字", "en": "Recordings to text", "inputs": [{"key": "audio", "ty": "audio", "required": true}], "widgets": [{"key": "language", "kind": "text", "name": "语言代码（空：自动）", "en": "Language code (empty: auto)"}, {"key": "speakers", "kind": "toggle", "def": false, "name": "说话人分离", "en": "Speaker diarization"}]},
+  {"key": "solaria-1", "title": "Solaria-1", "out": "text", "more": [{"key": "srt", "ty": "file", "name": "字幕", "en": "subtitles"}, {"key": "json", "ty": "file", "name": "时间戳", "en": "timestamps"}], "zh": "录音转文字，语言最多", "en": "Recordings to text, the most languages", "inputs": [{"key": "audio", "ty": "audio", "required": true}], "widgets": [{"key": "language", "kind": "text", "name": "语言代码（空：自动）", "en": "Language code (empty: auto)"}, {"key": "speakers", "kind": "toggle", "def": false, "name": "说话人分离", "en": "Speaker diarization"}]},
+  {"key": "solaria-fusion", "title": "Solaria Fusion", "out": "text", "more": [{"key": "srt", "ty": "file", "name": "字幕", "en": "subtitles"}, {"key": "json", "ty": "file", "name": "时间戳", "en": "timestamps"}], "zh": "几个模型合着听", "en": "Several models listen together", "inputs": [{"key": "audio", "ty": "audio", "required": true}], "widgets": [{"key": "language", "kind": "text", "name": "语言代码（空：自动）", "en": "Language code (empty: auto)"}, {"key": "speakers", "kind": "toggle", "def": false, "name": "说话人分离", "en": "Speaker diarization"}]}
+ ]
+}

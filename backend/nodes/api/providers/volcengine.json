@@ -1,0 +1,120 @@
+{
+ "id": "volcengine",
+ "name": "火山方舟",
+ "builtin": true,
+ "en": "Volcengine Ark",
+ "keys_url": "https://ark.volcengine.com/region:cn-beijing/apiKey",
+ "base": "https://ark.cn-beijing.volces.com/api/v3",
+ "llm": {"format": "openai-chat", "path": ""},
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Key"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "Authorization",
+  "value": "Bearer {cred.key}"
+ },
+ "as": "data",
+ "upload": {
+  "send": {
+   "method": "POST",
+   "path": "/files",
+   "form": {
+    "purpose": "agent",
+    "file": "$file"
+   }
+  },
+  "value": "{sent.download_url}"
+ },
+ "flows": {
+  "image": {
+   "submit": {
+    "method": "POST",
+    "path": "/images/generations"
+   },
+   "result": [
+    {
+     "path": "data.*.url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error.message",
+    "data.*.error.message"
+   ]
+  },
+  "video": {
+   "submit": {
+    "method": "POST",
+    "path": "/contents/generations/tasks"
+   },
+   "task": "id",
+   "poll": {
+    "method": "GET",
+    "path": "/contents/generations/tasks/{task}",
+    "every": 5,
+    "status": "status",
+    "done": [
+     "succeeded"
+    ],
+    "failed": [
+     "failed",
+     "cancelled",
+     "expired"
+    ]
+   },
+   "cancel": {
+    "method": "DELETE",
+    "path": "/contents/generations/tasks/{task}"
+   },
+   "result": [
+    {
+     "path": "content.video_url",
+     "as": "url"
+    }
+   ]
+  },
+  "audio": {
+   "submit": {
+    "method": "POST",
+    "path": "/contents/generations"
+   },
+   "result": [
+    {
+     "path": "content.audios.*.url",
+     "as": "url"
+    }
+   ]
+  },
+  "audio_video": {
+   "submit": {
+    "method": "POST",
+    "path": "/contents/generations"
+   },
+   "result": [
+    {
+     "path": "content.video_url",
+     "as": "url"
+    }
+   ]
+  }
+ },
+ "options": [{"key": "watermark", "kind": "toggle", "def": false, "changes": true}],
+ "routes": [
+  {"model": "seedream-5-5", "id": "doubao-seedream-5-5-261028", "doc": "https://www.volcengine.com/docs/82379/1541523", "flow": "image", "body": {"model": "$model", "prompt": "$prompt", "image": "$image", "size": {"$first": [{"$if": "layers", "$value": {"$first": ["$resolution", "auto"]}}, "{width}x{height}", {"$if": "resolution=1K", "$value": {"$first": [{"$if": "aspect=1:1", "$value": "1024x1024"}, {"$if": "aspect=4:3", "$value": "1152x864"}, {"$if": "aspect=3:4", "$value": "864x1152"}, {"$if": "aspect=16:9", "$value": "1424x800"}, {"$if": "aspect=9:16", "$value": "800x1424"}, {"$if": "aspect=3:2", "$value": "1248x832"}, {"$if": "aspect=2:3", "$value": "832x1248"}, {"$if": "aspect=21:9", "$value": "1568x672"}]}}, {"$if": "resolution=1.5K", "$value": {"$first": [{"$if": "aspect=1:1", "$value": "1536x1536"}, {"$if": "aspect=4:3", "$value": "1792x1344"}, {"$if": "aspect=3:4", "$value": "1344x1792"}, {"$if": "aspect=16:9", "$value": "2048x1152"}, {"$if": "aspect=9:16", "$value": "1152x2048"}, {"$if": "aspect=3:2", "$value": "1872x1248"}, {"$if": "aspect=2:3", "$value": "1248x1872"}, {"$if": "aspect=21:9", "$value": "2352x1008"}]}}, "$aspect", "$resolution"]}, "background": {"$if": "!layers", "$value": "$background"}, "layer_decomposition": {"$if": ["image", "layers"], "$value": true}, "layer_decomposition_options": {"$if": ["image", "layers"], "max_images": "$max_layers"}, "output_format": "png", "watermark": "$opt.watermark"}, "map": {"aspect": {"1:1": "2048x2048", "4:3": "2368x1776", "3:4": "1776x2368", "16:9": "2816x1584", "9:16": "1584x2816", "3:2": "2496x1664", "2:3": "1664x2496", "21:9": "3136x1344"}}},
+  {"model": "seedream-5-0-pro", "id": "doubao-seedream-5-0-pro-260628", "doc": "https://www.volcengine.com/docs/82379/1541523", "flow": "image", "body": {"model": "$model", "prompt": "$prompt", "image": "$image", "size": {"$first": [{"$if": "layers", "$value": {"$first": ["$resolution", "auto"]}}, "{width}x{height}", {"$if": "resolution=1K", "$value": {"$first": [{"$if": "aspect=1:1", "$value": "1024x1024"}, {"$if": "aspect=4:3", "$value": "1152x864"}, {"$if": "aspect=3:4", "$value": "864x1152"}, {"$if": "aspect=16:9", "$value": "1424x800"}, {"$if": "aspect=9:16", "$value": "800x1424"}, {"$if": "aspect=3:2", "$value": "1248x832"}, {"$if": "aspect=2:3", "$value": "832x1248"}, {"$if": "aspect=21:9", "$value": "1568x672"}]}}, {"$if": "resolution=1.5K", "$value": {"$first": [{"$if": "aspect=1:1", "$value": "1536x1536"}, {"$if": "aspect=4:3", "$value": "1792x1344"}, {"$if": "aspect=3:4", "$value": "1344x1792"}, {"$if": "aspect=16:9", "$value": "2048x1152"}, {"$if": "aspect=9:16", "$value": "1152x2048"}, {"$if": "aspect=3:2", "$value": "1872x1248"}, {"$if": "aspect=2:3", "$value": "1248x1872"}, {"$if": "aspect=21:9", "$value": "2352x1008"}]}}, "$aspect", "$resolution"]}, "background": {"$if": "!layers", "$value": "$background"}, "optimize_prompt_options": {"$if": "quality=fast", "mode": "$quality"}, "layer_decomposition": {"$if": ["image", "layers"], "$value": true}, "output_format": "png", "watermark": "$opt.watermark"}, "map": {"aspect": {"1:1": "2048x2048", "4:3": "2368x1776", "3:4": "1776x2368", "16:9": "2816x1584", "9:16": "1584x2816", "3:2": "2496x1664", "2:3": "1664x2496", "21:9": "3136x1344"}}},
+  {"model": "seedream-5-0-flash", "id": "doubao-seedream-5-0-flash-260915", "doc": "https://www.volcengine.com/docs/82379/1541523", "flow": "image", "body": {"model": "$model", "prompt": "$prompt", "image": "$image", "size": {"$first": [{"$if": "layers", "$value": {"$first": ["$resolution", "auto"]}}, "{width}x{height}", {"$if": "resolution=1K", "$value": {"$first": [{"$if": "aspect=1:1", "$value": "1024x1024"}, {"$if": "aspect=4:3", "$value": "1152x864"}, {"$if": "aspect=3:4", "$value": "864x1152"}, {"$if": "aspect=16:9", "$value": "1424x800"}, {"$if": "aspect=9:16", "$value": "800x1424"}, {"$if": "aspect=3:2", "$value": "1248x832"}, {"$if": "aspect=2:3", "$value": "832x1248"}, {"$if": "aspect=21:9", "$value": "1568x672"}]}}, {"$if": "resolution=1.5K", "$value": {"$first": [{"$if": "aspect=1:1", "$value": "1536x1536"}, {"$if": "aspect=4:3", "$value": "1792x1344"}, {"$if": "aspect=3:4", "$value": "1344x1792"}, {"$if": "aspect=16:9", "$value": "2048x1152"}, {"$if": "aspect=9:16", "$value": "1152x2048"}, {"$if": "aspect=3:2", "$value": "1872x1248"}, {"$if": "aspect=2:3", "$value": "1248x1872"}, {"$if": "aspect=21:9", "$value": "2352x1008"}]}}, "$aspect", "$resolution"]}, "background": {"$if": "!layers", "$value": "$background"}, "layer_decomposition": {"$if": ["image", "layers"], "$value": true}, "output_format": "png", "watermark": "$opt.watermark"}, "map": {"aspect": {"1:1": "2048x2048", "4:3": "2368x1776", "3:4": "1776x2368", "16:9": "2816x1584", "9:16": "1584x2816", "3:2": "2496x1664", "2:3": "1664x2496", "21:9": "3136x1344"}}},
+  {"model": "seedream-4-0", "id": "doubao-seedream-4-0-260415", "doc": "https://www.volcengine.com/docs/82379/1541523", "flow": "image", "body": {"model": "$model", "prompt": "$prompt", "image": "$image", "size": {"$first": ["{width}x{height}", {"$if": "resolution=1K", "$value": {"$first": [{"$if": "aspect=1:1", "$value": "1024x1024"}, {"$if": "aspect=4:3", "$value": "1152x864"}, {"$if": "aspect=3:4", "$value": "864x1152"}, {"$if": "aspect=16:9", "$value": "1280x720"}, {"$if": "aspect=9:16", "$value": "720x1280"}, {"$if": "aspect=3:2", "$value": "1248x832"}, {"$if": "aspect=2:3", "$value": "832x1248"}, {"$if": "aspect=21:9", "$value": "1512x648"}]}}, {"$if": "resolution=4K", "$value": {"$first": [{"$if": "aspect=1:1", "$value": "4096x4096"}, {"$if": "aspect=4:3", "$value": "4704x3520"}, {"$if": "aspect=3:4", "$value": "3520x4704"}, {"$if": "aspect=16:9", "$value": "5504x3040"}, {"$if": "aspect=9:16", "$value": "3040x5504"}, {"$if": "aspect=3:2", "$value": "4992x3328"}, {"$if": "aspect=2:3", "$value": "3328x4992"}, {"$if": "aspect=21:9", "$value": "6240x2656"}]}}, "$aspect", "$resolution"]}, "optimize_prompt_options": {"$if": "quality=fast", "mode": "$quality"}, "sequential_image_generation": {"$if": "count>1", "$value": "auto"}, "sequential_image_generation_options": {"$if": "count>1", "max_images": "$count"}, "watermark": "$opt.watermark"}, "map": {"aspect": {"1:1": "2048x2048", "4:3": "2304x1728", "3:4": "1728x2304", "16:9": "2848x1600", "9:16": "1600x2848", "3:2": "2496x1664", "2:3": "1664x2496", "21:9": "3136x1344"}}},
+  {"model": "seedance-2-6", "id": "doubao-seedance-2-6-261215", "doc": "https://www.volcengine.com/docs/82379/1520757", "flow": "video", "body": {"model": "$model", "content": [{"$if": "prompt", "type": "text", "text": "$prompt"}, {"$if": "first_frame", "type": "image_url", "image_url": {"url": "$first_frame"}, "role": "first_frame"}, {"$if": "last_frame", "type": "image_url", "image_url": {"url": "$last_frame"}, "role": "last_frame"}, {"$each": "reference", "$as": {"type": "image_url", "image_url": {"url": "$item"}, "role": "reference_image"}}, {"$each": "video", "$as": {"type": "video_url", "video_url": {"url": "$item"}, "role": "reference_video"}}, {"$each": "audio", "$as": {"type": "audio_url", "audio_url": {"url": "data:audio/{item.ext};base64,{item}"}, "role": "reference_audio"}}], "omni_reference_task_type": {"$if": "video", "$value": "$ref_task"}, "ratio": {"$first": [{"$if": ["video", "ref_task=edit|extend"], "$value": "adaptive"}, "$aspect"]}, "duration": {"$first": [{"$if": ["video", "ref_task=edit"], "$value": -1}, "$seconds"]}, "output_format": "$format", "resolution": "$resolution", "generate_audio": "$sound", "watermark": "$opt.watermark", "tools": {"$if": ["search", "!first_frame", "!last_frame", "!reference", "!video", "!audio"], "$value": [{"type": "web_search"}]}}, "lacks": ["seed"], "map": {"seconds": {"auto": -1}}, "as": {"*": "data", "video": "url", "audio": "base64"}, "mime": {"audio": ["audio/mpeg", "audio/wav"]}, "rules": [{"if": "first_frame", "of": {"aspect": ["adaptive"]}}]},
+  {"model": "seedance-2-5", "id": "doubao-seedance-2-5-260628", "doc": "https://www.volcengine.com/docs/82379/1520757", "flow": "video", "body": {"model": "$model", "content": [{"$if": "prompt", "type": "text", "text": "$prompt"}, {"$if": "first_frame", "type": "image_url", "image_url": {"url": "$first_frame"}, "role": "first_frame"}, {"$if": "last_frame", "type": "image_url", "image_url": {"url": "$last_frame"}, "role": "last_frame"}, {"$each": "reference", "$as": {"type": "image_url", "image_url": {"url": "$item"}, "role": "reference_image"}}, {"$each": "video", "$as": {"type": "video_url", "video_url": {"url": "$item"}, "role": "reference_video"}}, {"$each": "audio", "$as": {"type": "audio_url", "audio_url": {"url": "data:audio/{item.ext};base64,{item}"}, "role": "reference_audio"}}], "omni_reference_task_type": {"$if": "video", "$value": "$ref_task"}, "ratio": {"$first": [{"$if": ["video", "ref_task=edit|extend"], "$value": "adaptive"}, "$aspect"]}, "duration": {"$first": [{"$if": ["video", "ref_task=edit"], "$value": -1}, "$seconds"]}, "output_format": "$format", "resolution": "$resolution", "generate_audio": "$sound", "watermark": "$opt.watermark", "tools": {"$if": ["search", "!first_frame", "!last_frame", "!reference", "!video", "!audio"], "$value": [{"type": "web_search"}]}}, "lacks": ["seed"], "map": {"seconds": {"auto": -1}}, "as": {"*": "data", "video": "url", "audio": "base64"}, "mime": {"audio": ["audio/mpeg", "audio/wav"]}, "rules": [{"if": "first_frame", "of": {"aspect": ["adaptive"]}}]},
+  {"model": "seedance-2-5-flash", "id": "doubao-seedance-2-5-flash-261115", "doc": "https://www.volcengine.com/docs/82379/1520757", "flow": "video", "body": {"model": "$model", "content": [{"$if": "prompt", "type": "text", "text": "$prompt"}, {"$if": "first_frame", "type": "image_url", "image_url": {"url": "$first_frame"}, "role": "first_frame"}, {"$if": "last_frame", "type": "image_url", "image_url": {"url": "$last_frame"}, "role": "last_frame"}, {"$each": "reference", "$as": {"type": "image_url", "image_url": {"url": "$item"}, "role": "reference_image"}}, {"$each": "video", "$as": {"type": "video_url", "video_url": {"url": "$item"}, "role": "reference_video"}}, {"$each": "audio", "$as": {"type": "audio_url", "audio_url": {"url": "data:audio/{item.ext};base64,{item}"}, "role": "reference_audio"}}], "omni_reference_task_type": {"$if": "video", "$value": "$ref_task"}, "ratio": {"$first": [{"$if": ["video", "ref_task=edit|extend"], "$value": "adaptive"}, "$aspect"]}, "duration": {"$first": [{"$if": ["video", "ref_task=edit"], "$value": -1}, "$seconds"]}, "output_format": "$format", "resolution": "$resolution", "generate_audio": "$sound", "watermark": "$opt.watermark", "tools": {"$if": ["search", "!first_frame", "!last_frame", "!reference", "!video", "!audio"], "$value": [{"type": "web_search"}]}}, "lacks": ["seed"], "map": {"seconds": {"auto": -1}}, "as": {"*": "data", "video": "url", "audio": "base64"}, "mime": {"audio": ["audio/mpeg", "audio/wav"]}, "rules": [{"if": "first_frame", "of": {"aspect": ["adaptive"]}}]},
+  {"model": "seedance-2-0", "id": "doubao-seedance-2-0-260128", "doc": "https://www.volcengine.com/docs/82379/1520757", "flow": "video", "body": {"model": "$model", "content": [{"$if": "prompt", "type": "text", "text": "$prompt"}, {"$if": "first_frame", "type": "image_url", "image_url": {"url": "$first_frame"}, "role": "first_frame"}, {"$if": "last_frame", "type": "image_url", "image_url": {"url": "$last_frame"}, "role": "last_frame"}, {"$each": "reference", "$as": {"type": "image_url", "image_url": {"url": "$item"}, "role": "reference_image"}}, {"$each": "video", "$as": {"type": "video_url", "video_url": {"url": "$item"}, "role": "reference_video"}}, {"$each": "audio", "$as": {"type": "audio_url", "audio_url": {"url": "data:audio/{item.ext};base64,{item}"}, "role": "reference_audio"}}], "ratio": "$aspect", "duration": "$seconds", "resolution": "$resolution", "generate_audio": "$sound", "watermark": "$opt.watermark", "tools": {"$if": ["search", "!first_frame", "!last_frame", "!reference", "!video", "!audio"], "$value": [{"type": "web_search"}]}}, "lacks": ["seed"], "map": {"seconds": {"auto": -1}}, "as": {"*": "data", "video": "url", "audio": "base64"}, "mime": {"audio": ["audio/mpeg", "audio/wav"]}},
+  {"model": "seedance-2-0-fast", "id": "doubao-seedance-2-0-fast-260128", "doc": "https://www.volcengine.com/docs/82379/1520757", "flow": "video", "body": {"model": "$model", "content": [{"$if": "prompt", "type": "text", "text": "$prompt"}, {"$if": "first_frame", "type": "image_url", "image_url": {"url": "$first_frame"}, "role": "first_frame"}, {"$if": "last_frame", "type": "image_url", "image_url": {"url": "$last_frame"}, "role": "last_frame"}, {"$each": "reference", "$as": {"type": "image_url", "image_url": {"url": "$item"}, "role": "reference_image"}}, {"$each": "video", "$as": {"type": "video_url", "video_url": {"url": "$item"}, "role": "reference_video"}}, {"$each": "audio", "$as": {"type": "audio_url", "audio_url": {"url": "data:audio/{item.ext};base64,{item}"}, "role": "reference_audio"}}], "ratio": "$aspect", "duration": "$seconds", "resolution": "$resolution", "generate_audio": "$sound", "watermark": "$opt.watermark", "tools": {"$if": ["search", "!first_frame", "!last_frame", "!reference", "!video", "!audio"], "$value": [{"type": "web_search"}]}}, "lacks": ["seed"], "map": {"seconds": {"auto": -1}}, "as": {"*": "data", "video": "url", "audio": "base64"}, "mime": {"audio": ["audio/mpeg", "audio/wav"]}},
+  {"model": "seedance-2-0-mini", "id": "doubao-seedance-2-0-mini-260615", "doc": "https://www.volcengine.com/docs/82379/1520757", "flow": "video", "body": {"model": "$model", "content": [{"$if": "prompt", "type": "text", "text": "$prompt"}, {"$if": "first_frame", "type": "image_url", "image_url": {"url": "$first_frame"}, "role": "first_frame"}, {"$if": "last_frame", "type": "image_url", "image_url": {"url": "$last_frame"}, "role": "last_frame"}, {"$each": "reference", "$as": {"type": "image_url", "image_url": {"url": "$item"}, "role": "reference_image"}}, {"$each": "video", "$as": {"type": "video_url", "video_url": {"url": "$item"}, "role": "reference_video"}}, {"$each": "audio", "$as": {"type": "audio_url", "audio_url": {"url": "data:audio/{item.ext};base64,{item}"}, "role": "reference_audio"}}], "ratio": "$aspect", "duration": "$seconds", "resolution": "$resolution", "generate_audio": "$sound", "watermark": "$opt.watermark", "tools": {"$if": ["search", "!first_frame", "!last_frame", "!reference", "!video", "!audio"], "$value": [{"type": "web_search"}]}}, "lacks": ["seed"], "map": {"seconds": {"auto": -1}}, "as": {"*": "data", "video": "url", "audio": "base64"}, "mime": {"audio": ["audio/mpeg", "audio/wav"]}},
+  {"model": "seed-audio-1-5-video", "id": "doubao-seed-audio-1-5-261128", "doc": "https://www.volcengine.com/docs/82379/2862272", "flow": "audio_video", "body": {"model": "$model", "content": [{"$if": "prompt", "type": "text", "text": "$prompt"}, {"type": "video_url", "video_url": {"url": "$video"}, "role": {"$first": [{"$if": "prompt", "$value": "reference_video"}, "dubbing_video"]}}, {"$each": "audio", "$as": {"type": "audio_url", "audio_url": {"url": "data:audio/{item.ext};base64,{item}"}, "role": "reference_audio"}, "$if": "prompt"}, {"$if": ["voice", "prompt"], "type": "audio_url", "audio_url": {"url": "speaker://{voice}"}, "role": "reference_audio"}], "audio_config": {"speech_rate": {"$if": "prompt", "$value": "$speed"}, "pitch_rate": {"$if": "prompt", "$value": "$pitch"}, "loudness_rate": {"$if": "prompt", "$value": "$volume"}}, "dubbing_config": {"$if": "!prompt", "target_language": "$language", "dialogue_enhancement": "$voice_boost"}, "include": ["video_url"], "watermark": "$opt.watermark"}, "as": {"*": "data", "video": "url", "audio": "base64"}, "mime": {"audio": ["audio/mpeg", "audio/wav"]}},
+  {"model": "seed-audio-1-5", "id": "doubao-seed-audio-1-5-261128", "doc": "https://www.volcengine.com/docs/82379/2862272", "flow": "audio", "body": {"model": "$model", "content": [{"type": "text", "text": "$prompt"}, {"$if": ["audio", "separate"], "type": "audio_url", "audio_url": {"url": "data:audio/{audio.0.ext};base64,{audio.0}"}, "role": "separate_audio"}, {"$each": "audio", "$as": {"type": "audio_url", "audio_url": {"url": "data:audio/{item.ext};base64,{item}"}, "role": "reference_audio"}, "$if": "!separate"}, {"$if": ["voice", "!separate"], "type": "audio_url", "audio_url": {"url": "speaker://{voice}"}, "role": "reference_audio"}, {"$if": ["image", "!separate"], "type": "image_url", "image_url": {"url": "$image"}, "role": "reference_image"}, {"$if": ["video", "!separate"], "type": "video_url", "video_url": {"url": "$video"}, "role": "reference_video"}], "audio_config": {"speech_rate": {"$if": "!separate", "$value": "$speed"}, "pitch_rate": {"$if": "!separate", "$value": "$pitch"}, "loudness_rate": {"$if": "!separate", "$value": "$volume"}, "sample_rate": 48000}, "output_format": "wav", "watermark": "$opt.watermark"}, "as": {"*": "data", "video": "url", "audio": "base64"}, "mime": {"audio": ["audio/mpeg", "audio/wav"]}}
+ ]
+}

@@ -1,0 +1,30 @@
+[submodule "plugins/official/pictures"]
+	path = plugins/official/picture-and-video
+	url = https://github.com/korat-org/korat-plugin-picture-and-video.git
+[submodule "plugins/official/language"]
+	path = plugins/official/language-models
+	url = https://github.com/korat-org/korat-plugin-language-models.git
+[submodule "plugins/official/ace-music"]
+	path = plugins/official/ace-music
+	url = https://github.com/korat-org/korat-plugin-ace-music.git
+[submodule "plugins/official/chatterbox"]
+	path = plugins/official/chatterbox
+	url = https://github.com/korat-org/korat-plugin-chatterbox.git
+[submodule "plugins/official/drama3"]
+	path = plugins/official/drama-3
+	url = https://github.com/korat-org/korat-plugin-drama-3.git
+[submodule "plugins/official/kokoro"]
+	path = plugins/official/kokoro
+	url = https://github.com/korat-org/korat-plugin-kokoro.git
+[submodule "plugins/official/omnivoice"]
+	path = plugins/official/omnivoice
+	url = https://github.com/korat-org/korat-plugin-omnivoice.git
+[submodule "plugins/official/qwen-tts"]
+	path = plugins/official/qwen3-tts
+	url = https://github.com/korat-org/korat-plugin-qwen3-tts.git
+[submodule "plugins/official/voxcpm"]
+	path = plugins/official/voxcpm
+	url = https://github.com/korat-org/korat-plugin-voxcpm.git
+[submodule "plugins/official/yue2"]
+	path = plugins/official/yue2
+	url = https://github.com/korat-org/korat-plugin-yue2.git

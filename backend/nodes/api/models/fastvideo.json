@@ -1,0 +1,8 @@
+{
+ "id": "fastvideo",
+ "maker": "FastVideo",
+ "en": "FastVideo",
+ "models": [
+  {"key": "fastwan-2-2-5b", "title": "FastWan 2.2 5B", "out": "video", "zh": "开放权重的蒸馏版 Wan 2.2 5B，文字出五秒视频", "en": "Open weights, the distilled Wan 2.2 5B, five seconds from text", "widgets": [{"key": "prompt", "kind": "text", "lines": true, "required": true}, {"key": "aspect", "kind": "choice", "of": ["16:9", "9:16"], "def": "16:9"}, {"key": "resolution", "kind": "choice", "of": ["480p", "720p"], "def": "720p"}, {"key": "seed", "kind": "seed", "max": 2147483647}], "names": ["FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers"]}
+ ]
+}

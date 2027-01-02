@@ -1,0 +1,20 @@
+[package]
+name = "agent-settings-conv"
+version.workspace = true
+edition.workspace = true
+license = "GPL-3.0-or-later"
+description = "Conversation settings, upstream's ConversationSettings, its pages and editors."
+
+[dependencies]
+agent-client = { path = "../../client" }
+agent-ui-chat = { path = "../chat" }
+agent-ui-common = { path = "../common" }
+fluent.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+accesskit.workspace = true
+wgpu.workspace = true
+image.workspace = true
+agent-ui-composer = { path = "../composer" }

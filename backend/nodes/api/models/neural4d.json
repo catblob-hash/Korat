@@ -1,0 +1,7 @@
+{
+ "id": "neural4d",
+ "maker": "Neural4D",
+ "models": [
+  {"key": "neural4d-3", "title": "Neural4D 3.0", "out": "mesh", "zh": "文字、一张图或多个视角生成", "en": "From text, an image or several views", "inputs": [{"key": "image", "ty": "image"}, {"key": "left", "ty": "image", "name": "左视图", "en": "left view"}, {"key": "back", "ty": "image", "name": "后视图", "en": "back view"}, {"key": "right", "ty": "image", "name": "右视图", "en": "right view"}], "widgets": [{"key": "prompt", "kind": "text", "lines": true, "show": "!image"}, {"key": "texture", "kind": "toggle", "def": true, "name": "生成贴图", "en": "Generate textures"}, {"key": "pbr", "kind": "toggle", "def": false, "name": "PBR 材质", "en": "PBR materials", "show": "texture"}, {"key": "detail", "kind": "choice", "of": ["standard", "high", "extra_high"], "def": "standard", "name": "几何质量", "en": "Geometry quality", "show": ["!back"]}, {"key": "quad", "kind": "toggle", "def": false, "name": "四边面", "en": "Quads", "show": "!back"}, {"key": "faces", "kind": "int", "min": 0, "max": 1000000, "step": 1000, "def": 0, "omit": 0, "name": "面数（0 自动）", "en": "Faces (0: auto)"}, {"key": "pose", "kind": "choice", "of": ["auto", "A-pose", "T-pose"], "def": "auto", "name": "姿势", "en": "Pose", "show": "!back"}]}
+ ]
+}

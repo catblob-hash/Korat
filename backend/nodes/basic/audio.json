@@ -1,0 +1,334 @@
+[
+  {
+    "key": "trim-audio", "title": "截取音频", "category": "音频", "icon": "Scissors",
+    "about": "截取音频里的一段；开始是负数时从结尾数，-5 是最后 5 秒",
+    "width": 260,
+    "in": [
+      {"key": "audio", "name": "音频", "type": "audio"}
+    ],
+    "out": [
+      {"key": "audio", "name": "音频", "type": "audio"}
+    ],
+    "options": [
+      {"key": "start_index", "name": "开始（秒）", "kind": "float", "min": -1000000, "max": 1000000, "step": 0.1, "start": 0},
+      {"key": "duration", "name": "时长（秒，0 到结尾）", "kind": "float", "min": 0, "max": 1000000, "step": 0.1, "start": 0}
+    ],
+    "run": {"app": "audio.trim"}
+  },
+  {
+    "key": "audio-concat", "title": "拼接音频", "category": "音频", "icon": "Blocks",
+    "about": "按输入的顺序把所有音频接成一段，列表里的每一段也都接上；采样率和声道数取最高的",
+    "width": 260,
+    "in": [
+      {"key": "audio_1", "name": "音频1", "type": "audio"},
+      {"key": "audio_2", "name": "音频2", "type": "audio", "optional": true, "more": true},
+      {"key": "audio_3", "name": "音频3", "type": "audio", "optional": true, "more": true},
+      {"key": "audio_4", "name": "音频4", "type": "audio", "optional": true, "more": true},
+      {"key": "audio_5", "name": "音频5", "type": "audio", "optional": true, "more": true},
+      {"key": "audio_6", "name": "音频6", "type": "audio", "optional": true, "more": true},
+      {"key": "audio_7", "name": "音频7", "type": "audio", "optional": true, "more": true},
+      {"key": "audio_8", "name": "音频8", "type": "audio", "optional": true, "more": true}
+    ],
+    "out": [
+      {"key": "audio", "name": "音频", "type": "audio"}
+    ],
+    "run": {"app": "audio.concat"}
+  },
+  {
+    "key": "audio-mix", "title": "混音", "category": "音频", "icon": "AudioLines",
+    "about": "几段音频叠在一起，各有各的音量（混合、合并音轨、加配乐）；比别的短的后面是静音，也可以循环补齐",
+    "width": 260,
+    "in": [
+      {"key": "audio_1", "name": "音频1", "type": "audio"},
+      {"key": "audio_2", "name": "音频2", "type": "audio", "optional": true, "more": true},
+      {"key": "audio_3", "name": "音频3", "type": "audio", "optional": true, "more": true},
+      {"key": "audio_4", "name": "音频4", "type": "audio", "optional": true, "more": true},
+      {"key": "audio_5", "name": "音频5", "type": "audio", "optional": true, "more": true},
+      {"key": "audio_6", "name": "音频6", "type": "audio", "optional": true, "more": true},
+      {"key": "audio_7", "name": "音频7", "type": "audio", "optional": true, "more": true},
+      {"key": "audio_8", "name": "音频8", "type": "audio", "optional": true, "more": true}
+    ],
+    "out": [
+      {"key": "audio", "name": "音频", "type": "audio"}
+    ],
+    "options": [
+      {"key": "db_1", "name": "音量1（dB）", "kind": "float", "min": -100, "max": 100, "step": 1, "start": 0},
+      {"key": "db_2", "name": "音量2（dB）", "kind": "float", "min": -100, "max": 100, "step": 1, "start": 0, "show": "in.audio_2"},
+      {"key": "db_3", "name": "音量3（dB）", "kind": "float", "min": -100, "max": 100, "step": 1, "start": 0, "show": "in.audio_3"},
+      {"key": "db_4", "name": "音量4（dB）", "kind": "float", "min": -100, "max": 100, "step": 1, "start": 0, "show": "in.audio_4"},
+      {"key": "db_5", "name": "音量5（dB）", "kind": "float", "min": -100, "max": 100, "step": 1, "start": 0, "show": "in.audio_5"},
+      {"key": "db_6", "name": "音量6（dB）", "kind": "float", "min": -100, "max": 100, "step": 1, "start": 0, "show": "in.audio_6"},
+      {"key": "db_7", "name": "音量7（dB）", "kind": "float", "min": -100, "max": 100, "step": 1, "start": 0, "show": "in.audio_7"},
+      {"key": "db_8", "name": "音量8（dB）", "kind": "float", "min": -100, "max": 100, "step": 1, "start": 0, "show": "in.audio_8"},
+      {"key": "method", "name": "混合方式", "kind": "choice", "of": ["相加", "平均", "相减", "相乘"], "start": "相加"},
+      {"key": "length", "name": "时长", "kind": "choice", "of": ["最长", "最短", "第一段"], "start": "最长"},
+      {"key": "again", "name": "循环补齐", "kind": "toggle", "start": false},
+      {"key": "peaks", "name": "防止削波", "kind": "choice", "of": ["限幅", "归一化"], "start": "限幅"}
+    ],
+    "run": {"app": "audio.mix"}
+  },
+  {
+    "key": "audio-volume", "title": "调整音量", "category": "音频", "icon": "Volume2",
+    "about": "增大或减小音量（增益）；0 dB 是原来的音量",
+    "width": 260,
+    "in": [
+      {"key": "audio", "name": "音频", "type": "audio"}
+    ],
+    "out": [
+      {"key": "audio", "name": "音频", "type": "audio"}
+    ],
+    "options": [
+      {"key": "volume", "name": "音量（dB）", "kind": "float", "min": -100, "max": 100, "step": 1, "start": 0}
+    ],
+    "run": {"app": "audio.volume"}
+  },
+  {
+    "key": "fade-audio", "title": "淡入淡出", "category": "音频", "icon": "Volume2",
+    "about": "开头渐强，结尾渐弱",
+    "width": 260,
+    "in": [
+      {"key": "audio", "name": "音频", "type": "audio"}
+    ],
+    "out": [
+      {"key": "audio", "name": "音频", "type": "audio"}
+    ],
+    "options": [
+      {"key": "fade_in", "name": "淡入（秒）", "kind": "float", "min": 0, "max": 3600, "step": 0.1, "start": 0.5},
+      {"key": "fade_out", "name": "淡出（秒）", "kind": "float", "min": 0, "max": 3600, "step": 0.1, "start": 0.5},
+      {"key": "curve", "name": "曲线", "kind": "choice", "of": ["等功率", "线性"], "start": "等功率"}
+    ],
+    "run": {"app": "audio.fade"}
+  },
+  {
+    "key": "audio-speed", "title": "变速变调", "category": "音频", "icon": "Timer",
+    "about": "速度 2 是快一倍，半音是升降调；关掉保持音高时，音高跟着速度变，像快放的磁带",
+    "width": 260,
+    "in": [
+      {"key": "audio", "name": "音频", "type": "audio"}
+    ],
+    "out": [
+      {"key": "audio", "name": "音频", "type": "audio"}
+    ],
+    "options": [
+      {"key": "speed", "name": "速度", "kind": "float", "min": 0.1, "max": 10, "step": 0.05, "start": 1},
+      {"key": "half_tones", "name": "半音", "kind": "float", "min": -24, "max": 24, "step": 1, "start": 0},
+      {"key": "keep_pitch", "name": "保持音高", "kind": "toggle", "start": true}
+    ],
+    "run": {"app": "audio.speed"}
+  },
+  {
+    "key": "normalize-loudness", "title": "响度标准化", "category": "音频", "icon": "Volume2",
+    "about": "把整段的响度（LUFS，BS.1770）调到目标值，超过峰值上限的地方用限幅器压住；网络平台多用 -14，广播用 -23",
+    "width": 260,
+    "in": [
+      {"key": "audio", "name": "音频", "type": "audio"}
+    ],
+    "out": [
+      {"key": "audio", "name": "音频", "type": "audio"}
+    ],
+    "options": [
+      {"key": "lufs", "name": "目标响度（LUFS）", "kind": "float", "min": -60, "max": 0, "step": 1, "start": -14},
+      {"key": "ceiling", "name": "峰值上限（dB）", "kind": "float", "min": -20, "max": 0, "step": 0.5, "start": -1}
+    ],
+    "run": {"app": "audio.normalize"}
+  },
+  {
+    "key": "trim-silence", "title": "移除静音", "category": "音频", "icon": "Volume2",
+    "about": "去掉首尾的静音，中间的停顿也可以缩短",
+    "width": 260,
+    "in": [
+      {"key": "audio", "name": "音频", "type": "audio"}
+    ],
+    "out": [
+      {"key": "audio", "name": "音频", "type": "audio"}
+    ],
+    "options": [
+      {"key": "threshold", "name": "静音阈值（dB）", "kind": "float", "min": -100, "max": 0, "step": 1, "start": -45},
+      {"key": "keep", "name": "首尾保留（秒）", "kind": "float", "min": 0, "max": 60, "step": 0.05, "start": 0.05},
+      {"key": "inside", "name": "缩短停顿", "kind": "toggle", "start": false},
+      {"key": "longest", "name": "最长停顿（秒）", "kind": "float", "min": 0, "max": 60, "step": 0.05, "start": 0.4, "show": "v.inside"}
+    ],
+    "run": {"app": "audio.trim-silence"}
+  },
+  {
+    "key": "split-at-silence", "title": "按静音切分", "category": "音频", "icon": "Scissors",
+    "about": "在停顿的中间切开，得到一个音频列表（长录音切片）",
+    "width": 260,
+    "in": [
+      {"key": "audio", "name": "音频", "type": "audio"}
+    ],
+    "out": [
+      {"key": "audio", "name": "音频", "type": "audio"}
+    ],
+    "options": [
+      {"key": "threshold", "name": "静音阈值（dB）", "kind": "float", "min": -100, "max": 0, "step": 1, "start": -45},
+      {"key": "pause", "name": "最短停顿（秒）", "kind": "float", "min": 0.02, "max": 60, "step": 0.05, "start": 0.5},
+      {"key": "least", "name": "最短片段（秒）", "kind": "float", "min": 0, "max": 600, "step": 0.5, "start": 1}
+    ],
+    "run": {"app": "audio.split-silence"}
+  },
+  {
+    "key": "denoise-audio", "title": "音频降噪", "category": "音频", "icon": "Volume2",
+    "about": "减弱一直都在的底噪：嘶声、风扇声、电流声",
+    "width": 260,
+    "in": [
+      {"key": "audio", "name": "音频", "type": "audio"}
+    ],
+    "out": [
+      {"key": "audio", "name": "音频", "type": "audio"}
+    ],
+    "options": [
+      {"key": "db", "name": "降噪幅度（dB）", "kind": "float", "min": 0, "max": 60, "step": 1, "start": 15}
+    ],
+    "run": {"app": "audio.denoise"}
+  },
+  {
+    "key": "filter-audio", "title": "滤波器", "category": "音频", "icon": "SlidersHorizontal",
+    "about": "低通去掉高频，高通去掉低频，带通只留一段频率，带阻（陷波）去掉一段",
+    "width": 260,
+    "in": [
+      {"key": "audio", "name": "音频", "type": "audio"}
+    ],
+    "out": [
+      {"key": "audio", "name": "音频", "type": "audio"}
+    ],
+    "options": [
+      {"key": "kind", "name": "滤波类型", "kind": "choice", "of": ["低通", "高通", "带通", "带阻"], "start": "低通"},
+      {"key": "freq", "name": "频率（Hz）", "kind": "int", "min": 1, "max": 96000, "step": 1, "start": 1000},
+      {"key": "slope", "name": "斜率（每倍频程）", "kind": "choice", "of": ["12 dB", "24 dB", "48 dB"], "start": "12 dB", "show": "v.kind in ['低通', '高通']"},
+      {"key": "q", "name": "Q 值", "kind": "float", "min": 0.1, "max": 100, "step": 0.1, "start": 1, "show": "v.kind in ['带通', '带阻']"}
+    ],
+    "run": {"app": "audio.filter"}
+  },
+  {
+    "key": "resample-audio", "title": "重采样", "category": "音频", "icon": "Volume2",
+    "about": "转换采样率和声道数",
+    "width": 260,
+    "in": [
+      {"key": "audio", "name": "音频", "type": "audio"}
+    ],
+    "out": [
+      {"key": "audio", "name": "音频", "type": "audio"}
+    ],
+    "options": [
+      {"key": "sample_rate", "name": "采样率（Hz）", "kind": "int", "min": 1000, "max": 192000, "step": 1, "start": 44100},
+      {"key": "channels", "name": "声道", "kind": "choice", "of": ["不变", "单声道", "立体声"], "start": "不变"}
+    ],
+    "run": {"app": "audio.resample"}
+  },
+  {
+    "key": "audio-info", "title": "音频信息", "category": "音频", "icon": "Info",
+    "about": "时长、采样率、声道数、响度、峰值和节拍速度（BPM）；文本里是全部，一行一项",
+    "width": 260,
+    "in": [
+      {"key": "audio", "name": "音频", "type": "audio"}
+    ],
+    "out": [
+      {"key": "seconds", "name": "时长（秒）", "type": "number"},
+      {"key": "rate", "name": "采样率（Hz）", "type": "number"},
+      {"key": "channels", "name": "声道数", "type": "number"},
+      {"key": "lufs", "name": "响度（LUFS）", "type": "number"},
+      {"key": "peak", "name": "峰值（dB）", "type": "number"},
+      {"key": "bpm", "name": "BPM", "type": "number"},
+      {"key": "text", "name": "文本", "type": "text"}
+    ],
+    "run": {"app": "audio.info"}
+  },
+  {
+    "key": "waveform", "title": "波形图", "category": "音频", "icon": "AudioLines",
+    "about": "音频的波形，一个声道一行",
+    "width": 260,
+    "in": [
+      {"key": "audio", "name": "音频", "type": "audio"}
+    ],
+    "out": [
+      {"key": "image", "name": "图像", "type": "image"}
+    ],
+    "options": [
+      {"key": "width", "name": "宽度", "kind": "int", "min": 16, "max": 16384, "step": 1, "start": 1024},
+      {"key": "height", "name": "高度", "kind": "int", "min": 16, "max": 8192, "step": 1, "start": 256},
+      {"key": "font_color", "name": "颜色", "kind": "color", "start": "#ffffff"},
+      {"key": "background", "name": "背景颜色", "kind": "color", "start": "#000000"}
+    ],
+    "run": {"app": "audio.waveform"}
+  },
+  {
+    "key": "spectrogram", "title": "频谱图", "category": "音频", "icon": "AudioLines",
+    "about": "音频的频谱：横轴是时间，纵轴是频率，越亮越响",
+    "width": 260,
+    "in": [
+      {"key": "audio", "name": "音频", "type": "audio"}
+    ],
+    "out": [
+      {"key": "image", "name": "图像", "type": "image"}
+    ],
+    "options": [
+      {"key": "width", "name": "宽度", "kind": "int", "min": 16, "max": 16384, "step": 1, "start": 1024},
+      {"key": "height", "name": "高度", "kind": "int", "min": 16, "max": 8192, "step": 1, "start": 256},
+      {"key": "axis", "name": "频率刻度", "kind": "choice", "of": ["对数", "线性"], "start": "对数"},
+      {"key": "top", "name": "最高频率（Hz，0 不限）", "kind": "int", "min": 0, "max": 96000, "step": 1, "start": 0},
+      {"key": "range", "name": "动态范围（dB）", "kind": "int", "min": 20, "max": 160, "step": 1, "start": 80}
+    ],
+    "run": {"app": "audio.spectrogram"}
+  },
+  {
+    "key": "equalizer", "title": "均衡器", "category": "音频", "icon": "SlidersHorizontal",
+    "about": "三段均衡（EQ）：低频、中频、高频各增强或减弱多少",
+    "in": [
+      {"key": "audio", "name": "音频", "type": "audio"}
+    ],
+    "out": [
+      {"key": "audio", "name": "音频", "type": "audio"}
+    ],
+    "options": [
+      {"key": "low_gain_dB", "name": "低频增益（dB）", "kind": "float", "min": -24, "max": 24, "step": 0.5, "start": 0},
+      {"key": "low_freq", "name": "低频频率（Hz）", "kind": "int", "min": 20, "max": 500, "step": 1, "start": 100},
+      {"key": "mid_gain_dB", "name": "中频增益（dB）", "kind": "float", "min": -24, "max": 24, "step": 0.5, "start": 0},
+      {"key": "mid_freq", "name": "中频频率（Hz）", "kind": "int", "min": 200, "max": 4000, "step": 1, "start": 1000},
+      {"key": "mid_q", "name": "中频 Q 值", "kind": "float", "min": 0.1, "max": 10, "step": 0.1, "start": 0.707},
+      {"key": "high_gain_dB", "name": "高频增益（dB）", "kind": "float", "min": -24, "max": 24, "step": 0.5, "start": 0},
+      {"key": "high_freq", "name": "高频频率（Hz）", "kind": "int", "min": 1000, "max": 15000, "step": 1, "start": 5000}
+    ],
+    "run": {"app": "audio.equalize"}
+  },
+  {
+    "key": "split-audio", "title": "分离声道", "category": "音频", "icon": "Volume2",
+    "about": "把立体声分成左、右两个单声道音频",
+    "width": 260,
+    "in": [
+      {"key": "audio", "name": "音频", "type": "audio"}
+    ],
+    "out": [
+      {"key": "left", "name": "左", "type": "audio"},
+      {"key": "right", "name": "右", "type": "audio"}
+    ],
+    "run": {"app": "audio.split-channels"}
+  },
+  {
+    "key": "join-audio", "title": "合并声道", "category": "音频", "icon": "Volume2",
+    "about": "把两个单声道音频合成一段立体声，时长取短的",
+    "width": 260,
+    "in": [
+      {"key": "left", "name": "左", "type": "audio"},
+      {"key": "right", "name": "右", "type": "audio"}
+    ],
+    "out": [
+      {"key": "audio", "name": "音频", "type": "audio"}
+    ],
+    "run": {"app": "audio.join-channels"}
+  },
+  {
+    "key": "empty-audio", "title": "空音频", "category": "音频", "icon": "Volume2",
+    "about": "一段静音",
+    "width": 260,
+    "out": [
+      {"key": "audio", "name": "音频", "type": "audio"}
+    ],
+    "options": [
+      {"key": "duration", "name": "时长（秒）", "kind": "float", "min": 0, "max": 36000, "step": 0.1, "start": 60},
+      {"key": "sample_rate", "name": "采样率（Hz）", "kind": "int", "min": 1, "max": 192000, "step": 1, "start": 44100},
+      {"key": "channels", "name": "声道", "kind": "choice", "of": ["单声道", "立体声"], "start": "立体声"}
+    ],
+    "run": {"app": "audio.empty"}
+  }
+]

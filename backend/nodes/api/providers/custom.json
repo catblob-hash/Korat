@@ -1,0 +1,27 @@
+{
+ "id": "custom",
+ "name": "自定义",
+ "en": "Custom",
+ "base": "",
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Key"
+  }
+ ],
+ "auth": {
+  "kind": "lines",
+  "of": "opt.headers"
+ },
+ "options": [
+  {
+   "key": "headers",
+   "kind": "text",
+   "def": "Authorization: Bearer {key}",
+   "name": "请求头",
+   "en": "Headers",
+   "tip": "{key} 换成密钥，几个用分号隔开；以 ? 开头的放进地址：?key={key}",
+   "tip_en": "{key} is the key; semicolons separate several; one that starts with ? goes in the address: ?key={key}"
+  }
+ ]
+}

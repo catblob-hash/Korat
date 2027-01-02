@@ -1,0 +1,8 @@
+{
+ "id": "nixtla",
+ "maker": "Nixtla",
+ "models": [
+  {"key": "timegpt-2-1", "title": "TimeGPT-2.1", "out": "file", "zh": "时间序列预测，不用训练；取表格里最后一个数值列", "en": "Time series forecasting with no training, of the last numeric column of the table", "inputs": [{"key": "file", "ty": "file", "required": true, "name": "CSV 表格", "en": "CSV table"}], "widgets": [{"key": "horizon", "kind": "int", "min": 1, "max": 1000, "step": 1, "def": 12, "name": "预测步数", "en": "Forecast horizon"}, {"key": "freq", "kind": "choice", "of": ["D", "W", "MS", "M", "QS", "YS", "B", "h", "15min", "min"], "def": "D", "name": "数据频率", "en": "Data frequency"}, {"key": "level", "kind": "choice", "of": [null, 80, 90, 95], "def": null, "name": "预测区间（%）", "en": "Prediction interval (%)"}]},
+  {"key": "timegpt-2-mini", "title": "TimeGPT-2 Mini", "out": "file", "zh": "快而便宜；取表格里最后一个数值列", "en": "Fast and cheap; of the last numeric column of the table", "inputs": [{"key": "file", "ty": "file", "required": true, "name": "CSV 表格", "en": "CSV table"}], "widgets": [{"key": "horizon", "kind": "int", "min": 1, "max": 1000, "step": 1, "def": 12, "name": "预测步数", "en": "Forecast horizon"}, {"key": "freq", "kind": "choice", "of": ["D", "W", "MS", "M", "QS", "YS", "B", "h", "15min", "min"], "def": "D", "name": "数据频率", "en": "Data frequency"}, {"key": "level", "kind": "choice", "of": [null, 80, 90, 95], "def": null, "name": "预测区间（%）", "en": "Prediction interval (%)"}]}
+ ]
+}

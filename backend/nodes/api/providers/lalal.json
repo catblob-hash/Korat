@@ -1,0 +1,16 @@
+{
+ "id": "lalal",
+ "name": "LALAL.AI",
+ "keys_url": "https://www.lalal.ai/profile/",
+ "base": "https://www.lalal.ai",
+ "cred": [{"key": "key", "label": "API Key"}],
+ "auth": {"kind": "header", "name": "X-License-Key", "value": "{cred.key}"},
+ "upload": {"send": {"method": "POST", "path": "/api/v1/upload/", "headers": {"content-disposition": "attachment; filename={file.name}", "content-type": "application/octet-stream"}}, "value": "{sent.id}"},
+ "as": "url",
+ "flows": {
+  "std": {"submit": {"method": "POST"}, "task": "task_id", "poll": {"method": "POST", "path": "/api/v1/check/", "body": {"task_ids": ["{task}"]}, "every": 5, "status": "result.*.status", "done": ["success"], "failed": ["error", "server_error", "cancelled"], "progress": "result.*.progress"}, "result": [{"path": "result.*.result.tracks.?type=stem.url", "as": "url"}, {"path": "result.*.result.tracks.?type=back.url", "as": "url", "to": "rest"}], "error": ["result.*.error"]}
+ },
+ "routes": [
+  {"model": "lalal-splitter", "id": "auto", "doc": "https://www.lalal.ai/api/v1/docs/", "flow": "std", "variants": [{"if": ["part=voice"], "path": "/api/v1/split/voice_clean/", "body": {"source_id": "$audio", "presets": {"splitter": "$splitter", "dereverb_enabled": "$dereverb", "encoder_format": "wav", "stem": "$part", "noise_cancelling_level": "$denoise"}}}, {"if": ["part=music"], "path": "/api/v1/split/demuser/", "body": {"source_id": "$audio", "presets": {"splitter": "$splitter", "dereverb_enabled": "$dereverb", "encoder_format": "wav", "stem": "$part"}}}, {"path": "/api/v1/split/stem_separator/", "body": {"source_id": "$audio", "presets": {"splitter": "$splitter", "dereverb_enabled": "$dereverb", "encoder_format": "wav", "stem": "$part", "extraction_level": "$extraction"}}}]}
+ ]
+}

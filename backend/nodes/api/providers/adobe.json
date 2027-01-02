@@ -1,0 +1,193 @@
+{
+ "id": "adobe",
+ "name": "Adobe Firefly Services",
+ "keys_url": "https://developer.adobe.com/console/",
+ "base": "https://firefly-api.adobe.io",
+ "cred": [
+  {
+   "key": "id",
+   "label": "Client ID"
+  },
+  {
+   "key": "secret",
+   "label": "Client Secret"
+  }
+ ],
+ "auth": {
+  "kind": "oauth",
+  "url": "https://ims-na1.adobelogin.com/ims/token/v3",
+  "form": {
+   "grant_type": "client_credentials",
+   "client_id": "{cred.id}",
+   "client_secret": "{cred.secret}",
+   "scope": "openid,AdobeID,session,additional_info,read_organizations,firefly_api,ff_apis"
+  }
+ },
+ "headers": {
+  "x-api-key": "{cred.id}"
+ },
+ "upload": {
+  "send": {
+   "method": "POST",
+   "path": "/v2/storage/image",
+   "headers": {
+    "content-type": "{file.mime}"
+   }
+  },
+  "value": "{sent.images.0.id}"
+ },
+ "as": "url",
+ "flows": {
+  "job": {
+   "submit": {
+    "method": "POST"
+   },
+   "poll": {
+    "method": "GET",
+    "path": "{submit.statusUrl}",
+    "every": 3,
+    "status": "status",
+    "done": [
+     "succeeded"
+    ],
+    "failed": [
+     "failed",
+     "cancelled",
+     "canceled",
+     "timeout"
+    ]
+   },
+   "cancel": {
+    "method": "PUT",
+    "path": "{submit.cancelUrl}"
+   },
+   "result": [
+    {
+     "path": "result.outputs.*.image.url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "message",
+    "error_code"
+   ]
+  },
+  "links": {
+   "submit": {
+    "method": "POST"
+   },
+   "poll": {
+    "method": "GET",
+    "path": "{submit.links.result.href}",
+    "every": 3,
+    "status": "status",
+    "done": [
+     "succeeded"
+    ],
+    "failed": [
+     "failed",
+     "cancelled",
+     "canceled",
+     "timeout"
+    ]
+   },
+   "cancel": {
+    "method": "PUT",
+    "path": "{submit.links.cancel.href}"
+   },
+   "result": [
+    {
+     "path": "result.outputs.*.image.url",
+     "as": "url"
+    },
+    {
+     "path": "result.outputs.*.presignedUrl",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "message",
+    "error_code"
+   ]
+  },
+  "video": {
+   "submit": {
+    "method": "POST"
+   },
+   "poll": {
+    "method": "GET",
+    "path": "{submit.statusUrl}",
+    "every": 3,
+    "status": "status",
+    "done": [
+     "succeeded"
+    ],
+    "failed": [
+     "failed",
+     "cancelled",
+     "canceled",
+     "timeout"
+    ]
+   },
+   "cancel": {
+    "method": "PUT",
+    "path": "{submit.cancelUrl}"
+   },
+   "result": [
+    {
+     "path": "result.outputs.*.video.url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "message",
+    "error_code"
+   ]
+  },
+  "av": {
+   "submit": {
+    "method": "POST"
+   },
+   "poll": {
+    "method": "GET",
+    "path": "{submit.statusUrl}",
+    "every": 3,
+    "status": "status",
+    "done": [
+     "succeeded"
+    ],
+    "failed": [
+     "failed",
+     "cancelled",
+     "canceled",
+     "timeout"
+    ]
+   },
+   "result": [
+    {
+     "path": "output.destination.url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "message",
+    "error_code"
+   ]
+  }
+ },
+ "routes": [
+  {"model": "firefly-image-5", "id": "image5", "doc": "https://developer.adobe.com/firefly-services/docs/firefly-api/api/", "flow": "links", "path": "/v4/images/generate-async", "headers": {"x-model-version": "{model}"}, "body": {"prompt": "$prompt", "aspectRatio": {"$if": "!image", "$value": "$aspect"}, "resolutionLevel": "$resolution", "modelId": "firefly_image", "modelSpecificPayload": {"prompt_reasoner": "$thinking"}, "numVariations": 1, "seeds": ["$seed"], "referenceBlobs": [{"$if": "image", "source": {"uploadId": "$image"}, "usage": "general"}]}},
+  {"model": "firefly-image-4-ultra", "id": "image4_ultra", "doc": "https://developer.adobe.com/firefly-services/docs/firefly-api/api/", "flow": "job", "headers": {"x-model-version": "{model}"}, "map": {"size": {"2048x2048": {"width": 2048, "height": 2048}, "2304x1792": {"width": 2304, "height": 1792}, "1792x2304": {"width": 1792, "height": 2304}, "2688x1536": {"width": 2688, "height": 1536}, "1440x2560": {"width": 1440, "height": 2560}}}, "variants": [{"if": ["image"], "path": "/v3/images/generate-similar-async", "body": {"image": {"source": {"uploadId": "$image"}}, "size": "$size", "numVariations": "$count", "seeds": [{"$if": "count=1", "$value": "$seed"}]}}, {"path": "/v3/images/generate-async", "body": {"prompt": "$prompt", "negativePrompt": "$negative", "contentClass": "$kind", "size": "$size", "numVariations": "$count", "seeds": [{"$if": "count=1", "$value": "$seed"}], "visualIntensity": "$intensity", "structure": {"$if": "structure", "imageReference": {"source": {"uploadId": "$structure"}}, "strength": "$structure_strength"}, "style": {"imageReference": {"source": {"uploadId": "$style"}}, "presets": ["$style_preset"], "strength": {"$first": [{"$if": "style", "$value": "$style_strength"}, {"$if": "style_preset", "$value": "$style_strength"}]}}}}]},
+  {"model": "firefly-image-4", "id": "image4_standard", "doc": "https://developer.adobe.com/firefly-services/docs/firefly-api/api/", "flow": "job", "headers": {"x-model-version": "{model}"}, "map": {"size": {"2048x2048": {"width": 2048, "height": 2048}, "2304x1792": {"width": 2304, "height": 1792}, "1792x2304": {"width": 1792, "height": 2304}, "2688x1536": {"width": 2688, "height": 1536}, "1440x2560": {"width": 1440, "height": 2560}}}, "variants": [{"if": ["image"], "path": "/v3/images/generate-similar-async", "body": {"image": {"source": {"uploadId": "$image"}}, "size": "$size", "numVariations": "$count", "seeds": [{"$if": "count=1", "$value": "$seed"}]}}, {"path": "/v3/images/generate-async", "body": {"prompt": "$prompt", "negativePrompt": "$negative", "contentClass": "$kind", "size": "$size", "numVariations": "$count", "seeds": [{"$if": "count=1", "$value": "$seed"}], "visualIntensity": "$intensity", "structure": {"$if": "structure", "imageReference": {"source": {"uploadId": "$structure"}}, "strength": "$structure_strength"}, "style": {"imageReference": {"source": {"uploadId": "$style"}}, "presets": ["$style_preset"], "strength": {"$first": [{"$if": "style", "$value": "$style_strength"}, {"$if": "style_preset", "$value": "$style_strength"}]}}}}]},
+  {"model": "firefly-image-3", "id": "image3", "doc": "https://developer.adobe.com/firefly-services/docs/firefly-api/api/", "flow": "job", "headers": {"x-model-version": "{model}"}, "map": {"size": {"2048x2048": {"width": 2048, "height": 2048}, "1024x1024": {"width": 1024, "height": 1024}, "2304x1792": {"width": 2304, "height": 1792}, "1792x2304": {"width": 1792, "height": 2304}, "2688x1536": {"width": 2688, "height": 1536}, "2688x1512": {"width": 2688, "height": 1512}, "1344x768": {"width": 1344, "height": 768}, "1344x756": {"width": 1344, "height": 756}, "1152x896": {"width": 1152, "height": 896}, "896x1152": {"width": 896, "height": 1152}}}, "variants": [{"if": ["image"], "path": "/v3/images/generate-similar-async", "body": {"image": {"source": {"uploadId": "$image"}}, "size": "$size", "numVariations": "$count", "seeds": [{"$if": "count=1", "$value": "$seed"}]}}, {"path": "/v3/images/generate-async", "body": {"prompt": "$prompt", "negativePrompt": "$negative", "contentClass": "$kind", "size": "$size", "numVariations": "$count", "seeds": [{"$if": "count=1", "$value": "$seed"}], "visualIntensity": "$intensity", "structure": {"$if": "structure", "imageReference": {"source": {"uploadId": "$structure"}}, "strength": "$structure_strength"}, "style": {"imageReference": {"source": {"uploadId": "$style"}}, "presets": ["$style_preset"], "strength": {"$first": [{"$if": "style", "$value": "$style_strength"}, {"$if": "style_preset", "$value": "$style_strength"}]}}}}]},
+  {"model": "firefly-fill", "id": "fill-async", "doc": "https://developer.adobe.com/firefly-services/docs/firefly-api/api/", "flow": "job", "path": "/v3/images/fill-async", "map": {"size": {"2048x2048": {"width": 2048, "height": 2048}, "1024x1024": {"width": 1024, "height": 1024}, "2304x1792": {"width": 2304, "height": 1792}, "1792x2304": {"width": 1792, "height": 2304}, "2688x1536": {"width": 2688, "height": 1536}, "2688x1512": {"width": 2688, "height": 1512}, "1344x768": {"width": 1344, "height": 768}, "1344x756": {"width": 1344, "height": 756}, "1152x896": {"width": 1152, "height": 896}, "896x1152": {"width": 896, "height": 1152}}}, "body": {"image": {"source": {"uploadId": "$image"}}, "mask": {"source": {"uploadId": "$mask"}}, "prompt": "$prompt", "negativePrompt": "$negative", "size": "$size", "numVariations": "$count", "seeds": [{"$if": "count=1", "$value": "$seed"}]}},
+  {"model": "firefly-expand", "id": "expand-async", "doc": "https://developer.adobe.com/firefly-services/docs/firefly-api/api/", "flow": "job", "path": "/v3/images/expand-async", "body": {"image": {"source": {"uploadId": "$image"}}, "mask": {"$if": "mask", "source": {"uploadId": "$mask"}}, "prompt": "$prompt", "size": {"width": "$width", "height": "$height"}, "placement": {"$if": "!mask", "alignment": {"horizontal": "$align_x", "vertical": "$align_y"}}, "numVariations": "$count", "seeds": [{"$if": "count=1", "$value": "$seed"}]}},
+  {"model": "firefly-object-composite", "id": "generate-object-composite-async", "doc": "https://developer.adobe.com/firefly-services/docs/firefly-api/api/", "flow": "job", "path": "/v3/images/generate-object-composite-async", "map": {"size": {"2048x2048": {"width": 2048, "height": 2048}, "1024x1024": {"width": 1024, "height": 1024}, "2304x1792": {"width": 2304, "height": 1792}, "1792x2304": {"width": 1792, "height": 2304}, "2688x1536": {"width": 2688, "height": 1536}, "2688x1512": {"width": 2688, "height": 1512}, "1344x768": {"width": 1344, "height": 768}, "1344x756": {"width": 1344, "height": 756}, "1152x896": {"width": 1152, "height": 896}, "896x1152": {"width": 896, "height": 1152}}}, "body": {"prompt": "$prompt", "image": {"source": {"uploadId": "$image"}}, "mask": {"$if": "mask", "source": {"uploadId": "$mask"}}, "contentClass": "$kind", "size": "$size", "placement": {"$if": "!mask", "alignment": {"horizontal": "$align_x", "vertical": "$align_y"}}, "numVariations": "$count", "seeds": [{"$if": "count=1", "$value": "$seed"}], "style": {"imageReference": {"source": {"uploadId": "$style"}}, "presets": ["$style_preset"], "strength": {"$first": [{"$if": "style", "$value": "$style_strength"}, {"$if": "style_preset", "$value": "$style_strength"}]}}}},
+  {"model": "firefly-precise-composite", "id": "precise-composite", "doc": "https://developer.adobe.com/firefly-services/docs/firefly-api/api/", "flow": "job", "path": "/v3/images/precise-composite", "body": {"background": {"image": {"source": {"uploadId": "$image"}}, "fillAreaMask": {"source": {"uploadId": "$mask"}}}, "object": {"image": {"source": {"uploadId": "$object"}}}, "numVariations": "$count", "seeds": [{"$if": "count=1", "$value": "$seed"}], "output": {"mediaType": "image/png"}, "blend": "$blend"}},
+  {"model": "firefly-adaptive-composite", "id": "adaptive-composite", "doc": "https://developer.adobe.com/firefly-services/docs/firefly-api/api/", "flow": "job", "path": "/v3/images/adaptive-composite", "body": {"background": {"image": {"source": {"uploadId": "$image"}}, "fillAreaMask": {"source": {"uploadId": "$mask"}}}, "object": {"image": {"source": {"uploadId": "$object"}}, "mask": {"$if": "object_mask", "source": {"uploadId": "$object_mask"}}}, "numVariations": "$count", "seeds": [{"$if": "count=1", "$value": "$seed"}], "output": {"mediaType": "image/png"}, "harmonization": "$harmonize", "shadowIntensity": "$shadow", "preserveBackground": "$keep_background"}},
+  {"model": "firefly-upscale", "id": "precise_upsampler_v1", "doc": "https://developer.adobe.com/firefly-services/docs/firefly-api/api/", "flow": "links", "path": "/v3/images/upscale", "headers": {"x-model-version": "{model}"}, "body": {"image": {"source": {"uploadId": "$image"}}, "seeds": [{"$first": ["$seed", 1]}], "upscaleFactor": "$scale"}},
+  {"model": "firefly-video", "id": "video1_standard", "doc": "https://developer.adobe.com/firefly-services/docs/firefly-api/api/", "flow": "video", "path": "/v3/videos/generate", "headers": {"x-model-version": "{model}"}, "map": {"size": {"1920x1080": [{"width": 1920, "height": 1080}], "1280x720": [{"width": 1280, "height": 720}], "960x540": [{"width": 960, "height": 540}], "1080x1920": [{"width": 1080, "height": 1920}], "720x1280": [{"width": 720, "height": 1280}], "540x960": [{"width": 540, "height": 960}], "1080x1080": [{"width": 1080, "height": 1080}], "720x720": [{"width": 720, "height": 720}], "540x540": [{"width": 540, "height": 540}]}}, "body": {"prompt": "$prompt", "sizes": "$size", "seeds": ["$seed"], "videoSettings": {"cameraMotion": "$camera", "promptStyle": "$style", "shotAngle": "$angle", "shotSize": "$shot"}, "image": {"conditions": [{"$if": "first_frame", "placement": {"position": 0}, "source": {"uploadId": "$first_frame"}}, {"$if": "last_frame", "placement": {"position": 1}, "source": {"uploadId": "$last_frame"}}]}}},
+  {"model": "firefly-speech", "id": "generate-speech", "doc": "https://developer.adobe.com/audio-video-firefly-services/api/", "flow": "av", "path": "https://audio-video-api.adobe.io/v1/generate-speech", "body": {"script": {"text": "$text", "mediaType": "text/plain", "localeCode": "$language"}, "voiceId": "$voice", "output": {"mediaType": "audio/wav"}}},
+  {"model": "firefly-avatar", "id": "generate-avatar", "doc": "https://developer.adobe.com/audio-video-firefly-services/api/", "flow": "av", "path": "https://audio-video-api.adobe.io/v1/generate-avatar", "map": {"avatar": {"Richard (M, Formal)": "a101_1_1", "Richard (M, Casual)": "a101_2_1", "Mia (F, Formal)": "a103_1_1", "Isabel (F, Formal)": "a104_1_1", "Isabel (F, Casual)": "a104_2_1", "Lisa (F, Formal)": "a105_1_1", "Marie (F, Formal)": "a107_1_1", "Marie (F, Casual)": "a107_2_1", "Alex (F, Formal)": "a108_1_1", "Alex (F, Casual)": "a108_2_1", "Erin (NB, Formal)": "a113_1_1", "Channing (M, Formal)": "a115_1_1", "John (M, Formal)": "a116_1_1", "John (M, Casual)": "a116_2_1", "Johanna (F, Formal)": "a117_1_1", "Pamela (M, Formal)": "a118_1_1", "Michael (M, Casual)": "a119_2_1", "Katlin (F, Formal)": "a121_1_1", "Katlin (F, Casual)": "a121_2_1", "Jennifer (F, Formal)": "a122_1_1", "Sola (F, Formal)": "a123_1_1", "Cecelia (F, Formal)": "a124_1_1", "Omar (M, Casual)": "a124_2_1", "Kim (F, Formal)": "a131_1_1", "Jackie (F, Formal)": "a132_1_1", "Bhaavika (F, Formal)": "a133_1_1", "Elwa (F, Casual)": "a134_2_1", "Makhyli (F, Formal)": "a136_1_1", "Makhyli (F, Casual)": "a136_2_1", "Rosie (F, Formal)": "a137_1_1", "Shweta (F, Casual)": "a138_2_1", "Garth (M, Formal)": "a139_1_1", "Garth (M, Professional)": "a139_2_1", "Tom (M, Formal)": "a140_1_1", "Tom (M, Casual)": "a140_2_1", "Robert (M, Formal)": "a142_1_1", "Alics (F, Formal)": "a144_1_1", "Alics (F, Professional)": "a144_2_1", "Elizabeth (F, Formal)": "a145_1_1", "Greg (M, Formal)": "a146_1_1", "Anish (M, Formal)": "a149_1_1"}}, "body": {"script": {"text": "$text", "mediaType": "text/plain", "localeCode": "$language"}, "voiceId": "$voice", "avatarId": "$avatar", "output": {"mediaType": "video/mp4", "background": {"$if": "background", "type": "color", "color": "$background"}}}}
+ ]
+}

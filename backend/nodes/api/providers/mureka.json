@@ -1,0 +1,174 @@
+{
+ "id": "mureka",
+ "name": "Mureka",
+ "keys_url": "https://platform.mureka.ai/apiKeys",
+ "base": "https://api.mureka.ai",
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Key"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "Authorization",
+  "value": "Bearer {cred.key}"
+ },
+ "upload": {
+  "send": {
+   "method": "POST",
+   "path": "/v1/files/upload",
+   "form": {
+    "purpose": "{file.input}",
+    "file": "$file"
+   }
+  },
+  "value": "{sent.id}"
+ },
+ "uploads": {
+  "image": {
+   "send": {
+    "method": "POST",
+    "path": "/v1/files/upload",
+    "form": {
+     "purpose": "soundtrack",
+     "file": "$file"
+    }
+   },
+   "value": "{sent.id}"
+  },
+  "video": {
+   "send": {
+    "method": "POST",
+    "path": "/v1/files/upload",
+    "form": {
+     "purpose": "soundtrack",
+     "file": "$file"
+    }
+   },
+   "value": "{sent.id}"
+  },
+  "instrumental_reference": {
+   "send": {
+    "method": "POST",
+    "path": "/v1/files/upload",
+    "form": {
+     "purpose": "instrumental",
+     "file": "$file"
+    }
+   },
+   "value": "{sent.id}"
+  }
+ },
+ "as": "url",
+ "mime": {
+  "reference": "audio/mpeg",
+  "instrumental_reference": "audio/mpeg",
+  "melody": "audio/mpeg",
+  "remix": "audio/mpeg",
+  "audio": "audio/mpeg"
+ },
+ "flows": {
+  "stem1": {"submit": {"method": "POST", "path": "/v1/song/stem"}, "result": [{"path": "zip_url", "as": "zip"}], "error": ["error.message"]},
+  "stem": {"submit": {"method": "POST", "path": "/v1/song/stem"}, "result": [{"path": "zip_url", "as": "zip"}, {"path": "midi_zip_url", "as": "zip", "to": "midi"}], "error": ["error.message"]},
+  "song": {
+   "submit": {
+    "method": "POST"
+   },
+   "task": "id",
+   "poll": {
+    "method": "GET",
+    "path": "/v1/song/query/{task}",
+    "every": 5,
+    "status": "status",
+    "done": [
+     "succeeded"
+    ],
+    "failed": [
+     "failed",
+     "timeouted",
+     "cancelled"
+    ]
+   },
+   "result": [
+    {
+     "path": "choices.*.wav_url",
+     "as": "url"
+    },
+    {
+     "path": "choices.*.flac_url",
+     "as": "url"
+    },
+    {
+     "path": "choices.*.url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "failed_reason"
+   ]
+  },
+  "instrumental": {
+   "submit": {
+    "method": "POST"
+   },
+   "task": "id",
+   "poll": {
+    "method": "GET",
+    "path": "/v1/instrumental/query/{task}",
+    "every": 5,
+    "status": "status",
+    "done": [
+     "succeeded"
+    ],
+    "failed": [
+     "failed",
+     "timeouted",
+     "cancelled"
+    ]
+   },
+   "result": [
+    {
+     "path": "choices.*.wav_url",
+     "as": "url"
+    },
+    {
+     "path": "choices.*.flac_url",
+     "as": "url"
+    },
+    {
+     "path": "choices.*.url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "failed_reason"
+   ]
+  },
+  "speech": {
+   "submit": {
+    "method": "POST"
+   },
+   "result": [
+    {
+     "path": "url",
+     "as": "url"
+    }
+   ]
+  }
+ },
+ "routes": [
+  {"model": "mureka-9-6", "id": "mureka-9.6", "doc": "https://platform.mureka.ai/docs/api/operations/post-v1-song-generate.html", "variants": [{"if": ["melody"], "flow": "song", "path": "/v1/song/generate", "body": {"lyrics": "$lyrics", "model": "$model", "n": "$count", "melody_id": "$melody"}}, {"if": ["instrumental_reference"], "flow": "instrumental", "path": "/v1/instrumental/generate", "body": {"model": "$model", "n": "$count", "instrumental_id": "$instrumental_reference"}}, {"if": ["instrumental", "!lyrics", "!reference"], "flow": "instrumental", "path": "/v1/instrumental/generate", "body": {"model": "$model", "n": "$count", "prompt": "$prompt"}}, {"if": ["lyrics", "reference"], "flow": "song", "path": "/v1/song/generate", "body": {"lyrics": "$lyrics", "model": "$model", "n": "$count", "gender": "$gender", "reference_id": "$reference"}}, {"if": ["lyrics"], "flow": "song", "path": "/v1/song/generate", "body": {"lyrics": "$lyrics", "model": "$model", "n": "$count", "prompt": "$prompt", "gender": "$gender"}}, {"flow": "song", "path": "/v1/song/easy-generate", "body": {"model": "$model", "n": "$count", "prompt": "$prompt", "styles": ["$style"], "reference_id": "$reference"}}]},
+  {"model": "mureka-9-5", "id": "mureka-9.5", "doc": "https://platform.mureka.ai/docs/api/operations/post-v1-song-generate.html", "variants": [{"if": ["remix"], "flow": "song", "path": "/v1/song/remix", "body": {"upload_audio_id": "$remix", "lyrics": "$lyrics", "model": "$model", "n": "$count", "prompt": "$prompt"}}, {"if": ["video"], "flow": "song", "path": "/v1/soundtrack/generate", "body": {"video_id": "$video", "model": "$model", "prompt": "$prompt", "n": "$count"}}, {"if": ["image"], "flow": "song", "path": "/v1/soundtrack/generate", "body": {"image_id": "$image", "model": "$model", "prompt": "$prompt", "n": "$count"}}, {"if": ["melody"], "flow": "song", "path": "/v1/song/generate", "body": {"lyrics": "$lyrics", "model": "$model", "n": "$count", "melody_id": "$melody"}}, {"if": ["instrumental_reference"], "flow": "instrumental", "path": "/v1/instrumental/generate", "body": {"model": "$model", "n": "$count", "instrumental_id": "$instrumental_reference"}}, {"if": ["instrumental", "!lyrics", "!reference"], "flow": "instrumental", "path": "/v1/instrumental/generate", "body": {"model": "$model", "n": "$count", "prompt": "$prompt", "duration": "$seconds"}}, {"if": ["lyrics", "reference"], "flow": "song", "path": "/v1/song/generate", "body": {"lyrics": "$lyrics", "model": "$model", "n": "$count", "gender": "$gender", "reference_id": "$reference"}}, {"if": ["lyrics"], "flow": "song", "path": "/v1/song/generate", "body": {"lyrics": "$lyrics", "model": "$model", "n": "$count", "prompt": "$prompt", "gender": "$gender", "duration": "$seconds"}}, {"flow": "song", "path": "/v1/song/easy-generate", "body": {"model": "$model", "n": "$count", "prompt": "$prompt", "styles": ["$style"], "reference_id": "$reference", "duration": {"$if": "!reference", "$value": "$seconds"}}}]},
+  {"model": "mureka-9", "id": "mureka-9", "doc": "https://platform.mureka.ai/docs/api/operations/post-v1-song-generate.html", "variants": [{"if": ["video"], "flow": "song", "path": "/v1/soundtrack/generate", "body": {"video_id": "$video", "model": "$model", "prompt": "$prompt", "n": "$count"}}, {"if": ["image"], "flow": "song", "path": "/v1/soundtrack/generate", "body": {"image_id": "$image", "model": "$model", "prompt": "$prompt", "n": "$count"}}, {"if": ["melody"], "flow": "song", "path": "/v1/song/generate", "body": {"lyrics": "$lyrics", "model": "$model", "n": "$count", "melody_id": "$melody"}}, {"if": ["instrumental_reference"], "flow": "instrumental", "path": "/v1/instrumental/generate", "body": {"model": "$model", "n": "$count", "instrumental_id": "$instrumental_reference"}}, {"if": ["instrumental", "!lyrics", "!reference"], "flow": "instrumental", "path": "/v1/instrumental/generate", "body": {"model": "$model", "n": "$count", "prompt": "$prompt"}}, {"if": ["lyrics", "reference"], "flow": "song", "path": "/v1/song/generate", "body": {"lyrics": "$lyrics", "model": "$model", "n": "$count", "gender": "$gender", "reference_id": "$reference"}}, {"if": ["lyrics"], "flow": "song", "path": "/v1/song/generate", "body": {"lyrics": "$lyrics", "model": "$model", "n": "$count", "prompt": "$prompt", "gender": "$gender"}}, {"flow": "song", "path": "/v1/song/easy-generate", "body": {"model": "$model", "n": "$count", "prompt": "$prompt", "styles": ["$style"], "reference_id": "$reference"}}]},
+  {"model": "mureka-8", "id": "mureka-8", "doc": "https://platform.mureka.ai/docs/api/operations/post-v1-song-generate.html", "variants": [{"if": ["remix"], "flow": "song", "path": "/v1/song/remix", "body": {"upload_audio_id": "$remix", "lyrics": "$lyrics", "model": "$model", "n": "$count", "prompt": "$prompt"}}, {"if": ["audio"], "flow": "song", "path": "/v1/song/extend", "body": {"upload_audio_id": "$audio", "lyrics": "$lyrics", "model": "$model", "extend_at": "$extend_at", "extend_type": "$extend_type"}}, {"if": ["video"], "flow": "song", "path": "/v1/soundtrack/generate", "body": {"video_id": "$video", "model": "$model", "prompt": "$prompt", "n": "$count"}}, {"if": ["image"], "flow": "song", "path": "/v1/soundtrack/generate", "body": {"image_id": "$image", "model": "$model", "prompt": "$prompt", "n": "$count"}}, {"if": ["melody"], "flow": "song", "path": "/v1/song/generate", "body": {"lyrics": "$lyrics", "model": "$model", "n": "$count", "melody_id": "$melody"}}, {"if": ["instrumental_reference"], "flow": "instrumental", "path": "/v1/instrumental/generate", "body": {"model": "$model", "n": "$count", "instrumental_id": "$instrumental_reference"}}, {"if": ["instrumental", "!lyrics", "!reference"], "flow": "instrumental", "path": "/v1/instrumental/generate", "body": {"model": "$model", "n": "$count", "prompt": "$prompt"}}, {"if": ["lyrics", "reference"], "flow": "song", "path": "/v1/song/generate", "body": {"lyrics": "$lyrics", "model": "$model", "n": "$count", "gender": "$gender", "reference_id": "$reference"}}, {"if": ["lyrics"], "flow": "song", "path": "/v1/song/generate", "body": {"lyrics": "$lyrics", "model": "$model", "n": "$count", "prompt": "$prompt", "gender": "$gender"}}, {"flow": "song", "path": "/v1/song/easy-generate", "body": {"model": "$model", "n": "$count", "prompt": "$prompt", "styles": ["$style"], "reference_id": "$reference"}}]},
+  {"model": "mureka-7-6", "id": "mureka-7.6", "doc": "https://platform.mureka.ai/docs/api/operations/post-v1-song-generate.html", "variants": [{"if": ["audio"], "flow": "song", "path": "/v1/song/extend", "body": {"upload_audio_id": "$audio", "lyrics": "$lyrics", "model": "$model", "extend_at": "$extend_at"}}, {"if": ["video"], "flow": "song", "path": "/v1/soundtrack/generate", "body": {"video_id": "$video", "model": "$model", "prompt": "$prompt", "n": "$count"}}, {"if": ["image"], "flow": "song", "path": "/v1/soundtrack/generate", "body": {"image_id": "$image", "model": "$model", "prompt": "$prompt", "n": "$count"}}, {"if": ["melody"], "flow": "song", "path": "/v1/song/generate", "body": {"lyrics": "$lyrics", "model": "$model", "n": "$count", "melody_id": "$melody"}}, {"if": ["instrumental_reference"], "flow": "instrumental", "path": "/v1/instrumental/generate", "body": {"model": "$model", "n": "$count", "instrumental_id": "$instrumental_reference"}}, {"if": ["instrumental", "!lyrics", "!reference"], "flow": "instrumental", "path": "/v1/instrumental/generate", "body": {"model": "$model", "n": "$count", "prompt": "$prompt"}}, {"if": ["lyrics", "reference"], "flow": "song", "path": "/v1/song/generate", "body": {"lyrics": "$lyrics", "model": "$model", "n": "$count", "gender": "$gender", "reference_id": "$reference"}}, {"if": ["lyrics"], "flow": "song", "path": "/v1/song/generate", "body": {"lyrics": "$lyrics", "model": "$model", "n": "$count", "prompt": "$prompt", "gender": "$gender"}}, {"flow": "song", "path": "/v1/song/easy-generate", "body": {"model": "$model", "n": "$count", "prompt": "$prompt", "styles": ["$style"], "reference_id": "$reference"}}]},
+  {"model": "mureka-o2", "id": "mureka-o2", "doc": "https://platform.mureka.ai/docs/api/operations/post-v1-song-generate.html", "flow": "song", "variants": [{"if": ["lyrics", "reference"], "path": "/v1/song/generate", "body": {"lyrics": "$lyrics", "model": "$model", "n": "$count", "gender": "$gender", "reference_id": "$reference"}}, {"if": ["lyrics"], "path": "/v1/song/generate", "body": {"lyrics": "$lyrics", "model": "$model", "n": "$count", "prompt": "$prompt", "gender": "$gender"}}, {"path": "/v1/song/easy-generate", "body": {"model": "$model", "n": "$count", "prompt": "$prompt", "styles": ["$style"], "reference_id": "$reference"}}]},
+  {"model": "mureka-region-edit", "id": "region-edit", "doc": "https://platform.mureka.ai/docs/api/operations/post-v1-song-region-edit.html", "flow": "song", "path": "/v1/song/region-edit", "body": {"upload_audio_id": "$audio", "lyrics": "$lyrics", "edit_start": "$edit_start", "edit_end": "$edit_end"}},
+  {"model": "mureka-track", "id": "track", "doc": "https://platform.mureka.ai/docs/api/operations/post-v1-track-generate.html", "flow": "song", "path": "/v1/track/generate", "body": {"upload_audio_id": "$audio", "generate_type": "$track", "prompt": "$prompt", "lyrics": {"$if": "track=Vocals", "$value": "$lyrics"}, "vocal_gender": {"$if": "track=Vocals", "$value": "$gender"}}},
+  {"model": "mureka-tts", "id": "tts", "doc": "https://platform.mureka.ai/docs/api/operations/post-v1-tts-generate.html", "flow": "speech", "variants": [{"if": ["text_2"], "path": "/v1/tts/podcast", "body": {"conversations": [{"text": "$text", "voice": "$voice"}, {"$if": "text_2", "text": "$text_2", "voice": "$voice_2"}, {"$if": "text_3", "text": "$text_3", "voice": "$voice_3"}, {"$if": "text_4", "text": "$text_4", "voice": "$voice_4"}, {"$if": "text_5", "text": "$text_5", "voice": "$voice_5"}, {"$if": "text_6", "text": "$text_6", "voice": "$voice_6"}]}}, {"path": "/v1/tts/generate", "body": {"text": "$text", "voice": "$voice"}}]},
+  {"model": "mureka-separation-2", "id": "audio-separation-2", "doc": "https://platform.mureka.ai/docs/api/operations/post-v1-song-stem.html", "flow": "stem", "body": {"url": "$audio", "model": "$model"}, "as": "data", "mime": {"audio": ["audio/mpeg", "audio/mp4"]}},
+  {"model": "mureka-separation-3", "id": "audio-separation-3", "doc": "https://platform.mureka.ai/docs/api/operations/post-v1-song-stem.html", "flow": "stem", "body": {"url": "$audio", "model": "$model"}, "as": "data", "mime": {"audio": ["audio/mpeg", "audio/mp4"]}},
+  {"model": "mureka-separation-1", "id": "audio-separation-1", "doc": "https://platform.mureka.ai/docs/api/operations/post-v1-song-stem.html", "flow": "stem1", "body": {"url": "$audio", "model": "$model"}, "as": "data", "mime": {"audio": ["audio/mpeg", "audio/mp4"]}}
+ ]
+}

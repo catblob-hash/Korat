@@ -1,0 +1,156 @@
+{
+ "id": "viggle",
+ "name": "Viggle",
+ "keys_url": "https://portal.viggle.ai/keys",
+ "base": "https://apis.viggle.ai",
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Key"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "Authorization",
+  "value": "Bearer {cred.key}"
+ },
+ "as": "file",
+ "flows": {
+  "video": {
+   "submit": {
+    "method": "POST",
+    "form": true
+   },
+   "task": "id",
+   "poll": {
+    "method": "GET",
+    "path": "/v1/videos/{task}",
+    "every": 5,
+    "status": "status",
+    "done": [
+     "ready"
+    ],
+    "failed": [
+     "failed",
+     "cancelled"
+    ],
+    "progress": "progress"
+   },
+   "result": [
+    {
+     "path": "video_url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error.message"
+   ]
+  },
+  "render": {
+   "submit": {
+    "method": "POST",
+    "form": true
+   },
+   "task": "id",
+   "poll": {
+    "method": "GET",
+    "path": "/v1/renders/{task}",
+    "every": 5,
+    "status": "status",
+    "done": [
+     "ready"
+    ],
+    "failed": [
+     "failed",
+     "cancelled"
+    ],
+    "progress": "progress"
+   },
+   "result": [
+    {
+     "path": "video_url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error.message"
+   ],
+   "cancel": {
+    "method": "DELETE",
+    "path": "/v1/renders/{task}"
+   }
+  },
+  "alpha": {
+   "submit": {
+    "method": "POST",
+    "form": true
+   },
+   "task": "id",
+   "poll": {
+    "method": "GET",
+    "path": "/v1/renders/{task}",
+    "every": 5,
+    "status": "status",
+    "done": [
+     "ready"
+    ],
+    "failed": [
+     "failed",
+     "cancelled"
+    ],
+    "progress": "progress"
+   },
+   "result": [
+    {
+     "path": "alpha_url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error.message"
+   ],
+   "cancel": {
+    "method": "DELETE",
+    "path": "/v1/renders/{task}"
+   }
+  },
+  "image": {
+   "submit": {
+    "method": "POST",
+    "form": true
+   },
+   "task": "id",
+   "poll": {
+    "method": "GET",
+    "path": "/v1/images/{task}",
+    "every": 5,
+    "status": "status",
+    "done": [
+     "ready"
+    ],
+    "failed": [
+     "failed",
+     "cancelled"
+    ],
+    "progress": "progress"
+   },
+   "result": [
+    {
+     "path": "images.*.url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error.message"
+   ]
+  }
+ },
+ "options": [{"key": "watermark", "kind": "toggle", "def": false, "changes": true}],
+ "routes": [
+  {"model": "viggle-h3", "id": "viggle-h3", "doc": "https://docs.viggle.ai/v1/api-reference/videos/create-a-video", "flow": "video", "path": "/v1/videos", "variants": [{"if": ["first_frame"], "body": {"prompt": "$prompt", "quality": "$quality", "duration_s": "$seconds", "resolution": "$resolution", "aspect_ratio": "$aspect", "seed": "$seed", "enhance": "$enhance", "watermark": "$opt.watermark", "first_frame_image": "$first_frame", "last_frame_image": "$last_frame"}}, {"body": {"prompt": "$prompt", "quality": "$quality", "duration_s": "$seconds", "resolution": "$resolution", "aspect_ratio": "$aspect", "seed": "$seed", "enhance": "$enhance", "watermark": "$opt.watermark", "reference_image": "$reference", "reference_video": ["$video"], "reference_audio": "$audio"}}]},
+  {"model": "viggle-remake", "id": "viggle-remake", "doc": "https://docs.viggle.ai/v1/api-reference/videos/create-a-video", "flow": "video", "path": "/v1/videos", "body": {"driving_video": "$video", "character_image": "$face", "prompt": "$prompt", "enhance_mode": "$quality", "watermark": "$opt.watermark"}},
+  {"model": "viggle-video-remix", "id": "jst-1", "doc": "https://docs.viggle.ai/v1/api-reference/renders/create-a-render", "path": "/v1/renders", "body": {"image": "$face", "motion_video": "$video", "background_mode": "$background", "bg_color": {"$if": "background=solid", "$value": "$color"}}, "variants": [{"if": ["background=transparent", "output=alpha"], "flow": "alpha"}, {"flow": "render"}]},
+  {"model": "viggle-upscale", "id": "flashvsr", "doc": "https://docs.viggle.ai/v1/api-reference/videos/upscale-a-video", "flow": "video", "path": "/v1/videos/super-resolution", "body": {"video": "$video", "watermark": "$opt.watermark"}},
+  {"model": "viggle-image", "id": "viggle-image", "doc": "https://docs.viggle.ai/v1/api-reference/images/generate-images", "flow": "image", "path": "/v1/images", "body": {"model": "{model}", "prompt": "$prompt", "aspect_ratio": "$aspect", "resolution": "$resolution", "n": "$count", "seed": "$seed", "reference_image": "$image"}}
+ ]
+}

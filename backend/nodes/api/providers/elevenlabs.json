@@ -1,0 +1,153 @@
+{
+ "id": "elevenlabs",
+ "name": "ElevenLabs",
+ "keys_url": "https://elevenlabs.io/app/settings/api-keys",
+ "base": "https://api.elevenlabs.io",
+ "regions": [
+  {
+   "name": "全球",
+   "en": "Global",
+   "base": "https://api.elevenlabs.io"
+  },
+  {
+   "name": "欧盟",
+   "en": "EU",
+   "base": "https://api.eu.residency.elevenlabs.io"
+  },
+  {
+   "name": "印度",
+   "en": "India",
+   "base": "https://api.in.residency.elevenlabs.io"
+  },
+  {
+   "name": "新加坡",
+   "en": "Singapore",
+   "base": "https://api.sg.residency.elevenlabs.io"
+  }
+ ],
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Key"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "xi-api-key",
+  "value": "{cred.key}"
+ },
+ "as": "file",
+ "flows": {
+  "align": {"submit": {"method": "POST", "form": true}, "result": [{"path": "words.*", "as": "srt", "cue": {"text": "text", "start": "start", "end": "end", "words": true}}, {"path": "words", "as": "json", "to": "json"}], "error": ["detail.message"]},
+  "design": {"submit": {"method": "POST"}, "result": [{"path": "previews.*.audio_base_64", "as": "base64"}], "error": ["detail.message"]},
+  "stems": {"submit": {"method": "POST", "form": true}, "result": [{"as": "zip"}], "error": ["detail.message"]},
+  "scribe": {"submit": {"method": "POST", "form": true}, "result": [{"path": "text", "as": "text"}, {"path": "additional_formats.*.content", "as": "text", "ext": "srt", "to": "srt"}, {"path": "words", "as": "json", "to": "json"}], "error": ["detail.message"]},
+  "json": {
+   "submit": {
+    "method": "POST"
+   },
+   "result": [
+    {
+     "as": "binary"
+    }
+   ],
+   "error": [
+    "detail.message"
+   ]
+  },
+  "form": {
+   "submit": {
+    "method": "POST",
+    "form": true
+   },
+   "result": [
+    {
+     "as": "binary"
+    }
+   ],
+   "error": [
+    "detail.message"
+   ]
+  },
+  "dub": {
+   "submit": {
+    "method": "POST",
+    "form": true
+   },
+   "task": "project_id",
+   "poll": {
+    "method": "GET",
+    "path": "/v1/dubbing/project/{submit.project_id}/language/{submit.language_ids.0}",
+    "every": 5,
+    "status": "status",
+    "done": [
+     "completed"
+    ],
+    "failed": [
+     "failed"
+    ]
+   },
+   "result": [
+    {
+     "path": "outputs.lossless_audio",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error.message",
+    "detail.message"
+   ]
+  },
+  "lipsync": {
+   "submit": {
+    "method": "POST",
+    "form": true
+   },
+   "task": "lipsync_id",
+   "poll": {
+    "method": "GET",
+    "path": "/v1/lipsync/{task}",
+    "every": 5,
+    "status": "status",
+    "done": [
+     "completed"
+    ],
+    "failed": [
+     "failed",
+     "rejected"
+    ]
+   },
+   "result": [
+    {
+     "path": "outputs.synced_video",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error.message",
+    "detail.message"
+   ]
+  }
+ },
+ "routes": [
+  {"model": "eleven-v4", "id": "eleven_v4", "doc": "https://elevenlabs.io/docs/api-reference/text-to-dialogue/convert", "flow": "json", "path": "/v1/text-to-dialogue?output_format=wav_32000", "body": {"inputs": [{"text": "$text", "voice_id": "$voice"}, {"$if": "text_2", "text": "$text_2", "voice_id": "$voice_2"}, {"$if": "text_3", "text": "$text_3", "voice_id": {"$first": ["$voice_3", "$voice"]}}, {"$if": "text_4", "text": "$text_4", "voice_id": {"$first": ["$voice_4", "$voice_2"]}}, {"$if": "text_5", "text": "$text_5", "voice_id": {"$first": ["$voice_5", "$voice"]}}, {"$if": "text_6", "text": "$text_6", "voice_id": {"$first": ["$voice_6", "$voice_2"]}}], "model_id": "{model}", "language_code": "$language", "settings": {"stability": "$stability", "similarity": "$similarity"}, "seed": "$seed"}},
+  {"model": "eleven-v3", "id": "eleven_v3", "doc": "https://elevenlabs.io/docs/api-reference/text-to-dialogue/convert", "flow": "json", "variants": [{"if": ["text_2"], "path": "/v1/text-to-dialogue?output_format=wav_32000", "body": {"inputs": [{"text": "$text", "voice_id": "$voice"}, {"$if": "text_2", "text": "$text_2", "voice_id": "$voice_2"}, {"$if": "text_3", "text": "$text_3", "voice_id": {"$first": ["$voice_3", "$voice"]}}, {"$if": "text_4", "text": "$text_4", "voice_id": {"$first": ["$voice_4", "$voice_2"]}}, {"$if": "text_5", "text": "$text_5", "voice_id": {"$first": ["$voice_5", "$voice"]}}, {"$if": "text_6", "text": "$text_6", "voice_id": {"$first": ["$voice_6", "$voice_2"]}}], "model_id": "{model}", "language_code": "$language", "settings": {"stability": "$stability"}, "seed": "$seed"}}, {"path": "/v1/text-to-speech/{voice}?output_format=wav_32000", "body": {"text": "$text", "model_id": "{model}", "language_code": "$language", "voice_settings": {"stability": "$stability"}, "seed": "$seed"}}]},
+  {"model": "eleven-multilingual-v2", "id": "eleven_multilingual_v2", "doc": "https://elevenlabs.io/docs/api-reference/text-to-speech/convert", "flow": "json", "path": "/v1/text-to-speech/{voice}?output_format=wav_32000", "body": {"text": "$text", "model_id": "{model}", "voice_settings": {"stability": "$stability", "similarity_boost": "$similarity", "style": "$style_strength", "use_speaker_boost": "$speaker_boost", "speed": "$speed"}, "seed": "$seed"}},
+  {"model": "eleven-flash-v2-5", "id": "eleven_flash_v2_5", "doc": "https://elevenlabs.io/docs/api-reference/text-to-speech/convert", "flow": "json", "path": "/v1/text-to-speech/{voice}?output_format=wav_32000", "body": {"text": "$text", "model_id": "{model}", "language_code": "$language", "voice_settings": {"stability": "$stability", "similarity_boost": "$similarity", "style": "$style_strength", "use_speaker_boost": "$speaker_boost", "speed": "$speed"}, "seed": "$seed"}},
+  {"model": "eleven-flash-v2", "id": "eleven_flash_v2", "doc": "https://elevenlabs.io/docs/api-reference/text-to-speech/convert", "flow": "json", "path": "/v1/text-to-speech/{voice}?output_format=wav_32000", "body": {"text": "$text", "model_id": "{model}", "voice_settings": {"stability": "$stability", "similarity_boost": "$similarity", "style": "$style_strength", "use_speaker_boost": "$speaker_boost", "speed": "$speed"}, "seed": "$seed"}},
+  {"model": "eleven-voice-changer-v2", "id": "eleven_voice_changer_v2", "doc": "https://elevenlabs.io/docs/api-reference/speech-to-speech/convert", "flow": "form", "path": "/v1/voice-changer/{voice}?output_format=wav_32000", "variants": [{"if": ["mode=singing"], "body": {"audio": "$audio", "model_id": "{model}", "voice_changer_mode": "$mode", "pitch_shift_semitones": "$pitch", "remove_background_noise": "$denoise", "seed": "$seed"}}, {"body": {"audio": "$audio", "model_id": "{model}", "voice_changer_mode": "$mode", "accent_strength": "$accent_strength", "target_accent": "$accent", "melody_strength": "$melody", "cadence_strength": "$cadence", "remove_background_noise": "$denoise", "seed": "$seed"}}]},
+  {"model": "eleven-voice-isolator", "id": "audio-isolation", "doc": "https://elevenlabs.io/docs/api-reference/audio-isolation/convert", "flow": "form", "path": "/v1/audio-isolation", "body": {"audio": "$audio"}},
+  {"model": "eleven-sfx-v3", "id": "eleven_text_to_sound_v3", "doc": "https://elevenlabs.io/docs/api-reference/text-to-sound-effects/convert", "flow": "json", "variants": [{"if": ["loop"], "path": "/v1/sound-generation?output_format=mp3_44100_128", "body": {"text": "$prompt", "model_id": "{model}", "loop": "$loop", "duration_seconds": "$seconds", "prompt_influence": "$influence"}}, {"path": "/v1/sound-generation?output_format=wav_48000", "body": {"text": "$prompt", "model_id": "{model}", "loop": "$loop", "duration_seconds": "$seconds", "prompt_influence": "$influence"}}]},
+  {"model": "eleven-music-v2-5", "id": "music_v2_5", "doc": "https://elevenlabs.io/docs/api-reference/music/compose", "map": {"seconds": {"3": 3000, "5": 5000, "10": 10000, "15": 15000, "20": 20000, "30": 30000, "45": 45000, "60": 60000, "90": 90000, "120": 120000, "150": 150000, "180": 180000, "240": 240000, "300": 300000, "420": 420000, "600": 600000}}, "variants": [{"if": ["video"], "flow": "form", "path": "/v1/music/video-to-music?output_format=mp3_44100_128", "body": {"videos": "$video", "description": "$prompt", "model_id": "{model}", "add_sfx": "$sfx", "use_audio_as_reference": "$video_sound"}}, {"flow": "json", "path": "/v1/music", "body": {"prompt": "$prompt", "model_id": "{model}", "music_length_ms": "$seconds", "force_instrumental": "$instrumental"}}]},
+  {"model": "eleven-music-v2", "id": "music_v2", "doc": "https://elevenlabs.io/docs/api-reference/music/compose", "map": {"seconds": {"3": 3000, "5": 5000, "10": 10000, "15": 15000, "20": 20000, "30": 30000, "45": 45000, "60": 60000, "90": 90000, "120": 120000, "150": 150000, "180": 180000, "240": 240000, "300": 300000, "420": 420000, "600": 600000}}, "variants": [{"if": ["video"], "flow": "form", "path": "/v1/music/video-to-music?output_format=mp3_44100_128", "body": {"videos": "$video", "description": "$prompt", "model_id": "{model}", "add_sfx": "$sfx", "use_audio_as_reference": "$video_sound"}}, {"flow": "json", "path": "/v1/music", "body": {"prompt": "$prompt", "model_id": "{model}", "music_length_ms": "$seconds", "force_instrumental": "$instrumental"}}]},
+  {"model": "eleven-dubbing-v2-5", "id": "dubbing_v2.5", "doc": "https://elevenlabs.io/docs/api-reference/dubbing/create-project", "flow": "dub", "path": "/v1/dubbing/project", "body": {"file": {"$first": ["$video", "$audio"]}, "model_id": "{model}", "source_language": "$source_language", "target_language": "$language"}},
+  {"model": "eleven-dubbing-v2", "id": "dubbing_v2", "doc": "https://elevenlabs.io/docs/api-reference/dubbing/create-project", "flow": "dub", "path": "/v1/dubbing/project", "body": {"file": {"$first": ["$video", "$audio"]}, "model_id": "{model}", "source_language": "$source_language", "target_language": "$language"}},
+  {"model": "eleven-lipsync-v1", "id": "eleven_lipsync_v1", "doc": "https://elevenlabs.io/docs/api-reference/lipsync/create", "flow": "lipsync", "path": "/v1/lipsync", "body": {"video_file": "$video", "audio_file": "$audio", "model_id": "{model}"}},
+  {"model": "scribe-v3", "id": "scribe_v3", "doc": "https://elevenlabs.io/docs/api-reference/speech-to-text/convert", "flow": "scribe", "path": "/v1/speech-to-text", "body": {"model_id": "$model", "file": "$audio", "language_code": "$language", "diarize": "$speakers", "tag_audio_events": "$events", "keyterms": [{"$each": "keywords"}], "additional_formats": [{"format": "srt", "include_speakers": {"$first": ["$speakers", false]}}], "transcript_edit": "$edit"}, "result": [{"path": "edited_transcript.text", "as": "text"}, {"path": "text", "as": "text"}, {"path": "additional_formats.*.content", "as": "text", "ext": "srt", "to": "srt"}, {"path": "words", "as": "json", "to": "json"}]},
+  {"model": "scribe-v2", "id": "scribe_v2", "doc": "https://elevenlabs.io/docs/api-reference/speech-to-text/convert", "flow": "scribe", "path": "/v1/speech-to-text", "body": {"model_id": "$model", "file": "$audio", "language_code": "$language", "diarize": "$speakers", "tag_audio_events": "$events", "keyterms": [{"$each": "keywords"}], "additional_formats": [{"format": "srt", "include_speakers": {"$first": ["$speakers", false]}}]}},
+  {"model": "eleven-stems-v1", "id": "six_stems_v1", "doc": "https://elevenlabs.io/docs/api-reference/music/separate-stems", "flow": "stems", "path": "/v1/music/stem-separation", "body": {"file": "$audio", "stem_variation_id": "$stems"}},
+  {"model": "eleven-ttv-v4", "id": "eleven_ttv_v4", "doc": "https://elevenlabs.io/docs/api-reference/text-to-voice/design", "flow": "design", "path": "/v1/text-to-voice/design", "body": {"model_id": "$model", "voice_description": "$prompt", "text": "$sample_text", "auto_generate_text": {"$if": "!sample_text", "$value": true}, "guidance_scale": "$guidance", "seed": "$seed", "reference_audio_base64": "$audio"}, "as": "base64"},
+  {"model": "eleven-ttv-v3", "id": "eleven_ttv_v3", "doc": "https://elevenlabs.io/docs/api-reference/text-to-voice/design", "flow": "design", "path": "/v1/text-to-voice/design", "body": {"model_id": "$model", "voice_description": "$prompt", "text": "$sample_text", "auto_generate_text": {"$if": "!sample_text", "$value": true}, "guidance_scale": "$guidance", "seed": "$seed", "reference_audio_base64": "$audio"}, "as": "base64"},
+  {"model": "eleven-forced-alignment", "id": "forced-alignment", "doc": "https://elevenlabs.io/docs/api-reference/forced-alignment/create", "flow": "align", "path": "/v1/forced-alignment", "body": {"file": "$audio", "text": "$script"}}
+ ]
+}

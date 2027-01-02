@@ -1,0 +1,34 @@
+{
+ "id": "chatgpt",
+ "name": "ChatGPT",
+ "builtin": true,
+ "base": "https://chatgpt.com/backend-api/codex",
+ "cred": [],
+ "llm": {
+  "format": "openai-responses",
+  "path": ""
+ },
+ "auth": {
+  "kind": "chatgpt"
+ },
+ "as": "data",
+ "flows": {
+  "std": {
+   "submit": {
+    "method": "POST",
+    "headers": {
+     "x-codex-image-turn-id": "{uuid}"
+    }
+   },
+   "result": [
+    {
+     "path": "data.*.b64_json",
+     "as": "base64"
+    }
+   ]
+  }
+ },
+ "routes": [
+  {"model": "gpt-image-2", "id": "gpt-image-2", "doc": "https://learn.chatgpt.com/docs/image-generation", "flow": "std", "lacks": ["mask", "count", "safety"], "max": {"image": 5}, "variants": [{"if": ["image"], "path": "/images/edits", "body": {"images": {"$each": "image", "$as": {"image_url": "$item"}}, "model": "$model", "prompt": "$prompt", "size": {"$first": ["{width}x{height}", "$size"]}, "quality": "$quality", "background": "$background"}}, {"path": "/images/generations", "body": {"model": "$model", "prompt": "$prompt", "size": {"$first": ["{width}x{height}", "$size"]}, "quality": "$quality", "background": "$background"}}]}
+ ]
+}

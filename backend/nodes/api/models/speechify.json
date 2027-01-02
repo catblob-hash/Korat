@@ -1,0 +1,9 @@
+{
+ "id": "speechify",
+ "maker": "Speechify",
+ "models": [
+  {"key": "simba-3-5", "title": "Simba 3.5", "out": "audio", "zh": "48 种语言，每个音色都能说", "en": "48 languages, every voice speaks each", "widgets": [{"key": "text", "kind": "text", "lines": true, "required": true}, {"key": "voice", "kind": "text", "def": "geffen_32"}, {"key": "language", "kind": "choice", "of": [null, "ar", "be", "bn", "bs", "my", "ca", "zh", "hr", "cs", "da", "nl", "en", "fi", "fr", "ka", "de", "el", "gu", "he", "hi", "hu", "id", "it", "ja", "kk", "ko", "la", "ms", "mr", "no", "fa", "pl", "pt", "ro", "ru", "sr", "sk", "sl", "es", "sv", "tl", "ta", "te", "th", "tr", "uk", "ur", "vi"], "def": null}, {"key": "loudness", "kind": "toggle", "def": false, "name": "响度标准化（-14 LUFS）", "en": "Normalize loudness (-14 LUFS)"}]},
+  {"key": "simba-3-2", "title": "Simba 3.2", "out": "audio", "zh": "只有英语，开口最快", "en": "English only, the quickest to start", "widgets": [{"key": "text", "kind": "text", "lines": true, "required": true}, {"key": "voice", "kind": "text", "def": "geffen_32"}, {"key": "loudness", "kind": "toggle", "def": false, "name": "响度标准化（-14 LUFS）", "en": "Normalize loudness (-14 LUFS)"}]},
+  {"key": "simba-3-0", "title": "Simba 3.0", "out": "audio", "zh": "英、德、西、法、意、葡六种语言", "en": "English, German, Spanish, French, Italian and Portuguese", "widgets": [{"key": "text", "kind": "text", "lines": true, "required": true}, {"key": "voice", "kind": "text", "def": "geffen_32"}, {"key": "language", "kind": "choice", "of": [null, "en", "de-DE", "es-ES", "es-MX", "fr-FR", "it-IT", "pt-BR"], "def": null}, {"key": "loudness", "kind": "toggle", "def": false, "name": "响度标准化（-14 LUFS）", "en": "Normalize loudness (-14 LUFS)"}]}
+ ]
+}

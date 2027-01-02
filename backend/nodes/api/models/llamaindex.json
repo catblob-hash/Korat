@@ -1,0 +1,7 @@
+{
+ "id": "llamaindex",
+ "maker": "LlamaIndex",
+ "models": [
+  {"key": "llamaparse", "title": "LlamaParse", "out": "text", "more": [{"key": "json", "ty": "file", "name": "版面结构", "en": "layout"}], "zh": "文档和图片转成 Markdown，四档精度", "en": "Documents and images made Markdown, four levels", "inputs": [{"key": "file", "ty": "file"}, {"key": "image", "ty": "image"}], "widgets": [{"key": "level", "kind": "choice", "of": ["agentic", "agentic_plus", "cost_effective", "fast"], "def": "agentic", "name": "档位", "en": "Tier"}, {"key": "pages", "kind": "text", "name": "页码（如 1-5，空：全部）", "en": "Pages (e.g. 1-5, empty: all)"}, {"key": "prompt", "kind": "text", "lines": true, "name": "自定义提示词", "en": "Custom prompt", "show": "level!=fast"}]}
+ ]
+}

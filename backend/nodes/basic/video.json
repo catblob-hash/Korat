@@ -1,0 +1,99 @@
+[
+  {
+    "key": "video-split", "title": "拆分视频", "category": "视频", "icon": "Images",
+    "about": "把视频拆成图像、音频和帧率。图像是全部的帧，也可以抽帧（取帧）：每隔几帧一张，或者均匀、随机取几张。起始帧 0 是首帧，-1 是尾帧",
+    "width": 260,
+    "in": [
+      {"key": "video", "name": "视频", "type": "video"}
+    ],
+    "out": [
+      {"key": "image", "name": "图像", "type": "image"},
+      {"key": "audio", "name": "音频", "type": "audio"},
+      {"key": "fps", "name": "帧率", "type": "number"}
+    ],
+    "options": [
+      {"key": "pick", "name": "取帧方式", "kind": "choice", "of": ["按间隔", "均匀", "随机"], "start": "按间隔"},
+      {"key": "start", "name": "起始帧", "kind": "int", "min": -1000000, "max": 1000000, "step": 1, "start": 0, "show": "v.pick == '按间隔'"},
+      {"key": "every", "name": "间隔（帧）", "kind": "int", "min": 1, "max": 100000, "step": 1, "start": 1, "show": "v.pick == '按间隔'"},
+      {"key": "most", "name": "最多帧数（0 不限）", "kind": "int", "min": 0, "max": 100000, "step": 1, "start": 0, "show": "v.pick == '按间隔'"},
+      {"key": "count", "name": "帧数", "kind": "int", "min": 1, "max": 100000, "step": 1, "start": 16, "show": "v.pick in ['均匀', '随机']"},
+      {"key": "seed", "name": "种子", "kind": "seed", "show": "v.pick == '随机'"}
+    ],
+    "run": {"app": "video.split"}
+  },
+  {
+    "key": "create-video", "title": "创建视频", "category": "视频", "icon": "MonitorPlay",
+    "about": "把一组图像按帧率合成视频，可以配上音频；尺寸跟第一张图",
+    "width": 260,
+    "in": [
+      {"key": "image", "name": "图像", "type": "image"},
+      {"key": "audio", "name": "音频", "type": "audio", "optional": true}
+    ],
+    "out": [
+      {"key": "video", "name": "视频", "type": "video"}
+    ],
+    "options": [
+      {"key": "fps", "name": "帧率", "kind": "float", "min": 0.01, "max": 1000, "step": 1, "start": 30},
+      {"key": "codec", "name": "编码", "kind": "choice", "of": ["h264", "av1", "vp9", "prores"], "start": "h264"}
+    ],
+    "run": {"app": "video.create"}
+  },
+  {
+    "key": "video-trim", "title": "截取视频", "category": "视频", "icon": "Scissors",
+    "about": "截取视频里的一段（剪切），声音也跟着截；开始是负数时从结尾数",
+    "width": 260,
+    "in": [
+      {"key": "video", "name": "视频", "type": "video"}
+    ],
+    "out": [
+      {"key": "video", "name": "视频", "type": "video"}
+    ],
+    "options": [
+      {"key": "unit", "name": "单位", "kind": "choice", "of": ["秒", "帧"], "start": "秒"},
+      {"key": "start", "name": "开始（秒）", "kind": "float", "min": -1000000, "max": 1000000, "step": 0.1, "start": 0, "show": "v.unit == '秒'"},
+      {"key": "duration", "name": "时长（秒，0 到结尾）", "kind": "float", "min": 0, "max": 1000000, "step": 0.1, "start": 0, "show": "v.unit == '秒'"},
+      {"key": "start_frame", "name": "起始帧", "kind": "int", "min": -1000000, "max": 1000000, "step": 1, "start": 0, "show": "v.unit == '帧'"},
+      {"key": "frames", "name": "帧数（0 到结尾）", "kind": "int", "min": 0, "max": 1000000, "step": 1, "start": 0, "show": "v.unit == '帧'"}
+    ],
+    "run": {"app": "video.trim"}
+  },
+  {
+    "key": "concat-video", "title": "拼接视频", "category": "视频", "icon": "Blocks",
+    "about": "按输入的顺序把所有视频接成一个，列表里的每一个也都接上；尺寸和帧率跟第一个，比例不同的加黑边",
+    "width": 260,
+    "in": [
+      {"key": "video_1", "name": "视频1", "type": "video"},
+      {"key": "video_2", "name": "视频2", "type": "video", "optional": true, "more": true},
+      {"key": "video_3", "name": "视频3", "type": "video", "optional": true, "more": true},
+      {"key": "video_4", "name": "视频4", "type": "video", "optional": true, "more": true},
+      {"key": "video_5", "name": "视频5", "type": "video", "optional": true, "more": true},
+      {"key": "video_6", "name": "视频6", "type": "video", "optional": true, "more": true},
+      {"key": "video_7", "name": "视频7", "type": "video", "optional": true, "more": true},
+      {"key": "video_8", "name": "视频8", "type": "video", "optional": true, "more": true}
+    ],
+    "out": [
+      {"key": "video", "name": "视频", "type": "video"}
+    ],
+    "run": {"app": "video.concat"}
+  },
+  {
+    "key": "burn-subtitles", "title": "烧录字幕", "category": "视频", "icon": "MonitorPlay",
+    "about": "把字幕画进视频画面里（硬字幕、内嵌字幕、压制字幕）；要带 libass 的 ffmpeg",
+    "width": 260,
+    "in": [
+      {"key": "video", "name": "视频", "type": "video"},
+      {"key": "subtitles", "name": "字幕", "type": "file"}
+    ],
+    "out": [
+      {"key": "video", "name": "视频", "type": "video"}
+    ],
+    "options": [
+      {"key": "size", "name": "字号（画面高的 %）", "kind": "float", "min": 0.5, "max": 50, "step": 0.5, "start": 6},
+      {"key": "font_color", "name": "颜色", "kind": "color", "start": "#ffffff"},
+      {"key": "place", "name": "位置", "kind": "choice", "of": ["上", "中间", "下"], "start": "下"},
+      {"key": "edge", "name": "描边宽度", "kind": "float", "min": 0, "max": 10, "step": 0.5, "start": 1.5},
+      {"key": "font", "name": "字体（空：系统字体）", "kind": "text"}
+    ],
+    "run": {"app": "video.burn-subtitles"}
+  }
+]

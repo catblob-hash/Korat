@@ -1,0 +1,11 @@
+{
+ "id": "audioshake",
+ "maker": "AudioShake",
+ "models": [
+  {"key": "audioshake-stems", "title": "AudioShake Stems", "out": "audio", "more": [{"key": "rest", "ty": "audio", "name": "剩余音轨", "en": "residual"}], "zh": "从歌里分离出一个分轨", "en": "One stem out of a song", "inputs": [{"key": "audio", "ty": "audio", "required": true}], "widgets": [{"key": "part", "kind": "choice", "of": ["vocals", "vocals_lead", "vocals_backing", "instrumental", "drums", "bass", "guitar", "guitar_electric", "guitar_acoustic", "piano", "keys", "strings", "wind"], "def": "vocals", "name": "分轨", "en": "Stem"}]},
+  {"key": "audioshake-dialogue", "title": "AudioShake Dialogue", "out": "audio", "more": [{"key": "music_fx", "ty": "audio", "name": "音乐与音效", "en": "music & effects"}, {"key": "effects", "ty": "audio", "name": "音效", "en": "sound effects"}], "zh": "把影视声音分离成对白和音乐音效", "en": "Film sound split into dialogue and music with effects", "inputs": [{"key": "audio", "ty": "audio", "required": true}], "widgets": []},
+  {"key": "audioshake-multi-voice", "title": "AudioShake Multi-Speaker", "out": "audio", "more": [{"key": "rest", "ty": "audio", "name": "剩余音轨", "en": "residual"}], "zh": "按说话人分离录音，每人一条音轨", "en": "A track for each speaker of a recording", "inputs": [{"key": "audio", "ty": "audio", "required": true}], "widgets": []},
+  {"key": "audioshake-speech-recovery", "title": "AudioShake Speech Recovery", "out": "audio", "more": [{"key": "rest", "ty": "audio", "name": "剩余音轨", "en": "residual"}], "zh": "语音降噪、去混响", "en": "Denoises or dereverbs speech", "inputs": [{"key": "audio", "ty": "audio", "required": true}], "widgets": [{"key": "clean", "kind": "choice", "of": ["speech_dereverb", "speech_denoise"], "def": "speech_dereverb", "name": "处理类型", "en": "Processing type"}]},
+  {"key": "audioshake-lyrics", "title": "AudioShake Lyrics", "out": "text", "more": [{"key": "srt", "ty": "file", "name": "字幕", "en": "subtitles"}, {"key": "json", "ty": "file", "name": "时间戳", "en": "timestamps"}], "zh": "识别歌词，带每句的时间戳", "en": "Transcribes lyrics with the timestamps of each line", "inputs": [{"key": "audio", "ty": "audio", "required": true}], "widgets": [{"key": "language", "kind": "text", "name": "语言代码（空：自动）", "en": "Language code (empty: auto)"}]}
+ ]
+}

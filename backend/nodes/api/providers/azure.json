@@ -1,0 +1,119 @@
+{
+ "id": "azure",
+ "name": "Azure AI Foundry",
+ "keys_url": "https://ai.azure.com/",
+ "base": "https://{cred.resource}.services.ai.azure.com",
+ "llm": {"format": "azure", "path": "/openai"},
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Key"
+  },
+  {
+   "key": "resource",
+   "label": "资源名",
+   "en": "Resource name"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "api-key",
+  "value": "{cred.key}"
+ },
+ "flows": {
+  "document": {"submit": {"method": "POST", "headers": {"Ocp-Apim-Subscription-Key": "{cred.key}"}}, "task": "@id", "poll": {"method": "GET", "path": "https://{cred.resource}.cognitiveservices.azure.com/documentintelligence/documentModels/prebuilt-layout/analyzeResults/{task}?api-version=2024-11-30", "headers": {"Ocp-Apim-Subscription-Key": "{cred.key}"}, "every": 2, "status": "status", "done": ["succeeded"], "failed": ["failed", "canceled"]}, "result": [{"path": "analyzeResult.content", "as": "text"}, {"path": "analyzeResult.tables", "as": "json", "to": "json"}], "error": ["error.innererror.message", "error.message"]},
+  "transcribe": {"submit": {"method": "POST", "path": "https://{cred.resource}.cognitiveservices.azure.com/speechtotext/transcriptions:transcribe?api-version=2025-10-15", "form": true, "headers": {"Ocp-Apim-Subscription-Key": "{cred.key}"}}, "result": [{"path": "combinedPhrases.*.text", "as": "text", "join": "\n"}, {"path": "phrases.*", "as": "srt", "to": "srt", "cue": {"text": "text", "start": "offsetMilliseconds", "per": 1000, "long": "durationMilliseconds"}}, {"path": "phrases", "as": "json", "to": "json"}], "error": ["error.message", "message"]},
+  "image": {
+   "submit": {
+    "method": "POST"
+   },
+   "result": [
+    {
+     "path": "data.*.b64_json",
+     "as": "base64"
+    }
+   ]
+  },
+  "flux": {
+   "submit": {
+    "method": "POST"
+   },
+   "result": [
+    {
+     "path": "data.*.b64_json",
+     "as": "base64"
+    },
+    {
+     "path": "data.*.url",
+     "as": "url"
+    }
+   ]
+  },
+  "chat": {
+   "submit": {
+    "method": "POST",
+    "path": "https://{cred.resource}.openai.azure.com/openai/v1/chat/completions"
+   },
+   "result": [
+    {
+     "path": "choices.0.message.audio.data",
+     "as": "base64"
+    }
+   ]
+  },
+  "avatar": {
+   "submit": {
+    "method": "PUT",
+    "path": "https://{cred.resource}.cognitiveservices.azure.com/avatar/batchsyntheses/{uuid}?api-version=2024-08-01",
+    "headers": {
+     "Ocp-Apim-Subscription-Key": "{cred.key}"
+    }
+   },
+   "task": "id",
+   "poll": {
+    "method": "GET",
+    "path": "https://{cred.resource}.cognitiveservices.azure.com/avatar/batchsyntheses/{task}?api-version=2024-08-01",
+    "headers": {
+     "Ocp-Apim-Subscription-Key": "{cred.key}"
+    },
+    "every": 10,
+    "status": "status",
+    "done": [
+     "Succeeded"
+    ],
+    "failed": [
+     "Failed"
+    ]
+   },
+   "result": [
+    {
+     "path": "outputs.result",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "properties.error.message"
+   ]
+  }
+ },
+ "routes": [
+  {"model": "gpt-image-2-5-sunburst", "id": "gpt-image-2.5-sunburst", "doc": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/dall-e", "flow": "image", "as": "file", "mask": "alpha", "variants": [{"if": ["image"], "path": "https://{cred.resource}.openai.azure.com/openai/v1/images/edits?api-version=preview", "form": true, "body": {"model": "$model", "prompt": "$prompt", "size": {"$first": ["{width}x{height}", "$size"]}, "quality": "$quality", "background": "$background", "n": "$count", "output_format": "png", "image[]": "$image", "mask": "$mask"}}, {"path": "https://{cred.resource}.openai.azure.com/openai/v1/images/generations?api-version=preview", "body": {"model": "$model", "prompt": "$prompt", "size": {"$first": ["{width}x{height}", "$size"]}, "quality": "$quality", "background": "$background", "n": "$count", "output_format": "png", "moderation": "$safety"}}], "lacks": ["markup"]},
+  {"model": "gpt-image-2-5-flare", "id": "gpt-image-2.5-flare", "doc": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/dall-e", "flow": "image", "as": "file", "mask": "alpha", "variants": [{"if": ["image"], "path": "https://{cred.resource}.openai.azure.com/openai/v1/images/edits?api-version=preview", "form": true, "body": {"model": "$model", "prompt": "$prompt", "size": {"$first": ["{width}x{height}", "$size"]}, "quality": "$quality", "background": "$background", "n": "$count", "output_format": "png", "image[]": "$image", "mask": "$mask"}}, {"path": "https://{cred.resource}.openai.azure.com/openai/v1/images/generations?api-version=preview", "body": {"model": "$model", "prompt": "$prompt", "size": {"$first": ["{width}x{height}", "$size"]}, "quality": "$quality", "background": "$background", "n": "$count", "output_format": "png", "moderation": "$safety"}}], "lacks": ["markup"]},
+  {"model": "gpt-image-2", "id": "gpt-image-2", "doc": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/dall-e", "flow": "image", "as": "file", "mask": "alpha", "variants": [{"if": ["image"], "path": "https://{cred.resource}.openai.azure.com/openai/v1/images/edits?api-version=preview", "form": true, "body": {"model": "$model", "prompt": "$prompt", "size": {"$first": ["{width}x{height}", "$size"]}, "quality": "$quality", "background": "$background", "n": "$count", "output_format": "png", "image[]": "$image", "mask": "$mask"}}, {"path": "https://{cred.resource}.openai.azure.com/openai/v1/images/generations?api-version=preview", "body": {"model": "$model", "prompt": "$prompt", "size": {"$first": ["{width}x{height}", "$size"]}, "quality": "$quality", "background": "$background", "n": "$count", "output_format": "png", "moderation": "$safety"}}], "of": {"background": ["auto", "opaque"]}},
+  {"model": "mai-image-2-7", "id": "MAI-Image-2.7", "doc": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-mai-image", "flow": "image", "as": "file", "variants": [{"if": ["image"], "path": "/mai/v1/images/edits", "form": true, "body": {"model": "$model", "prompt": "$prompt", "image": "$image"}}, {"path": "/mai/v1/images/generations", "body": {"model": "$model", "prompt": "$prompt", "width": "$width", "height": "$height", "background": "$background"}}]},
+  {"model": "mai-image-2-7-flash", "id": "MAI-Image-2.7-Flash", "doc": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-mai-image", "flow": "image", "as": "file", "variants": [{"if": ["image"], "path": "/mai/v1/images/edits", "form": true, "body": {"model": "$model", "prompt": "$prompt", "image": "$image"}}, {"path": "/mai/v1/images/generations", "body": {"model": "$model", "prompt": "$prompt", "width": "$width", "height": "$height"}}]},
+  {"model": "mai-image-2-6", "id": "MAI-Image-2.6", "doc": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-mai-image", "flow": "image", "as": "file", "variants": [{"if": ["image"], "path": "/mai/v1/images/edits", "form": true, "body": {"model": "$model", "prompt": "$prompt", "auto_aspect_ratio": "$auto_aspect", "web_grounding": "$search", "image": "$image"}}, {"path": "/mai/v1/images/generations", "body": {"model": "$model", "prompt": "$prompt", "auto_aspect_ratio": "$auto_aspect", "web_grounding": "$search", "width": {"$if": "!auto_aspect", "$value": "$width"}, "height": {"$if": "!auto_aspect", "$value": "$height"}}}]},
+  {"model": "mai-image-2-6-flash", "id": "MAI-Image-2.6-Flash", "doc": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-mai-image", "flow": "image", "as": "file", "variants": [{"if": ["image"], "path": "/mai/v1/images/edits", "form": true, "body": {"model": "$model", "prompt": "$prompt", "auto_aspect_ratio": "$auto_aspect", "web_grounding": "$search", "image": "$image"}}, {"path": "/mai/v1/images/generations", "body": {"model": "$model", "prompt": "$prompt", "auto_aspect_ratio": "$auto_aspect", "web_grounding": "$search", "width": {"$if": "!auto_aspect", "$value": "$width"}, "height": {"$if": "!auto_aspect", "$value": "$height"}}}]},
+  {"model": "mai-image-2-5-pro", "id": "MAI-Image-2.5-Pro", "doc": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-mai-image", "flow": "image", "as": "file", "variants": [{"if": ["image"], "path": "/mai/v1/images/edits", "form": true, "body": {"model": "$model", "prompt": "$prompt", "image": "$image"}}, {"path": "/mai/v1/images/generations", "body": {"model": "$model", "prompt": "$prompt", "width": "$width", "height": "$height"}}]},
+  {"model": "mai-image-2-5", "id": "MAI-Image-2.5", "doc": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-mai-image", "flow": "image", "as": "file", "variants": [{"if": ["image"], "path": "/mai/v1/images/edits", "form": true, "body": {"model": "$model", "prompt": "$prompt", "image": "$image"}}, {"path": "/mai/v1/images/generations", "body": {"model": "$model", "prompt": "$prompt", "width": "$width", "height": "$height"}}]},
+  {"model": "mai-image-2-5-flash", "id": "MAI-Image-2.5-Flash", "doc": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-mai-image", "flow": "image", "as": "file", "variants": [{"if": ["image"], "path": "/mai/v1/images/edits", "form": true, "body": {"model": "$model", "prompt": "$prompt", "image": "$image"}}, {"path": "/mai/v1/images/generations", "body": {"model": "$model", "prompt": "$prompt", "width": "$width", "height": "$height"}}]},
+  {"model": "flux-2-pro", "id": "FLUX.2-pro", "doc": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-flux", "flow": "flux", "as": "base64", "path": "https://{cred.resource}.api.cognitive.microsoft.com/providers/blackforestlabs/v1/flux-2-pro?api-version=preview", "headers": {"Authorization": "Bearer {cred.key}"}, "body": {"model": "$model", "prompt": "$prompt", "width": "$width", "height": "$height", "input_image": "$image.0", "input_image_2": "$image.1", "input_image_3": "$image.2", "input_image_4": "$image.3", "input_image_5": "$image.4", "input_image_6": "$image.5", "input_image_7": "$image.6", "input_image_8": "$image.7", "seed": "$seed", "safety_tolerance": "$safety", "output_format": "png"}, "lacks": ["enhance"]},
+  {"model": "flux-2-flex", "id": "FLUX.2-flex", "doc": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-flux", "flow": "flux", "as": "base64", "path": "https://{cred.resource}.api.cognitive.microsoft.com/providers/blackforestlabs/v1/flux-2-flex?api-version=preview", "headers": {"Authorization": "Bearer {cred.key}"}, "body": {"model": "$model", "prompt": "$prompt", "width": "$width", "height": "$height", "input_image": "$image.0", "input_image_2": "$image.1", "input_image_3": "$image.2", "input_image_4": "$image.3", "input_image_5": "$image.4", "input_image_6": "$image.5", "input_image_7": "$image.6", "input_image_8": "$image.7", "steps": "$steps", "guidance": "$guidance", "seed": "$seed", "safety_tolerance": "$safety", "output_format": "png"}, "lacks": ["enhance"]},
+  {"model": "flux-1-kontext-pro", "id": "FLUX.1-Kontext-pro", "doc": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-flux", "flow": "flux", "as": "base64", "path": "https://{cred.resource}.api.cognitive.microsoft.com/providers/blackforestlabs/v1/flux-kontext-pro?api-version=preview", "headers": {"Authorization": "Bearer {cred.key}"}, "body": {"model": "$model", "prompt": "$prompt", "input_image": "$image.0", "aspect_ratio": "$aspect", "seed": "$seed", "safety_tolerance": "$safety", "output_format": "png"}, "lacks": ["enhance"], "max": {"image": 1}},
+  {"model": "flux-1-1-pro", "id": "FLUX-1.1-pro", "doc": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-flux", "flow": "flux", "as": "base64", "path": "https://{cred.resource}.api.cognitive.microsoft.com/providers/blackforestlabs/v1/flux-pro-1.1?api-version=preview", "headers": {"Authorization": "Bearer {cred.key}"}, "body": {"model": "$model", "prompt": "$prompt", "width": "$width", "height": "$height", "seed": "$seed", "safety_tolerance": "$safety", "output_format": "png"}, "lacks": ["enhance", "image"]},
+  {"model": "gpt-audio-1-5", "id": "gpt-audio-1.5", "doc": "https://learn.microsoft.com/en-us/azure/foundry/openai/audio-completions-quickstart", "flow": "chat", "as": {"audio": "base64"}, "mime": {"audio": "audio/mpeg"}, "body": {"model": "$model", "modalities": ["text", "audio"], "audio": {"voice": "$voice", "format": "wav"}, "messages": [{"$if": "instructions", "role": "system", "content": "$instructions"}, {"role": "user", "content": {"$first": [{"$if": "audio", "$value": [{"$if": "prompt", "type": "text", "text": "$prompt"}, {"type": "input_audio", "input_audio": {"data": "$audio", "format": "{audio.ext}"}}]}, "$prompt"]}}]}, "of": {"voice": ["alloy", "ash", "ballad", "coral", "echo", "sage", "shimmer", "marin", "cedar"]}},
+  {"model": "azure-speech-avatar", "id": "avatar", "doc": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/text-to-speech-avatar/batch-synthesis-avatar-properties", "flow": "avatar", "body": {"inputKind": "PlainText", "inputs": [{"content": "$text"}], "synthesisConfig": {"voice": "$voice", "rate": "{speed}"}, "avatarConfig": {"talkingAvatarCharacter": "$avatar.id", "talkingAvatarStyle": "$avatar.style", "photoAvatarBaseModel": "$avatar.base", "videoFormat": "$format", "videoCodec": {"$if": "format=webm", "$value": "vp9"}, "backgroundColor": "$background", "subtitleType": "$subtitles"}}, "map": {"avatar": {"Adrian": {"id": "adrian", "base": "vasa-1"}, "Amara": {"id": "amara", "base": "vasa-1"}, "Amira": {"id": "amira", "base": "vasa-1"}, "Anika": {"id": "anika", "base": "vasa-1"}, "Bianca": {"id": "bianca", "base": "vasa-1"}, "Camila": {"id": "camila", "base": "vasa-1"}, "Carlos": {"id": "carlos", "base": "vasa-1"}, "Clara": {"id": "clara", "base": "vasa-1"}, "Darius": {"id": "darius", "base": "vasa-1"}, "Diego": {"id": "diego", "base": "vasa-1"}, "Elise": {"id": "elise", "base": "vasa-1"}, "Farhan": {"id": "farhan", "base": "vasa-1"}, "Faris": {"id": "faris", "base": "vasa-1"}, "Gabrielle": {"id": "gabrielle", "base": "vasa-1"}, "Hyejin": {"id": "hyejin", "base": "vasa-1"}, "Imran": {"id": "imran", "base": "vasa-1"}, "Isabella": {"id": "isabella", "base": "vasa-1"}, "Layla": {"id": "layla", "base": "vasa-1"}, "Liwei": {"id": "liwei", "base": "vasa-1"}, "Ling": {"id": "ling", "base": "vasa-1"}, "Marcus": {"id": "marcus", "base": "vasa-1"}, "Matteo": {"id": "matteo", "base": "vasa-1"}, "Rahul": {"id": "rahul", "base": "vasa-1"}, "Rana": {"id": "rana", "base": "vasa-1"}, "Ren": {"id": "ren", "base": "vasa-1"}, "Riya": {"id": "riya", "base": "vasa-1"}, "Sakura": {"id": "sakura", "base": "vasa-1"}, "Simone": {"id": "simone", "base": "vasa-1"}, "Zayd": {"id": "zayd", "base": "vasa-1"}, "Zoe": {"id": "zoe", "base": "vasa-1"}, "Harry casual": {"id": "harry", "style": "casual"}, "Harry youthful": {"id": "harry", "style": "youthful"}, "Lisa casual-sitting": {"id": "lisa", "style": "casual-sitting"}, "Lisa business-sitting": {"id": "lisa", "style": "business-sitting"}, "Lisa business-standing": {"id": "lisa", "style": "business-standing"}, "Lisa coach-sitting": {"id": "lisa", "style": "coach-sitting"}, "Lisa coach-standing": {"id": "lisa", "style": "coach-standing"}, "Lori casual": {"id": "lori", "style": "casual"}, "Lori graceful": {"id": "lori", "style": "graceful"}, "Lori formal": {"id": "lori", "style": "formal"}, "Max business": {"id": "max", "style": "business"}, "Max casual": {"id": "max", "style": "casual"}, "Max formal": {"id": "max", "style": "formal"}, "Meg formal": {"id": "meg", "style": "formal"}, "Meg casual": {"id": "meg", "style": "casual"}, "Meg business": {"id": "meg", "style": "business"}}}},
+  {"model": "azure-fast-transcription", "id": "fast-transcription", "doc": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/fast-transcription-create", "flow": "transcribe", "body": {"audio": "$audio", "definition": {"locales": {"$first": [["$language"], []]}, "diarization": {"$if": "speakers", "$value": {"enabled": true}}}}, "as": "file"},
+  {"model": "azure-document-layout", "id": "prebuilt-layout", "doc": "https://learn.microsoft.com/en-us/rest/api/aiservices/document-models/analyze-document", "flow": "document", "as": "base64", "mime": {"file": [".pdf", ".docx", ".pptx", ".xlsx"]}, "rules": [{"needs": ["file", "image"]}], "variants": [{"if": ["pages"], "path": "https://{cred.resource}.cognitiveservices.azure.com/documentintelligence/documentModels/prebuilt-layout:analyze?_overload=analyzeDocument&api-version=2024-11-30&outputContentFormat=markdown&pages={pages}", "body": {"base64Source": {"$first": ["$file", "$image"]}}}, {"path": "https://{cred.resource}.cognitiveservices.azure.com/documentintelligence/documentModels/prebuilt-layout:analyze?_overload=analyzeDocument&api-version=2024-11-30&outputContentFormat=markdown", "body": {"base64Source": {"$first": ["$file", "$image"]}}}]}
+ ]
+}

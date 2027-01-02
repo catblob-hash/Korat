@@ -1,0 +1,8 @@
+{
+ "id": "birefnet",
+ "maker": "BiRefNet",
+ "models": [
+  {"key": "birefnet-v2", "title": "BiRefNet v2", "out": "image", "zh": "抠图，头发边缘干净", "en": "Cuts out the subject, clean hair", "inputs": [{"key": "image", "ty": "image", "required": true}], "widgets": [{"key": "version", "kind": "choice", "of": ["General Use (Light)", "General Use (Light 2K)", "General Use (Heavy)", "Matting", "Portrait", "General Use (Dynamic)"], "def": "General Use (Light)", "name": "版本", "en": "Version"}, {"key": "resolution", "kind": "choice", "of": ["1024x1024", "2048x2048", "2304x2304"], "def": "1024x1024", "name": "处理分辨率", "en": "Processing resolution"}, {"key": "refine", "kind": "toggle", "def": true, "name": "边缘细化", "en": "Refine edges"}, {"key": "mask_only", "kind": "toggle", "def": false, "name": "仅输出遮罩", "en": "Output mask only"}]},
+  {"key": "birefnet-v2-video", "title": "BiRefNet v2 Video", "out": "video", "zh": "给视频抠像", "en": "Cuts the subject out of a clip", "inputs": [{"key": "video", "ty": "video", "required": true}], "widgets": [{"key": "version", "kind": "choice", "of": ["General Use (Light)", "General Use (Light 2K)", "General Use (Heavy)", "Matting", "Portrait", "General Use (Dynamic)"], "def": "General Use (Light)", "name": "版本", "en": "Version"}, {"key": "resolution", "kind": "choice", "of": ["1024x1024", "2048x2048", "2304x2304"], "def": "1024x1024", "name": "处理分辨率", "en": "Processing resolution"}, {"key": "refine", "kind": "toggle", "def": true, "name": "边缘细化", "en": "Refine edges"}]}
+ ]
+}

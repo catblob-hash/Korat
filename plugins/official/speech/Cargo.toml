@@ -1,0 +1,13 @@
+[package]
+name = "korat-speech"
+version = "1.0.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "What the speech plugins share: a text as its lines, voices and pauses, long texts in pieces, the lines as one sound with its subtitles."
+
+[dependencies]
+anyhow = "1"
+korat-plugin = { path = "../../sdk" }
+korat-tokens = { path = "../tokens" }
+onig = { path = "../onig" }
+serde_json = "1"

@@ -1,0 +1,578 @@
+[
+  {
+    "key": "resize", "title": "缩放", "category": "图像", "icon": "Maximize2",
+    "about": "调整图像、遮罩或视频的大小（放大、缩小），接上的遮罩一起缩放。比例不同时可以裁剪、填充（加黑边、白边）或拉伸",
+    "width": 260,
+    "in": [
+      {"key": "image", "name": "图像", "type": ["image", "mask", "video"]},
+      {"key": "mask", "name": "遮罩", "type": "mask", "optional": true}
+    ],
+    "out": [
+      {"key": "image", "name": "图像", "type": "image", "as": ["image"]},
+      {"key": "mask", "name": "遮罩", "type": "mask", "with": "mask"}
+    ],
+    "options": [
+      {"key": "mode", "name": "缩放方式", "kind": "choice", "of": ["宽高", "倍数", "最长边", "最短边", "总像素"], "start": "宽高"},
+      {"key": "width", "name": "宽度（0 按比例）", "kind": "int", "min": 0, "max": 16384, "step": 8, "start": 1024, "show": "v.mode == '宽高'"},
+      {"key": "height", "name": "高度（0 按比例）", "kind": "int", "min": 0, "max": 16384, "step": 8, "start": 1024, "show": "v.mode == '宽高'"},
+      {"key": "fit", "name": "适应方式", "kind": "choice", "of": ["拉伸", "裁剪", "填充"], "start": "裁剪", "show": "v.mode == '宽高'"},
+      {"key": "color", "name": "填充颜色（空：透明）", "kind": "color", "start": "#ffffff", "show": "v.mode == '宽高' and v.fit == '填充' and in.image != 'mask'"},
+      {"key": "factor", "name": "倍数", "kind": "float", "min": 0.01, "max": 16, "step": 0.05, "start": 2, "show": "v.mode == '倍数'"},
+      {"key": "side", "name": "边长（像素）", "kind": "int", "min": 1, "max": 16384, "step": 8, "start": 1024, "show": "v.mode in ['最长边', '最短边']"},
+      {"key": "megapixels", "name": "百万像素", "kind": "float", "min": 0.01, "max": 256, "step": 0.05, "start": 1, "show": "v.mode == '总像素'"},
+      {"key": "multiple", "name": "取整到倍数", "kind": "int", "min": 1, "max": 256, "step": 1, "start": 1},
+      {"key": "method", "name": "缩放算法", "kind": "choice", "of": ["nearest-exact", "bilinear", "area", "bicubic", "lanczos"], "start": "lanczos"}
+    ],
+    "run": {"app": "image.resize"}
+  },
+  {
+    "key": "image-crop", "title": "裁剪", "category": "图像", "icon": "Scan",
+    "about": "按坐标、居中、随机或遮罩的范围裁剪图像、遮罩或视频，接上的遮罩一起裁剪。遮罩范围不接遮罩时，裁掉图像透明的边。输出的 X、Y 是裁剪位置，接到「合成」就能贴回原图",
+    "width": 260,
+    "in": [
+      {"key": "image", "name": "图像", "type": ["image", "mask", "video"]},
+      {"key": "mask", "name": "遮罩", "type": "mask", "optional": true}
+    ],
+    "out": [
+      {"key": "image", "name": "图像", "type": "image", "as": ["image"]},
+      {"key": "mask", "name": "遮罩", "type": "mask", "with": "mask"},
+      {"key": "x", "name": "X", "type": "number"},
+      {"key": "y", "name": "Y", "type": "number"}
+    ],
+    "options": [
+      {"key": "mode", "name": "裁剪位置", "kind": "choice", "of": ["坐标", "居中", "随机", "遮罩范围"], "start": "坐标"},
+      {"key": "x", "name": "X", "kind": "int", "min": 0, "max": 16384, "step": 8, "start": 0, "show": "v.mode == '坐标'"},
+      {"key": "y", "name": "Y", "kind": "int", "min": 0, "max": 16384, "step": 8, "start": 0, "show": "v.mode == '坐标'"},
+      {"key": "width", "name": "宽度（0 到边缘）", "kind": "int", "min": 0, "max": 16384, "step": 8, "start": 512, "show": "v.mode in ['坐标', '居中', '随机']"},
+      {"key": "height", "name": "高度（0 到边缘）", "kind": "int", "min": 0, "max": 16384, "step": 8, "start": 512, "show": "v.mode in ['坐标', '居中', '随机']"},
+      {"key": "padding", "name": "外扩（像素）", "kind": "int", "min": 0, "max": 4096, "step": 8, "start": 0, "show": "v.mode == '遮罩范围'"},
+      {"key": "seed", "name": "种子", "kind": "seed", "show": "v.mode == '随机'"}
+    ],
+    "run": {"app": "image.crop"}
+  },
+  {
+    "key": "image-rotate", "title": "旋转 / 翻转", "category": "图像", "icon": "RotateCw",
+    "about": "先旋转，再翻转（水平镜像、垂直镜像）图像、遮罩或视频，接上的遮罩一起转",
+    "width": 260,
+    "in": [
+      {"key": "image", "name": "图像", "type": ["image", "mask", "video"]},
+      {"key": "mask", "name": "遮罩", "type": "mask", "optional": true}
+    ],
+    "out": [
+      {"key": "image", "name": "图像", "type": "image", "as": ["image"]},
+      {"key": "mask", "name": "遮罩", "type": "mask", "with": "mask"}
+    ],
+    "options": [
+      {"key": "rotate", "name": "旋转", "kind": "choice", "of": ["不旋转", "顺时针 90°", "180°", "逆时针 90°"], "start": "不旋转"},
+      {"key": "flip", "name": "翻转", "kind": "choice", "of": ["不翻转", "水平", "垂直"], "start": "不翻转"}
+    ],
+    "run": {"app": "image.rotate"}
+  },
+  {
+    "key": "expand-canvas", "title": "扩展画布", "category": "图像", "icon": "SquareArrowOutUpRight",
+    "about": "在图像四周加边（扩边、补边）。遮罩里新增的部分是白色，可以直接用来扩图（outpainting）；羽化只改变遮罩",
+    "width": 260,
+    "in": [
+      {"key": "image", "name": "图像", "type": "image"},
+      {"key": "mask", "name": "遮罩", "type": "mask", "optional": true}
+    ],
+    "out": [
+      {"key": "image", "name": "图像", "type": "image"},
+      {"key": "mask", "name": "遮罩", "type": "mask"}
+    ],
+    "options": [
+      {"key": "mode", "name": "扩展方式", "kind": "choice", "of": ["像素", "倍数", "取整到倍数"], "start": "像素"},
+      {"key": "left", "name": "左", "kind": "int", "min": 0, "max": 16384, "step": 8, "start": 0, "show": "v.mode == '像素'"},
+      {"key": "top", "name": "上", "kind": "int", "min": 0, "max": 16384, "step": 8, "start": 0, "show": "v.mode == '像素'"},
+      {"key": "right", "name": "右", "kind": "int", "min": 0, "max": 16384, "step": 8, "start": 0, "show": "v.mode == '像素'"},
+      {"key": "bottom", "name": "下", "kind": "int", "min": 0, "max": 16384, "step": 8, "start": 0, "show": "v.mode == '像素'"},
+      {"key": "factor", "name": "倍数", "kind": "float", "min": 1, "max": 8, "step": 0.05, "start": 1.5, "show": "v.mode == '倍数'"},
+      {"key": "multiple", "name": "取整到倍数", "kind": "int", "min": 1, "max": 16384, "step": 1, "start": 32, "show": "v.mode == '取整到倍数'"},
+      {"key": "fill", "name": "填充方式", "kind": "choice", "of": ["颜色", "镜像", "边缘延伸"], "start": "颜色"},
+      {"key": "color", "name": "填充颜色（空：透明）", "kind": "color", "start": "#ffffff", "show": "v.fill == '颜色'"},
+      {"key": "feather", "name": "羽化（像素）", "kind": "int", "min": 0, "max": 4096, "step": 1, "start": 0}
+    ],
+    "run": {"app": "image.expand"}
+  },
+  {
+    "key": "stitch-images", "title": "拼接图像", "category": "图像", "icon": "PanelRight",
+    "about": "把图像横向、纵向或按网格拼成一张（拼图、对比图）。对齐尺寸是都缩放到和第一张一样高或一样宽；关掉「整批拼成一张」，就每次从各个输入各取一张来拼，得到一串。接上的遮罩一起拼，没接的地方是黑色",
+    "width": 260,
+    "in": [
+      {"key": "image_1", "name": "图像1", "type": "image"},
+      {"key": "image_2", "name": "图像2", "type": "image", "optional": true, "more": true},
+      {"key": "image_3", "name": "图像3", "type": "image", "optional": true, "more": true},
+      {"key": "image_4", "name": "图像4", "type": "image", "optional": true, "more": true},
+      {"key": "image_5", "name": "图像5", "type": "image", "optional": true, "more": true},
+      {"key": "image_6", "name": "图像6", "type": "image", "optional": true, "more": true},
+      {"key": "image_7", "name": "图像7", "type": "image", "optional": true, "more": true},
+      {"key": "image_8", "name": "图像8", "type": "image", "optional": true, "more": true},
+      {"key": "mask_1", "name": "图像1 遮罩", "type": "mask", "optional": true, "show": "in.image_1"},
+      {"key": "mask_2", "name": "图像2 遮罩", "type": "mask", "optional": true, "show": "in.image_2"},
+      {"key": "mask_3", "name": "图像3 遮罩", "type": "mask", "optional": true, "show": "in.image_3"},
+      {"key": "mask_4", "name": "图像4 遮罩", "type": "mask", "optional": true, "show": "in.image_4"},
+      {"key": "mask_5", "name": "图像5 遮罩", "type": "mask", "optional": true, "show": "in.image_5"},
+      {"key": "mask_6", "name": "图像6 遮罩", "type": "mask", "optional": true, "show": "in.image_6"},
+      {"key": "mask_7", "name": "图像7 遮罩", "type": "mask", "optional": true, "show": "in.image_7"},
+      {"key": "mask_8", "name": "图像8 遮罩", "type": "mask", "optional": true, "show": "in.image_8"}
+    ],
+    "out": [
+      {"key": "image", "name": "图像", "type": "image"},
+      {"key": "mask", "name": "遮罩", "type": "mask", "show": "in.mask_1 or in.mask_2 or in.mask_3 or in.mask_4 or in.mask_5 or in.mask_6 or in.mask_7 or in.mask_8"}
+    ],
+    "options": [
+      {"key": "layout", "name": "排列", "kind": "choice", "of": ["横向", "纵向", "网格"], "start": "横向"},
+      {"key": "match", "name": "对齐尺寸", "kind": "toggle", "start": true, "show": "v.layout in ['横向', '纵向']"},
+      {"key": "columns", "name": "列数", "kind": "int", "min": 1, "max": 100, "step": 1, "start": 4, "show": "v.layout == '网格'"},
+      {"key": "cell_width", "name": "单元格宽度（0 自动）", "kind": "int", "min": 0, "max": 16384, "step": 8, "start": 0, "show": "v.layout == '网格'"},
+      {"key": "cell_height", "name": "单元格高度（0 自动）", "kind": "int", "min": 0, "max": 16384, "step": 8, "start": 0, "show": "v.layout == '网格'"},
+      {"key": "spacing", "name": "间距", "kind": "int", "min": 0, "max": 1024, "step": 1, "start": 0},
+      {"key": "color", "name": "背景颜色（空：透明）", "kind": "color", "start": "#ffffff"},
+      {"key": "whole", "name": "整批拼成一张", "kind": "toggle", "start": true}
+    ],
+    "run": {"app": "image.stitch"}
+  },
+  {
+    "key": "layer", "title": "合成", "category": "图像", "icon": "CopyPlus",
+    "about": "把上层叠加到底图的 (X, Y)：贴图、水印、图层混合。上层的透明度和遮罩（白色处显示上层）都算；SRC_IN 到 XOR 是 Porter-Duff 的 Alpha 合成",
+    "width": 260,
+    "in": [
+      {"key": "base", "name": "底图", "type": "image"},
+      {"key": "layer", "name": "上层", "type": "image"},
+      {"key": "mask", "name": "遮罩", "type": "mask", "optional": true}
+    ],
+    "out": [
+      {"key": "image", "name": "图像", "type": "image"}
+    ],
+    "options": [
+      {"key": "x", "name": "X", "kind": "int", "min": -16384, "max": 16384, "step": 8, "start": 0},
+      {"key": "y", "name": "Y", "kind": "int", "min": -16384, "max": 16384, "step": 8, "start": 0},
+      {"key": "blend_mode", "name": "混合模式", "kind": "choice", "of": ["正常", "变暗", "正片叠底", "颜色加深", "线性加深", "变亮", "滤色", "颜色减淡", "线性减淡（添加）", "叠加", "柔光", "强光", "线性光", "差值", "排除", "减去", "划分", "色相", "饱和度", "颜色", "明度", "SRC_IN", "SRC_OUT", "SRC_ATOP", "DST_OVER", "DST_IN", "DST_OUT", "DST_ATOP", "XOR"], "start": "正常"},
+      {"key": "opacity", "name": "不透明度", "kind": "float", "min": 0, "max": 1, "step": 0.01, "start": 1},
+      {"key": "resize_source", "name": "缩放到底图大小", "kind": "toggle", "start": false}
+    ],
+    "run": {"app": "image.composite"}
+  },
+  {
+    "key": "text-overlay", "title": "添加文字", "category": "图像", "icon": "TextCursorInput",
+    "about": "在图像上写字（水印、标题）。放不下时换行，再放不下就缩小字号",
+    "in": [
+      {"key": "image", "name": "图像", "type": "image"}
+    ],
+    "out": [
+      {"key": "image", "name": "图像", "type": "image"}
+    ],
+    "options": [
+      {"key": "text", "name": "文字", "kind": "text", "lines": true},
+      {"key": "font_size", "name": "字号（画面高的 %）", "kind": "float", "min": 0.5, "max": 50, "step": 0.5, "start": 5},
+      {"key": "font_color", "name": "颜色", "kind": "color", "start": "#ffffff"},
+      {"key": "position", "name": "位置", "kind": "choice", "of": ["上", "中间", "下"], "start": "上"},
+      {"key": "align", "name": "对齐", "kind": "choice", "of": ["左", "居中", "右"], "start": "左"},
+      {"key": "outline", "name": "描边", "kind": "toggle", "start": true}
+    ],
+    "run": {"app": "image.write"}
+  },
+  {
+    "key": "adjust-color", "title": "调整颜色", "category": "图像", "icon": "SlidersHorizontal",
+    "about": "调整图像的曝光、亮度、对比度和饱和度（0 是黑白），或者反色（负片）。默认值不改变图像。HDR 图像只能调曝光和饱和度。接上遮罩就只处理白色的部分",
+    "width": 260,
+    "in": [
+      {"key": "image", "name": "图像", "type": "image"},
+      {"key": "mask", "name": "遮罩", "type": "mask", "optional": true}
+    ],
+    "out": [
+      {"key": "image", "name": "图像", "type": "image"}
+    ],
+    "options": [
+      {"key": "exposure", "name": "曝光（EV）", "kind": "float", "min": -20, "max": 20, "step": 0.5, "start": 0},
+      {"key": "brightness", "name": "亮度", "kind": "float", "min": -1, "max": 1, "step": 0.02, "start": 0},
+      {"key": "contrast", "name": "对比度", "kind": "float", "min": 0, "max": 3, "step": 0.02, "start": 1},
+      {"key": "saturation", "name": "饱和度", "kind": "float", "min": 0, "max": 3, "step": 0.02, "start": 1},
+      {"key": "invert", "name": "反色", "kind": "toggle", "start": false}
+    ],
+    "run": {"app": "image.adjust"}
+  },
+  {
+    "key": "gaussian-blur", "title": "模糊", "category": "图像", "icon": "SlidersHorizontal",
+    "about": "高斯模糊。半径就是高斯函数的 sigma，和 Photoshop 的一样。接上遮罩就只处理白色的部分",
+    "width": 260,
+    "in": [
+      {"key": "image", "name": "图像", "type": "image"},
+      {"key": "mask", "name": "遮罩", "type": "mask", "optional": true}
+    ],
+    "out": [
+      {"key": "image", "name": "图像", "type": "image"}
+    ],
+    "options": [
+      {"key": "radius", "name": "半径（像素）", "kind": "float", "min": 0, "max": 256, "step": 0.5, "start": 5}
+    ],
+    "run": {"app": "image.blur"}
+  },
+  {
+    "key": "unsharp", "title": "锐化", "category": "图像", "icon": "SlidersHorizontal",
+    "about": "USM 锐化（Unsharp Mask）。半径是要锐化的细节的大小，强度 1 是 100%。接上遮罩就只处理白色的部分",
+    "width": 260,
+    "in": [
+      {"key": "image", "name": "图像", "type": "image"},
+      {"key": "mask", "name": "遮罩", "type": "mask", "optional": true}
+    ],
+    "out": [
+      {"key": "image", "name": "图像", "type": "image"}
+    ],
+    "options": [
+      {"key": "radius", "name": "半径（像素）", "kind": "float", "min": 0, "max": 256, "step": 0.1, "start": 1},
+      {"key": "strength", "name": "强度", "kind": "float", "min": 0, "max": 50, "step": 0.05, "start": 1}
+    ],
+    "run": {"app": "image.sharpen"}
+  },
+  {
+    "key": "add-noise", "title": "添加噪点", "category": "图像", "icon": "SlidersHorizontal",
+    "about": "给图像加上高斯噪点（胶片颗粒、杂色）。接上遮罩就只处理白色的部分",
+    "width": 260,
+    "in": [
+      {"key": "image", "name": "图像", "type": "image"},
+      {"key": "mask", "name": "遮罩", "type": "mask", "optional": true}
+    ],
+    "out": [
+      {"key": "image", "name": "图像", "type": "image"}
+    ],
+    "options": [
+      {"key": "strength", "name": "强度", "kind": "float", "min": 0, "max": 1, "step": 0.01, "start": 0.5},
+      {"key": "seed", "name": "种子", "kind": "seed"}
+    ],
+    "run": {"app": "image.noise"}
+  },
+  {
+    "key": "quantize", "title": "颜色量化", "category": "图像", "icon": "SlidersHorizontal",
+    "about": "把颜色减少到这么多种（中位切分），做海报效果、像素画。抖动用噪点补上中间的颜色。接上遮罩就只处理白色的部分",
+    "width": 260,
+    "in": [
+      {"key": "image", "name": "图像", "type": "image"},
+      {"key": "mask", "name": "遮罩", "type": "mask", "optional": true}
+    ],
+    "out": [
+      {"key": "image", "name": "图像", "type": "image"}
+    ],
+    "options": [
+      {"key": "colors", "name": "颜色数", "kind": "int", "min": 1, "max": 256, "step": 1, "start": 256},
+      {"key": "dither", "name": "抖动", "kind": "choice", "of": ["不抖动", "Floyd-Steinberg", "Bayer 2", "Bayer 4", "Bayer 8", "Bayer 16"], "start": "不抖动"}
+    ],
+    "run": {"app": "image.quantize"}
+  },
+  {
+    "key": "color-transfer", "title": "颜色迁移", "category": "图像", "icon": "Palette",
+    "about": "把图像的色调调成参考图像的（追色、颜色匹配）。统计范围是图像自己的颜色怎么算：每张各算、整批一起算，或者都按其中一张。接上遮罩就只处理白色的部分",
+    "width": 260,
+    "in": [
+      {"key": "image", "name": "图像", "type": "image"},
+      {"key": "reference", "name": "参考图像", "type": "image"},
+      {"key": "mask", "name": "遮罩", "type": "mask", "optional": true}
+    ],
+    "out": [
+      {"key": "image", "name": "图像", "type": "image"}
+    ],
+    "options": [
+      {"key": "method", "name": "方法", "kind": "choice", "of": ["Reinhard", "MKL", "直方图匹配", "小波"], "start": "Reinhard"},
+      {"key": "source_stats", "name": "统计范围", "kind": "choice", "of": ["逐张", "整批", "指定一张"], "start": "逐张", "show": "v.method in ['Reinhard', 'MKL', '直方图匹配']"},
+      {"key": "target_index", "name": "序号", "kind": "int", "min": 0, "max": 10000, "step": 1, "start": 0, "show": "v.source_stats == '指定一张' and v.method in ['Reinhard', 'MKL', '直方图匹配']"},
+      {"key": "strength", "name": "强度", "kind": "float", "min": 0, "max": 10, "step": 0.01, "start": 1}
+    ],
+    "run": {"app": "image.color-transfer"}
+  },
+  {
+    "key": "morphology", "title": "形态学处理", "category": "图像", "icon": "SlidersHorizontal",
+    "about": "图像或遮罩的腐蚀、膨胀、开运算、闭运算等。开运算去掉小白点，闭运算填上小黑洞",
+    "width": 260,
+    "in": [
+      {"key": "image", "name": "图像", "type": ["image", "mask"]}
+    ],
+    "out": [
+      {"key": "image", "name": "图像", "type": "image", "as": ["image"]}
+    ],
+    "options": [
+      {"key": "operation", "name": "运算", "kind": "choice", "of": ["腐蚀", "膨胀", "开运算", "闭运算", "形态学梯度", "黑帽", "顶帽"], "start": "腐蚀"},
+      {"key": "kernel_size", "name": "核大小（像素）", "kind": "int", "min": 3, "max": 999, "step": 1, "start": 3}
+    ],
+    "run": {"app": "image.morphology"}
+  },
+  {
+    "key": "canny", "title": "Canny 边缘检测", "category": "图像", "icon": "ScanSearch",
+    "about": "找出图像里的边缘，黑底白线。阈值越低，线条越多",
+    "width": 260,
+    "in": [
+      {"key": "image", "name": "图像", "type": "image"}
+    ],
+    "out": [
+      {"key": "image", "name": "图像", "type": "image"}
+    ],
+    "options": [
+      {"key": "low_threshold", "name": "低阈值", "kind": "float", "min": 0.01, "max": 0.99, "step": 0.01, "start": 0.4},
+      {"key": "high_threshold", "name": "高阈值", "kind": "float", "min": 0.01, "max": 0.99, "step": 0.01, "start": 0.8}
+    ],
+    "run": {"app": "image.canny"}
+  },
+  {
+    "key": "solid-image", "title": "纯色图像", "category": "图像", "icon": "Square",
+    "about": "一张只有一种颜色的图像，可以当底图",
+    "width": 260,
+    "out": [
+      {"key": "image", "name": "图像", "type": "image"}
+    ],
+    "options": [
+      {"key": "width", "name": "宽度", "kind": "int", "min": 1, "max": 16384, "step": 8, "start": 1024},
+      {"key": "height", "name": "高度", "kind": "int", "min": 1, "max": 16384, "step": 8, "start": 1024},
+      {"key": "color", "name": "颜色", "kind": "color", "start": "#000000"}
+    ],
+    "run": {"app": "image.solid"}
+  },
+  {
+    "key": "image-size", "title": "图像尺寸", "category": "图像", "icon": "Info",
+    "about": "图像、遮罩或视频的宽度和高度（一张一个）。数量是一共几张；视频是每个有几帧",
+    "width": 240,
+    "in": [
+      {"key": "image", "name": "图像", "type": ["image", "mask", "video"]}
+    ],
+    "out": [
+      {"key": "width", "name": "宽度", "type": "number"},
+      {"key": "height", "name": "高度", "type": "number"},
+      {"key": "count", "name": "数量", "type": "number"}
+    ],
+    "run": {"app": "image.size"}
+  },
+  {
+    "key": "tile-split", "title": "切分图块", "category": "图像", "icon": "Blocks",
+    "about": "把大图切成有重叠的图块，一块一张，用来分块放大、重绘。处理完用「合并图块」拼回来。接上的遮罩一起切",
+    "width": 260,
+    "in": [
+      {"key": "image", "name": "图像", "type": "image"},
+      {"key": "mask", "name": "遮罩", "type": "mask", "optional": true}
+    ],
+    "out": [
+      {"key": "image", "name": "图块", "type": "image"},
+      {"key": "mask", "name": "图块遮罩", "type": "mask", "with": "mask"}
+    ],
+    "options": [
+      {"key": "tile_width", "name": "图块宽度", "kind": "int", "min": 64, "max": 16384, "step": 8, "start": 1024},
+      {"key": "tile_height", "name": "图块高度", "kind": "int", "min": 64, "max": 16384, "step": 8, "start": 1024},
+      {"key": "overlap", "name": "重叠（像素）", "kind": "int", "min": 0, "max": 4096, "step": 8, "start": 128}
+    ],
+    "run": {"app": "image.split-tiles"}
+  },
+  {
+    "key": "tile-merge", "title": "合并图块", "category": "图像", "icon": "Blocks",
+    "about": "把「切分图块」切出来的图块拼回一张，重叠的地方平滑过渡。宽度、高度是拼好的整张的，重叠是图块之间的：图块放大了几倍，都要乘上几倍。接上图块的遮罩就一起拼",
+    "width": 260,
+    "in": [
+      {"key": "image", "name": "图块", "type": "image"},
+      {"key": "mask", "name": "图块遮罩", "type": "mask", "optional": true}
+    ],
+    "out": [
+      {"key": "image", "name": "图像", "type": "image"},
+      {"key": "mask", "name": "遮罩", "type": "mask", "with": "mask"}
+    ],
+    "options": [
+      {"key": "final_width", "name": "宽度", "kind": "int", "min": 64, "max": 32768, "step": 8, "start": 1024},
+      {"key": "final_height", "name": "高度", "kind": "int", "min": 64, "max": 32768, "step": 8, "start": 1024},
+      {"key": "overlap", "name": "重叠（像素）", "kind": "int", "min": 0, "max": 4096, "step": 8, "start": 128}
+    ],
+    "run": {"app": "image.merge-tiles"}
+  },
+  {
+    "key": "dedup-images", "title": "图像去重", "category": "图像", "icon": "Filter",
+    "about": "一串图像里看起来相同或相近的，只保留第一张。接上的遮罩跟着留下的图",
+    "width": 260,
+    "in": [
+      {"key": "image", "name": "图像", "type": "image"},
+      {"key": "mask", "name": "遮罩", "type": "mask", "optional": true}
+    ],
+    "out": [
+      {"key": "image", "name": "图像", "type": "image"},
+      {"key": "mask", "name": "遮罩", "type": "mask", "with": "mask"}
+    ],
+    "options": [
+      {"key": "similarity_threshold", "name": "相似度阈值", "kind": "float", "min": 0, "max": 1, "step": 0.01, "start": 0.95}
+    ],
+    "run": {"app": "image.dedup"}
+  },
+  {
+    "key": "channels-split", "title": "分离通道", "category": "图像", "icon": "Palette",
+    "about": "把图像的 R、G、B 或 Y、U、V 三个通道各变成一张灰度图。遮罩「透明度」里白色是透明的地方",
+    "width": 260,
+    "in": [
+      {"key": "image", "name": "图像", "type": "image"}
+    ],
+    "out": [
+      {"key": "r", "name": "R / Y", "type": "image"},
+      {"key": "g", "name": "G / U", "type": "image"},
+      {"key": "b", "name": "B / V", "type": "image"},
+      {"key": "alpha", "name": "透明度", "type": "mask"}
+    ],
+    "options": [
+      {"key": "space", "name": "色彩空间", "kind": "choice", "of": ["RGB", "YUV"], "start": "RGB"}
+    ],
+    "run": {"app": "image.split-channels"}
+  },
+  {
+    "key": "channels-merge", "title": "合并通道", "category": "图像", "icon": "Palette",
+    "about": "把 R、G、B 或 Y、U、V 三张灰度图合成一张彩色图，和「分离通道」相反。大小不同时缩放到第一张的大小",
+    "width": 260,
+    "in": [
+      {"key": "r", "name": "R / Y", "type": "image"},
+      {"key": "g", "name": "G / U", "type": "image"},
+      {"key": "b", "name": "B / V", "type": "image"},
+      {"key": "alpha", "name": "透明度", "type": "mask", "optional": true}
+    ],
+    "out": [
+      {"key": "image", "name": "图像", "type": "image"}
+    ],
+    "options": [
+      {"key": "space", "name": "色彩空间", "kind": "choice", "of": ["RGB", "YUV"], "start": "RGB"}
+    ],
+    "run": {"app": "image.merge-channels"}
+  },
+  {
+    "key": "split-alpha", "title": "分离 Alpha 通道", "category": "图像", "icon": "Blocks",
+    "about": "把带透明度的图像分成不透明的图像和遮罩。遮罩里白色是透明的地方",
+    "width": 260,
+    "in": [
+      {"key": "image", "name": "图像", "type": "image"}
+    ],
+    "out": [
+      {"key": "image", "name": "图像", "type": "image"},
+      {"key": "mask", "name": "遮罩", "type": "mask"}
+    ],
+    "run": {"app": "image.split-alpha"}
+  },
+  {
+    "key": "join-alpha", "title": "合并 Alpha 通道", "category": "图像", "icon": "Blocks",
+    "about": "按遮罩让图像变透明，输出带透明度的图像（抠图、透明 PNG）。分割、抠图给出的遮罩里白色是主体，选「不透明」",
+    "width": 260,
+    "in": [
+      {"key": "image", "name": "图像", "type": "image"},
+      {"key": "mask", "name": "遮罩", "type": "mask"}
+    ],
+    "out": [
+      {"key": "image", "name": "图像", "type": "image"}
+    ],
+    "options": [
+      {"key": "white", "name": "遮罩白色处", "kind": "choice", "of": ["透明", "不透明"], "start": "透明"}
+    ],
+    "run": {"app": "image.join-alpha"}
+  },
+  {
+    "key": "color-space", "title": "转换色彩空间", "category": "图像", "icon": "Palette",
+    "about": "在 sRGB、HDR（HLG、PQ）、Log 和线性色彩空间之间转换",
+    "width": 260,
+    "in": [
+      {"key": "image", "name": "图像", "type": "image"}
+    ],
+    "out": [
+      {"key": "image", "name": "图像", "type": "image"}
+    ],
+    "options": [
+      {"key": "source", "name": "源色彩空间", "kind": "choice", "of": ["sRGB", "Rec.2020 HLG", "Rec.2020 PQ", "ACEScct", "LogC3", "线性 sRGB", "ACEScg"], "start": "sRGB"},
+      {"key": "destination", "name": "目标色彩空间", "kind": "choice", "of": ["sRGB", "Rec.2020 HLG", "Rec.2020 PQ", "ACEScct", "LogC3", "线性 sRGB", "ACEScg"], "start": "线性 sRGB"}
+    ],
+    "run": {"app": "image.color-space"}
+  },
+  {
+    "key": "sdr-to-hdr", "title": "SDR 转 HDR", "category": "图像", "icon": "Palette",
+    "about": "把普通图像的高光扩展成 HDR，也叫逆色调映射。HLG 是给屏幕看的编码；线性的是浮点图像，可以存成 EXR、HDR 当环境光",
+    "width": 260,
+    "in": [
+      {"key": "image", "name": "图像", "type": "image"}
+    ],
+    "out": [
+      {"key": "image", "name": "图像", "type": "image"}
+    ],
+    "options": [
+      {"key": "target_luminance", "name": "目标亮度（尼特，0 不限）", "kind": "float", "min": 0, "max": 10000, "step": 10, "start": 650},
+      {"key": "encoding", "name": "输出编码", "kind": "choice", "of": ["Rec.2020 HLG", "线性（32 位浮点）"], "start": "Rec.2020 HLG"}
+    ],
+    "run": {"app": "image.to-hdr"}
+  },
+  {
+    "key": "hdr-to-sdr", "title": "HDR 转 SDR", "category": "图像", "icon": "Palette",
+    "about": "把 HDR 图像变成普通图像（色调映射，Tone Mapping）。自动是按图像本身的亮度曝光，和预览里看到的一样；别的按文件里的数值，1 是白色",
+    "width": 260,
+    "in": [
+      {"key": "image", "name": "图像", "type": "image"}
+    ],
+    "out": [
+      {"key": "image", "name": "图像", "type": "image"}
+    ],
+    "options": [
+      {"key": "tone", "name": "色调映射", "kind": "choice", "of": ["自动", "Reinhard", "ACES", "截断"], "start": "自动"},
+      {"key": "exposure", "name": "曝光（EV）", "kind": "float", "min": -20, "max": 20, "step": 0.5, "start": 0}
+    ],
+    "run": {"app": "image.to-sdr"}
+  },
+  {
+    "key": "panorama-view", "title": "全景图转透视图", "category": "图像", "icon": "Globe",
+    "about": "从全景图（等距柱状投影，宽是高的两倍）里取一个方向的普通视角，或者立方体贴图（Cubemap、天空盒）的六个面：前、左、后、右、上、下。水平角往右、俯仰角往上。接上的遮罩一起转",
+    "width": 260,
+    "in": [
+      {"key": "image", "name": "全景图", "type": "image"},
+      {"key": "mask", "name": "遮罩", "type": "mask", "optional": true}
+    ],
+    "out": [
+      {"key": "image", "name": "图像", "type": "image"},
+      {"key": "mask", "name": "遮罩", "type": "mask", "with": "mask"}
+    ],
+    "options": [
+      {"key": "views", "name": "视角", "kind": "choice", "of": ["自定义", "六面图"], "start": "自定义"},
+      {"key": "yaw", "name": "水平角（度）", "kind": "float", "min": -360, "max": 360, "step": 5, "start": 0, "show": "v.views == '自定义'"},
+      {"key": "pitch", "name": "俯仰角（度）", "kind": "float", "min": -90, "max": 90, "step": 5, "start": 0, "show": "v.views == '自定义'"},
+      {"key": "roll", "name": "滚转角（度）", "kind": "float", "min": -180, "max": 180, "step": 5, "start": 0, "show": "v.views == '自定义'"},
+      {"key": "fov", "name": "水平视场角（度）", "kind": "float", "min": 1, "max": 170, "step": 5, "start": 90, "show": "v.views == '自定义'"},
+      {"key": "width", "name": "宽度", "kind": "int", "min": 1, "max": 16384, "step": 8, "start": 1024, "show": "v.views == '自定义'"},
+      {"key": "height", "name": "高度", "kind": "int", "min": 1, "max": 16384, "step": 8, "start": 1024, "show": "v.views == '自定义'"},
+      {"key": "side", "name": "边长（像素）", "kind": "int", "min": 1, "max": 16384, "step": 8, "start": 1024, "show": "v.views == '六面图'"}
+    ],
+    "run": {"app": "image.panorama-view"}
+  },
+  {
+    "key": "panorama-join", "title": "透视图转全景图", "category": "图像", "icon": "Globe",
+    "about": "把普通视角的图像按它的方向放进全景图（等距柱状投影），一串图像都放进同一张；六面图是 6 张一组：前、左、后、右、上、下。接上底图就贴在底图上，用来重绘全景图的一部分再放回去。图像的遮罩里只有白色的部分放进去；输出的遮罩里白色是没有放到的地方，可以直接用来扩图",
+    "width": 260,
+    "in": [
+      {"key": "image", "name": "图像", "type": "image"},
+      {"key": "mask", "name": "遮罩", "type": "mask", "optional": true},
+      {"key": "base", "name": "底图", "type": "image", "optional": true}
+    ],
+    "out": [
+      {"key": "image", "name": "全景图", "type": "image"},
+      {"key": "mask", "name": "遮罩", "type": "mask"}
+    ],
+    "options": [
+      {"key": "views", "name": "视角", "kind": "choice", "of": ["自定义", "六面图"], "start": "自定义"},
+      {"key": "yaw", "name": "水平角（度）", "kind": "float", "min": -360, "max": 360, "step": 5, "start": 0, "show": "v.views == '自定义'"},
+      {"key": "pitch", "name": "俯仰角（度）", "kind": "float", "min": -90, "max": 90, "step": 5, "start": 0, "show": "v.views == '自定义'"},
+      {"key": "roll", "name": "滚转角（度）", "kind": "float", "min": -180, "max": 180, "step": 5, "start": 0, "show": "v.views == '自定义'"},
+      {"key": "fov", "name": "水平视场角（度）", "kind": "float", "min": 1, "max": 170, "step": 5, "start": 90, "show": "v.views == '自定义'"},
+      {"key": "width", "name": "宽度（0 自动）", "kind": "int", "min": 0, "max": 16384, "step": 8, "start": 0, "show": "not in.base"},
+      {"key": "feather", "name": "羽化（像素）", "kind": "int", "min": 0, "max": 4096, "step": 1, "start": 0, "show": "v.views == '自定义'"}
+    ],
+    "run": {"app": "image.panorama-join"}
+  },
+  {
+    "key": "panorama-rotate", "title": "旋转全景图", "category": "图像", "icon": "Globe",
+    "about": "转动全景图的朝向，转到的方向在正中间，接上的遮罩一起转。水平转 180° 就把左右接缝转到中间，重绘掉接缝再转回去；也用来把歪了的地平线转平",
+    "width": 260,
+    "in": [
+      {"key": "image", "name": "全景图", "type": "image"},
+      {"key": "mask", "name": "遮罩", "type": "mask", "optional": true}
+    ],
+    "out": [
+      {"key": "image", "name": "全景图", "type": "image"},
+      {"key": "mask", "name": "遮罩", "type": "mask", "with": "mask"}
+    ],
+    "options": [
+      {"key": "yaw", "name": "水平角（度）", "kind": "float", "min": -360, "max": 360, "step": 5, "start": 0},
+      {"key": "pitch", "name": "俯仰角（度）", "kind": "float", "min": -90, "max": 90, "step": 5, "start": 0},
+      {"key": "roll", "name": "滚转角（度）", "kind": "float", "min": -180, "max": 180, "step": 5, "start": 0},
+      {"key": "inverse", "name": "反向（转回去）", "kind": "toggle", "start": false}
+    ],
+    "run": {"app": "image.panorama-rotate"}
+  }
+]

@@ -1,0 +1,35 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="preview-dark.png">
+    <img src="preview.png" alt="A sleeping cat cradles the pulse of a voice" width="600">
+  </picture>
+</p>
+
+# Kokoro Model Executor
+
+Read text aloud with Kokoro-82M. Choose from dozens of voices across nine languages.
+
+[Release files](https://github.com/korat-org/korat-plugin-kokoro/releases/latest) · [Plugin catalog](https://github.com/korat-org/Korat/blob/main/plugins/catalog.json)
+
+## Nodes
+
+- **Kokoro (Text to Speech)** · `kokoro.speak`
+
+## Build
+
+The plugin uses the Korat SDK and shared support crates. To build it in its source layout, install Rust and run
+
+```sh
+git clone --branch main https://github.com/korat-org/Korat.git
+cd Korat
+git submodule update --init plugins/official/kokoro
+cd plugins/official/kokoro
+rustup target add wasm32-unknown-unknown
+cargo build --locked --release --lib --target wasm32-unknown-unknown
+```
+
+## Distribution
+
+Each plugin release contains a single WebAssembly file. All mirrors of this release share the same SHA-256 in the [registry](https://github.com/korat-org/Korat/blob/main/plugins/catalog.json). Korat’s plugin code is licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for attributions. Model weights are provided separately under their own terms.
+
+[Release checks](https://github.com/korat-org/korat-plugin-kokoro/actions/workflows/korat-review.yml) verify the published files and the plugin contract against each release tag.

@@ -1,0 +1,7 @@
+{
+ "id": "deepfilternet",
+ "maker": "DeepFilterNet",
+ "models": [
+  {"key": "deepfilternet-3", "title": "DeepFilterNet3", "out": "audio", "zh": "人声降噪", "en": "Denoises speech", "inputs": [{"key": "audio", "ty": "audio", "required": true}], "widgets": []}
+ ]
+}

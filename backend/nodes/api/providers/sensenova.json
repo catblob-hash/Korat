@@ -1,0 +1,35 @@
+{
+ "id": "sensenova",
+ "name": "商汤 SenseNova",
+ "keys_url": "https://platform.sensenova.cn/console/keys",
+ "base": "https://token.sensenova.cn",
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Key"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "Authorization",
+  "value": "Bearer {cred.key}"
+ },
+ "flows": {
+  "image": {
+   "submit": {
+    "method": "POST"
+   },
+   "result": [
+    {
+     "path": "data.*.url",
+     "as": "url"
+    }
+   ]
+  }
+ },
+ "as": "data",
+ "options": [{"key": "watermark", "kind": "toggle", "def": false, "changes": true}],
+ "routes": [
+  {"model": "sensenova-u1-6-lite", "id": "sensenova-u1.6-lite", "doc": "https://platform.sensenova.cn/docs", "flow": "image", "variants": [{"if": ["image"], "path": "/v1/images/edits", "body": {"model": "{model}", "images": {"$each": "image", "$as": {"image_url": "$item"}}, "prompt": "$prompt", "size": {"$first": ["{width}x{height}", "$size"]}, "prompt_extend": "$enhance", "self_correction": "$proofread", "watermark": "$opt.watermark", "output_format": "png", "response_format": "url"}}, {"path": "/v1/images/generations", "body": {"model": "{model}", "prompt": "$prompt", "size": {"$first": ["{width}x{height}", "$size"]}, "prompt_extend": "$enhance", "self_correction": "$proofread", "watermark": "$opt.watermark", "output_format": "png", "response_format": "url"}}]}
+ ]
+}

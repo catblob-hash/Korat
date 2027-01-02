@@ -1,0 +1,20 @@
+{
+ "id": "hyper3d",
+ "name": "Hyper3D Rodin",
+ "keys_url": "https://hyper3d.ai/workspace/api-dashboard",
+ "base": "https://api.hyper3d.com",
+ "cred": [{"key": "key", "label": "API Key"}],
+ "auth": {"kind": "header", "name": "Authorization", "value": "Bearer {cred.key}"},
+ "as": "file",
+ "flows": {
+  "std": {"submit": {"method": "POST", "form": true}, "task": "uuid", "poll": {"method": "POST", "path": "/api/v2/status", "body": {"subscription_key": "$submit.jobs.subscription_key"}, "every": 5, "status": "jobs.*.status", "done": ["Done"], "failed": ["Failed"]}, "fetch": {"method": "POST", "path": "/api/v2/download", "body": {"task_uuid": "$task"}}, "result": [{"path": "list.*.url", "as": "url"}]}
+ },
+ "routes": [
+  {"model": "rodin-gen-2-5", "id": "rodin", "doc": "https://docs.hyper3d.ai/en/api-specification/rodin-gen2-5", "flow": "std", "path": "/api/v2/rodin", "body": {"images": "$image", "prompt": "$prompt", "tier": "$tier", "mesh_mode": {"$first": [{"$if": "quad", "$value": "Quad"}, "Raw"]}, "quality_override": "$faces", "material": "$material", "texture_mode": "$texture_mode", "addons": {"$if": "highpack", "$value": "HighPack"}, "TAPose": "$t_pose", "is_symmetric": "$symmetry", "geometry_file_format": "$format", "seed": "$seed"}, "rules": [{"needs": ["prompt", "image"]}, {"if": ["quad"], "range": {"faces": [0, 200000]}}, {"if": ["!quad", "tier=Gen-2.5-High"], "range": {"faces": [0, 2000000]}}, {"if": ["!quad", "tier=Gen-2.5-Extreme-Low|Gen-2.5-Low|Gen-2.5-Medium"], "range": {"faces": [0, 1000000]}}]},
+  {"model": "rodin-agentic", "id": "rodin_agentic", "doc": "https://docs.hyper3d.ai/en/api-specification/rodin-agentic", "flow": "std", "path": "/api/v2/rodin_agentic", "body": {"images": "$image", "prompt": "$prompt", "tier": "$tier", "route": "$route", "export_type": "$format"}},
+  {"model": "rodin-polygen", "id": "polygen", "doc": "https://docs.hyper3d.ai/en/api-specification/polygen", "flow": "std", "path": "/api/v2/polygen", "body": {"model": "$mesh", "images": "$image", "prompt": "$prompt", "mesh_mode": "$topology", "face_count": "$faces", "material": "$material", "resolution": "$texture_size", "geometry_file_format": "$format"}, "rules": [{"needs": ["prompt", "image", "mesh"]}]},
+  {"model": "rodin-bang", "id": "bang", "doc": "https://docs.hyper3d.ai/en/api-specification/bang", "flow": "std", "path": "/api/v2/bang", "body": {"model": "$mesh", "image": "$image", "prompt": "$prompt", "instruction": "$instruction", "strength": "$strength", "mesh_mode": {"$first": [{"$if": "quad", "$value": "Quad"}, "Raw"]}, "material": "$material", "resolution": "$texture_size", "geometry_file_format": "$format", "seed": "$seed"}, "rules": [{"if": ["material!=None"], "needs": ["image"]}]},
+  {"model": "rodin-texture", "id": "rodin_texture_only", "doc": "https://docs.hyper3d.ai/en/api-specification/generate-texture", "flow": "std", "path": "/api/v2/rodin_texture_only", "body": {"model": "$mesh", "images": "$image", "prompt": "$prompt", "material": "$material", "texture_mode": "$texture_mode", "resolution": "$texture_size", "reference_scale": "$likeness", "texture_delight": "$delight", "geometry_file_format": "$format", "seed": "$seed"}},
+  {"model": "rodin-rigging", "id": "rigging", "doc": "https://docs.hyper3d.ai/en/api-specification/rigging", "flow": "std", "path": "/api/v2/rigging", "body": {"model": "$mesh", "image": "$image", "animation_files": "$animation", "bone_template": "$creature", "skeleton_description": {"$if": "creature=custom", "$value": "$skeleton_prompt"}, "export_skeleton_type": {"$if": "format=fbx", "$value": "$skeleton"}, "skinning_method": "$skinning", "geometry_file_format": "$format"}, "rules": [{"if": ["creature=custom"], "needs": ["skeleton_prompt"]}]}
+ ]
+}

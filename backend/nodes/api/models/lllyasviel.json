@@ -1,0 +1,8 @@
+{
+ "id": "lllyasviel",
+ "maker": "lllyasviel",
+ "models": [
+  {"key": "framepack", "title": "FramePack", "out": "video", "zh": "图生长视频，有首尾帧", "en": "Long clips from an image, first and last frames", "inputs": [{"key": "first_frame", "ty": "image", "required": true}, {"key": "last_frame", "ty": "image"}], "widgets": [{"key": "prompt", "kind": "text", "lines": true, "required": true}, {"key": "negative", "kind": "text", "lines": true}, {"key": "aspect", "kind": "choice", "of": ["16:9", "9:16"], "def": "16:9"}, {"key": "resolution", "kind": "choice", "of": ["480p", "720p"], "def": "480p"}, {"key": "frames", "kind": "int", "min": 30, "max": 1800, "step": 1, "def": 180, "name": "帧数", "en": "Frames"}, {"key": "guidance", "kind": "float", "min": 0, "max": 32, "step": 0.1, "def": 10}, {"key": "strength", "kind": "float", "min": 0, "max": 1, "step": 0.05, "def": 0.8, "name": "尾帧强度", "en": "Last frame strength", "show": "last_frame"}, {"key": "seed", "kind": "seed", "max": 2147483647}]},
+  {"key": "framepack-f1", "title": "FramePack F1", "out": "video", "zh": "只向前预测，动作幅度更大", "en": "Predicts only forward, moves more", "inputs": [{"key": "first_frame", "ty": "image", "required": true}], "widgets": [{"key": "prompt", "kind": "text", "lines": true, "required": true}, {"key": "negative", "kind": "text", "lines": true}, {"key": "aspect", "kind": "choice", "of": ["16:9", "9:16"], "def": "16:9"}, {"key": "resolution", "kind": "choice", "of": ["480p", "720p"], "def": "480p"}, {"key": "frames", "kind": "int", "min": 30, "max": 900, "step": 1, "def": 180, "name": "帧数", "en": "Frames"}, {"key": "guidance", "kind": "float", "min": 0, "max": 32, "step": 0.1, "def": 10}, {"key": "seed", "kind": "seed", "max": 2147483647}]}
+ ]
+}

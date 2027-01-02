@@ -1,0 +1,16 @@
+{
+ "id": "cleanvoice",
+ "name": "Cleanvoice",
+ "keys_url": "https://app.cleanvoice.ai/developer/api-keys",
+ "base": "https://api.cleanvoice.ai",
+ "cred": [{"key": "key", "label": "API Key"}],
+ "auth": {"kind": "header", "name": "X-API-Key", "value": "{cred.key}"},
+ "upload": {"start": {"method": "POST", "path": "/v2/upload?filename={file.name}"}, "send": {"method": "PUT", "path": "{up.signedUrl}", "auth": false}, "value": "{up.signedUrl}", "bare": true},
+ "as": "url",
+ "flows": {
+  "std": {"submit": {"method": "POST", "path": "/v2/edits"}, "task": "id", "poll": {"method": "GET", "path": "/v2/edits/{task}", "every": 10, "status": "status", "done": ["SUCCESS"], "failed": ["FAILURE"]}, "result": [{"path": "result.download_url", "as": "url"}], "error": ["error.message", "result.error"]}
+ },
+ "routes": [
+  {"model": "cleanvoice", "id": "v2", "doc": "https://docs.cleanvoice.ai/docs/v2/configuration", "flow": "std", "body": {"input": {"files": ["$audio"], "config": {"remove_noise": "$noise", "studio_sound": "$studio", "normalize": "$level", "fillers": "$fillers", "long_silences": "$silences", "mouth_sounds": "$mouth", "breath": "$breath", "stutters": "$stutters", "keep_music": "$keep_music", "export_format": "wav"}}}}
+ ]
+}

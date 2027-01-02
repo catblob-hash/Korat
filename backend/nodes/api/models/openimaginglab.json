@@ -1,0 +1,7 @@
+{
+ "id": "openimaginglab",
+ "maker": "OpenImagingLab",
+ "models": [
+  {"key": "flashvsr-plus", "title": "FlashVSR+", "out": "video", "zh": "接近实时的视频放大", "en": "Enlarges video at close to real time", "inputs": [{"key": "video", "ty": "video", "required": true}], "widgets": [{"key": "scale", "kind": "float", "min": 1, "max": 4, "step": 0.5, "def": 2, "name": "放大倍数", "en": "Upscale factor"}, {"key": "version", "kind": "choice", "of": ["turbo", "base", "v1"], "def": "turbo", "name": "版本", "en": "Version"}, {"key": "color_fix", "kind": "toggle", "def": false, "name": "颜色校正", "en": "Color correction"}, {"key": "sound", "kind": "toggle", "def": true, "name": "保留原声", "en": "Keep original audio"}, {"key": "seed", "kind": "seed", "max": 2147483647}]}
+ ]
+}

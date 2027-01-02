@@ -1,0 +1,37 @@
+{
+ "id": "rime",
+ "name": "Rime",
+ "keys_url": "https://app.rime.ai/tokens",
+ "base": "https://coda.api.rime.ai",
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Key"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "Authorization",
+  "value": "Bearer {cred.key}"
+ },
+ "headers": {
+  "Accept": "audio/wav"
+ },
+ "as": "file",
+ "flows": {
+  "std": {
+   "submit": {
+    "method": "POST"
+   },
+   "result": [
+    {
+     "as": "binary"
+    }
+   ]
+  }
+ },
+ "routes": [
+  {"model": "rime-coda", "id": "coda", "doc": "https://docs.rime.ai/api-reference/coda/http", "flow": "std", "path": "/", "body": {"text": "$text", "speaker": "$voice", "lang": {"$first": [{"$if": "voice=abril|alba|alonso|amanecer|angel|atardecer|azulado|brisa|celestino|cielo|ciro|claridad|comet|cristhian|estrella|feliz|fiesta|frieda|isla|kiara|lark|luciana|luz|mar|mediodia|milagros|monarch|nieve|nilton|nova|ocaso|olivo|orionne|palmera|plenilunio|renato|resplandor|rojo|rosalie|scarlet|seraphina|serena|solsticio|thea|trueno|vespero|wildwood|xavier|yara|zayra", "$value": "es"}, {"$if": "voice=alzira|baltasar|blossom|bruno|celso|coco|colina|dolce|escola|estela|flor|forte|fresco|henrique|isadora|leandro|lucia|pimento|porto|rio|sol|vento|vida", "$value": "pt"}, {"$if": "voice=akari|akatsuki|gaman|hirake|hiru|marika|mori|mosu|mushin|noriko|nozomi|ren|sakura|sora|sota|taiyo|tsubaki|yama|yoru|yugata|yutori", "$value": "ja"}, {"$if": "voice=aurelie|cascade|destin|fleur|fredrique|margarette|marielle|pomme|racine|seraphine|solstice|violette", "$value": "fr"}, {"$if": "voice=aura|baldur|greta|kumara|liesel|lina|lorelei|nacht|runa", "$value": "de"}, {"$if": "voice=batin|fadil|layla|qadir|sakina|zahir", "$value": "ar"}, {"$if": "voice=livia|onda|riva|viola", "$value": "it"}, {"$if": "voice=nadi|taru", "$value": "hi"}, {"$if": "voice=haven", "$value": "nl"}, "en"]}, "timeScaleFactor": "$time_scale"}},
+  {"model": "rime-mist-v3", "id": "mistv3", "doc": "https://docs.rime.ai/api-reference/mistv3/http", "flow": "std", "path": "https://mist.api.rime.ai/", "body": {"text": "$text", "speaker": "$voice", "lang": {"$first": [{"$if": "voice=isa|seraphina|diego|dolores|lucia|mateo|sofia", "$value": "es"}, {"$if": "voice=amalia|frieda|karolina|klaus|maximilian", "$value": "de"}, {"$if": "voice=alois|juliette|marguerite|simone", "$value": "fr"}, {"$if": "voice=mari|sirius|jose|pablo|pola", "$value": "$language"}, "en"]}, "timeScaleFactor": "$time_scale", "pauseBetweenBrackets": true}}
+ ]
+}

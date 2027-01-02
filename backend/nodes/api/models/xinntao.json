@@ -1,0 +1,7 @@
+{
+ "id": "xinntao",
+ "maker": "Real-ESRGAN",
+ "models": [
+  {"key": "real-esrgan", "title": "Real-ESRGAN", "out": "image", "zh": "快速放大，可以修复人脸", "en": "Upscales fast, can restore faces", "inputs": [{"key": "image", "ty": "image", "required": true}], "widgets": [{"key": "scale", "kind": "float", "min": 1, "max": 10, "step": 0.5, "def": 4, "name": "放大倍数", "en": "Upscale factor"}, {"key": "face_enhance", "kind": "toggle", "def": false, "name": "人脸修复", "en": "Face restoration"}, {"key": "version", "kind": "choice", "of": ["RealESRGAN_x4plus", "RealESRGAN_x2plus", "RealESRGAN_x4plus_anime_6B", "RealESRGAN_x4_v3", "RealESRGAN_x4_wdn_v3", "RealESRGAN_x4_anime_v3"], "def": "RealESRGAN_x4plus", "name": "版本", "en": "Version"}], "names": ["fal-ai/esrgan"]}
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "id": "openai-open",
+ "maker": "OpenAI",
+ "models": [
+  {"key": "whisper-large-v3", "title": "Whisper Large v3", "out": "text", "more": [{"key": "srt", "ty": "file", "name": "字幕", "en": "subtitles"}, {"key": "json", "ty": "file", "name": "时间戳", "en": "timestamps"}], "zh": "开源的语音转文字，99 种语言", "en": "Open speech to text, 99 languages", "inputs": [{"key": "audio", "ty": "audio", "required": true}], "widgets": [{"key": "language", "kind": "text", "name": "语言代码（空：自动）", "en": "Language code (empty: auto)"}, {"key": "prompt", "kind": "text", "lines": true, "name": "上下文提示", "en": "Context prompt"}]},
+  {"key": "whisper-large-v3-turbo", "title": "Whisper Large v3 Turbo", "out": "text", "more": [{"key": "srt", "ty": "file", "name": "字幕", "en": "subtitles"}, {"key": "json", "ty": "file", "name": "时间戳", "en": "timestamps"}], "zh": "快八倍的 Whisper", "en": "Whisper, eight times as fast", "inputs": [{"key": "audio", "ty": "audio", "required": true}], "widgets": [{"key": "language", "kind": "text", "name": "语言代码（空：自动）", "en": "Language code (empty: auto)"}, {"key": "prompt", "kind": "text", "lines": true, "name": "上下文提示", "en": "Context prompt"}]}
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "id": "cleanvoice",
+ "maker": "Cleanvoice",
+ "models": [
+  {"key": "cleanvoice", "title": "Cleanvoice", "out": "audio", "zh": "播客剪辑：降噪，去除语气词、停顿和口水音", "en": "Edits podcasts: noise, filler words, pauses and mouth sounds out", "inputs": [{"key": "audio", "ty": "audio", "required": true}], "widgets": [{"key": "noise", "kind": "toggle", "def": true, "name": "降噪", "en": "Denoise"}, {"key": "studio", "kind": "toggle", "def": false, "name": "录音棚音质", "en": "Studio sound"}, {"key": "level", "kind": "toggle", "def": true, "name": "响度标准化", "en": "Normalize loudness"}, {"key": "fillers", "kind": "toggle", "def": false, "name": "去除语气词", "en": "Remove filler words"}, {"key": "silences", "kind": "toggle", "def": false, "name": "缩短停顿", "en": "Shorten pauses"}, {"key": "mouth", "kind": "toggle", "def": false, "name": "去除口水音", "en": "Remove mouth sounds"}, {"key": "breath", "kind": "toggle", "def": false, "name": "去除呼吸声", "en": "Remove breaths"}, {"key": "stutters", "kind": "toggle", "def": false, "name": "去除口吃", "en": "Remove stutters"}, {"key": "keep_music", "kind": "toggle", "def": false, "name": "保留音乐", "en": "Keep music"}]}
+ ]
+}

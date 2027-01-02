@@ -1,0 +1,20 @@
+{
+ "id": "sloyd",
+ "name": "Sloyd",
+ "keys_url": "https://api-dashboard.sloyd.ai",
+ "base": "https://api.sloyd.ai/api",
+ "cred": [{"key": "id", "label": "Client ID"}, {"key": "secret", "label": "Client Secret"}],
+ "auth": {"kind": "header", "name": "x-client-id", "value": "{cred.id}"},
+ "headers": {"x-client-secret": "{cred.secret}"},
+ "upload": {"send": {"method": "POST", "path": "/jobs/upload-3d", "form": {"file": "$file"}}, "value": "{sent.jobId}"},
+ "as": "file",
+ "flows": {
+  "form": {"submit": {"method": "POST", "form": true}, "task": "jobId", "poll": {"method": "GET", "path": "/jobs/{task}", "every": 5, "status": "status", "done": ["success", "completed"], "failed": ["error", "failed"]}, "result": [{"path": "https://storage.googleapis.com/ai-services-quality/jobs/{task}.glb", "as": "url"}], "error": ["errorMessage"]},
+  "std": {"submit": {"method": "POST"}, "task": "jobId", "poll": {"method": "GET", "path": "/jobs/{task}", "every": 5, "status": "status", "done": ["success", "completed"], "failed": ["error", "failed"]}, "result": [{"path": "https://storage.googleapis.com/ai-services-quality/jobs/{task}.glb", "as": "url"}], "error": ["errorMessage"]}
+ },
+ "routes": [
+  {"model": "sloyd-3d", "id": "sloyd", "doc": "https://api-dashboard.sloyd.ai/documentation/endpoints/3d-generation", "variants": [{"if": ["image", "left"], "flow": "form", "path": "/jobs/multi-image-to-3d", "body": {"frontImage": "$image", "leftImage": "$left", "backImage": "$back", "rightImage": "$right", "FaceCount": "$faces", "EnablePBR": "$texture"}}, {"if": ["image", "back"], "flow": "form", "path": "/jobs/multi-image-to-3d", "body": {"frontImage": "$image", "leftImage": "$left", "backImage": "$back", "rightImage": "$right", "FaceCount": "$faces", "EnablePBR": "$texture"}}, {"if": ["image", "right"], "flow": "form", "path": "/jobs/multi-image-to-3d", "body": {"frontImage": "$image", "leftImage": "$left", "backImage": "$back", "rightImage": "$right", "FaceCount": "$faces", "EnablePBR": "$texture"}}, {"if": ["image"], "flow": "form", "path": "/jobs/image-to-3d", "body": {"file": "$image", "textureResolution": {"$first": [{"$if": "texture", "$value": "$texture_size"}, "none"]}, "topology": "$topology", "targetFaceCount": "$faces"}}, {"flow": "std", "path": "/jobs/text-to-3d", "body": {"prompt": "$prompt", "textureResolution": {"$first": [{"$if": "texture", "$value": "$texture_size"}, "none"]}, "topology": "$topology", "targetFaceCount": "$faces", "tPose": "$t_pose"}}], "rules": [{"needs": ["prompt", "image"]}]},
+  {"model": "sloyd-retexture", "id": "retexture", "doc": "https://api-dashboard.sloyd.ai/documentation/endpoints/model-tools", "flow": "std", "path": "/jobs/retexture", "body": {"jobId": "$mesh", "prompt": "$prompt", "textureResolution": "$texture_size"}, "as": "url", "mime": {"mesh": [".glb", ".fbx", ".obj", ".stl", ".ply"]}},
+  {"model": "sloyd-split", "id": "split-to-parts", "doc": "https://api-dashboard.sloyd.ai/documentation/endpoints/model-tools", "flow": "std", "path": "/jobs/split-to-parts", "body": {"jobId": "$mesh", "method": "$mode", "numberOfParts": {"$if": "mode=partition", "$value": "$parts"}, "attachmentPoints": {"$if": "mode=partition", "$value": "$pins"}}, "as": "url", "mime": {"mesh": [".glb", ".fbx", ".obj", ".stl", ".ply"]}}
+ ]
+}

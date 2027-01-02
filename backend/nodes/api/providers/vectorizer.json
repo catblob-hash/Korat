@@ -1,0 +1,17 @@
+{
+ "id": "vectorizer",
+ "name": "Vectorizer.AI",
+ "keys_url": "https://vectorizer.ai/account",
+ "base": "https://api.vectorizer.ai/api/v1",
+ "cred": [{"key": "id", "label": "API Id"}, {"key": "secret", "label": "API Secret"}],
+ "auth": {"kind": "basic", "value": "{cred.id}:{cred.secret}"},
+ "flows": {
+  "svg": {"submit": {"method": "POST", "path": "/vectorize", "form": true}, "result": [{"as": "binary", "ext": "svg"}], "error": ["error.message"]},
+  "pdf": {"submit": {"method": "POST", "path": "/vectorize", "form": true}, "result": [{"as": "binary", "ext": "pdf"}], "error": ["error.message"]},
+  "eps": {"submit": {"method": "POST", "path": "/vectorize", "form": true}, "result": [{"as": "binary", "ext": "eps"}], "error": ["error.message"]},
+  "dxf": {"submit": {"method": "POST", "path": "/vectorize", "form": true}, "result": [{"as": "binary", "ext": "dxf"}], "error": ["error.message"]}
+ },
+ "routes": [
+  {"model": "vectorizer-ai", "id": "vectorize", "doc": "https://vectorizer.ai/api/documentation", "as": "file", "flow": "svg", "variants": [{"if": ["format=pdf"], "flow": "pdf", "body": {"image": "$image", "output.file_format": "pdf", "processing.max_colors": "$colors"}}, {"if": ["format=eps"], "flow": "eps", "body": {"image": "$image", "output.file_format": "eps", "processing.max_colors": "$colors"}}, {"if": ["format=dxf"], "flow": "dxf", "body": {"image": "$image", "output.file_format": "dxf", "processing.max_colors": "$colors"}}, {"body": {"image": "$image", "output.file_format": "svg", "processing.max_colors": "$colors"}}]}
+ ]
+}

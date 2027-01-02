@@ -1,0 +1,41 @@
+{
+ "id": "deepgram",
+ "name": "Deepgram",
+ "keys_url": "https://console.deepgram.com",
+ "base": "https://api.deepgram.com",
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Key"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "Authorization",
+  "value": "Token {cred.key}"
+ },
+ "as": "file",
+ "flows": {
+  "listen": {"submit": {"method": "POST", "raw": true}, "result": [{"path": "results.channels.0.alternatives.0.transcript", "as": "text"}, {"path": "results.utterances.*", "as": "srt", "to": "srt", "cue": {"text": "transcript", "start": "start", "end": "end"}}, {"path": "results.utterances", "as": "json", "to": "json"}], "error": ["err_msg", "description"]},
+  "std": {
+   "submit": {
+    "method": "POST"
+   },
+   "result": [
+    {
+     "as": "binary"
+    }
+   ],
+   "error": [
+    "err_msg",
+    "description"
+   ]
+  }
+ },
+ "routes": [
+  {"model": "flux-tts", "id": "flux", "doc": "https://developers.deepgram.com/reference/speak/v-2/audio/generate", "flow": "std", "variants": [{"if": ["speed>1"], "path": "/v2/speak?model={voice}&encoding=linear16&container=wav&expressivity={expressivity}&speed={speed}", "body": {"text": "$text"}}, {"if": ["speed<1"], "path": "/v2/speak?model={voice}&encoding=linear16&container=wav&expressivity={expressivity}&speed={speed}", "body": {"text": "$text"}}, {"path": "/v2/speak?model={voice}&encoding=linear16&container=wav&expressivity={expressivity}", "body": {"text": "$text"}}]},
+  {"model": "aura-2", "id": "aura-2", "doc": "https://developers.deepgram.com/reference/text-to-speech/speak-request", "flow": "std", "variants": [{"if": ["speed>1"], "path": "/v1/speak?model={voice}&encoding=linear16&container=wav&speed={speed}", "body": {"text": "$text"}}, {"if": ["speed<1"], "path": "/v1/speak?model={voice}&encoding=linear16&container=wav&speed={speed}", "body": {"text": "$text"}}, {"path": "/v1/speak?model={voice}&encoding=linear16&container=wav", "body": {"text": "$text"}}]},
+  {"model": "aura-1", "id": "aura", "doc": "https://developers.deepgram.com/reference/text-to-speech/speak-request", "flow": "std", "variants": [{"if": ["speed>1"], "path": "/v1/speak?model={voice}&encoding=linear16&container=wav&speed={speed}", "body": {"text": "$text"}}, {"if": ["speed<1"], "path": "/v1/speak?model={voice}&encoding=linear16&container=wav&speed={speed}", "body": {"text": "$text"}}, {"path": "/v1/speak?model={voice}&encoding=linear16&container=wav", "body": {"text": "$text"}}]},
+  {"model": "nova-3", "id": "nova-3", "doc": "https://developers.deepgram.com/reference/speech-to-text/listen-pre-recorded", "flow": "listen", "as": "file", "variants": [{"if": ["language"], "path": "/v1/listen?model={model}&smart_format=true&utterances=true&diarize={speakers}&language={language}", "body": "$audio"}, {"path": "/v1/listen?model={model}&smart_format=true&utterances=true&diarize={speakers}&detect_language=true", "body": "$audio"}]}
+ ]
+}

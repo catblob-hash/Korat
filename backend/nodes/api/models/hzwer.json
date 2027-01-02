@@ -1,0 +1,7 @@
+{
+ "id": "hzwer",
+ "maker": "hzwer",
+ "models": [
+  {"key": "rife", "title": "RIFE", "out": "video", "zh": "给视频补帧，或在两张图之间补帧", "en": "Interpolates frames in a clip or between two images", "inputs": [{"key": "video", "ty": "video"}, {"key": "first_frame", "ty": "image"}, {"key": "last_frame", "ty": "image"}], "widgets": [{"key": "between", "kind": "int", "min": 1, "max": 64, "step": 1, "def": 1, "name": "插入帧数", "en": "Interpolated frames"}, {"key": "fps", "kind": "int", "min": 0, "max": 60, "step": 1, "def": 0, "omit": 0, "name": "帧率（0 自动）", "en": "Frame rate (0: auto)"}, {"key": "scenes", "kind": "toggle", "def": false, "name": "场景检测", "en": "Scene detection", "show": "video"}, {"key": "loop", "kind": "toggle", "def": false, "name": "无缝循环", "en": "Seamless loop", "show": "video"}]}
+ ]
+}

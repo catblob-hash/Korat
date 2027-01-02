@@ -1,0 +1,74 @@
+{
+ "id": "recraft",
+ "name": "Recraft",
+ "keys_url": "https://www.recraft.ai/app/api/api-keys",
+ "base": "https://external.api.recraft.ai",
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Token"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "Authorization",
+  "value": "Bearer {cred.key}"
+ },
+ "as": "data",
+ "flows": {
+  "data": {
+   "submit": {
+    "method": "POST"
+   },
+   "error": [
+    "message",
+    "code"
+   ],
+   "result": [
+    {
+     "path": "data.*.url",
+     "as": "url"
+    }
+   ]
+  },
+  "one": {
+   "submit": {
+    "method": "POST"
+   },
+   "error": [
+    "message",
+    "code"
+   ],
+   "result": [
+    {
+     "path": "image.url",
+     "as": "url"
+    }
+   ]
+  }
+ },
+ "routes": [
+  {"model": "recraft-v4-1-flash-v2", "id": "recraftv4_1_flash_v2", "doc": "https://www.recraft.ai/docs/api-reference/models/recraft-v4-1-flash-v2", "flow": "data", "path": "/v1/images/generations", "body": {"prompt": "$prompt", "model": "$model", "n": "$count", "size": "$aspect", "random_seed": "$seed", "image_format": "png"}},
+  {"model": "recraft-v4-1", "id": "recraftv4_1", "doc": "https://www.recraft.ai/docs/api-reference/models/recraft-v4-1", "flow": "data", "variants": [{"if": ["image"], "path": "/v1/images/imageToImage", "body": {"prompt": "$prompt", "model": "$model", "n": "$count", "random_seed": "$seed", "image_url": "$image", "strength": "$strength", "image_format": "png"}}, {"path": "/v1/images/generations", "body": {"prompt": "$prompt", "model": "$model", "n": "$count", "size": "$aspect", "random_seed": "$seed", "image_format": "png", "style_reference_urls": "$style", "style_match": {"$if": "style", "$value": "$style_match"}}}]},
+  {"model": "recraft-v4-1-pro", "id": "recraftv4_1_pro", "doc": "https://www.recraft.ai/docs/api-reference/models/recraft-v4-1", "flow": "data", "variants": [{"if": ["image"], "path": "/v1/images/imageToImage", "body": {"prompt": "$prompt", "model": "$model", "n": "$count", "random_seed": "$seed", "image_url": "$image", "strength": "$strength", "image_format": "png"}}, {"path": "/v1/images/generations", "body": {"prompt": "$prompt", "model": "$model", "n": "$count", "size": "$aspect", "random_seed": "$seed", "image_format": "png", "style_reference_urls": "$style", "style_match": {"$if": "style", "$value": "$style_match"}}}]},
+  {"model": "recraft-v4-1-utility", "id": "recraftv4_1_utility", "doc": "https://www.recraft.ai/docs/api-reference/models/recraft-v4-1", "flow": "data", "variants": [{"if": ["image"], "path": "/v1/images/imageToImage", "body": {"prompt": "$prompt", "model": "$model", "n": "$count", "random_seed": "$seed", "image_url": "$image", "strength": "$strength", "image_format": "png"}}, {"path": "/v1/images/generations", "body": {"prompt": "$prompt", "model": "$model", "n": "$count", "size": "$aspect", "random_seed": "$seed", "image_format": "png", "style_reference_urls": "$style", "style_match": {"$if": "style", "$value": "$style_match"}}}]},
+  {"model": "recraft-v4-1-utility-pro", "id": "recraftv4_1_utility_pro", "doc": "https://www.recraft.ai/docs/api-reference/models/recraft-v4-1", "flow": "data", "variants": [{"if": ["image"], "path": "/v1/images/imageToImage", "body": {"prompt": "$prompt", "model": "$model", "n": "$count", "random_seed": "$seed", "image_url": "$image", "strength": "$strength", "image_format": "png"}}, {"path": "/v1/images/generations", "body": {"prompt": "$prompt", "model": "$model", "n": "$count", "size": "$aspect", "random_seed": "$seed", "image_format": "png", "style_reference_urls": "$style", "style_match": {"$if": "style", "$value": "$style_match"}}}]},
+  {"model": "recraft-v4-styles", "id": "recraftv4_styles", "doc": "https://www.recraft.ai/docs/api-reference/models/recraft-v4-styles", "flow": "data", "path": "/v1/images/generations", "body": {"prompt": "$prompt", "model": "$model", "n": "$count", "size": "$aspect", "random_seed": "$seed", "image_format": "png", "style_reference_urls": "$style", "style_match": "$style_match"}},
+  {"model": "recraft-v4-styles-pro", "id": "recraftv4_styles_pro", "doc": "https://www.recraft.ai/docs/api-reference/models/recraft-v4-styles", "flow": "data", "path": "/v1/images/generations", "body": {"prompt": "$prompt", "model": "$model", "n": "$count", "size": "$aspect", "random_seed": "$seed", "image_format": "png", "style_reference_urls": "$style", "style_match": "$style_match"}},
+  {"model": "recraft-v4", "id": "recraftv4", "doc": "https://www.recraft.ai/docs/api-reference/models/recraft-v4", "flow": "data", "variants": [{"if": ["image"], "path": "/v1/images/imageToImage", "body": {"prompt": "$prompt", "model": "$model", "n": "$count", "random_seed": "$seed", "image_url": "$image", "strength": "$strength", "image_format": "png"}}, {"path": "/v1/images/generations", "body": {"prompt": "$prompt", "model": "$model", "n": "$count", "size": "$aspect", "random_seed": "$seed", "image_format": "png", "style_reference_urls": "$style", "style_match": {"$if": "style", "$value": "$style_match"}}}]},
+  {"model": "recraft-v4-pro", "id": "recraftv4_pro", "doc": "https://www.recraft.ai/docs/api-reference/models/recraft-v4", "flow": "data", "variants": [{"if": ["image"], "path": "/v1/images/imageToImage", "body": {"prompt": "$prompt", "model": "$model", "n": "$count", "random_seed": "$seed", "image_url": "$image", "strength": "$strength", "image_format": "png"}}, {"path": "/v1/images/generations", "body": {"prompt": "$prompt", "model": "$model", "n": "$count", "size": "$aspect", "random_seed": "$seed", "image_format": "png", "style_reference_urls": "$style", "style_match": {"$if": "style", "$value": "$style_match"}}}]},
+  {"model": "recraft-v3", "id": "recraftv3", "doc": "https://www.recraft.ai/docs/api-reference/models/recraft-v3", "flow": "data", "variants": [{"if": ["image", "mask", "only_background"], "path": "/v1/images/generateBackground", "body": {"prompt": "$prompt", "model": "$model", "n": "$count", "negative_prompt": "$negative", "style": "$preset", "image_url": "$image", "image_format": "png", "mask_url": "$mask"}}, {"if": ["image", "mask"], "path": "/v1/images/inpaint", "body": {"prompt": "$prompt", "model": "$model", "n": "$count", "negative_prompt": "$negative", "style": "$preset", "image_url": "$image", "image_format": "png", "mask_url": "$mask"}}, {"if": ["image", "only_background"], "path": "/v1/images/replaceBackground", "body": {"prompt": "$prompt", "model": "$model", "n": "$count", "negative_prompt": "$negative", "style": "$preset", "image_url": "$image", "image_format": "png"}}, {"if": ["image", "expand_left"], "path": "/v1/images/outpaint", "body": {"prompt": "$prompt", "model": "$model", "n": "$count", "negative_prompt": "$negative", "style": "$preset", "image_url": "$image", "image_format": "png", "expand_left": "$expand_left", "expand_right": "$expand_right", "expand_top": "$expand_top", "expand_bottom": "$expand_bottom", "zoom_out_percentage": "$zoom_out", "size": {"$if": ["!expand_left", "!expand_right", "!expand_top", "!expand_bottom"], "$value": "$aspect"}}}, {"if": ["image", "expand_right"], "path": "/v1/images/outpaint", "body": {"prompt": "$prompt", "model": "$model", "n": "$count", "negative_prompt": "$negative", "style": "$preset", "image_url": "$image", "image_format": "png", "expand_left": "$expand_left", "expand_right": "$expand_right", "expand_top": "$expand_top", "expand_bottom": "$expand_bottom", "zoom_out_percentage": "$zoom_out", "size": {"$if": ["!expand_left", "!expand_right", "!expand_top", "!expand_bottom"], "$value": "$aspect"}}}, {"if": ["image", "expand_top"], "path": "/v1/images/outpaint", "body": {"prompt": "$prompt", "model": "$model", "n": "$count", "negative_prompt": "$negative", "style": "$preset", "image_url": "$image", "image_format": "png", "expand_left": "$expand_left", "expand_right": "$expand_right", "expand_top": "$expand_top", "expand_bottom": "$expand_bottom", "zoom_out_percentage": "$zoom_out", "size": {"$if": ["!expand_left", "!expand_right", "!expand_top", "!expand_bottom"], "$value": "$aspect"}}}, {"if": ["image", "expand_bottom"], "path": "/v1/images/outpaint", "body": {"prompt": "$prompt", "model": "$model", "n": "$count", "negative_prompt": "$negative", "style": "$preset", "image_url": "$image", "image_format": "png", "expand_left": "$expand_left", "expand_right": "$expand_right", "expand_top": "$expand_top", "expand_bottom": "$expand_bottom", "zoom_out_percentage": "$zoom_out", "size": {"$if": ["!expand_left", "!expand_right", "!expand_top", "!expand_bottom"], "$value": "$aspect"}}}, {"if": ["image", "zoom_out"], "path": "/v1/images/outpaint", "body": {"prompt": "$prompt", "model": "$model", "n": "$count", "negative_prompt": "$negative", "style": "$preset", "image_url": "$image", "image_format": "png", "expand_left": "$expand_left", "expand_right": "$expand_right", "expand_top": "$expand_top", "expand_bottom": "$expand_bottom", "zoom_out_percentage": "$zoom_out", "size": {"$if": ["!expand_left", "!expand_right", "!expand_top", "!expand_bottom"], "$value": "$aspect"}}}, {"if": ["image"], "path": "/v1/images/imageToImage", "body": {"prompt": "$prompt", "model": "$model", "n": "$count", "random_seed": "$seed", "image_url": "$image", "strength": "$strength", "image_format": "png", "style": "$preset", "negative_prompt": "$negative", "controls": {"artistic_level": "$artistic_level", "no_text": {"$if": "no_text", "$value": true}}}}, {"path": "/v1/images/generations", "body": {"prompt": "$prompt", "model": "$model", "n": "$count", "size": "$aspect", "random_seed": "$seed", "image_format": "png", "style": {"$if": "!style", "$value": "$preset"}, "style_reference_urls": "$style", "negative_prompt": "$negative", "controls": {"artistic_level": "$artistic_level", "no_text": {"$if": "no_text", "$value": true}}}}]},
+  {"model": "recraft-v2", "id": "recraftv2", "doc": "https://www.recraft.ai/docs/api-reference/models/recraft-v2", "flow": "data", "path": "/v1/images/generations", "body": {"prompt": "$prompt", "model": "$model", "n": "$count", "size": "$aspect", "random_seed": "$seed", "image_format": "png", "style": {"$if": "!style", "$value": "$preset"}, "style_reference_urls": "$style", "negative_prompt": "$negative"}},
+  {"model": "recraft-remix", "id": "variateImage", "doc": "https://www.recraft.ai/docs/api-reference/tools/remix", "flow": "data", "path": "/v1/images/variateImage", "body": {"image_url": "$image", "image_format": "png", "size": "$aspect", "n": "$count", "random_seed": "$seed"}},
+  {"model": "recraft-erase-region", "id": "eraseRegion", "doc": "https://www.recraft.ai/docs/api-reference/tools/erase-region", "flow": "one", "path": "/v1/images/eraseRegion", "body": {"image_url": "$image", "image_format": "png", "mask_url": "$mask"}},
+  {"model": "recraft-remove-background", "id": "removeBackground", "doc": "https://www.recraft.ai/docs/api-reference/tools/remove-background", "flow": "one", "path": "/v1/images/removeBackground", "body": {"image_url": "$image", "image_format": "png"}},
+  {"model": "recraft-crisp-upscale", "id": "crispUpscale", "doc": "https://www.recraft.ai/docs/api-reference/tools/upscale", "flow": "one", "path": "/v1/images/crispUpscale", "body": {"image_url": "$image", "image_format": "png"}},
+  {"model": "recraft-creative-upscale", "id": "creativeUpscale", "doc": "https://www.recraft.ai/docs/api-reference/tools/upscale", "flow": "one", "path": "/v1/images/creativeUpscale", "body": {"image_url": "$image", "image_format": "png"}},
+  {"model": "recraft-enhance-details", "id": "enhance", "doc": "https://www.recraft.ai/docs/api-reference/tools/enhance-details", "flow": "one", "path": "/v1/images/enhance", "body": {"image_url": "$image", "image_format": "png", "refinement": "$refinement"}},
+  {"model": "recraft-v4-1-vector", "id": "recraftv4_1_vector", "doc": "https://www.recraft.ai/docs/api-reference/models/recraft-v4-1", "flow": "data", "path": "/v1/images/generations", "body": {"prompt": "$prompt", "model": "$model", "n": "$count", "size": "$aspect", "random_seed": "$seed", "style_reference_urls": "$style", "style_match": {"$if": "style", "$value": "$style_match"}}},
+  {"model": "recraft-v4-1-pro-vector", "id": "recraftv4_1_pro_vector", "doc": "https://www.recraft.ai/docs/api-reference/models/recraft-v4-1", "flow": "data", "path": "/v1/images/generations", "body": {"prompt": "$prompt", "model": "$model", "n": "$count", "size": "$aspect", "random_seed": "$seed", "style_reference_urls": "$style", "style_match": {"$if": "style", "$value": "$style_match"}}},
+  {"model": "recraft-v4-1-utility-vector", "id": "recraftv4_1_utility_vector", "doc": "https://www.recraft.ai/docs/api-reference/models/recraft-v4-1", "flow": "data", "path": "/v1/images/generations", "body": {"prompt": "$prompt", "model": "$model", "n": "$count", "size": "$aspect", "random_seed": "$seed", "style_reference_urls": "$style", "style_match": {"$if": "style", "$value": "$style_match"}}},
+  {"model": "recraft-v4-1-utility-pro-vector", "id": "recraftv4_1_utility_pro_vector", "doc": "https://www.recraft.ai/docs/api-reference/models/recraft-v4-1", "flow": "data", "path": "/v1/images/generations", "body": {"prompt": "$prompt", "model": "$model", "n": "$count", "size": "$aspect", "random_seed": "$seed", "style_reference_urls": "$style", "style_match": {"$if": "style", "$value": "$style_match"}}},
+  {"model": "recraft-vectorize", "id": "vectorize", "doc": "https://www.recraft.ai/docs/api-reference/tools/vectorize", "flow": "one", "path": "/v1/images/vectorize", "body": {"image_url": "$image", "version": "$version", "shape_stacking": "$stacking"}}
+ ]
+}

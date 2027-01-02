@@ -1,0 +1,15 @@
+[
+  {
+    "key": "custom-api", "title": "自定义 API", "category": "API", "icon": "Code2",
+    "about": "自己写请求：网址跟着密钥走，请求体里的键就是节点的输入，回答里的文件和文字就是输出",
+    "width": 340, "ends": true,
+    "out": [
+      {"key": "result", "name": "结果", "type": "any"}
+    ],
+    "options": [
+      {"key": "api_key", "name": "密钥", "kind": "choice", "from": "keys"},
+      {"key": "advanced", "name": "请求…", "kind": "button", "opens": "request"}
+    ],
+    "run": {"api": "custom"}
+  }
+]

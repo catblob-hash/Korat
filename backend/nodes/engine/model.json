@@ -1,0 +1,47 @@
+[
+  {
+    "key": "load-vision", "title": "加载视觉模型", "category": "模型", "icon": "Eye",
+    "about": "分割节点用的模型（SAM 3）",
+    "width": 300, "model": ["v.model"],
+    "out": [
+      {"key": "vision", "name": "视觉模型", "type": "vision"}
+    ],
+    "options": [
+      {"key": "model", "name": "模型", "kind": "choice", "from": "where(models.vision_models, it.role == 'vision')", "auto": true, "fits": true},
+      {"key": "args", "name": "启动参数", "kind": "text", "lines": true, "start": "--compress", "form": "--act int8", "advanced": true},
+      {"key": "args_doc", "name": "启动参数文档", "kind": "button", "opens": "link", "url": "https://getkorat.com/docs/model-options", "advanced": true}
+    ],
+    "run": {"backend": "load-vision"}
+  },
+  {
+    "key": "load-speech", "title": "加载语音模型", "category": "模型", "icon": "Volume2",
+    "about": "语音合成（TTS）的模型和它的 LoRA",
+    "width": 300, "model": ["v.model", "first"],
+    "out": [
+      {"key": "speech", "name": "语音模型", "type": "speech"}
+    ],
+    "options": [
+      {"key": "model", "name": "模型", "kind": "choice", "from": "where(models.speech_models, it.role == 'speech')", "auto": true, "fits": true},
+      {"key": "loras", "name": "LoRA", "kind": "loras", "from": "where(models.loras, it.family == '' or it.family == m.family)", "show": "not m or m.can.loras"},
+      {"key": "args", "name": "启动参数", "kind": "text", "lines": true, "start": "--compress", "form": "--act int8", "advanced": true},
+      {"key": "args_doc", "name": "启动参数文档", "kind": "button", "opens": "link", "url": "https://getkorat.com/docs/model-options", "advanced": true}
+    ],
+    "run": {"backend": "load-speech"}
+  },
+  {
+    "key": "load-music-model", "title": "加载音乐模型", "category": "模型", "icon": "Disc3",
+    "about": "生成歌曲和纯音乐的模型，和它的 LoRA",
+    "width": 320, "model": ["v.model", "first"],
+    "out": [
+      {"key": "music_model", "name": "音乐模型", "type": "music_model"}
+    ],
+    "options": [
+      {"key": "model", "name": "模型", "kind": "choice", "from": "where(models.music_models, it.role == 'music')", "auto": true, "fits": true},
+      {"key": "loras", "name": "LoRA", "kind": "loras", "from": "where(models.loras, it.family == m.family)", "show": "some(models.loras, it.family == m.family)"},
+      {"key": "vae", "name": "VAE", "kind": "choice", "from": "where(models.music_models, it.role == 'music_vae' and (not m or it.family == m.family))", "auto": true, "strict": "m", "show": "not m.can.vae"},
+      {"key": "args", "name": "启动参数", "kind": "text", "lines": true, "start": "--compress", "form": "--act int8", "advanced": true},
+      {"key": "args_doc", "name": "启动参数文档", "kind": "button", "opens": "link", "url": "https://getkorat.com/docs/model-options", "advanced": true}
+    ],
+    "run": {"backend": "load-music-model"}
+  }
+]

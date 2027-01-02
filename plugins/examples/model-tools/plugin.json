@@ -1,0 +1,41 @@
+{
+  "name": "model-tools",
+  "version": "1.0.0",
+  "about": "Fewer faces for a 3D model, and one that sways: an example of a plugin that works on meshes and gives a rig",
+  "words": {
+    "en": {
+      "减面（网格聚类）": "Reduce Faces (Clustering)",
+      "把离得近的顶点并成一个，面数变少。贴图照旧能贴，骨骼动画也照旧能接": "Merges vertices that are close together, so that there are fewer faces. The texture still fits, and so does the rig",
+      "3D 网格": "3D mesh",
+      "最长边分成几格": "Cells along the longest side",
+      "随风摆动": "Sway",
+      "从下到上装一串骨骼，做一段来回摆动的动画（植物、旗杆、尾巴）": "Puts a chain of bones into a model, from its foot up, and an animation in which it sways to and fro (plants, poles, tails)",
+      "骨骼动画": "Rig and animation",
+      "骨骼数": "Bones",
+      "幅度（度）": "Sweep (degrees)",
+      "周期（秒）": "Period (s)"
+    }
+  },
+  "nodes": [
+    {
+      "key": "reduce", "title": "减面（网格聚类）", "category": "3D", "icon": "SlidersHorizontal",
+      "about": "把离得近的顶点并成一个，面数变少。贴图照旧能贴，骨骼动画也照旧能接",
+      "in": [{"key": "mesh", "name": "3D 网格", "type": "mesh"}],
+      "out": [{"key": "mesh", "name": "3D 网格", "type": "mesh"}],
+      "options": [{"key": "cells", "name": "最长边分成几格", "kind": "int", "min": 2, "max": 4096, "start": 64}],
+      "run": {"plugin": "reduce", "data": ["mesh"]}
+    },
+    {
+      "key": "sway", "title": "随风摆动", "category": "3D", "icon": "SlidersHorizontal",
+      "about": "从下到上装一串骨骼，做一段来回摆动的动画（植物、旗杆、尾巴）",
+      "in": [{"key": "mesh", "name": "3D 网格", "type": "mesh"}],
+      "out": [{"key": "rig", "name": "骨骼动画", "type": "rig"}],
+      "options": [
+        {"key": "bones", "name": "骨骼数", "kind": "int", "min": 2, "max": 64, "start": 5},
+        {"key": "sweep", "name": "幅度（度）", "kind": "float", "min": 0, "max": 180, "step": 1, "start": 30},
+        {"key": "period", "name": "周期（秒）", "kind": "float", "min": 0.1, "max": 60, "step": 0.1, "start": 2}
+      ],
+      "run": {"plugin": "sway", "data": ["mesh"]}
+    }
+  ]
+}

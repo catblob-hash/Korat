@@ -1,0 +1,34 @@
+{
+ "id": "fashn",
+ "name": "FASHN AI",
+ "keys_url": "https://app.fashn.ai/api",
+ "base": "https://api.fashn.ai/v1",
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Key"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "Authorization",
+  "value": "Bearer {cred.key}"
+ },
+ "as": "data",
+ "flows": {
+  "run": {"submit": {"method": "POST", "path": "/run"}, "task": "id", "poll": {"method": "GET", "path": "/status/{task}", "every": 3, "status": "status", "done": ["completed"], "failed": ["failed"]}, "result": [{"path": "output.*", "as": "url"}], "error": ["error.message"]},
+  "agent": {"submit": {"method": "POST", "path": "/agent/images/run"}, "task": "id", "poll": {"method": "GET", "path": "/agent/status/{task}", "every": 5, "status": "status", "done": ["completed"], "failed": ["failed"]}, "result": [{"path": "predictions.*.results.*", "as": "url"}], "error": ["error.message"]}
+ },
+ "routes": [
+  {"model": "fashn-try-on-max", "id": "tryon-max", "doc": "https://docs.fashn.ai/api-reference/tryon-max", "flow": "run", "body": {"model_name": "$model", "inputs": {"product_image": "$garment", "model_image": "$face", "prompt": "$prompt", "resolution": "$resolution", "generation_mode": "$mode", "seed": "$seed", "num_images": "$count", "output_format": "png"}}},
+  {"model": "fashn-agent-images", "id": "agent-images", "doc": "https://docs.fashn.ai/api-reference/agent-images", "flow": "agent", "body": {"prompt": "$prompt", "images": "$image", "aspect_ratio": "$aspect", "resolution": "$resolution"}},
+  {"model": "fashn-try-on-1-6", "id": "tryon-v1.6", "doc": "https://docs.fashn.ai/api-reference/tryon-v1-6", "flow": "run", "body": {"model_name": "$model", "inputs": {"model_image": "$face", "garment_image": "$garment", "category": "$category", "segmentation_free": "$segmentation_free", "garment_photo_type": "$photo", "mode": "$mode", "seed": "$seed", "num_samples": "$count", "output_format": "png"}}},
+  {"model": "fashn-product-to-model", "id": "product-to-model", "doc": "https://docs.fashn.ai/api-reference/product-to-model", "flow": "run", "body": {"model_name": "$model", "inputs": {"product_image": "$image", "image_prompt": "$reference", "face_reference": "$face", "face_reference_mode": {"$if": "face", "$value": "$face_mode"}, "background_reference": "$backdrop", "prompt": "$prompt", "aspect_ratio": "$aspect", "resolution": "$resolution", "generation_mode": "$mode", "seed": "$seed", "num_images": "$count", "output_format": "png"}}},
+  {"model": "fashn-model-create", "id": "model-create", "doc": "https://docs.fashn.ai/api-reference/model-create", "flow": "run", "body": {"model_name": "$model", "inputs": {"image_reference": "$reference", "face_reference": "$face", "face_reference_mode": {"$if": "face", "$value": "$face_mode"}, "prompt": "$prompt", "aspect_ratio": "$aspect", "resolution": "$resolution", "generation_mode": "$mode", "seed": "$seed", "num_images": "$count", "output_format": "png"}}},
+  {"model": "fashn-face-to-model", "id": "face-to-model", "doc": "https://docs.fashn.ai/api-reference/face-to-model", "flow": "run", "body": {"model_name": "$model", "inputs": {"face_image": "$face", "prompt": "$prompt", "aspect_ratio": "$aspect", "resolution": "$resolution", "generation_mode": "$mode", "seed": "$seed", "num_images": "$count", "output_format": "png"}}},
+  {"model": "fashn-model-swap", "id": "model-swap", "doc": "https://docs.fashn.ai/api-reference/model-swap", "flow": "run", "body": {"model_name": "$model", "inputs": {"model_image": "$image", "face_reference": "$face", "face_reference_mode": {"$if": "face", "$value": "$face_mode"}, "prompt": "$prompt", "resolution": "$resolution", "generation_mode": "$mode", "seed": "$seed", "num_images": "$count", "output_format": "png"}}},
+  {"model": "fashn-edit", "id": "edit", "doc": "https://docs.fashn.ai/api-reference/edit", "flow": "run", "body": {"model_name": "$model", "inputs": {"image": "$image", "mask": "$mask", "image_context": "$reference", "prompt": "$prompt", "resolution": "$resolution", "generation_mode": "$mode", "seed": "$seed", "num_images": "$count", "output_format": "png"}}},
+  {"model": "fashn-reframe", "id": "reframe", "doc": "https://docs.fashn.ai/api-reference/reframe", "flow": "run", "body": {"model_name": "$model", "inputs": {"image": "$image", "aspect_ratio": "$aspect", "resolution": "$resolution", "generation_mode": "$mode", "seed": "$seed", "num_images": "$count", "output_format": "png"}}},
+  {"model": "fashn-background-remove", "id": "background-remove", "doc": "https://docs.fashn.ai/api-reference/background-remove", "flow": "run", "body": {"model_name": "$model", "inputs": {"image": "$image"}}}
+ ]
+}

@@ -1,0 +1,115 @@
+{
+  "name": "film-grain",
+  "version": "1.0.0",
+  "about": "Film grain and film looks for pictures, and sentences for captions: an example of a plugin",
+  "words": {
+    "en": {
+      "胶片": "Film",
+      "胶片颗粒": "Film Grain",
+      "给图片加上胶片颗粒，暗部多、亮部少": "Adds film grain to a picture: more of it in the shadows, less in the lights",
+      "图像": "Image",
+      "强度": "Strength",
+      "颗粒大小": "Grain size",
+      "种子": "Seed", "源代码": "Source", "高光光晕": "Halation", "亮处周围泛出红色的光晕，用显卡计算": "A red glow around what is bright; worked out on the graphics card", "半径": "Radius", "亮度阈值": "Threshold",
+      "黑白颗粒": "Grey grain",
+      "切成句子": "Split Sentences",
+      "把一段文字切成一句一句": "Splits a text into its sentences",
+      "文本": "Text",
+      "句子": "Sentences",
+      "句数": "Count",
+      "胶片色调": "Film Look",
+      "用一个色调文件给图片调色": "Colours a picture by a look file",
+      "选择色调文件…": "Pick a look file…",
+      "胶片色调（模型目录）": "Film Look (model folder)",
+      "用模型目录 plugin_models 里的色调文件给图片调色，在后端运行": "Colours a picture by a look file of the model folder plugin_models; runs on the backend",
+      "色调文件": "Look file",
+      "混合": "Mix",
+      "最近的图片": "Newest Picture",
+      "资产的输出里最近的一张 PNG 图片": "The newest PNG picture among the outputs of the assets",
+      "文件名": "File name",
+      "往前数": "How many back",
+      "冲洗最近一张": "Develop the Newest",
+      "拿最近的一张图片，用模型目录 plugin_models 里的色调文件调色，再加颗粒。读图和加颗粒在 app 里，调色在后端": "Takes the newest picture, colours it by a look file of the model folder plugin_models and adds grain. The picture is read and the grain added in the app, the colours are the backend's"
+    }
+  },
+  "nodes": [
+    {
+      "key": "grain", "title": "胶片颗粒", "category": "胶片", "icon": "Sparkles",
+      "about": "给图片加上胶片颗粒，暗部多、亮部少",
+      "in": [{"key": "image", "name": "图像", "type": "image"}],
+      "out": [{"key": "image", "name": "图像", "type": "image"}],
+      "options": [
+        {"key": "strength", "name": "强度", "kind": "float", "min": 0, "max": 1, "step": 0.05, "start": 0.3},
+        {"key": "size", "name": "颗粒大小", "kind": "int", "min": 1, "max": 8, "start": 2},
+        {"key": "grey", "name": "黑白颗粒", "kind": "toggle", "start": true},
+        {"key": "seed", "name": "种子", "kind": "seed"},
+        {"key": "site", "name": "源代码", "kind": "link", "url": "https://github.com/korat-org/Korat/tree/main/plugins/examples/film-grain"}
+      ],
+      "run": {"plugin": "grain", "bands": 0}
+    },
+    {
+      "key": "halation", "title": "高光光晕", "category": "胶片", "icon": "Sun",
+      "about": "亮处周围泛出红色的光晕，用显卡计算",
+      "in": [{"key": "image", "name": "图像", "type": "image"}],
+      "out": [{"key": "image", "name": "图像", "type": "image"}],
+      "options": [
+        {"key": "strength", "name": "强度", "kind": "float", "min": 0, "max": 2, "step": 0.05, "start": 0.6},
+        {"key": "radius", "name": "半径", "kind": "int", "min": 1, "max": 512, "start": 60},
+        {"key": "threshold", "name": "亮度阈值", "kind": "float", "min": 0, "max": 1, "step": 0.05, "start": 0.7}
+      ],
+      "run": {"plugin": "halation"}
+    },
+    {
+      "key": "look", "title": "胶片色调", "category": "胶片", "icon": "Palette",
+      "about": "用一个色调文件给图片调色",
+      "in": [{"key": "image", "name": "图像", "type": "image"}],
+      "out": [{"key": "image", "name": "图像", "type": "image"}],
+      "options": [
+        {"key": "file", "name": "选择色调文件…", "kind": "file"},
+        {"key": "mix", "name": "混合", "kind": "float", "min": 0, "max": 1, "step": 0.05, "start": 1}
+      ],
+      "run": {"plugin": "look", "bands": 0}
+    },
+    {
+      "key": "look-model", "title": "胶片色调（模型目录）", "category": "胶片", "icon": "Palette",
+      "about": "用模型目录 plugin_models 里的色调文件给图片调色，在后端运行",
+      "in": [{"key": "image", "name": "图像", "type": "image"}],
+      "out": [{"key": "image", "name": "图像", "type": "image"}],
+      "options": [
+        {"key": "weights", "name": "色调文件", "kind": "choice", "from": "models.plugin_models", "fill": true},
+        {"key": "mix", "name": "混合", "kind": "float", "min": 0, "max": 1, "step": 0.05, "start": 1}
+      ],
+      "run": {"plugin": "look", "on": "backend", "bands": 0}
+    },
+    {
+      "key": "newest", "title": "最近的图片", "category": "胶片", "icon": "History",
+      "about": "资产的输出里最近的一张 PNG 图片",
+      "out": [{"key": "image", "name": "图像", "type": "image"}, {"key": "name", "name": "文件名", "type": "text"}],
+      "options": [{"key": "back", "name": "往前数", "kind": "int", "min": 0, "max": 1000, "start": 0}],
+      "run": {"plugin": "newest", "reads": ["outputs"]}
+    },
+    {
+      "key": "develop", "title": "冲洗最近一张", "category": "胶片", "icon": "Film",
+      "about": "拿最近的一张图片，用模型目录 plugin_models 里的色调文件调色，再加颗粒。读图和加颗粒在 app 里，调色在后端",
+      "out": [{"key": "image", "name": "图像", "type": "image"}],
+      "between": [{"key": "image", "type": "image"}],
+      "options": [
+        {"key": "back", "name": "往前数", "kind": "int", "min": 0, "max": 1000, "start": 0},
+        {"key": "weights", "name": "色调文件", "kind": "choice", "from": "models.plugin_models", "fill": true},
+        {"key": "mix", "name": "混合", "kind": "float", "min": 0, "max": 1, "step": 0.05, "start": 1},
+        {"key": "strength", "name": "强度", "kind": "float", "min": 0, "max": 1, "step": 0.05, "start": 0.3},
+        {"key": "size", "name": "颗粒大小", "kind": "int", "min": 1, "max": 8, "start": 2},
+        {"key": "grey", "name": "黑白颗粒", "kind": "toggle", "start": true},
+        {"key": "seed", "name": "种子", "kind": "seed"}
+      ],
+      "run": [{"plugin": "newest", "reads": ["outputs"]}, {"plugin": "look", "on": "backend", "bands": 0}, {"plugin": "grain", "bands": 0}]
+    },
+    {
+      "key": "sentences", "title": "切成句子", "category": "胶片", "icon": "Scissors",
+      "about": "把一段文字切成一句一句",
+      "in": [{"key": "text", "name": "文本", "type": "text"}],
+      "out": [{"key": "sentences", "name": "句子", "type": "text"}, {"key": "count", "name": "句数", "type": "number"}],
+      "run": {"plugin": "sentences"}
+    }
+  ]
+}

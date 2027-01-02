@@ -1,0 +1,7 @@
+{
+ "id": "tbc",
+ "maker": "The Biological Computing Co.",
+ "models": [
+  {"key": "mischief-1", "title": "Mischief 1", "out": "video", "zh": "让一张图动起来，3 或 5 秒", "en": "Sets an image in motion, 3 or 5 s", "inputs": [{"key": "first_frame", "ty": "image", "required": true}], "widgets": [{"key": "prompt", "kind": "text", "lines": true, "required": true}, {"key": "resolution", "kind": "choice", "of": ["480p", "720p"], "def": "720p"}, {"key": "seconds", "kind": "choice", "of": [3, 5], "def": 5}, {"key": "enhance", "kind": "toggle", "def": true}, {"key": "seed", "kind": "seed", "max": 2147483647}]}
+ ]
+}

@@ -1,0 +1,28 @@
+{
+  "title": "文生视频",
+  "about": "MiniMax H3",
+  "workflow": {
+    "version": 13, "pan": [40, 60], "zoom": 0.8,
+    "nodes": [
+      {"id": 1, "op": "load-model", "x": 0, "y": 0, "params": {"dit": "minimax_h3_fl2va_pruned_int8_convrot.safetensors"}, "outs": ["model"]},
+      {"id": 2, "op": "load-te", "x": 0, "y": 250, "params": {"te": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors"}, "outs": ["text_encoder"]},
+      {"id": 3, "op": "load-vae", "x": 0, "y": 456, "params": {"vae": "minimax_h3_video_vae_fp16.safetensors"}, "outs": ["vae"]},
+      {"id": 4, "op": "load-vae", "x": 0, "y": 662, "params": {"vae": "minimax_h3_audio_vae_fp32.safetensors"}, "outs": ["vae"]},
+      {"id": 5, "op": "text-encode-h3", "x": 384, "y": 0, "ins": ["te"], "outs": ["positive"]},
+      {"id": 6, "op": "empty-latent", "x": 384, "y": 410, "params": {"width": 832, "height": 480, "length": 124}, "outs": ["latent"]},
+      {"id": 7, "op": "sample", "x": 788, "y": 0, "ins": ["model", "positive", "latent"], "outs": ["latent"]},
+      {"id": 8, "op": "vae-decode-video", "x": 1172, "y": 0, "ins": ["latent", "vae", "audio_vae"], "outs": ["video"]},
+      {"id": 9, "op": "save-any", "x": 1556, "y": 0, "ins": ["input"]}
+    ],
+    "wires": [
+      {"from": 1, "out": 0, "to": 7, "port": 0},
+      {"from": 2, "out": 0, "to": 5, "port": 0},
+      {"from": 5, "out": 0, "to": 7, "port": 1},
+      {"from": 6, "out": 0, "to": 7, "port": 2},
+      {"from": 7, "out": 0, "to": 8, "port": 0},
+      {"from": 3, "out": 0, "to": 8, "port": 1},
+      {"from": 4, "out": 0, "to": 8, "port": 2},
+      {"from": 8, "out": 0, "to": 9, "port": 0}
+    ]
+  }
+}

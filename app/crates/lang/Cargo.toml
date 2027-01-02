@@ -1,0 +1,10 @@
+[package]
+name = "korat-lang"
+version.workspace = true
+edition.workspace = true
+license = "GPL-3.0-or-later"
+description = "The languages Korat speaks: one file each, in app/lang."
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true

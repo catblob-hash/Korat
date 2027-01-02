@@ -1,0 +1,18 @@
+{
+ "id": "mistral",
+ "name": "Mistral AI",
+ "keys_url": "https://console.mistral.ai/api-keys",
+ "base": "https://api.mistral.ai",
+ "cred": [{"key": "key", "label": "API Key"}],
+ "auth": {"kind": "header", "name": "Authorization", "value": "Bearer {cred.key}"},
+ "as": "data",
+ "flows": {
+  "stt": {"submit": {"method": "POST", "form": true}, "result": [{"path": "text", "as": "text"}, {"path": "segments.*", "as": "srt", "to": "srt", "cue": {"text": "text", "start": "start", "end": "end"}}, {"path": "segments", "as": "json", "to": "json"}], "error": ["message", "detail"]},
+  "ocr": {"submit": {"method": "POST"}, "result": [{"path": "pages.*.markdown", "as": "text", "join": "\n\n"}, {"path": "pages", "as": "json", "to": "json"}], "error": ["message", "detail"]}
+ },
+ "routes": [
+  {"model": "voxtral-small-transcribe-3-1", "id": "voxtral-small-transcribe-3-1", "doc": "https://docs.mistral.ai/api/endpoint/audio/transcriptions", "flow": "stt", "path": "/v1/audio/transcriptions", "body": {"model": "$model", "file": "$audio", "language": "$language", "diarize": "$speakers", "context_bias": [{"$each": "keywords"}], "timestamp_granularities": ["segment"]}, "as": "file"},
+  {"model": "voxtral-mini-transcribe-3-1", "id": "voxtral-mini-transcribe-3-1", "doc": "https://docs.mistral.ai/api/endpoint/audio/transcriptions", "flow": "stt", "path": "/v1/audio/transcriptions", "body": {"model": "$model", "file": "$audio", "language": "$language", "diarize": "$speakers", "context_bias": [{"$each": "keywords"}], "timestamp_granularities": ["segment"]}, "as": "file"},
+  {"model": "mistral-ocr-4-1", "id": "mistral-ocr-4-1", "doc": "https://docs.mistral.ai/api/endpoint/ocr", "flow": "ocr", "path": "/v1/ocr", "body": {"model": "$model", "document": {"$first": [{"$if": "file", "$value": {"type": "document_url", "document_url": "$file"}}, {"type": "image_url", "image_url": "$image"}]}, "pages": "$pages", "table_format": "$table"}, "mime": {"file": [".pdf", ".docx", ".pptx"]}, "rules": [{"needs": ["file", "image"]}]}
+ ]
+}

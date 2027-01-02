@@ -1,0 +1,8 @@
+{
+ "id": "descript",
+ "maker": "Descript",
+ "en": "Descript",
+ "models": [
+  {"key": "descript-lipsync-2-5", "title": "Descript Lipsync 2.5", "out": "video", "zh": "对口型：让视频里的口型对上另一段音频", "en": "Lip sync: matches the lips in a clip to other audio", "inputs": [{"key": "video", "ty": "video", "required": true}, {"key": "audio", "ty": "audio", "required": true}], "widgets": []}
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "id": "cartesia",
+ "name": "Cartesia",
+ "keys_url": "https://play.cartesia.ai/keys",
+ "base": "https://api.cartesia.ai",
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Key"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "Authorization",
+  "value": "Bearer {cred.key}"
+ },
+ "headers": {
+  "Cartesia-Version": "2026-08-14"
+ },
+ "as": "file",
+ "flows": {
+  "stt": {"submit": {"method": "POST", "form": true}, "result": [{"path": "text", "as": "text"}, {"path": "words.*", "as": "srt", "to": "srt", "cue": {"text": "word", "start": "start", "end": "end", "words": true}}, {"path": "words", "as": "json", "to": "json"}]},
+  "json": {
+   "submit": {
+    "method": "POST",
+    "path": "/tts/bytes"
+   },
+   "result": [
+    {
+     "as": "binary"
+    }
+   ]
+  },
+  "form": {
+   "submit": {
+    "method": "POST",
+    "form": true
+   },
+   "result": [
+    {
+     "as": "binary"
+    }
+   ]
+  }
+ },
+ "routes": [
+  {"model": "sonic-3-6", "id": "sonic-3.6", "doc": "https://docs.cartesia.ai/api-reference/tts/bytes", "flow": "json", "body": {"model_id": "{model}", "transcript": "$text", "voice": "$voice", "language": "$language", "output_format": {"container": "wav", "encoding": "pcm_s16le", "sample_rate": 48000}, "generation_config": {"speed": "$speed", "volume": "$volume", "emotion": "$emotion"}}},
+  {"model": "sonic-3-5", "id": "sonic-3.5", "doc": "https://docs.cartesia.ai/api-reference/tts/bytes", "flow": "json", "body": {"model_id": "{model}", "transcript": "$text", "voice": "$voice", "language": "$language", "output_format": {"container": "wav", "encoding": "pcm_s16le", "sample_rate": 48000}, "generation_config": {"speed": "$speed", "volume": "$volume", "emotion": "$emotion"}}},
+  {"model": "sonic-3", "id": "sonic-3", "doc": "https://docs.cartesia.ai/api-reference/tts/bytes", "flow": "json", "body": {"model_id": "{model}", "transcript": "$text", "voice": "$voice", "language": "$language", "output_format": {"container": "wav", "encoding": "pcm_s16le", "sample_rate": 48000}, "generation_config": {"speed": "$speed", "volume": "$volume", "emotion": "$emotion"}}},
+  {"model": "sonic-3-infill", "id": "sonic-3", "doc": "https://docs.cartesia.ai/api-reference/infill/bytes", "flow": "form", "path": "/infill/bytes", "body": {"left_audio": "$left", "right_audio": "$right", "model_id": "{model}", "language": "$language", "transcript": "$text", "voice_id": "$voice", "output_format[container]": "wav", "output_format[encoding]": "pcm_s16le", "output_format[sample_rate]": 48000}},
+  {"model": "ink-whisper", "id": "ink-whisper", "doc": "https://docs.cartesia.ai/api-reference/stt/transcribe", "flow": "stt", "path": "/stt", "body": {"file": "$audio", "model": "$model", "language": "$language", "timestamp_granularities[]": ["word"]}}
+ ]
+}

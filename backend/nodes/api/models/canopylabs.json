@@ -1,0 +1,7 @@
+{
+ "id": "canopylabs",
+ "maker": "Canopy Labs",
+ "models": [
+  {"key": "orpheus-3b", "title": "Orpheus 3B", "out": "audio", "zh": "像真人聊天，能写 <laugh> 这类声音", "en": "Talks like a person, with sounds like <laugh>", "inputs": [], "widgets": [{"key": "text", "kind": "text", "lines": true, "required": true}, {"key": "voice", "kind": "choice", "of": ["tara", "leah", "jess", "leo", "dan", "mia", "zac", "zoe"], "def": "tara"}, {"key": "temperature", "kind": "float", "min": 0, "max": 2, "step": 0.05, "def": 0.7, "name": "温度", "en": "Temperature"}, {"key": "repetition", "kind": "float", "min": 1.1, "max": 2, "step": 0.05, "def": 1.2, "name": "重复惩罚", "en": "Repetition penalty"}], "names": ["fal-ai/orpheus-tts", "canopylabs/orpheus-3b-0.1-ft"]}
+ ]
+}

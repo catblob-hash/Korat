@@ -1,0 +1,3 @@
+"NSCameraUsageDescription" = "Takes a photo to put into a workflow";
+"NSLocalNetworkUsageDescription" = "Connects to machines on your network that run the Korat backend";
+"NSPhotoLibraryAddUsageDescription" = "Saves generated images and videos to Photos";

@@ -1,0 +1,17 @@
+{
+ "id": "reducto",
+ "name": "Reducto",
+ "keys_url": "https://studio.reducto.ai",
+ "base": "https://platform.reducto.ai",
+ "cred": [{"key": "key", "label": "API Key"}],
+ "auth": {"kind": "header", "name": "Authorization", "value": "Bearer {cred.key}"},
+ "upload": {"send": {"method": "POST", "path": "/upload", "form": {"file": "$file"}}, "value": "{sent.file_id}"},
+ "as": "url",
+ "flows": {
+  "std": {"submit": {"method": "POST", "path": "/parse_async"}, "task": "job_id", "poll": {"method": "GET", "path": "/job/{task}", "every": 3, "status": "status", "done": ["Completed"], "failed": ["Failed"]}, "result": [{"path": "result.result.chunks.*.content", "as": "text", "join": "\n\n"}, {"get": "{poll.result.result.url}", "path": "chunks.*.content", "as": "text", "join": "\n\n"}, {"path": "result.result.chunks", "as": "json", "to": "json"}, {"get": "{poll.result.result.url}", "path": "chunks", "as": "json", "to": "json"}], "error": ["reason", "detail"]}
+ },
+ "routes": [
+  {"model": "reducto-r-1", "id": "r-1", "doc": "https://docs.reducto.ai/api-reference/parse-async", "flow": "std", "body": {"input": {"$first": ["$file", "$image"]}, "formatting": {"table_output_format": "$table"}, "settings": {"model": "$model", "page_range": {"start": "$page_from", "end": "$page_to"}}}, "rules": [{"needs": ["file", "image"]}], "mime": {"file": [".pdf", ".docx", ".pptx", ".xlsx"]}},
+  {"model": "reducto-r-1-mini", "id": "r-1-mini", "doc": "https://docs.reducto.ai/api-reference/parse-async", "flow": "std", "body": {"input": {"$first": ["$file", "$image"]}, "formatting": {"table_output_format": "$table"}, "settings": {"model": "$model", "page_range": {"start": "$page_from", "end": "$page_to"}}}, "rules": [{"needs": ["file", "image"]}], "mime": {"file": [".pdf", ".docx", ".pptx", ".xlsx"]}}
+ ]
+}

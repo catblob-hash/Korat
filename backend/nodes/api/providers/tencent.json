@@ -1,0 +1,444 @@
+{
+ "id": "tencent",
+ "name": "腾讯云 TokenHub",
+ "keys_url": "https://console.cloud.tencent.com/tokenhub/apikey",
+ "base": "https://tokenhub.tencentmaas.com",
+ "regions": [
+  {
+   "name": "中国",
+   "en": "China",
+   "base": "https://tokenhub.tencentmaas.com"
+  },
+  {
+   "name": "新加坡",
+   "en": "Singapore",
+   "base": "https://tokenhub-intl.tencentmaas.com"
+  },
+  {
+   "name": "国际站",
+   "en": "International site",
+   "base": "https://tokenhub-intl.tencentcloudmaas.com"
+  }
+ ],
+ "cred": [
+  {
+   "key": "key",
+   "label": "API Key"
+  }
+ ],
+ "auth": {
+  "kind": "header",
+  "name": "Authorization",
+  "value": "Bearer {cred.key}"
+ },
+ "flows": {
+  "asr": {"submit": {"method": "POST", "path": "/v1/wand/asrproxy/sync_transcribe"}, "result": [{"path": "output.text", "as": "text"}, {"path": "output.sentences.*", "as": "srt", "to": "srt", "cue": {"text": "text", "start": "begin_ms", "end": "end_ms", "per": 1000}}, {"path": "output.sentences", "as": "json", "to": "json"}], "error": ["error.message", "error_message"]},
+  "3d_hi3d": {"submit": {"method": "POST", "path": "/v1/api/3d/submit"}, "task": "id", "poll": {"method": "POST", "path": "/v1/api/3d/query", "body": {"model": "$model", "id": "$task"}, "every": 5, "status": "status", "done": ["completed"], "failed": ["failed"]}, "result": [{"path": "data.url", "as": "url"}], "error": ["error.message", "error_message"]},
+  "3d_tripo": {"submit": {"method": "POST", "path": "/v1/api/3d/submit"}, "task": "id", "poll": {"method": "POST", "path": "/v1/api/3d/query", "body": {"model": "$model", "id": "$task"}, "every": 5, "status": "status", "done": ["completed"], "failed": ["failed"]}, "result": [{"path": "output.model_url", "as": "url"}], "error": ["error.message", "error_message"]},
+  "3d_low": {"submit": {"method": "POST", "path": "/v1/api/3d/submit"}, "task": "id", "poll": {"method": "POST", "path": "/v1/api/3d/query", "body": {"model": "$model", "id": "$task"}, "every": 5, "status": "status", "done": ["completed"], "failed": ["failed"]}, "result": [{"path": "data.*.glb_url", "as": "url"}, {"path": "data.*.fbx_url", "as": "url"}, {"path": "data.*.obj_url", "as": "url"}, {"path": "data.*.image_url", "as": "url", "to": "preview"}], "error": ["error.message", "error_message"]},
+  "3d_uv": {"submit": {"method": "POST", "path": "/v1/api/3d/submit"}, "task": "id", "poll": {"method": "POST", "path": "/v1/api/3d/query", "body": {"model": "$model", "id": "$task"}, "every": 5, "status": "status", "done": ["completed"], "failed": ["failed"]}, "result": [{"path": "data.fbx_url", "as": "url"}, {"path": "data.obj_url", "as": "url"}, {"path": "data.uv_image_url", "as": "url", "to": "atlas"}], "error": ["error.message", "error_message"]},
+  "3d_glb": {"submit": {"method": "POST", "path": "/v1/api/3d/submit"}, "task": "id", "poll": {"method": "POST", "path": "/v1/api/3d/query", "body": {"model": "$model", "id": "$task"}, "every": 5, "status": "status", "done": ["completed"], "failed": ["failed"]}, "result": [{"path": "data.?type=glb.url", "as": "url"}, {"path": "data.*.url", "as": "zip"}], "error": ["error.message", "error_message"]},
+  "3d_any": {"submit": {"method": "POST", "path": "/v1/api/3d/submit"}, "task": "id", "poll": {"method": "POST", "path": "/v1/api/3d/query", "body": {"model": "$model", "id": "$task"}, "every": 5, "status": "status", "done": ["completed"], "failed": ["failed"]}, "result": [{"path": "data.*.url", "as": "url"}], "error": ["error.message", "error_message"]},
+  "3d": {"submit": {"method": "POST", "path": "/v1/api/3d/submit"}, "task": "id", "poll": {"method": "POST", "path": "/v1/api/3d/query", "body": {"model": "$model", "id": "$task"}, "every": 5, "status": "status", "done": ["completed"], "failed": ["failed"]}, "result": [{"path": "data.?type={format}.url", "as": "zip"}, {"path": "data.*.url", "as": "zip"}], "error": ["error.message", "error_message"]},
+  "hidream": {"submit": {"method": "POST"}, "result": [{"path": "data.*.url", "as": "url"}], "error": ["error.message"]}, "mureka": {"submit": {"method": "POST", "ok": {"path": "status", "is": ["succeeded"]}}, "result": [{"path": "choices.*.wav_url", "as": "url"}, {"path": "choices.*.flac_url", "as": "url"}, {"path": "choices.*.url", "as": "url"}], "error": ["failed_reason"]}, "magi": {"submit": {"method": "POST", "path": "/v1/wand/magi-video/generation"}, "task": "id", "poll": {"method": "GET", "path": "/v1/wand/magi-video/tasks/{task}", "every": 10, "status": "status", "done": ["succeeded"], "failed": ["failed", "canceled"]}, "result": [{"path": "output.videoUrl", "as": "url"}], "error": ["error.message"]}, "seedream": {"submit": {"method": "POST", "path": "/v1/wand/si-image/generation"}, "result": [{"path": "data.*.url", "as": "url"}], "error": ["error.message", "data.*.error.message"]}, "minimax_sound": {"submit": {"method": "POST", "ok": {"path": "base_resp.status_code", "is": [0]}}, "result": [{"path": "data.audio", "as": "url"}], "error": ["base_resp.status_msg"]}, "minimax_image": {"submit": {"method": "POST"}, "result": [{"path": "data.*.url", "as": "url"}], "error": ["error.message", "message"]}, "minimax_h3": {"submit": {"method": "POST", "path": "/v1/wand/minimax-video-v2/generation"}, "task": "task_id", "poll": {"method": "GET", "path": "/v1/wand/minimax-video-v2/tasks/{task}", "every": 5, "status": "task.status", "done": ["succeeded"], "failed": ["failed", "cancelled"]}, "result": [{"path": "task.content.url", "as": "url"}], "error": ["task.error.message"]}, "hailuo": {"submit": {"method": "POST", "path": "/v1/wand/minimax-video/generation", "ok": {"path": "base_resp.status_code", "is": [0]}}, "task": "task_id", "poll": {"method": "GET", "path": "/v1/wand/minimax-video/tasks/{task}", "every": 5, "status": "status", "done": ["Success"], "failed": ["Fail"]}, "result": [{"path": "content.url", "as": "url"}], "error": ["base_resp.status_msg"]}, "pixverse": {"submit": {"method": "POST", "ok": {"path": "ErrCode", "is": [0]}}, "task": "Resp.video_id", "poll": {"method": "GET", "path": "/v1/wand/pixverse/tasks/{task}", "every": 5, "status": "Resp.status", "done": [1], "failed": [6, 7, 8]}, "result": [{"path": "Resp.url", "as": "url"}], "error": ["ErrMsg"]}, "vidu_image": {"submit": {"method": "POST", "path": "/v1/wand/vidu-image/generation"}, "task": "task_id", "poll": {"method": "GET", "path": "/v1/wand/vidu-image/tasks/{task}", "every": 3, "status": "state", "done": ["success"], "failed": ["failed"]}, "result": [{"path": "creations.*.url", "as": "url"}], "error": ["err_code", "message"]}, "vidu": {"submit": {"method": "POST"}, "task": "task_id", "poll": {"method": "GET", "path": "/v1/wand/vidu/tasks/{task}", "every": 5, "status": "state", "done": ["success"], "failed": ["failed"]}, "result": [{"path": "creations.*.url", "as": "url"}], "error": ["err_code", "message"]}, "kling_image4": {"submit": {"method": "POST", "ok": {"path": "code", "is": [0]}}, "task": "data.id", "poll": {"method": "GET", "path": "/v1/wand/kling-image/tasks/{task}", "every": 5, "status": "data.0.status", "done": ["succeeded"], "failed": ["failed"]}, "result": [{"path": "data.0.outputs.*.url", "as": "url"}], "error": ["data.0.message", "message"]}, "kling_image": {"submit": {"method": "POST", "path": "/v1/wand/kling-image/generation", "ok": {"path": "code", "is": [0]}}, "task": "data.task_id", "poll": {"method": "GET", "path": "/v1/wand/kling-image/tasks/{task}", "every": 5, "status": "data.task_status", "done": ["succeed"], "failed": ["failed"]}, "result": [{"path": "data.task_result.series_images.*.url", "as": "url"}, {"path": "data.task_result.images.*.url", "as": "url"}], "error": ["data.task_status_msg", "message"]}, "kling": {"submit": {"method": "POST", "ok": {"path": "code", "is": [0]}}, "task": "data.id", "poll": {"method": "GET", "path": "/v1/wand/kling/tasks/{task}", "every": 5, "status": "data.0.status", "done": ["succeeded"], "failed": ["failed"]}, "result": [{"path": "data.0.outputs.*.url", "as": "url"}], "error": ["data.0.message", "message"]}, 
+  "hy_image": {
+   "submit": {
+    "method": "POST",
+    "path": "/v1/wand/hunyuan-image/generation",
+    "ok": {
+     "path": "status",
+     "is": [
+      "succeeded",
+      "partial"
+     ]
+    }
+   },
+   "result": [
+    {
+     "path": "choices.*.delta.image.url",
+     "as": "url"
+    }
+   ]
+  },
+  "panorama": {
+   "submit": {
+    "method": "POST",
+    "path": "/v1/wand/hunyuan-image/world2-panorama",
+    "ok": {
+     "path": "status",
+     "is": [
+      "succeeded"
+     ]
+    }
+   },
+   "result": [
+    {
+     "path": "data.*.super_resolution_image_url",
+     "as": "url"
+    }
+   ]
+  },
+  "hy_video": {
+   "submit": {
+    "method": "POST",
+    "path": "/v1/wand/hunyuan-video/generation"
+   },
+   "task": "task_id",
+   "poll": {
+    "method": "GET",
+    "path": "/v1/wand/hunyuan-video/tasks/{task}",
+    "every": 5,
+    "status": "status",
+    "done": [
+     "succeeded"
+    ],
+    "failed": [
+     "failed"
+    ]
+   },
+   "result": [
+    {
+     "path": "videos.*.url",
+     "as": "url"
+    }
+   ]
+  },
+  "vega_image": {
+   "submit": {
+    "method": "POST",
+    "path": "/v1/wand/vega-images/generations"
+   },
+   "task": "task_id",
+   "poll": {
+    "method": "GET",
+    "path": "/v1/wand/vega-images/tasks/{task}",
+    "every": 3,
+    "status": "status",
+    "done": [
+     "completed"
+    ],
+    "failed": [
+     "failed",
+     "cancelled",
+     "incomplete"
+    ]
+   },
+   "result": [
+    {
+     "path": "data.*.url",
+     "as": "url"
+    }
+   ]
+  },
+  "vega_video": {
+   "submit": {
+    "method": "POST",
+    "path": "/v1/wand/vega-videos/tasks"
+   },
+   "task": "id",
+   "poll": {
+    "method": "GET",
+    "path": "/v1/wand/vega-videos/tasks/{task}",
+    "every": 5,
+    "status": "status",
+    "done": [
+     "succeeded"
+    ],
+    "failed": [
+     "failed"
+    ]
+   },
+   "result": [
+    {
+     "path": "content.video_url",
+     "as": "url"
+    }
+   ]
+  },
+  "vega_rtc": {
+   "submit": {
+    "method": "POST",
+    "path": "/v1/wand/vega-videos-rtc/generation/async"
+   },
+   "task": "task_id",
+   "poll": {
+    "method": "GET",
+    "path": "/v1/wand/vega-videos-rtc/tasks/{task}",
+    "every": 5,
+    "status": "task.status",
+    "done": [
+     "succeeded"
+    ],
+    "failed": [
+     "failed"
+    ]
+   },
+   "result": [
+    {
+     "path": "task.content.url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "task.error"
+   ]
+  },
+  "motion": {
+   "submit": {
+    "method": "POST",
+    "path": "/v1/wand/vega-motion"
+   },
+   "task": "task_id",
+   "poll": {
+    "method": "GET",
+    "path": "/v1/wand/vega-motion/tasks/{task}",
+    "every": 10,
+    "status": "status",
+    "done": [
+     "SUCCEEDED"
+    ],
+    "failed": [
+     "FAILED"
+    ]
+   },
+   "result": [
+    {
+     "path": "result.video_url",
+     "as": "url"
+    }
+   ]
+  },
+  "previs": {
+   "submit": {
+    "method": "POST",
+    "path": "/v1/wand/videos/previs"
+   },
+   "task": "task_id",
+   "poll": {
+    "method": "POST",
+    "path": "/v1/wand/videos/previs/query",
+    "every": 10,
+    "status": "status",
+    "done": [
+     "success"
+    ],
+    "failed": [
+     "failed"
+    ],
+    "body": {
+     "model": "{model}",
+     "task_id": "{task}"
+    }
+   },
+   "result": [
+    {
+     "path": "video_url",
+     "as": "url"
+    }
+   ],
+   "error": [
+    "error_message"
+   ]
+  },
+  "yt": {
+   "submit": {
+    "method": "POST",
+    "path": "/v1/api/video/submit"
+   },
+   "task": "id",
+   "poll": {
+    "method": "POST",
+    "path": "/v1/api/video/query",
+    "every": 5,
+    "status": "status",
+    "done": [
+     "completed"
+    ],
+    "failed": [
+     "failed"
+    ],
+    "body": {
+     "model": "{model}",
+     "id": "{task}"
+    },
+    "progress": "progress"
+   },
+   "result": [
+    {
+     "path": "data.url",
+     "as": "url"
+    }
+   ]
+  },
+  "dubbing": {
+   "submit": {
+    "method": "POST",
+    "path": "/v1/wand/dubbing/async_generation"
+   },
+   "task": "id",
+   "poll": {
+    "method": "GET",
+    "path": "/v1/wand/dubbing/tasks/{task}",
+    "every": 10,
+    "status": "status",
+    "done": [
+     "completed"
+    ],
+    "failed": [
+     "failed"
+    ]
+   },
+   "result": [
+    {
+     "path": "output.result_url",
+     "as": "url"
+    }
+   ]
+  },
+  "tool": {
+   "submit": {
+    "method": "POST",
+    "path": "/v1/wand/tool/{model}"
+   },
+   "task": "task_id",
+   "poll": {
+    "method": "GET",
+    "path": "/v1/wand/tool/{model}/tasks/{task}",
+    "every": 3,
+    "status": "status",
+    "done": [
+     "completed"
+    ],
+    "failed": [
+     "failed"
+    ],
+    "progress": "progress"
+   },
+   "result": [
+    {
+     "path": "output.file_url",
+     "as": "url"
+    }
+   ]
+  },
+  "tenlai": {
+   "submit": {
+    "method": "POST",
+    "path": "/v1/tenlai/ttsproxy/text_to_voice"
+   },
+   "result": [
+    {
+     "path": "data.audio_url",
+     "as": "base64"
+    }
+   ]
+  }
+ },
+ "as": "data",
+ "options": [{"key": "watermark", "kind": "toggle", "def": false, "tip": "只管会打水印的模型", "tip_en": "Only for models that can add one", "changes": true}],
+ "routes": [
+  {"model": "hy-image-3-5", "id": "hy-image-v3.5", "doc": "https://cloud.tencent.com/document/product/1823/135745", "flow": "hy_image", "map": {"resolution": {"1K": 2359296, "2K": 4194304}}, "variants": [{"if": ["image"], "body": {"model": "{model}", "task_type": "image2image", "messages": [{"role": "user", "content": [{"$each": "image", "$as": {"type": "image_url", "image_url": {"url": "$item"}}}, {"type": "text", "text": "$prompt"}]}], "generation_mode": "$edit", "size": "{width}x{height}", "generate_max_pixels": {"$if": ["!width"], "$value": "$resolution"}, "seed": "$seed"}}, {"body": {"model": "{model}", "task_type": "text2image", "messages": [{"role": "user", "content": "$prompt"}], "generation_mode": "$kind", "size": "{width}x{height}", "generate_max_pixels": {"$if": ["!width"], "$value": "$resolution"}, "seed": "$seed"}}]},
+  {"model": "hy-world2-panorama", "id": "hy-world2-panorama", "doc": "https://cloud.tencent.com/document/product/1823/136578", "flow": "panorama", "body": {"model": "{model}", "prompt": "$prompt"}},
+  {"model": "hy-video-1-5", "id": "hy-video-v1.5", "doc": "https://cloud.tencent.com/document/product/1823/137202", "flow": "hy_video", "body": {"model": "{model}", "prompt": "$prompt", "negative_prompt": "$negative", "image": "$first_frame", "aspect_ratio": {"$if": "!first_frame", "$value": "$aspect"}, "revise": {"$if": "enhance", "$value": true}, "seed": "$seed"}},
+  {"model": "wand-vega-image-1-5-pro", "id": "wand-vega-image-1.5-pro", "doc": "https://cloud.tencent.com/document/product/1823/137203", "flow": "vega_image", "body": {"model": "{model}", "prompt": "$prompt", "size": "{width}x{height}", "output_format": "png"}},
+  {"model": "wand-vega-image-1-0-pro", "id": "wand-vega-image-pro", "doc": "https://cloud.tencent.com/document/product/1823/137203", "flow": "vega_image", "body": {"model": "{model}", "prompt": "$prompt", "size": "{width}x{height}", "output_format": "png"}},
+  {"model": "wand-vega-image-1-0-flash", "id": "wand-vega-image-flash", "doc": "https://cloud.tencent.com/document/product/1823/137203", "flow": "vega_image", "body": {"model": "{model}", "prompt": "$prompt", "size": "{width}x{height}", "output_format": "png"}},
+  {"model": "wand-vega-image-1-0-lite", "id": "wand-vega-image-lite", "doc": "https://cloud.tencent.com/document/product/1823/137203", "flow": "vega_image", "body": {"model": "{model}", "prompt": "$prompt", "size": "{width}x{height}", "output_format": "png"}},
+  {"model": "wand-vega-video-1-0-lite", "id": "wand-vega-video-1.0-lite", "doc": "https://cloud.tencent.com/document/product/1823/138195", "flow": "vega_video", "body": {"model": "{model}", "content": [{"type": "text", "text": "$prompt"}], "resolution": "$resolution", "ratio": "$aspect", "duration": "$seconds"}},
+  {"model": "wand-vega-video-1-0-rtc", "id": "wand-vega-video-1.0-rtc", "doc": "https://cloud.tencent.com/document/product/1823/142371", "flow": "vega_rtc", "map": {"enhance": {"off": 0, "standard": 1, "advanced": 2}}, "body": {"model": "{model}", "content": [{"type": "text", "text": "$prompt"}], "duration": "$seconds", "resolution": "$resolution", "ratio": "$aspect", "enable_ir": "$enhance"}},
+  {"model": "wand-vega-motion-1-0-lite", "id": "wand-vega-motion-1.0-lite", "doc": "https://cloud.tencent.com/document/product/1823/142059", "flow": "motion", "body": {"model": "{model}", "type": 0, "mode": 0, "prompt": "$prompt", "target_seconds": "$seconds", "resolution": "1080p", "narration": "$narration", "voice": {"$if": "narration!=off", "$value": "$voice"}, "avatar": {"$if": "narration!=off", "$value": "$avatar"}}},
+  {"model": "wand-vega-previs-1-0-pro", "id": "wand-vega-previs-1.0-pro", "doc": "https://cloud.tencent.com/document/product/1823/141292", "flow": "previs", "body": {"model": "{model}", "contents": [{"type": "text", "text": "$prompt"}], "settings": {"aspect_ratio": "$aspect"}}},
+  {"model": "wand-vega-previs-1-0-flash", "id": "wand-vega-previs-1.0-flash", "doc": "https://cloud.tencent.com/document/product/1823/141292", "flow": "previs", "body": {"model": "{model}", "contents": [{"type": "text", "text": "$prompt"}], "settings": {"aspect_ratio": "$aspect"}}},
+  {"model": "wand-vega-previs-1-0-lite", "id": "wand-vega-previs-1.0-lite", "doc": "https://cloud.tencent.com/document/product/1823/141292", "flow": "previs", "body": {"model": "{model}", "contents": [{"type": "text", "text": "$prompt"}], "settings": {"aspect_ratio": "$aspect"}}},
+  {"model": "yt-video-2-0", "id": "yt-video-2.0", "doc": "https://cloud.tencent.com/document/product/1823/135716", "flow": "yt", "as": "base64", "body": {"model": "{model}", "image": {"base64": "$first_frame"}, "prompt": "$prompt", "resolution": "$resolution", "fps": "$fps", "logo_add": {"$first": [{"$if": "opt.watermark", "$value": 1}, 0]}}},
+  {"model": "tenlai-tts-1-0", "id": "tenlai-tts-v1.0", "doc": "https://cloud.tencent.com/document/product/1823/140153", "flow": "tenlai", "map": {"voice": {"云晓芙": 402000, "云小团": 402001, "云大围": 402002, "云大渊": 403015, "云小驰": 403016, "云嘉言": 403017, "云佳宁": 403018, "云小柚": 403019, "云小灵": 403020, "云大岩": 403021, "云阿锦": 404003, "云佳蓉": 404004, "云嘉尔": 403009, "云嘉和": 403010, "云嘉瑜": 403011, "云嘉辉": 403012, "云小璇": 403013, "云佳洁": 403014, "云佳妍（广）": 404000, "云阿仁（广）": 404001, "云佳妍（港）": 404002, "云小朵": 403000, "云小和": 403001, "云小帅": 403002, "云小天": 403003, "云大川": 403004, "云雅琴": 403005, "YunMia": 403006, "YunLeo": 403007, "云小洋": 403008}}, "body": {"model": "{model}", "text": "$text", "voice_setting": {"voice_id": "$voice", "speed": "$speed", "volume": "$volume"}, "audio_setting": {"sample_rate": 24000}, "output_format": "mp3"}},
+  {"model": "wand-dubbing-clone-1", "id": "wand-dubbing-clone-v1", "doc": "https://cloud.tencent.com/document/product/1823/135800", "flow": "dubbing", "body": {"model": "{model}", "input_url": "$video", "src_language": "$source", "dst_language": "$language"}},
+  {"model": "wand-dubbing-clone-2", "id": "wand-dubbing-clone-v2", "doc": "https://cloud.tencent.com/document/product/1823/135800", "flow": "dubbing", "body": {"model": "{model}", "input_url": "$video", "src_language": "$source", "dst_language": "$language"}},
+  {"model": "wand-video-enhance-premium", "id": "video-enhance-premium", "doc": "https://cloud.tencent.com/document/product/1823/141378", "flow": "tool", "body": {"video_url": "$video", "resolution": "{width}x{height}", "fps": "$fps"}},
+  {"model": "wand-video-interpolate-frames", "id": "video-interpolate-frames", "doc": "https://cloud.tencent.com/document/product/1823/141382", "flow": "tool", "body": {"video_url": "$video", "fps": "$fps", "resolution": "{width}x{height}"}},
+  {"model": "wand-video-enhance-color", "id": "video-enhance-color", "doc": "https://cloud.tencent.com/document/product/1823/141383", "flow": "tool", "body": {"video_url": "$video", "level": "$strength"}},
+  {"model": "wand-video-erase", "id": "video-erase", "doc": "https://cloud.tencent.com/document/product/1823/141385", "flow": "tool", "body": {"video_url": "$video", "version": "$quality"}},
+  {"model": "wand-video-privacy-mask", "id": "video-privacy-mask", "doc": "https://cloud.tencent.com/document/product/1823/141386", "flow": "tool", "body": {"video_url": "$video", "target": "$target", "effect": "$effect"}},
+  {"model": "wand-dubbing", "id": "dubbing", "doc": "https://cloud.tencent.com/document/product/1823/141387", "flow": "tool", "body": {"video_url": "$video", "dst_language": "$language"}},
+  {"model": "wand-image-super-resolution", "id": "image-super-resolution", "doc": "https://cloud.tencent.com/document/product/1823/141379", "flow": "tool", "body": {"image_url": "$image", "mode": {"$if": ["width", "height"], "$value": "fixed"}, "percent": "$scale", "width": {"$if": "height", "$value": "$width"}, "height": {"$if": "width", "$value": "$height"}}},
+  {"model": "wand-image-outpainting", "id": "image-outpainting", "doc": "https://cloud.tencent.com/document/product/1823/141381", "flow": "tool", "body": {"image_url": "$image", "aspect_ratio": "$aspect", "width": "$width", "height": "$height"}},
+  {"model": "wand-image-cutout", "id": "image-cutout", "doc": "https://cloud.tencent.com/document/product/1823/141384", "flow": "tool", "body": {"image_url": "$image", "version": "$quality"}},
+  {"model": "wand-image-repair", "id": "image-repair", "doc": "https://cloud.tencent.com/document/product/1823/142196", "flow": "tool", "body": {"image_url": "$image"}},
+  {"model": "wand-image-erase-1-0", "id": "image-erase-1.0", "doc": "https://cloud.tencent.com/document/product/1823/142197", "flow": "tool", "body": {"image_url": "$image", "prompt": "$prompt"}},
+  {"model": "wand-image-beauty-1-0", "id": "image-beauty-1.0", "doc": "https://cloud.tencent.com/document/product/1823/142198", "flow": "tool", "body": {"image_url": "$image", "prompt": "$prompt"}},
+  {"model": "wand-audio-denoise", "id": "audio-denoise", "doc": "https://cloud.tencent.com/document/product/1823/141389", "flow": "tool", "body": {"audio_url": "$audio", "container": "flac", "codec": "flac", "sample_rate": "$sample_rate"}},
+  {"model": "wand-audio-separate", "id": "audio-separate", "doc": "https://cloud.tencent.com/document/product/1823/141390", "flow": "tool", "body": {"audio_url": "$audio", "container": "flac", "codec": "flac", "sample_rate": "$sample_rate", "track": "$track", "scene": "$scene"}, "map": {"track": {"Vocal": ["Vocal"], "Background": ["Background"], "Sound": ["Sound"], "Background + Sound": ["Background", "Sound"], "Vocal + Sound": ["Vocal", "Sound"]}}},
+  {"model": "kling-4-0", "id": "kling-video-v4", "doc": "https://cloud.tencent.com/document/product/1823/135742", "flow": "kling", "map": {"hdr": {"true": "hdr", "false": "sdr"}}, "lacks": ["video", "reference_video"], "variants": [{"if": ["!first_frame", "!middle_frame", "!last_frame", "!reference", "!element", "!voice"], "path": "/v1/wand/kling/text-to-video", "body": {"model": "$model", "prompt": "$prompt", "settings": {"resolution": "$resolution", "dynamic_range": "$hdr", "aspect_ratio": {"$if": "aspect!=adaptive", "$value": "$aspect"}, "duration": "$seconds"}}}, {"path": "/v1/wand/kling/omni-video", "body": {"model": "$model", "contents": [{"type": "prompt", "text": "$prompt"}, {"$if": "first_frame", "type": "first_frame", "url": "$first_frame"}, {"$if": "middle_frame>0", "type": "middle_frame", "url": "$middle_frame.0"}, {"$if": "middle_frame>1", "type": "middle_frame", "url": "$middle_frame.1"}, {"$if": "middle_frame>2", "type": "middle_frame", "url": "$middle_frame.2"}, {"$if": "middle_frame>3", "type": "middle_frame", "url": "$middle_frame.3"}, {"$if": "middle_frame>4", "type": "middle_frame", "url": "$middle_frame.4"}, {"$if": "middle_frame>5", "type": "middle_frame", "url": "$middle_frame.5"}, {"$if": "middle_frame>6", "type": "middle_frame", "url": "$middle_frame.6"}, {"$if": "middle_frame>7", "type": "middle_frame", "url": "$middle_frame.7"}, {"$if": "reference>0", "type": "refer_image", "url": "$reference.0"}, {"$if": "reference>1", "type": "refer_image", "url": "$reference.1"}, {"$if": "reference>2", "type": "refer_image", "url": "$reference.2"}, {"$if": "reference>3", "type": "refer_image", "url": "$reference.3"}, {"$if": "reference>4", "type": "refer_image", "url": "$reference.4"}, {"$if": "reference>5", "type": "refer_image", "url": "$reference.5"}, {"$if": "reference>6", "type": "refer_image", "url": "$reference.6"}, {"$if": "reference>7", "type": "refer_image", "url": "$reference.7"}, {"$if": "reference>8", "type": "refer_image", "url": "$reference.8"}, {"$if": "reference>9", "type": "refer_image", "url": "$reference.9"}, {"$if": "last_frame", "type": "last_frame", "url": "$last_frame"}, {"$if": "element", "type": "element", "element_id": "$element"}, {"$if": "voice", "type": "voice", "voice_id": "$voice", "id": "voice_1"}], "settings": {"resolution": "$resolution", "dynamic_range": "$hdr", "aspect_ratio": "$aspect", "duration": "$seconds"}}}], "of": {"aspect": ["adaptive", "21:9", "16:9", "9:16", "1:1"]}},
+  {"model": "kling-4-0-flash", "id": "kling-video-v4-flash", "doc": "https://cloud.tencent.com/document/product/1823/135742", "flow": "kling", "lacks": ["video", "reference_video"], "variants": [{"if": ["!first_frame", "!reference", "!element"], "path": "/v1/wand/kling/text-to-video", "body": {"model": "$model", "prompt": "$prompt", "settings": {"resolution": "720p", "aspect_ratio": {"$if": "aspect!=adaptive", "$value": "$aspect"}, "duration": "$seconds"}}}, {"path": "/v1/wand/kling/omni-video", "body": {"model": "$model", "contents": [{"type": "prompt", "text": "$prompt"}, {"$if": "first_frame", "type": "first_frame", "url": "$first_frame"}, {"$if": "reference>0", "type": "refer_image", "url": "$reference.0"}, {"$if": "reference>1", "type": "refer_image", "url": "$reference.1"}, {"$if": "reference>2", "type": "refer_image", "url": "$reference.2"}, {"$if": "reference>3", "type": "refer_image", "url": "$reference.3"}, {"$if": "reference>4", "type": "refer_image", "url": "$reference.4"}, {"$if": "reference>5", "type": "refer_image", "url": "$reference.5"}, {"$if": "reference>6", "type": "refer_image", "url": "$reference.6"}, {"$if": "reference>7", "type": "refer_image", "url": "$reference.7"}, {"$if": "reference>8", "type": "refer_image", "url": "$reference.8"}, {"$if": "reference>9", "type": "refer_image", "url": "$reference.9"}, {"$if": "element", "type": "element", "element_id": "$element"}], "settings": {"aspect_ratio": "$aspect", "duration": "$seconds", "resolution": "720p"}}}], "of": {"aspect": ["adaptive", "21:9", "16:9", "9:16", "1:1"]}},
+  {"model": "kling-3-0-turbo", "id": "kling-video-v3-turbo", "doc": "https://cloud.tencent.com/document/product/1823/135742", "flow": "kling", "variants": [{"if": ["!first_frame"], "path": "/v1/wand/kling/text-to-video", "body": {"model": "$model", "prompt": "$prompt", "settings": {"resolution": "$resolution", "aspect_ratio": "$aspect", "duration": "$seconds"}}}, {"path": "/v1/wand/kling/image-to-video", "body": {"model": "$model", "contents": [{"type": "prompt", "text": "$prompt"}, {"$if": "first_frame", "type": "first_frame", "url": "$first_frame"}], "settings": {"resolution": "$resolution", "duration": "$seconds"}}}]},
+  {"model": "kling-3-0", "id": "kling-video-v3", "doc": "https://cloud.tencent.com/document/product/1823/135742", "flow": "kling", "map": {"sound": {"true": "native", "false": "off"}}, "variants": [{"if": ["!first_frame", "!last_frame", "!element"], "path": "/v1/wand/kling/text-to-video", "body": {"model": "$model", "prompt": "$prompt", "settings": {"multi_shot": "$shots", "audio": "$sound", "resolution": "$resolution", "aspect_ratio": "$aspect", "duration": "$seconds"}}}, {"path": "/v1/wand/kling/image-to-video", "body": {"model": "$model", "contents": [{"type": "prompt", "text": "$prompt"}, {"$if": "first_frame", "type": "first_frame", "url": "$first_frame"}, {"$if": "last_frame", "type": "last_frame", "url": "$last_frame"}, {"$if": "element", "type": "element", "element_id": "$element"}], "settings": {"multi_shot": "$shots", "audio": "$sound", "resolution": "$resolution", "duration": "$seconds"}}}]},
+  {"model": "kling-3-0-omni", "id": "kling-video-v3-omni", "doc": "https://cloud.tencent.com/document/product/1823/135742", "flow": "kling", "map": {"sound": {"true": "native", "false": "off"}}, "path": "/v1/wand/kling/omni-video", "body": {"model": "$model", "contents": [{"type": "prompt", "text": "$prompt"}, {"$if": "first_frame", "type": "first_frame", "url": "$first_frame"}, {"$if": "reference>0", "type": "refer_image", "url": "$reference.0"}, {"$if": "reference>1", "type": "refer_image", "url": "$reference.1"}, {"$if": "reference>2", "type": "refer_image", "url": "$reference.2"}, {"$if": "reference>3", "type": "refer_image", "url": "$reference.3"}, {"$if": "reference>4", "type": "refer_image", "url": "$reference.4"}, {"$if": "reference>5", "type": "refer_image", "url": "$reference.5"}, {"$if": "reference>6", "type": "refer_image", "url": "$reference.6"}, {"$if": "last_frame", "type": "last_frame", "url": "$last_frame"}, {"$if": "element", "type": "element", "element_id": "$element"}, {"$if": "reference_video", "type": "feature_video", "url": "$reference_video"}, {"$if": "video", "type": "base_video", "url": "$video"}], "settings": {"multi_shot": {"$first": [{"$if": "video", "$value": false}, {"$if": "reference_video", "$value": true}, "$shots"]}, "audio": {"$first": [{"$if": "reference_video", "$value": "off"}, {"$if": ["video", "sound"], "$value": "original"}, {"$if": "video", "$value": "off"}, "$sound"]}, "resolution": "$resolution", "aspect_ratio": {"$if": ["!first_frame", "!video"], "$value": "$aspect"}, "duration": "$seconds"}}},
+  {"model": "kling-o1", "id": "kling-video-o1", "doc": "https://cloud.tencent.com/document/product/1823/135742", "flow": "kling", "path": "/v1/wand/kling/omni-video", "body": {"model": "$model", "contents": [{"type": "prompt", "text": "$prompt"}, {"$if": "first_frame", "type": "first_frame", "url": "$first_frame"}, {"$if": "reference>0", "type": "refer_image", "url": "$reference.0"}, {"$if": "reference>1", "type": "refer_image", "url": "$reference.1"}, {"$if": "reference>2", "type": "refer_image", "url": "$reference.2"}, {"$if": "reference>3", "type": "refer_image", "url": "$reference.3"}, {"$if": "reference>4", "type": "refer_image", "url": "$reference.4"}, {"$if": "reference>5", "type": "refer_image", "url": "$reference.5"}, {"$if": "reference>6", "type": "refer_image", "url": "$reference.6"}, {"$if": "last_frame", "type": "last_frame", "url": "$last_frame"}, {"$if": "element", "type": "element", "element_id": "$element"}, {"$if": "reference_video", "type": "feature_video", "url": "$reference_video"}, {"$if": "video", "type": "base_video", "url": "$video"}], "settings": {"resolution": "$resolution", "aspect_ratio": {"$if": ["!first_frame", "!video"], "$value": "$aspect"}, "duration": "$seconds", "audio": "off"}}},
+  {"model": "kling-2-6", "id": "kling-video-v2.6", "doc": "https://cloud.tencent.com/document/product/1823/135742", "flow": "kling", "map": {"sound": {"true": "native", "false": "off"}}, "variants": [{"if": ["!first_frame", "!last_frame"], "path": "/v1/wand/kling/text-to-video", "body": {"model": "$model", "prompt": "$prompt", "settings": {"audio": "$sound", "resolution": "$resolution", "aspect_ratio": "$aspect", "duration": "$seconds"}}}, {"path": "/v1/wand/kling/image-to-video", "body": {"model": "$model", "contents": [{"type": "prompt", "text": "$prompt"}, {"$if": "first_frame", "type": "first_frame", "url": "$first_frame"}, {"$if": "last_frame", "type": "last_frame", "url": "$last_frame"}, {"$if": ["voice", "sound=true"], "type": "voice", "voice_id": "$voice", "id": "voice_1"}], "settings": {"audio": "$sound", "resolution": "$resolution", "duration": "$seconds"}}}]},
+  {"model": "kling-2-5-turbo", "id": "kling-video-v2.5-turbo", "doc": "https://cloud.tencent.com/document/product/1823/135742", "flow": "kling", "variants": [{"if": ["!first_frame", "!last_frame"], "path": "/v1/wand/kling/text-to-video", "body": {"model": "$model", "prompt": "$prompt", "settings": {"resolution": "$resolution", "aspect_ratio": "$aspect", "duration": "$seconds"}}}, {"path": "/v1/wand/kling/image-to-video", "body": {"model": "$model", "contents": [{"type": "prompt", "text": "$prompt"}, {"$if": "first_frame", "type": "first_frame", "url": "$first_frame"}, {"$if": "last_frame", "type": "last_frame", "url": "$last_frame"}], "settings": {"resolution": "$resolution", "duration": "$seconds"}}}]},
+  {"model": "kling-image-4-0", "id": "kling-image-v4", "doc": "https://cloud.tencent.com/document/product/1823/138803", "flow": "kling_image4", "as": "base64", "path": "/v1/wand/kling-image/image-generation", "body": {"model": "$model", "contents": [{"type": "prompt", "text": "$prompt"}, {"$if": "image>0", "type": "refer_image", "url": "$image.0", "id": "image_1"}, {"$if": "image>1", "type": "refer_image", "url": "$image.1", "id": "image_2"}, {"$if": "image>2", "type": "refer_image", "url": "$image.2", "id": "image_3"}, {"$if": "image>3", "type": "refer_image", "url": "$image.3", "id": "image_4"}, {"$if": "image>4", "type": "refer_image", "url": "$image.4", "id": "image_5"}, {"$if": "image>5", "type": "refer_image", "url": "$image.5", "id": "image_6"}, {"$if": "image>6", "type": "refer_image", "url": "$image.6", "id": "image_7"}, {"$if": "image>7", "type": "refer_image", "url": "$image.7", "id": "image_8"}, {"$if": "image>8", "type": "refer_image", "url": "$image.8", "id": "image_9"}, {"$if": "image>9", "type": "refer_image", "url": "$image.9", "id": "image_10"}, {"$if": "element", "type": "element", "element_id": "$element", "id": "element_1"}], "settings": {"result_type": {"$first": [{"$if": "series", "$value": "series"}, "single"]}, "n": {"$if": "!series", "$value": "$count"}, "series_amount": {"$if": "series", "$value": "$series_count"}, "resolution": "$resolution", "aspect_ratio": "$aspect"}}},
+  {"model": "kling-image-4-0-long", "id": "kling-image-v4-long", "doc": "https://cloud.tencent.com/document/product/1823/138803", "flow": "kling_image4", "as": "base64", "path": "/v1/wand/kling-image/long-image-generation", "body": {"model": "$model", "contents": [{"type": "prompt", "text": "$prompt"}, {"$if": ["image>0", "skill=ecommerce"], "type": "refer_image", "url": "$image.0", "id": "image_1"}, {"$if": ["image>1", "skill=ecommerce"], "type": "refer_image", "url": "$image.1", "id": "image_2"}, {"$if": ["image>2", "skill=ecommerce"], "type": "refer_image", "url": "$image.2", "id": "image_3"}, {"$if": ["style", "skill=webpage"], "type": "style_refer_image", "url": "$style", "id": "style"}, {"$if": ["subject", "skill=webpage"], "type": "subject_refer_image", "url": "$subject", "id": "subject"}], "settings": {"skill": "$skill", "length": {"$if": "skill=ecommerce", "$value": "$length"}, "resolution": "$resolution"}}},
+  {"model": "kling-image-3-0", "id": "kling-image-v3", "doc": "https://cloud.tencent.com/document/product/1823/138803", "flow": "kling_image", "as": "base64", "lacks": ["element"], "body": {"model": "$model", "prompt": "$prompt", "image": "$image", "aspect_ratio": "$aspect", "resolution": "$resolution", "n": "$count"}},
+  {"model": "kling-image-3-0-omni", "id": "kling-image-v3-omni", "doc": "https://cloud.tencent.com/document/product/1823/138803", "flow": "kling_image", "as": "base64", "lacks": ["element"], "body": {"model": "$model", "prompt": "$prompt", "image_list": "$image", "aspect_ratio": {"$first": [{"$if": "image", "$value": "$aspect"}, {"$if": "aspect!=auto", "$value": "$aspect"}, "16:9"]}, "resolution": "$resolution", "result_type": {"$first": [{"$if": "series", "$value": "series"}, "single"]}, "n": {"$if": "!series", "$value": "$count"}, "series_amount": {"$if": "series", "$value": "$series_count"}}},
+  {"model": "kling-image-o1", "id": "kling-image-o1", "doc": "https://cloud.tencent.com/document/product/1823/138803", "flow": "kling_image", "as": "base64", "lacks": ["element"], "body": {"model": "$model", "prompt": "$prompt", "image_list": "$image", "aspect_ratio": {"$first": [{"$if": "image", "$value": "$aspect"}, {"$if": "aspect!=auto", "$value": "$aspect"}, "16:9"]}, "resolution": "$resolution", "n": "$count"}},
+  {"model": "vidu-q4-preview", "id": "vidu-video-q4-preview", "doc": "https://cloud.tencent.com/document/product/1823/135756", "flow": "vidu", "variants": [{"if": ["first_frame"], "path": "/v1/wand/vidu/image-to-video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "audio": "$sound", "audio_type": {"$if": "sound", "$value": "all"}, "images": ["$first_frame"]}}, {"path": "/v1/wand/vidu/reference-to-video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "audio": "$sound", "audio_type": {"$if": "sound", "$value": "all"}, "aspect_ratio": "$aspect", "subjects": [{"$if": "reference>0", "name": "1", "images": ["$reference.0"]}, {"$if": "reference>1", "name": "2", "images": ["$reference.1"]}, {"$if": "reference>2", "name": "3", "images": ["$reference.2"]}, {"$if": "reference>3", "name": "4", "images": ["$reference.3"]}, {"$if": "reference>4", "name": "5", "images": ["$reference.4"]}, {"$if": "reference>5", "name": "6", "images": ["$reference.5"]}, {"$if": "reference>6", "name": "7", "images": ["$reference.6"]}, {"$if": "reference>7", "name": "8", "images": ["$reference.7"]}, {"$if": "reference>8", "name": "9", "images": ["$reference.8"]}, {"$if": "reference>9", "name": "10", "images": ["$reference.9"]}, {"$if": "reference>10", "name": "11", "images": ["$reference.10"]}, {"$if": "reference>11", "name": "12", "images": ["$reference.11"]}, {"$if": "reference>12", "name": "13", "images": ["$reference.12"]}, {"$if": "reference>13", "name": "14", "images": ["$reference.13"]}, {"$if": "reference>14", "name": "15", "images": ["$reference.14"]}]}}], "lacks": ["last_frame", "audio"]},
+  {"model": "vidu-q3-pro", "id": "vidu-video-q3-pro", "doc": "https://cloud.tencent.com/document/product/1823/135756", "flow": "vidu", "variants": [{"if": ["last_frame"], "path": "/v1/wand/vidu/start-end-to-video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "audio": "$sound", "audio_type": {"$if": "sound", "$value": "all"}, "images": ["$first_frame", "$last_frame"]}}, {"if": ["first_frame"], "path": "/v1/wand/vidu/image-to-video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "audio": "$sound", "audio_type": {"$if": "sound", "$value": "all"}, "images": ["$first_frame"]}}, {"path": "/v1/wand/vidu/text-to-video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "audio": "$sound", "audio_type": {"$if": "sound", "$value": "all"}, "aspect_ratio": "$aspect"}}]},
+  {"model": "vidu-q3-turbo", "id": "vidu-video-q3-turbo", "doc": "https://cloud.tencent.com/document/product/1823/135756", "flow": "vidu", "variants": [{"if": ["last_frame"], "path": "/v1/wand/vidu/start-end-to-video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "audio": "$sound", "audio_type": {"$if": "sound", "$value": "all"}, "images": ["$first_frame", "$last_frame"]}}, {"if": ["first_frame"], "path": "/v1/wand/vidu/image-to-video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "audio": "$sound", "audio_type": {"$if": "sound", "$value": "all"}, "images": ["$first_frame"]}}, {"if": ["reference"], "path": "/v1/wand/vidu/reference-to-video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "audio": "$sound", "audio_type": {"$if": "sound", "$value": "all"}, "aspect_ratio": "$aspect", "images": "$reference"}}, {"path": "/v1/wand/vidu/text-to-video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "audio": "$sound", "audio_type": {"$if": "sound", "$value": "all"}, "aspect_ratio": "$aspect"}}], "of": {"aspect": ["16:9", "9:16", "1:1", "4:3", "3:4"]}},
+  {"model": "vidu-q3", "id": "vidu-video-q3", "doc": "https://cloud.tencent.com/document/product/1823/135756", "flow": "vidu", "path": "/v1/wand/vidu/reference-to-video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "audio": "$sound", "audio_type": {"$if": "sound", "$value": "all"}, "aspect_ratio": "$aspect", "images": "$reference"}, "of": {"aspect": ["16:9", "9:16", "1:1", "4:3", "3:4"]}},
+  {"model": "vidu-q2-pro", "id": "vidu-video-q2-pro", "doc": "https://cloud.tencent.com/document/product/1823/135756", "flow": "vidu", "variants": [{"if": ["last_frame"], "path": "/v1/wand/vidu/start-end-to-video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "images": ["$first_frame", "$last_frame"]}}, {"if": ["first_frame"], "path": "/v1/wand/vidu/image-to-video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "audio": "$sound", "audio_type": {"$if": "sound", "$value": "all"}, "voice_id": {"$if": "sound", "$value": "$voice"}, "images": ["$first_frame"]}}, {"if": ["sound"], "path": "/v1/wand/vidu/reference-to-video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "audio": "$sound", "audio_type": {"$if": "sound", "$value": "all"}, "aspect_ratio": "$aspect", "subjects": [{"$if": "reference>0", "name": "1", "images": ["$reference.0"]}, {"$if": "reference>1", "name": "2", "images": ["$reference.1"]}, {"$if": "reference>2", "name": "3", "images": ["$reference.2"]}, {"$if": "reference>3", "name": "4", "images": ["$reference.3"]}, {"$if": "video", "name": "video1", "videos": ["$video.0"]}]}}, {"path": "/v1/wand/vidu/reference-to-video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "aspect_ratio": "$aspect", "images": "$reference", "videos": "$video"}}], "of": {"aspect": ["16:9", "9:16", "1:1", "4:3", "3:4"]}, "lacks": ["keyframe"], "max": {"reference": 4, "video": 1}},
+  {"model": "vidu-q2-turbo", "id": "vidu-video-q2-turbo", "doc": "https://cloud.tencent.com/document/product/1823/135756", "flow": "vidu", "variants": [{"if": ["last_frame"], "path": "/v1/wand/vidu/start-end-to-video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "images": ["$first_frame", "$last_frame"]}}, {"path": "/v1/wand/vidu/image-to-video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "audio": "$sound", "audio_type": {"$if": "sound", "$value": "all"}, "voice_id": {"$if": "sound", "$value": "$voice"}, "images": ["$first_frame"]}}], "lacks": ["keyframe"]},
+  {"model": "vidu-q2", "id": "vidu-video-q2", "doc": "https://cloud.tencent.com/document/product/1823/135756", "flow": "vidu", "variants": [{"if": ["reference"], "path": "/v1/wand/vidu/reference-to-video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "audio": "$sound", "audio_type": {"$if": "sound", "$value": "all"}, "aspect_ratio": "$aspect", "subjects": [{"$if": "reference>0", "name": "1", "images": ["$reference.0"]}, {"$if": "reference>1", "name": "2", "images": ["$reference.1"]}, {"$if": "reference>2", "name": "3", "images": ["$reference.2"]}, {"$if": "reference>3", "name": "4", "images": ["$reference.3"]}, {"$if": "reference>4", "name": "5", "images": ["$reference.4"]}, {"$if": "reference>5", "name": "6", "images": ["$reference.5"]}, {"$if": "reference>6", "name": "7", "images": ["$reference.6"]}]}}, {"path": "/v1/wand/vidu/text-to-video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "resolution": "$resolution", "seed": "$seed", "aspect_ratio": "$aspect"}}], "of": {"aspect": ["16:9", "9:16", "1:1", "4:3", "3:4"]}},
+  {"model": "vidu-q2-image", "id": "vidu-image-q2", "doc": "https://cloud.tencent.com/document/product/1823/135746", "flow": "vidu_image", "body": {"model": "$model", "prompt": "$prompt", "images": "$image", "aspect_ratio": "$aspect", "resolution": "$resolution", "seed": "$seed"}},
+  {"model": "pixverse-v7", "id": "pixverse-video-v7", "doc": "https://cloud.tencent.com/document/product/1823/135325", "flow": "pixverse", "variants": [{"if": ["!first_frame", "!reference", "!video", "!audio"], "path": "/v1/wand/pixverse/text-to-video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "quality": "$resolution", "seed": "$seed", "generate_audio_switch": "$sound", "aspect_ratio": {"$first": [{"$if": "aspect!=auto", "$value": "$aspect"}, "16:9"]}}}, {"if": ["!first_frame"], "path": "/v1/wand/pixverse/reference-to-video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "quality": "$resolution", "seed": "$seed", "generate_audio_switch": "$sound", "aspect_ratio": "$aspect", "image_references": [{"$if": "reference>0", "img_id": "$reference.0", "ref_name": "image_1"}, {"$if": "reference>1", "img_id": "$reference.1", "ref_name": "image_2"}, {"$if": "reference>2", "img_id": "$reference.2", "ref_name": "image_3"}, {"$if": "reference>3", "img_id": "$reference.3", "ref_name": "image_4"}, {"$if": "reference>4", "img_id": "$reference.4", "ref_name": "image_5"}, {"$if": "reference>5", "img_id": "$reference.5", "ref_name": "image_6"}, {"$if": "reference>6", "img_id": "$reference.6", "ref_name": "image_7"}, {"$if": "reference>7", "img_id": "$reference.7", "ref_name": "image_8"}, {"$if": "reference>8", "img_id": "$reference.8", "ref_name": "image_9"}, {"$if": "reference>9", "img_id": "$reference.9", "ref_name": "image_10"}, {"$if": "reference>10", "img_id": "$reference.10", "ref_name": "image_11"}, {"$if": "reference>11", "img_id": "$reference.11", "ref_name": "image_12"}, {"$if": "reference>12", "img_id": "$reference.12", "ref_name": "image_13"}, {"$if": "reference>13", "img_id": "$reference.13", "ref_name": "image_14"}, {"$if": "reference>14", "img_id": "$reference.14", "ref_name": "image_15"}, {"$if": "reference>15", "img_id": "$reference.15", "ref_name": "image_16"}, {"$if": "reference>16", "img_id": "$reference.16", "ref_name": "image_17"}, {"$if": "reference>17", "img_id": "$reference.17", "ref_name": "image_18"}, {"$if": "reference>18", "img_id": "$reference.18", "ref_name": "image_19"}, {"$if": "reference>19", "img_id": "$reference.19", "ref_name": "image_20"}, {"$if": "reference>20", "img_id": "$reference.20", "ref_name": "image_21"}, {"$if": "reference>21", "img_id": "$reference.21", "ref_name": "image_22"}, {"$if": "reference>22", "img_id": "$reference.22", "ref_name": "image_23"}, {"$if": "reference>23", "img_id": "$reference.23", "ref_name": "image_24"}, {"$if": "reference>24", "img_id": "$reference.24", "ref_name": "image_25"}, {"$if": "reference>25", "img_id": "$reference.25", "ref_name": "image_26"}, {"$if": "reference>26", "img_id": "$reference.26", "ref_name": "image_27"}, {"$if": "reference>27", "img_id": "$reference.27", "ref_name": "image_28"}, {"$if": "reference>28", "img_id": "$reference.28", "ref_name": "image_29"}, {"$if": "reference>29", "img_id": "$reference.29", "ref_name": "image_30"}], "video_references": [{"$if": "video>0", "video_url": "$video.0", "ref_name": "video_1"}, {"$if": "video>1", "video_url": "$video.1", "ref_name": "video_2"}, {"$if": "video>2", "video_url": "$video.2", "ref_name": "video_3"}, {"$if": "video>3", "video_url": "$video.3", "ref_name": "video_4"}, {"$if": "video>4", "video_url": "$video.4", "ref_name": "video_5"}], "audio_references": [{"$if": "audio>0", "audio_url": "$audio.0", "ref_name": "audio_1"}, {"$if": "audio>1", "audio_url": "$audio.1", "ref_name": "audio_2"}, {"$if": "audio>2", "audio_url": "$audio.2", "ref_name": "audio_3"}, {"$if": "audio>3", "audio_url": "$audio.3", "ref_name": "audio_4"}, {"$if": "audio>4", "audio_url": "$audio.4", "ref_name": "audio_5"}]}}, {"path": "/v1/wand/pixverse/image-to-video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "quality": "$resolution", "seed": "$seed", "generate_audio_switch": "$sound", "img_id": "$first_frame"}}], "mime": {"audio": "audio/mpeg"}},
+  {"model": "pixverse-v6-max", "id": "pixverse-video-v6.0-max", "doc": "https://cloud.tencent.com/document/product/1823/135325", "flow": "pixverse", "variants": [{"if": ["!first_frame"], "path": "/v1/wand/pixverse/text-to-video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "quality": "$resolution", "seed": "$seed", "generate_audio_switch": "$sound", "aspect_ratio": "$aspect"}}, {"path": "/v1/wand/pixverse/image-to-video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "quality": "$resolution", "seed": "$seed", "generate_audio_switch": "$sound", "img_id": "$first_frame"}}], "lacks": ["shots"]},
+  {"model": "pixverse-c1", "id": "pixverse-video-c1", "doc": "https://cloud.tencent.com/document/product/1823/135325", "flow": "pixverse", "variants": [{"if": ["!first_frame", "!last_frame", "!reference"], "path": "/v1/wand/pixverse/text-to-video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "quality": "$resolution", "seed": "$seed", "generate_audio_switch": "$sound", "aspect_ratio": "$aspect"}}, {"if": ["!first_frame", "!last_frame"], "path": "/v1/wand/pixverse/reference-to-video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "quality": "$resolution", "seed": "$seed", "generate_audio_switch": "$sound", "aspect_ratio": "$aspect", "image_references": [{"$if": "reference>0", "img_id": "$reference.0", "ref_name": "image_1"}, {"$if": "reference>1", "img_id": "$reference.1", "ref_name": "image_2"}, {"$if": "reference>2", "img_id": "$reference.2", "ref_name": "image_3"}, {"$if": "reference>3", "img_id": "$reference.3", "ref_name": "image_4"}, {"$if": "reference>4", "img_id": "$reference.4", "ref_name": "image_5"}, {"$if": "reference>5", "img_id": "$reference.5", "ref_name": "image_6"}, {"$if": "reference>6", "img_id": "$reference.6", "ref_name": "image_7"}]}}, {"if": ["last_frame"], "path": "/v1/wand/pixverse/start-end-to-video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "quality": "$resolution", "seed": "$seed", "generate_audio_switch": "$sound", "first_frame_img": "$first_frame", "last_frame_img": "$last_frame"}}, {"path": "/v1/wand/pixverse/image-to-video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "quality": "$resolution", "seed": "$seed", "generate_audio_switch": "$sound", "img_id": "$first_frame"}}]},
+  {"model": "pixverse-v6", "id": "pixverse-video-v6.0", "doc": "https://cloud.tencent.com/document/product/1823/135325", "flow": "pixverse", "variants": [{"if": ["!first_frame", "!last_frame", "!reference", "!video"], "path": "/v1/wand/pixverse/text-to-video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "quality": "$resolution", "seed": "$seed", "generate_audio_switch": "$sound", "generate_multi_clip_switch": "$shots", "aspect_ratio": "$aspect"}}, {"if": ["!first_frame", "!last_frame"], "path": "/v1/wand/pixverse/reference-to-video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "quality": "$resolution", "seed": "$seed", "generate_audio_switch": "$sound", "aspect_ratio": "$aspect", "image_references": [{"$if": "reference>0", "img_id": "$reference.0", "ref_name": "image_1"}, {"$if": "reference>1", "img_id": "$reference.1", "ref_name": "image_2"}, {"$if": "reference>2", "img_id": "$reference.2", "ref_name": "image_3"}, {"$if": "reference>3", "img_id": "$reference.3", "ref_name": "image_4"}, {"$if": "reference>4", "img_id": "$reference.4", "ref_name": "image_5"}, {"$if": "reference>5", "img_id": "$reference.5", "ref_name": "image_6"}, {"$if": "reference>6", "img_id": "$reference.6", "ref_name": "image_7"}], "video_references": [{"$if": "video>0", "video_url": "$video.0", "ref_name": "video_1"}, {"$if": "video>1", "video_url": "$video.1", "ref_name": "video_2"}]}}, {"if": ["last_frame"], "path": "/v1/wand/pixverse/start-end-to-video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "quality": "$resolution", "seed": "$seed", "generate_audio_switch": "$sound", "first_frame_img": "$first_frame", "last_frame_img": "$last_frame"}}, {"path": "/v1/wand/pixverse/image-to-video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "quality": "$resolution", "seed": "$seed", "generate_audio_switch": "$sound", "generate_multi_clip_switch": "$shots", "img_id": "$first_frame"}}], "lacks": ["extend"], "of": {"aspect": ["16:9", "9:16", "4:3", "3:4", "1:1", "2:3", "3:2", "21:9"]}},
+  {"model": "pixverse-v5-6", "id": "pixverse-video-v5.6", "doc": "https://cloud.tencent.com/document/product/1823/135325", "flow": "pixverse", "variants": [{"if": ["!first_frame", "!last_frame", "!reference"], "path": "/v1/wand/pixverse/text-to-video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "quality": "$resolution", "seed": "$seed", "generate_audio_switch": "$sound", "aspect_ratio": "$aspect"}}, {"if": ["!first_frame", "!last_frame"], "path": "/v1/wand/pixverse/reference-to-video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "quality": "$resolution", "seed": "$seed", "generate_audio_switch": "$sound", "aspect_ratio": "$aspect", "image_references": [{"$if": "reference>0", "img_id": "$reference.0", "ref_name": "image_1"}, {"$if": "reference>1", "img_id": "$reference.1", "ref_name": "image_2"}, {"$if": "reference>2", "img_id": "$reference.2", "ref_name": "image_3"}, {"$if": "reference>3", "img_id": "$reference.3", "ref_name": "image_4"}, {"$if": "reference>4", "img_id": "$reference.4", "ref_name": "image_5"}, {"$if": "reference>5", "img_id": "$reference.5", "ref_name": "image_6"}, {"$if": "reference>6", "img_id": "$reference.6", "ref_name": "image_7"}]}}, {"if": ["last_frame"], "path": "/v1/wand/pixverse/start-end-to-video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "quality": "$resolution", "seed": "$seed", "generate_audio_switch": "$sound", "first_frame_img": "$first_frame", "last_frame_img": "$last_frame"}}, {"path": "/v1/wand/pixverse/image-to-video", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "quality": "$resolution", "seed": "$seed", "generate_audio_switch": "$sound", "img_id": "$first_frame"}}]},
+  {"model": "minimax-h3", "id": "minimax-video-h3", "doc": "https://cloud.tencent.com/document/product/1823/135737", "flow": "minimax_h3", "mime": {"audio": "audio/mpeg"}, "lacks": ["sound", "base_video"], "body": {"model": "$model", "content": [{"type": "text", "text": "$prompt"}, {"$if": "first_frame", "type": "image_url", "image_url": {"url": "$first_frame"}, "role": "first_frame"}, {"$if": "last_frame", "type": "image_url", "image_url": {"url": "$last_frame"}, "role": "last_frame"}, {"$each": "reference", "$as": {"type": "image_url", "image_url": {"url": "$item"}, "role": "reference_image"}}, {"$each": "video", "$as": {"type": "video_url", "video_url": {"url": "$item"}, "role": "reference_video"}}, {"$each": "audio", "$as": {"type": "audio_url", "audio_url": {"url": "$item"}, "role": "reference_audio"}}], "resolution": "$resolution", "duration": "$seconds", "ratio": {"$first": [{"$if": ["aspect=adaptive", "!first_frame", "!last_frame", "!reference", "!video", "!audio"], "$value": "16:9"}, "$aspect"]}}, "of": {"resolution": ["768P", "2K"]}},
+  {"model": "minimax-h3-highspeed", "id": "minimax-video-h3-highspeed", "doc": "https://cloud.tencent.com/document/product/1823/135737", "flow": "minimax_h3", "mime": {"audio": "audio/mpeg"}, "lacks": ["sound"], "body": {"model": "$model", "content": [{"type": "text", "text": "$prompt"}, {"$if": "first_frame", "type": "image_url", "image_url": {"url": "$first_frame"}, "role": "first_frame"}, {"$if": "last_frame", "type": "image_url", "image_url": {"url": "$last_frame"}, "role": "last_frame"}, {"$each": "reference", "$as": {"type": "image_url", "image_url": {"url": "$item"}, "role": "reference_image"}}, {"$each": "video", "$as": {"type": "video_url", "video_url": {"url": "$item"}, "role": "reference_video"}}, {"$each": "audio", "$as": {"type": "audio_url", "audio_url": {"url": "$item"}, "role": "reference_audio"}}], "resolution": "$resolution", "duration": "$seconds", "ratio": {"$first": [{"$if": ["aspect=adaptive", "!first_frame", "!last_frame", "!reference", "!video", "!audio"], "$value": "16:9"}, "$aspect"]}}},
+  {"model": "minimax-h3-lite", "id": "minimax-video-h3-lite", "doc": "https://cloud.tencent.com/document/product/1823/135737", "flow": "minimax_h3", "mime": {"audio": "audio/mpeg"}, "lacks": ["sound"], "body": {"model": "$model", "content": [{"type": "text", "text": "$prompt"}, {"$if": "first_frame", "type": "image_url", "image_url": {"url": "$first_frame"}, "role": "first_frame"}, {"$if": "last_frame", "type": "image_url", "image_url": {"url": "$last_frame"}, "role": "last_frame"}, {"$each": "reference", "$as": {"type": "image_url", "image_url": {"url": "$item"}, "role": "reference_image"}}, {"$each": "video", "$as": {"type": "video_url", "video_url": {"url": "$item"}, "role": "reference_video"}}, {"$each": "audio", "$as": {"type": "audio_url", "audio_url": {"url": "$item"}, "role": "reference_audio"}}], "resolution": "$resolution", "duration": "$seconds", "ratio": "$aspect"}},
+  {"model": "minimax-h3-max", "id": "minimax-video-h3-max", "doc": "https://cloud.tencent.com/document/product/1823/135737", "flow": "minimax_h3", "mime": {"audio": "audio/mpeg"}, "lacks": ["sound"], "body": {"model": "$model", "content": [{"type": "text", "text": "$prompt"}, {"$if": "first_frame", "type": "image_url", "image_url": {"url": "$first_frame"}, "role": "first_frame"}, {"$if": "last_frame", "type": "image_url", "image_url": {"url": "$last_frame"}, "role": "last_frame"}, {"$each": "reference", "$as": {"type": "image_url", "image_url": {"url": "$item"}, "role": "reference_image"}}, {"$each": "video", "$as": {"type": "video_url", "video_url": {"url": "$item"}, "role": "reference_video"}}, {"$each": "audio", "$as": {"type": "audio_url", "audio_url": {"url": "$item"}, "role": "reference_audio"}}], "resolution": "$resolution", "duration": "$seconds", "ratio": {"$first": [{"$if": ["aspect=adaptive", "!first_frame", "!last_frame", "!reference", "!video", "!audio"], "$value": "16:9"}, "$aspect"]}, "extra": {"prompt_expansion_mode": "$enhance"}}, "of": {"resolution": ["768P", "480P"]}},
+  {"model": "hailuo-2-3", "id": "minimax-video-v2.3", "doc": "https://cloud.tencent.com/document/product/1823/135737", "flow": "hailuo", "body": {"model": "$model", "prompt": "$prompt", "first_frame_image": "$first_frame", "prompt_optimizer": "$enhance", "duration": "$seconds", "resolution": "$resolution"}},
+  {"model": "hailuo-2-3-fast", "id": "minimax-video-v2.3-fast", "doc": "https://cloud.tencent.com/document/product/1823/135737", "flow": "hailuo", "body": {"model": "$model", "prompt": "$prompt", "first_frame_image": "$first_frame", "prompt_optimizer": "$enhance", "duration": "$seconds", "resolution": "$resolution"}},
+  {"model": "minimax-h3-image", "id": "minimax-image-h3", "doc": "https://cloud.tencent.com/document/product/1823/140911", "flow": "minimax_image", "variants": [{"if": ["image"], "path": "/v1/wand/minimax-image/edits", "body": {"model": "$model", "prompt": "$prompt", "n": "$count", "size": "{width}x{height}", "aspect_ratio": {"$if": "!width", "$value": "$aspect"}, "area": {"$if": "!width", "$value": "$resolution"}, "output_format": "png", "response_format": "url", "images": {"$each": "image", "$as": {"image_url": "$item"}}}}, {"path": "/v1/wand/minimax-image/generation", "body": {"model": "$model", "prompt": "$prompt", "n": "$count", "size": "{width}x{height}", "aspect_ratio": {"$if": "!width", "$value": "$aspect"}, "area": {"$if": "!width", "$value": "$resolution"}, "output_format": "png", "response_format": "url", "disable_prompt_enhanced": {"$if": ["!enhance", "aspect!=auto"], "$value": true}}}]},
+  {"model": "minimax-h3-image-highspeed", "id": "minimax-image-h3-highspeed", "doc": "https://cloud.tencent.com/document/product/1823/140911", "flow": "minimax_image", "variants": [{"if": ["image"], "path": "/v1/wand/minimax-image/edits", "body": {"model": "$model", "prompt": "$prompt", "n": "$count", "size": "{width}x{height}", "aspect_ratio": {"$if": "!width", "$value": "$aspect"}, "area": {"$if": "!width", "$value": "$resolution"}, "output_format": "png", "response_format": "url", "images": {"$each": "image", "$as": {"image_url": "$item"}}}}, {"path": "/v1/wand/minimax-image/generation", "body": {"model": "$model", "prompt": "$prompt", "n": "$count", "size": "{width}x{height}", "aspect_ratio": {"$if": "!width", "$value": "$aspect"}, "area": {"$if": "!width", "$value": "$resolution"}, "output_format": "png", "response_format": "url", "disable_prompt_enhanced": {"$if": ["!enhance", "aspect!=auto"], "$value": true}}}]},
+  {"model": "minimax-speech-2-8-hd", "id": "minimax-speech-2.8-hd", "doc": "https://cloud.tencent.com/document/product/1823/135796", "flow": "minimax_sound", "path": "/v1/wand/minimax-tts/sync_tts", "body": {"model": "$model", "text": "$text", "stream": false, "language_boost": "$language", "voice_setting": {"voice_id": "$voice", "speed": "$speed", "vol": "$volume", "pitch": "$pitch", "emotion": "$emotion", "text_normalization": "$normalize"}, "voice_modify": {"pitch": "$deep", "intensity": "$soft", "timbre": "$crisp", "sound_effects": "$effect"}, "audio_setting": {"sample_rate": 44100, "format": "wav", "channel": 1}, "output_format": "url"}, "of": {"normalize": [null, "basic"]}, "map": {"normalize": {"basic": true}}},
+  {"model": "minimax-speech-2-8-turbo", "id": "minimax-speech-2.8-turbo", "doc": "https://cloud.tencent.com/document/product/1823/135796", "flow": "minimax_sound", "path": "/v1/wand/minimax-tts/sync_tts", "body": {"model": "$model", "text": "$text", "stream": false, "language_boost": "$language", "voice_setting": {"voice_id": "$voice", "speed": "$speed", "vol": "$volume", "pitch": "$pitch", "emotion": "$emotion", "text_normalization": "$normalize"}, "voice_modify": {"pitch": "$deep", "intensity": "$soft", "timbre": "$crisp", "sound_effects": "$effect"}, "audio_setting": {"sample_rate": 44100, "format": "wav", "channel": 1}, "output_format": "url"}, "of": {"normalize": [null, "basic"]}, "map": {"normalize": {"basic": true}}},
+  {"model": "minimax-speech-2-6-hd", "id": "minimax-speech-2.6-hd", "doc": "https://cloud.tencent.com/document/product/1823/135796", "flow": "minimax_sound", "path": "/v1/wand/minimax-tts/sync_tts", "body": {"model": "$model", "text": "$text", "stream": false, "language_boost": "$language", "voice_setting": {"voice_id": "$voice", "speed": "$speed", "vol": "$volume", "pitch": "$pitch", "emotion": "$emotion", "text_normalization": "$normalize"}, "voice_modify": {"pitch": "$deep", "intensity": "$soft", "timbre": "$crisp", "sound_effects": "$effect"}, "audio_setting": {"sample_rate": 44100, "format": "wav", "channel": 1}, "output_format": "url"}, "of": {"normalize": [null, "basic"]}, "map": {"normalize": {"basic": true}}},
+  {"model": "minimax-speech-2-6-turbo", "id": "minimax-speech-2.6-turbo", "doc": "https://cloud.tencent.com/document/product/1823/135796", "flow": "minimax_sound", "path": "/v1/wand/minimax-tts/sync_tts", "body": {"model": "$model", "text": "$text", "stream": false, "language_boost": "$language", "voice_setting": {"voice_id": "$voice", "speed": "$speed", "vol": "$volume", "pitch": "$pitch", "emotion": "$emotion", "text_normalization": "$normalize"}, "voice_modify": {"pitch": "$deep", "intensity": "$soft", "timbre": "$crisp", "sound_effects": "$effect"}, "audio_setting": {"sample_rate": 44100, "format": "wav", "channel": 1}, "output_format": "url"}, "of": {"normalize": [null, "basic"]}, "map": {"normalize": {"basic": true}}},
+  {"model": "minimax-speech-02-hd", "id": "minimax-speech-02-hd", "doc": "https://cloud.tencent.com/document/product/1823/135796", "flow": "minimax_sound", "path": "/v1/wand/minimax-tts/sync_tts", "body": {"model": "$model", "text": "$text", "stream": false, "language_boost": "$language", "voice_setting": {"voice_id": "$voice", "speed": "$speed", "vol": "$volume", "pitch": "$pitch", "emotion": "$emotion", "text_normalization": "$normalize"}, "voice_modify": {"pitch": "$deep", "intensity": "$soft", "timbre": "$crisp", "sound_effects": "$effect"}, "audio_setting": {"sample_rate": 44100, "format": "wav", "channel": 1}, "output_format": "url"}, "of": {"normalize": [null, "basic"]}, "map": {"normalize": {"basic": true}}},
+  {"model": "minimax-speech-02-turbo", "id": "minimax-speech-02-turbo", "doc": "https://cloud.tencent.com/document/product/1823/135796", "flow": "minimax_sound", "path": "/v1/wand/minimax-tts/sync_tts", "body": {"model": "$model", "text": "$text", "stream": false, "language_boost": "$language", "voice_setting": {"voice_id": "$voice", "speed": "$speed", "vol": "$volume", "pitch": "$pitch", "emotion": "$emotion", "text_normalization": "$normalize"}, "voice_modify": {"pitch": "$deep", "intensity": "$soft", "timbre": "$crisp", "sound_effects": "$effect"}, "audio_setting": {"sample_rate": 44100, "format": "wav", "channel": 1}, "output_format": "url"}, "of": {"normalize": [null, "basic"]}, "map": {"normalize": {"basic": true}}},
+  {"model": "minimax-music-3-0", "id": "minimax-music-v3.0", "doc": "https://cloud.tencent.com/document/product/1823/135323", "flow": "minimax_sound", "path": "/v1/wand/minimax-music/generation", "body": {"model": "$model", "prompt": "$prompt", "lyrics": {"$if": "!instrumental", "$value": "$lyrics"}, "is_instrumental": "$instrumental", "lyrics_optimizer": {"$if": ["!instrumental", "!lyrics"], "$value": true}, "audio_setting": {"sample_rate": 44100, "bitrate": 256000, "format": "mp3"}, "output_format": "url"}},
+  {"model": "minimax-music-2-6", "id": "minimax-music-v2.6", "doc": "https://cloud.tencent.com/document/product/1823/135323", "flow": "minimax_sound", "path": "/v1/wand/minimax-music/generation", "body": {"model": "$model", "prompt": "$prompt", "lyrics": {"$if": "!instrumental", "$value": "$lyrics"}, "is_instrumental": "$instrumental", "lyrics_optimizer": {"$if": ["!instrumental", "!lyrics"], "$value": true}, "audio_setting": {"sample_rate": 44100, "bitrate": 256000, "format": "mp3"}, "output_format": "url"}},
+  {"model": "seedream-5-5", "id": "seedream-image-v5.5", "doc": "https://cloud.tencent.com/document/product/1823/136609", "flow": "seedream", "lacks": ["max_layers"], "body": {"model": "$model", "prompt": "$prompt", "images": "$image", "size": {"$first": [{"$if": "layers", "$value": {"$first": ["$resolution", "auto"]}}, "{width}x{height}", {"$if": "resolution=1K", "$value": {"$first": [{"$if": "aspect=1:1", "$value": "1024x1024"}, {"$if": "aspect=4:3", "$value": "1152x864"}, {"$if": "aspect=3:4", "$value": "864x1152"}, {"$if": "aspect=16:9", "$value": "1424x800"}, {"$if": "aspect=9:16", "$value": "800x1424"}, {"$if": "aspect=3:2", "$value": "1248x832"}, {"$if": "aspect=2:3", "$value": "832x1248"}, {"$if": "aspect=21:9", "$value": "1568x672"}]}}, {"$if": "resolution=1.5K", "$value": {"$first": [{"$if": "aspect=1:1", "$value": "1536x1536"}, {"$if": "aspect=4:3", "$value": "1792x1344"}, {"$if": "aspect=3:4", "$value": "1344x1792"}, {"$if": "aspect=16:9", "$value": "2048x1152"}, {"$if": "aspect=9:16", "$value": "1152x2048"}, {"$if": "aspect=3:2", "$value": "1872x1248"}, {"$if": "aspect=2:3", "$value": "1248x1872"}, {"$if": "aspect=21:9", "$value": "2352x1008"}]}}, "$aspect", "$resolution"]}, "background": {"$if": "!layers", "$value": "$background"}, "layer_decomposition": {"$if": ["image", "layers"], "$value": true}, "output_format": "png", "watermark": "$opt.watermark", "response_format": "url"}, "map": {"aspect": {"1:1": "2048x2048", "4:3": "2368x1776", "3:4": "1776x2368", "16:9": "2816x1584", "9:16": "1584x2816", "3:2": "2496x1664", "2:3": "1664x2496", "21:9": "3136x1344"}}},
+  {"model": "seedream-5-0-pro", "id": "seedream-image-v5.0-pro", "doc": "https://cloud.tencent.com/document/product/1823/136609", "flow": "seedream", "body": {"model": "$model", "prompt": "$prompt", "images": "$image", "size": {"$first": [{"$if": "layers", "$value": {"$first": ["$resolution", "auto"]}}, "{width}x{height}", {"$if": "resolution=1K", "$value": {"$first": [{"$if": "aspect=1:1", "$value": "1024x1024"}, {"$if": "aspect=4:3", "$value": "1152x864"}, {"$if": "aspect=3:4", "$value": "864x1152"}, {"$if": "aspect=16:9", "$value": "1424x800"}, {"$if": "aspect=9:16", "$value": "800x1424"}, {"$if": "aspect=3:2", "$value": "1248x832"}, {"$if": "aspect=2:3", "$value": "832x1248"}, {"$if": "aspect=21:9", "$value": "1568x672"}]}}, {"$if": "resolution=1.5K", "$value": {"$first": [{"$if": "aspect=1:1", "$value": "1536x1536"}, {"$if": "aspect=4:3", "$value": "1792x1344"}, {"$if": "aspect=3:4", "$value": "1344x1792"}, {"$if": "aspect=16:9", "$value": "2048x1152"}, {"$if": "aspect=9:16", "$value": "1152x2048"}, {"$if": "aspect=3:2", "$value": "1872x1248"}, {"$if": "aspect=2:3", "$value": "1248x1872"}, {"$if": "aspect=21:9", "$value": "2352x1008"}]}}, "$aspect", "$resolution"]}, "background": {"$if": "!layers", "$value": "$background"}, "optimize_prompt_options": {"$if": "quality=fast", "mode": "$quality"}, "layer_decomposition": {"$if": ["image", "layers"], "$value": true}, "output_format": "png", "watermark": "$opt.watermark", "response_format": "url"}, "map": {"aspect": {"1:1": "2048x2048", "4:3": "2368x1776", "3:4": "1776x2368", "16:9": "2816x1584", "9:16": "1584x2816", "3:2": "2496x1664", "2:3": "1664x2496", "21:9": "3136x1344"}}},
+  {"model": "seedream-5-0-flash", "id": "seedream-image-v5.0-flash", "doc": "https://cloud.tencent.com/document/product/1823/136609", "flow": "seedream", "body": {"model": "$model", "prompt": "$prompt", "images": "$image", "size": {"$first": [{"$if": "layers", "$value": {"$first": ["$resolution", "auto"]}}, "{width}x{height}", {"$if": "resolution=1K", "$value": {"$first": [{"$if": "aspect=1:1", "$value": "1024x1024"}, {"$if": "aspect=4:3", "$value": "1152x864"}, {"$if": "aspect=3:4", "$value": "864x1152"}, {"$if": "aspect=16:9", "$value": "1424x800"}, {"$if": "aspect=9:16", "$value": "800x1424"}, {"$if": "aspect=3:2", "$value": "1248x832"}, {"$if": "aspect=2:3", "$value": "832x1248"}, {"$if": "aspect=21:9", "$value": "1568x672"}]}}, {"$if": "resolution=1.5K", "$value": {"$first": [{"$if": "aspect=1:1", "$value": "1536x1536"}, {"$if": "aspect=4:3", "$value": "1792x1344"}, {"$if": "aspect=3:4", "$value": "1344x1792"}, {"$if": "aspect=16:9", "$value": "2048x1152"}, {"$if": "aspect=9:16", "$value": "1152x2048"}, {"$if": "aspect=3:2", "$value": "1872x1248"}, {"$if": "aspect=2:3", "$value": "1248x1872"}, {"$if": "aspect=21:9", "$value": "2352x1008"}]}}, "$aspect", "$resolution"]}, "background": {"$if": "!layers", "$value": "$background"}, "layer_decomposition": {"$if": ["image", "layers"], "$value": true}, "output_format": "png", "watermark": "$opt.watermark", "response_format": "url"}, "map": {"aspect": {"1:1": "2048x2048", "4:3": "2368x1776", "3:4": "1776x2368", "16:9": "2816x1584", "9:16": "1584x2816", "3:2": "2496x1664", "2:3": "1664x2496", "21:9": "3136x1344"}}},
+  {"model": "mureka-9-5", "id": "mureka-music-v9.5", "doc": "https://cloud.tencent.com/document/product/1823/138805", "flow": "mureka", "lacks": ["reference", "instrumental_reference", "melody", "image", "video", "remix"], "variants": [{"if": ["lyrics"], "path": "/v1/wand/mureka-music/generation", "body": {"model": "$model", "lyrics": "$lyrics", "prompt": "$prompt", "gender": "$gender", "n": "$count", "duration": "$seconds"}}, {"if": ["instrumental"], "path": "/v1/wand/mureka-music/instrumental-generation", "body": {"model": "$model", "prompt": "$prompt", "n": "$count", "duration": "$seconds"}}, {"path": "/v1/wand/mureka-music/easy-generation", "body": {"model": "$model", "prompt": "$prompt", "styles": ["$style"], "n": "$count", "duration": "$seconds"}}]},
+  {"model": "mureka-9", "id": "mureka-music-v9", "doc": "https://cloud.tencent.com/document/product/1823/138805", "flow": "mureka", "lacks": ["reference", "instrumental_reference", "melody", "image", "video"], "variants": [{"if": ["lyrics"], "path": "/v1/wand/mureka-music/generation", "body": {"model": "$model", "lyrics": "$lyrics", "prompt": "$prompt", "gender": "$gender", "n": "$count"}}, {"if": ["instrumental"], "path": "/v1/wand/mureka-music/instrumental-generation", "body": {"model": "$model", "prompt": "$prompt", "n": "$count"}}, {"path": "/v1/wand/mureka-music/easy-generation", "body": {"model": "$model", "prompt": "$prompt", "styles": ["$style"], "n": "$count"}}]},
+  {"model": "magi-2", "id": "magi-video-v2", "doc": "https://cloud.tencent.com/document/product/1823/142075", "flow": "magi", "lacks": ["first_frame", "last_frame", "reference", "video", "audio"], "body": {"model": "$model", "parts": [{"type": "text", "text": "$prompt"}], "duration": "$seconds", "aspectRatio": "$aspect", "resolution": "1080p", "enhancePrompt": "$enhance", "generateAudio": "$sound", "seed": "$seed"}},
+  {"model": "hidream-o1-image-1-5", "id": "hidream-image-o1-1.5", "doc": "https://cloud.tencent.com/document/product/1823/140689", "variants": [{"if": ["image"], "id": "hidream-image-o1-1.5-edit", "flow": "hidream", "path": "/v1/wand/hidream-image/images/edits", "body": {"model": "$model", "prompt": "$prompt", "size": "$aspect", "images": "$image"}}, {"flow": "hidream", "path": "/v1/wand/hidream-image/images/generations", "body": {"model": "$model", "prompt": "$prompt", "size": "$aspect"}}], "map": {"aspect": {"1:1": "2048x2048", "4:3": "2304x1728", "3:4": "1728x2304", "16:9": "2560x1440", "9:16": "1440x2560", "3:2": "2496x1664", "2:3": "1664x2496"}}},
+  {"model": "hy-3d-3-6", "id": "hy-3d-3.6", "doc": "https://cloud.tencent.com/document/product/1823/141364", "flow": "3d", "body": {"model": "$model", "prompt": {"$if": "!image", "$value": "$prompt"}, "image_base64": "$image", "generate_type": {"$first": [{"$if": "texture", "$value": "Normal"}, "Geometry"]}, "face_count": "$faces", "face_strict_mode": "$strict", "style": {"$if": ["texture", "!image"], "$value": "$style"}, "enable_pbr": {"$if": "texture", "$value": "$pbr"}, "seam_less": {"$if": "texture", "$value": "$seamless"}, "tex_res": {"$if": "texture", "$value": "$texture_size"}, "result_format": {"$if": "format=fbx|usdz|stl", "$value": "$format"}}, "as": {"image": "base64"}, "map": {"format": {"glb": "GLB", "obj": "OBJ", "fbx": "FBX", "usdz": "USDZ", "stl": "STL"}}, "rules": [{"needs": ["prompt", "image"]}]},
+  {"model": "hy-3d-3-6-flash", "id": "hy-3d-3.6-flash", "doc": "https://cloud.tencent.com/document/product/1823/142355", "flow": "3d", "body": {"model": "$model", "prompt": {"$if": "!image", "$value": "$prompt"}, "image_base64": "$image", "generate_type": {"$first": [{"$if": "texture", "$value": "Normal"}, "Geometry"]}, "face_count": "$faces", "face_strict_mode": "$strict", "style": {"$if": ["texture", "!image"], "$value": "$style"}, "enable_pbr": {"$if": "texture", "$value": "$pbr"}, "seam_less": {"$if": "texture", "$value": "$seamless"}, "tex_res": {"$if": "texture", "$value": "$texture_size"}, "result_format": {"$if": "format=fbx|usdz|stl", "$value": "$format"}}, "as": {"image": "base64"}, "map": {"format": {"glb": "GLB", "obj": "OBJ", "fbx": "FBX", "usdz": "USDZ", "stl": "STL"}}, "rules": [{"needs": ["prompt", "image"]}]},
+  {"model": "hy-3d-3-1", "id": "hy-3d-3.1", "doc": "https://cloud.tencent.com/document/product/1823/137181", "flow": "3d", "body": {"model": "$model", "prompt": {"$first": [{"$if": "mode=Sketch", "$value": "$prompt"}, {"$if": "!image", "$value": "$prompt"}]}, "image_base64": "$image", "generate_type": "$mode", "face_count": "$faces", "enable_pbr": {"$if": "mode!=Geometry", "$value": "$pbr"}, "result_format": {"$if": "format=fbx|usdz|stl", "$value": "$format"}}, "as": {"image": "base64"}, "map": {"format": {"glb": "GLB", "obj": "OBJ", "fbx": "FBX", "usdz": "USDZ", "stl": "STL"}}, "rules": [{"needs": ["prompt", "image"]}, {"if": ["mode=Sketch"], "needs": ["image"]}]},
+  {"model": "hy-3d-3-0", "id": "hy-3d-3.0", "doc": "https://cloud.tencent.com/document/product/1823/137181", "flow": "3d", "body": {"model": "$model", "prompt": {"$first": [{"$if": "mode=Sketch", "$value": "$prompt"}, {"$if": "!image", "$value": "$prompt"}]}, "image_base64": "$image", "generate_type": "$mode", "face_count": "$faces", "enable_pbr": {"$if": "mode!=Geometry", "$value": "$pbr"}, "result_format": {"$if": "format=fbx|usdz|stl", "$value": "$format"}, "polygon_type": {"$if": "mode=LowPoly", "$value": "$topology"}}, "as": {"image": "base64"}, "map": {"format": {"glb": "GLB", "obj": "OBJ", "fbx": "FBX", "usdz": "USDZ", "stl": "STL"}}, "rules": [{"needs": ["prompt", "image"]}, {"if": ["mode=Sketch"], "needs": ["image"]}]},
+  {"model": "hy-3d-express", "id": "hy-3d-express", "doc": "https://cloud.tencent.com/document/product/1823/137175", "flow": "3d", "body": {"model": "$model", "prompt": {"$if": "!image", "$value": "$prompt"}, "image_base64": "$image", "enable_geometry": {"$if": "!texture", "$value": true}, "enable_pbr": {"$if": "texture", "$value": "$pbr"}, "result_format": "$format"}, "as": {"image": "base64"}, "map": {"format": {"glb": "GLB", "obj": "OBJ", "fbx": "FBX", "usdz": "USDZ", "stl": "STL"}}, "rules": [{"needs": ["prompt", "image"]}, {"if": ["!texture"], "of": {"format": ["glb", "fbx", "usdz", "stl"]}}]},
+  {"model": "hy-3d-texture", "id": "hy-3d-texture", "doc": "https://cloud.tencent.com/document/product/1823/137183", "flow": "3d_glb", "body": {"model": "$model", "file_3d": {"url": "$mesh"}, "prompt": {"$if": "!image", "$value": "$prompt"}, "image": {"base64": "$image"}, "enable_pbr": "$pbr", "enable_keep_uv": "$keep_uv", "texture_size": "$texture_size"}, "as": {"image": "base64", "mesh": "address"}, "mime": {"mesh": [".glb", ".obj"], "image": "image/jpeg"}, "rules": [{"needs": ["prompt", "image"]}]},
+  {"model": "hy-3d-component", "id": "hy-3d-component", "doc": "https://cloud.tencent.com/document/product/1823/137176", "flow": "3d_any", "body": {"model": "$model", "file": {"url": "$mesh"}, "enable_post_process": "$refine"}, "as": {"image": "base64", "mesh": "address"}, "mime": {"mesh": [".fbx"], "image": "image/jpeg"}},
+  {"model": "hy-3d-format", "id": "hy-3d-format", "doc": "https://cloud.tencent.com/document/product/1823/137182", "flow": "3d_any", "body": {"model": "$model", "file": {"url": "$mesh"}, "format": "$format"}, "map": {"format": {"glb": "GLB", "obj": "OBJ", "fbx": "FBX", "usdz": "USDZ", "stl": "STL"}}, "as": {"image": "base64", "mesh": "address"}, "mime": {"mesh": [".glb", ".fbx"], "image": "image/jpeg"}},
+  {"model": "hy-3d-uv-3-0", "id": "hy-3d-uv-3.0", "doc": "https://cloud.tencent.com/document/product/1823/141892", "flow": "3d_uv", "body": {"model": "$model", "file": {"type": {"$first": [{"$if": "mesh.ext=glb", "$value": "GLB"}, {"$if": "mesh.ext=fbx", "$value": "FBX"}, "OBJ"]}, "url": "$mesh"}, "enable_auto_smoothing": "$smooth"}, "as": {"image": "base64", "mesh": "address"}, "mime": {"mesh": [".glb", ".fbx", ".obj"], "image": "image/jpeg"}},
+  {"model": "hy-3d-retopology", "id": "hy-3d-retopology", "doc": "https://cloud.tencent.com/document/product/1823/137778", "flow": "3d_glb", "body": {"model": "$model", "file_3d": {"type": {"$first": [{"$if": "mesh.ext=glb", "$value": "GLB"}, {"$if": "mesh.ext=fbx", "$value": "FBX"}, "OBJ"]}, "url": "$mesh"}, "polygon_type": "$topology", "face_level": "$level"}, "as": {"image": "base64", "mesh": "address"}, "mime": {"mesh": [".glb", ".fbx", ".obj"], "image": "image/jpeg"}},
+  {"model": "hy-3d-polygen-3-0", "id": "hy-3d-polygen-mesh-3.0", "doc": "https://cloud.tencent.com/document/product/1823/141534", "flow": "3d_low", "as": {"image": "base64", "mesh": "address"}, "mime": {"mesh": [".glb", ".fbx", ".obj"], "image": "image/jpeg"}, "variants": [{"if": ["tier=flash"], "id": "hy-3d-polygen-flash-mesh-3.0", "body": {"model": "$model", "glb_url": {"$if": "mesh.ext=glb", "$value": "$mesh"}, "fbx_url": {"$if": "mesh.ext=fbx", "$value": "$mesh"}, "obj_url": {"$if": "mesh.ext=obj", "$value": "$mesh"}, "polygon_type": "$topology", "num_of_faces": "$faces"}}, {"body": {"model": "$model", "glb_url": {"$if": "mesh.ext=glb", "$value": "$mesh"}, "fbx_url": {"$if": "mesh.ext=fbx", "$value": "$mesh"}, "obj_url": {"$if": "mesh.ext=obj", "$value": "$mesh"}, "polygon_type": "$topology", "num_of_faces": "$faces"}}]},
+  {"model": "hy-3d-rigging", "id": "hy-3d-rigging", "doc": "https://cloud.tencent.com/document/product/1823/137779", "flow": "3d_any", "body": {"model": "$model", "file_3d": {"url": "$mesh"}, "motion_type": "$action"}, "map": {"action": {"回旋踢": 1, "左勾拳": 2, "蓄力攻击": 3, "蓄力出拳": 4, "二连击打": 5, "二连击打-2": 6, "后撤": 7, "受击": 8, "受击-2": 9, "受击-3": 10, "受击倒地-1": 11, "受击倒地-2": 12, "落地": 13, "沮丧": 14, "割喉": 15, "刺拳": 16, "连续击打": 17, "踢腿": 18, "侧踢": 19, "打太极": 20, "后空翻": 21, "蹲姿转体": 22, "走路-1": 23, "走路-2": 24, "走路-3": 25, "待机-1": 26, "待机-2": 27, "街舞": 28, "扭扭舞": 29, "左转弯": 30, "右转弯": 31, "慢跑": 32, "慢跑-2": 33, "奔跑": 34, "冲刺跑-1": 35, "冲刺跑-2": 36, "冲刺跑-3": 37, "原地跳-1": 38, "滑铲": 39, "向前大跳": 40, "向前大跳-2": 41, "跨越": 42, "恐吓": 43, "向前跌倒": 44, "右转": 45, "原地跳-2": 46, "转身": 47, "发送冲击波": 48}}, "as": {"image": "base64", "mesh": "address"}, "mime": {"mesh": [".glb", ".fbx"], "image": "image/jpeg"}},
+  {"model": "hy-3d-motion", "id": "hy-3d-motion", "doc": "https://cloud.tencent.com/document/product/1823/137780", "flow": "3d_any", "body": {"model": "$model", "prompt": "$prompt", "duration": "$seconds", "enable_mesh": "$mesh_on", "enable_rewrite": "$enhance"}},
+  {"model": "tripo-h3-5", "id": "tripo-3d-3.5", "doc": "https://cloud.tencent.com/document/product/1823/137074", "flow": "3d_tripo", "body": {"model": "$model", "prompt": "$prompt", "negative_prompt": "$negative", "model_seed": "$seed", "face_limit": "$faces", "texture": "$texture", "pbr": {"$first": [{"$if": "texture", "$value": "$pbr"}, false]}, "texture_version": {"$if": "texture", "$value": "$texture_model"}, "texture_quality": {"$if": "texture", "$value": "$texture_quality"}, "delight": {"$if": "texture", "$value": "$delight"}, "auto_size": "$real_size", "geometry_quality": "$detail", "generate_parts": {"$if": "!texture", "$value": "$parts"}}, "lacks": ["image", "left", "back", "right", "align", "orient", "upscale", "compress"], "of": {"texture_model": ["v3.5-20260815"]}, "rules": [{"needs": ["prompt"]}]},
+  {"model": "tripo-h3-1", "id": "tripo-3d-3.1", "doc": "https://cloud.tencent.com/document/product/1823/137074", "flow": "3d_tripo", "body": {"model": "$model", "prompt": "$prompt", "negative_prompt": "$negative", "model_seed": "$seed", "face_limit": "$faces", "texture": "$texture", "pbr": {"$first": [{"$if": "texture", "$value": "$pbr"}, false]}, "texture_version": {"$if": "texture", "$value": "$texture_model"}, "texture_quality": {"$if": "texture", "$value": "$texture_quality"}, "delight": {"$if": "texture", "$value": "$delight"}, "auto_size": "$real_size", "quad": {"$if": "!lowpoly", "$value": "$quad"}, "smart_low_poly": "$lowpoly", "geometry_quality": "$detail", "generate_parts": {"$if": "!texture", "$value": "$parts"}, "compress": {"$if": "compress", "$value": "geometry"}}, "lacks": ["image", "left", "back", "right", "align", "orient"], "of": {"texture_model": ["v3.5-20260815"]}, "rules": [{"needs": ["prompt"]}]},
+  {"model": "tripo-p2", "id": "tripo-3d-p2", "doc": "https://cloud.tencent.com/document/product/1823/137074", "flow": "3d_tripo", "body": {"model": "$model", "prompt": "$prompt", "negative_prompt": "$negative", "model_seed": "$seed", "face_limit": "$faces", "texture": "$texture", "pbr": {"$first": [{"$if": "texture", "$value": "$pbr"}, false]}, "texture_version": {"$if": "texture", "$value": "$texture_model"}, "texture_quality": {"$if": "texture", "$value": "$texture_quality"}, "delight": {"$if": "texture", "$value": "$delight"}, "auto_size": "$real_size", "quad": "$quad"}, "lacks": ["image", "left", "back", "right", "align", "orient"], "of": {"texture_model": ["v3.5-20260815"]}, "rules": [{"needs": ["prompt"]}]},
+  {"model": "tripo-p1", "id": "tripo-3d-p1", "doc": "https://cloud.tencent.com/document/product/1823/137074", "flow": "3d_tripo", "body": {"model": "$model", "prompt": "$prompt", "negative_prompt": "$negative", "model_seed": "$seed", "face_limit": "$faces", "texture": "$texture", "pbr": {"$first": [{"$if": "texture", "$value": "$pbr"}, false]}, "texture_version": {"$if": "texture", "$value": "$texture_model"}, "texture_quality": {"$if": "texture", "$value": "$texture_quality"}, "delight": {"$if": "texture", "$value": "$delight"}, "auto_size": "$real_size"}, "lacks": ["image", "left", "back", "right", "align", "orient"], "of": {"texture_model": ["v3.5-20260815"]}, "rules": [{"needs": ["prompt"]}]},
+  {"model": "tripo-rig", "id": "tripo-3d-rigging", "doc": "https://cloud.tencent.com/document/product/1823/137072", "flow": "3d_tripo", "body": {"model": "$model", "input": "$mesh", "rig_type": "$creature", "spec": "$skeleton", "out_format": "$format"}, "lacks": ["version"], "as": {"image": "base64", "mesh": "address"}, "mime": {"mesh": [".glb", ".fbx"], "image": "image/jpeg"}},
+  {"model": "hi3d-3", "id": "hi3d-3.0", "doc": "https://cloud.tencent.com/document/product/1823/137207", "flow": "3d_hi3d", "body": {"model": "$model", "image_base64": "$image", "request_type": {"$first": [{"$if": "texture", "$value": 3}, 1]}, "resolution": "$resolution", "pbr": {"$if": "texture", "$value": {"$first": [{"$if": "pbr", "$value": 1}, 0]}}, "shading": {"$if": "texture", "$value": "$delight"}, "face": "$faces", "format": "$format"}, "as": {"image": "base64"}, "lacks": ["left", "back", "right", "cutout"], "of": {"resolution": ["2048quality", "2048master"]}, "map": {"format": {"obj": 1, "glb": 2, "stl": 3, "fbx": 4, "usdz": 5, "3mf": 6}}, "rules": [{"needs": ["image"]}]},
+  {"model": "hi3d-2-1", "id": "hi3d-2.1", "doc": "https://cloud.tencent.com/document/product/1823/137207", "flow": "3d_hi3d", "body": {"model": "$model", "image_base64": "$image", "request_type": {"$first": [{"$if": "texture", "$value": 3}, 1]}, "resolution": "$resolution", "pbr": {"$if": "texture", "$value": {"$first": [{"$if": "pbr", "$value": 1}, 0]}}, "shading": {"$if": "texture", "$value": "$delight"}, "face": "$faces", "format": "$format"}, "as": {"image": "base64"}, "lacks": ["left", "back", "right", "cutout"], "of": {}, "map": {"format": {"obj": 1, "glb": 2, "stl": 3, "fbx": 4, "usdz": 5, "3mf": 6}}, "rules": [{"needs": ["image"]}]},
+  {"model": "rodin-gen-2-5", "id": "rodin-gen-3d-2.5", "doc": "https://cloud.tencent.com/document/product/1823/139566", "flow": "3d_any", "body": {"model": "$model", "prompt": "$prompt", "tier": "$tier", "mesh_mode": {"$first": [{"$if": "quad", "$value": "Quad"}, "Raw"]}, "quality_override": "$faces", "material": "$material", "texture_mode": "$texture_mode", "addons": {"$if": "highpack", "$value": ["HighPack"]}, "TAPose": "$t_pose", "is_symmetric": "$symmetry", "geometry_file_format": "$format", "seed": "$seed"}, "lacks": ["image"], "of": {"tier": ["Gen-2.5-Extreme-Low", "Gen-2.5-Low", "Gen-2.5-Medium", "Gen-2.5-High", "Gen-2.5-Extreme-High"]}, "rules": [{"needs": ["prompt"]}, {"range": {"faces": [0, 2000000]}}, {"if": ["tier=Gen-2.5-Extreme-Low|Gen-2.5-Low|Gen-2.5-Medium"], "range": {"faces": [0, 1000000]}}]},
+  {"model": "hy-asr-3-0-preview", "id": "hy-asr-3.0-preview", "doc": "https://cloud.tencent.com/document/product/1823/135791", "flow": "asr", "body": {"model": "$model", "data": "$audio", "source": "$language"}, "as": "base64", "mime": {"audio": ["audio/mpeg", "audio/wav", "audio/ogg"]}},
+  {"model": "wand-asr-v1", "id": "wand-asr-v1", "doc": "https://cloud.tencent.com/document/product/1823/135793", "flow": "asr", "body": {"model": "$model", "data": "$audio", "source": "$language"}, "as": "base64", "mime": {"audio": ["audio/mpeg", "audio/wav", "audio/ogg"]}}
+ ]
+}
